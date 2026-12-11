@@ -1,182 +1,162 @@
 import 'package:flutter/material.dart';
-import '../utils/strings.dart';
 
-Future<bool?> showSOSConfirmDialog(BuildContext context) {
-  return showDialog<bool>(
-    context: context,
-    barrierColor: Colors.black.withValues(alpha: 0.5),
-    builder: (_) => const _SOSConfirmDialog(),
+import '../utils/strings.dart';
+import '../utils/theme.dart';
+import 'field_widgets.dart';
+
+/// SOS onay penceresi (DESIGN_SPEC §3): tehlike şeritli üst bant,
+/// "SOS PROTOKOLÜ" başlığı, açıklama, VAZGEÇ / SOS BAŞLAT.
+Future<bool?> showSOSConfirmDialog(BuildContext context, HavenTheme theme) {
+  final s = S.current;
+  final f = S.field;
+  return _showFieldDialog(
+    context,
+    theme: theme,
+    title: f.sosProtocol,
+    body: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text.rich(
+          TextSpan(
+            style: _bodyStyle(theme, 15),
+            children: [
+              TextSpan(text: s.sosDialogIntroPrefix),
+              TextSpan(
+                text: s.sosDialogIntroBold,
+                style: TextStyle(
+                  color: theme.stamp,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              TextSpan(text: s.sosDialogIntroSuffix),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        for (final line in [
+          s.sosBullet72h,
+          s.sosBulletDarkMode,
+          s.sosBulletCooldown,
+        ])
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text('- $line', style: _bodyStyle(theme, 14)),
+          ),
+      ],
+    ),
+    cancelLabel: f.sosCancel,
+    confirmLabel: f.sosStart,
   );
 }
 
-class _SOSConfirmDialog extends StatelessWidget {
-  const _SOSConfirmDialog();
+/// Bunker modunda SOS butonuna tekrar basılınca: normal moda dönüş onayı.
+Future<bool?> showSOSEndDialog(BuildContext context, HavenTheme theme) {
+  final f = S.field;
+  return _showFieldDialog(
+    context,
+    theme: theme,
+    title: f.sosEndTitle,
+    body: Text(f.sosEndBody, style: _bodyStyle(theme, 15)),
+    cancelLabel: f.sosCancel,
+    confirmLabel: f.sosEndConfirm,
+  );
+}
 
-  @override
-  Widget build(BuildContext context) {
-    final s = S.current;
-    return Dialog(
+TextStyle _bodyStyle(HavenTheme t, double size) => TextStyle(
+      fontFamily: HavenFonts.typewriter,
+      fontFamilyFallback: HavenFonts.fallback,
+      color: t.dialogText,
+      fontSize: size,
+      height: 1.5,
+    );
+
+Future<bool?> _showFieldDialog(
+  BuildContext context, {
+  required HavenTheme theme,
+  required String title,
+  required Widget body,
+  required String cancelLabel,
+  required String confirmLabel,
+}) {
+  final t = theme;
+  return showDialog<bool>(
+    context: context,
+    barrierColor: t.scrim,
+    builder: (ctx) => Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 32),
-      child: Container(
-        decoration: BoxDecoration(
-          color: const Color(0xFFE1E2DE),
-          border: Border.all(color: const Color(0xFFC0392B), width: 2),
-          borderRadius: BorderRadius.circular(8),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x66000000),
-              blurRadius: 30,
-              offset: Offset(0, 8),
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0xFFC0392B), Color(0xFFA93226)],
-                ),
-                borderRadius:
-                    BorderRadius.vertical(top: Radius.circular(6)),
-              ),
-              child: Text(
-                s.sosDialogTitle,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 2,
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
-              child: Column(
-                children: [
-                  Text.rich(
-                    TextSpan(
-                      style: const TextStyle(
-                        color: Color(0xFF2A3428),
-                        fontSize: 13,
-                        height: 1.6,
-                      ),
-                      children: [
-                        TextSpan(text: s.sosDialogIntroPrefix),
-                        TextSpan(
-                          text: s.sosDialogIntroBold,
-                          style: const TextStyle(
-                            color: Color(0xFF9B1B1B),
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        TextSpan(text: s.sosDialogIntroSuffix),
-                      ],
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 14),
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFD5DCD6),
-                      border: Border.all(color: const Color(0xFFA0AA96)),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _Bullet(
-                          mark: '✓',
-                          markColor: const Color(0xFF3D6B35),
-                          text: s.sosBullet72h,
-                        ),
-                        const SizedBox(height: 4),
-                        _Bullet(
-                          mark: '✓',
-                          markColor: const Color(0xFF3D6B35),
-                          text: s.sosBulletDarkMode,
-                        ),
-                        const SizedBox(height: 4),
-                        _Bullet(
-                          mark: '!',
-                          markColor: const Color(0xFFD67B37),
-                          text: s.sosBulletCooldown,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Row(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: Container(
+          decoration: BoxDecoration(
+            color: t.dialogBg,
+            border: Border.all(color: t.dialogBtnLine, width: 2),
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                HazardStripe(height: 10, colorA: t.hazardA, colorB: t.hazardB),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Expanded(
-                        child: _Button(
-                          label: s.cancel,
-                          filled: false,
-                          onTap: () => Navigator.of(context).pop(false),
+                      Text(
+                        title,
+                        style: TextStyle(
+                          fontFamily: HavenFonts.stencil,
+                          fontFamilyFallback: HavenFonts.fallback,
+                          color: t.stamp,
+                          fontSize: 18,
+                          letterSpacing: 2,
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: _Button(
-                          label: s.sosActivate,
-                          filled: true,
-                          onTap: () => Navigator.of(context).pop(true),
-                        ),
+                      const SizedBox(height: 10),
+                      body,
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _DialogButton(
+                              theme: t,
+                              label: cancelLabel,
+                              filled: false,
+                              onTap: () => Navigator.of(ctx).pop(false),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: _DialogButton(
+                              theme: t,
+                              label: confirmLabel,
+                              filled: true,
+                              onTap: () => Navigator.of(ctx).pop(true),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Bullet extends StatelessWidget {
-  final String mark;
-  final Color markColor;
-  final String text;
-  const _Bullet(
-      {required this.mark, required this.markColor, required this.text});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Text(
-          mark,
-          style: TextStyle(
-            color: markColor,
-            fontSize: 11,
-            fontWeight: FontWeight.bold,
           ),
         ),
-        const SizedBox(width: 6),
-        Text(
-          text,
-          style: const TextStyle(color: Color(0xFF2A3428), fontSize: 11),
-        ),
-      ],
-    );
-  }
+      ),
+    ),
+  );
 }
 
-class _Button extends StatelessWidget {
+class _DialogButton extends StatelessWidget {
+  final HavenTheme theme;
   final String label;
   final bool filled;
   final VoidCallback onTap;
-  const _Button({
+
+  const _DialogButton({
+    required this.theme,
     required this.label,
     required this.filled,
     required this.onTap,
@@ -184,34 +164,31 @@ class _Button extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 11),
-        decoration: BoxDecoration(
-          gradient: filled
-              ? const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0xFFC0392B), Color(0xFFA93226)],
-                )
-              : null,
-          color: filled ? null : const Color(0xFFCCD2C6),
-          border: Border.all(
-            color: filled
-                ? const Color(0xFFE74C3C)
-                : const Color(0xFFA0AA96),
+    final t = theme;
+    return Material(
+      color: filled ? t.stamp : Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 48),
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: filled ? t.stamp : t.dialogBtnLine,
+              width: 2,
+            ),
           ),
-          borderRadius: BorderRadius.circular(4),
-        ),
-        child: Text(
-          label,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: filled ? Colors.white : const Color(0xFF3A4A36),
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 1,
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontFamily: HavenFonts.stencil,
+              fontFamilyFallback: HavenFonts.fallback,
+              color: filled ? const Color(0xFFF5EFD8) : t.dialogBtnText,
+              fontSize: 14,
+              letterSpacing: 1.5,
+            ),
           ),
         ),
       ),

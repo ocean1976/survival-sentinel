@@ -116,8 +116,8 @@ class DashPainter extends CustomPainter {
     if (vertical) {
       final x = offset + thickness / 2;
       for (double y = 0; y < size.height; y += dash + gap) {
-        canvas.drawLine(Offset(x, y),
-            Offset(x, math.min(y + dash, size.height)), paint);
+        canvas.drawLine(
+            Offset(x, y), Offset(x, math.min(y + dash, size.height)), paint);
       }
     } else {
       final y = thickness / 2;
@@ -326,8 +326,7 @@ class _BootTerminalState extends State<BootTerminal> {
             style: style.copyWith(color: t.termDim, fontSize: 16),
           ),
           for (final line in shown) Text(line, style: style),
-          if (!_done)
-            Text(_cursorOn ? '█' : ' ', style: style),
+          if (!_done) Text(_cursorOn ? '█' : ' ', style: style),
         ],
       ),
     );
@@ -357,15 +356,17 @@ class StatusStrip extends StatelessWidget {
     );
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 2, 12, 6),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(left,
-                style: style, maxLines: 1, overflow: TextOverflow.ellipsis),
-          ),
-          const SizedBox(width: 8),
-          Text(right, style: style, maxLines: 1),
-        ],
+      child: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          spacing: 12,
+          runSpacing: 2,
+          children: [
+            Text(left, style: style),
+            Text(right, style: style),
+          ],
+        ),
       ),
     );
   }

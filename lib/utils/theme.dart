@@ -168,13 +168,13 @@ class HavenTheme {
   /// Normal (saha kılavuzu) paleti. Eski alanlar diğer ekranlar için korunur.
   static const HavenTheme normal = HavenTheme._(
     mode: HavenMode.normal,
-    background: Color(0xFFCDC7AC),    // theme_tokens normal.bg
-    surface: Color(0xFF9EA89A),       // btnBg / infoBg
+    background: Color(0xFFCDC7AC), // theme_tokens normal.bg
+    surface: Color(0xFF9EA89A), // btnBg / infoBg
     headerBg: Color(0xFFA8B2A4),
     headerBorder: Color(0xFF868E82),
     divider: Color(0xFFA8B0A4),
-    primary: Color(0xFF283826),       // headerTitle
-    primaryDim: Color(0xFF5A6A56),    // headerSub
+    primary: Color(0xFF283826), // headerTitle
+    primaryDim: Color(0xFF5A6A56), // headerSub
     textPrimary: Color(0xFF2A3428),
     textMuted: Color(0xFF5A6A56),
     textSubtle: Color(0xFF8A9484),
@@ -185,7 +185,7 @@ class HavenTheme {
     userBorder: Color(0xFF6A8A5A),
     userLabel: Color(0xFF566054),
     messageText: Color(0xFF2A3428),
-    urgent: Color(0xFF9B1B1B),        // acilColor inline
+    urgent: Color(0xFF9B1B1B), // acilColor inline
     protocol: Color(0xFF3D6B35),
     critical: Color(0xFFD67B37),
     cursor: Color(0xFF3D6B35),

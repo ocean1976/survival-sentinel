@@ -85,8 +85,8 @@ class QuickPicksGrid extends StatelessWidget {
                 LayoutBuilder(
                   builder: (context, constraints) {
                     const gap = 10.0;
-                    final w = (constraints.maxWidth - gap * (columns - 1)) /
-                        columns;
+                    final w =
+                        (constraints.maxWidth - gap * (columns - 1)) / columns;
                     return Wrap(
                       spacing: gap,
                       runSpacing: 4,
@@ -425,16 +425,15 @@ class SurveyCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             '> ${node.question(lang)}',
-            style: base.copyWith(
-                color: t.termBright, fontSize: 23, height: 1.2),
+            style:
+                base.copyWith(color: t.termBright, fontSize: 23, height: 1.2),
           ),
           const SizedBox(height: 10),
           LayoutBuilder(
             builder: (context, constraints) {
               const gap = 8.0;
               final columns = constraints.maxWidth >= 520 ? 3 : 2;
-              final w =
-                  (constraints.maxWidth - gap * (columns - 1)) / columns;
+              final w = (constraints.maxWidth - gap * (columns - 1)) / columns;
               return Wrap(
                 spacing: gap,
                 runSpacing: gap,

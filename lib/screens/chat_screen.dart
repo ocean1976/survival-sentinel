@@ -1,6 +1,11 @@
 import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+
+import '../models/skill.dart';
+import '../models/survey_tree.dart';
 import '../services/ai_service.dart';
 import '../services/skill_router.dart';
 import '../services/usage_service.dart';
@@ -8,11 +13,19 @@ import '../utils/prompt_builder.dart';
 import '../utils/strings.dart';
 import '../utils/theme.dart';
 import '../widgets/crt_overlay.dart';
+import '../widgets/field_widgets.dart';
+import '../widgets/guide_card.dart';
+import '../widgets/quick_picks.dart';
 import '../widgets/sos_confirm_dialog.dart';
-import '../widgets/structured_response.dart';
 import '../widgets/typing_text.dart';
 import 'settings_screen.dart';
 
+/// Ana ekran: kâğıt saha kılavuzu + fosfor terminal (DESIGN_SPEC v3).
+///
+/// Dar ekran (< 600 dp): tek sütun; hızlı seçim kartı ilk mesajdan önce
+/// listede, sonra yazı kutusunun üstünde yatay satır.
+/// Geniş ekran (>= 600 dp, Fold iç ekran): iki panel; solda kalıcı hızlı
+/// seçim paneli, sağda sohbet.
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
 
@@ -22,9 +35,11 @@ class ChatScreen extends StatefulWidget {
 
 class _ChatScreenState extends State<ChatScreen> {
   static const Duration _modeTransition = Duration(milliseconds: 300);
+  static const double _wideBreakpoint = 600;
 
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+  final FocusNode _inputFocus = FocusNode();
   final AIService _aiService = AIService();
   late final SkillRouter _skillRouter = SkillRouter(language: S.language.value);
   final UsageService _usage = UsageService();
@@ -40,21 +55,45 @@ class _ChatScreenState extends State<ChatScreen> {
   String? _initError;
   final List<ChatMessage> _messages = [];
 
-  bool _premium = false;
-  int _questionsUsed = 0;
   Duration _sosRemaining = Duration.zero;
   Timer? _sosTicker;
 
+  // Boot terminali bir kez akar; ekran katlanıp açılınca tekrar oynamaz.
+  late final List<String> _bootLines = _buildBootLines();
+  bool _bootDone = false;
+
+  // Anket durumu
+  String? _selectedPickId;
+  Skill? _pendingSkill;
+  String? _pendingQuestion;
+  final List<String> _surveyPath = [];
+
   bool get _isBunker => _theme.mode == HavenMode.bunker;
   bool get _sosActive => _sosRemaining > Duration.zero;
+  String get _lang => S.language.value;
+  bool get _hasUserMessage => _messages.any((m) => m.kind == MessageKind.user);
 
   @override
   void initState() {
     super.initState();
+    _messageController.addListener(_onDraftChanged);
+    _inputFocus.addListener(() => setState(() {}));
     _initializeAI();
   }
 
-  /// AI başlatma: Web'de mock, mobilde önce gerçek AI dene, başarısızsa mock'a düş.
+  List<String> _buildBootLines() {
+    final lines = List<String>.from(SurveyTrees.bootLines(_lang));
+    if (lines.length > 2) {
+      lines[2] = '${lines[2]} [${_formatTime(DateTime.now())}]';
+    }
+    return lines;
+  }
+
+  // ---------------------------------------------------------------------
+  // AI başlatma
+  // ---------------------------------------------------------------------
+
+  /// Web'de mock, mobilde önce gerçek AI dene, başarısızsa mock'a düş.
   Future<void> _initializeAI() async {
     setState(() {
       _isLoading = true;
@@ -69,9 +108,8 @@ class _ChatScreenState extends State<ChatScreen> {
       _startSOSTicker();
     }
 
-    // Web: her zaman mock. Mobil: gerçek AI dene, başarısızsa mock'a düş.
     if (kIsWeb) {
-      _enterMockMode();
+      await _enterMockMode();
       return;
     }
 
@@ -82,7 +120,8 @@ class _ChatScreenState extends State<ChatScreen> {
       if (!mounted) return;
       setState(() {
         _crashLoopDetected = true;
-        _lastAIError = 'Önceki açılışta model yüklenirken uygulama çöktü (native crash).';
+        _lastAIError =
+            'Önceki açılışta model yüklenirken uygulama çöktü (native crash).';
       });
       await _enterMockMode();
       return;
@@ -91,8 +130,7 @@ class _ChatScreenState extends State<ChatScreen> {
     await _tryRealAI();
   }
 
-  /// Kullanıcı settings'ten manuel olarak AI'yı denemek isterse çağrılır.
-  /// Başarılı olursa mock'tan çıkar; başarısız olursa mock'a dönüp hatayı gösterir.
+  /// Settings'ten manuel olarak gerçek AI denenirse de çağrılır.
   Future<void> _tryRealAI() async {
     if (!mounted) return;
     setState(() {
@@ -112,16 +150,12 @@ class _ChatScreenState extends State<ChatScreen> {
         _isModelLoaded = true;
         _isLoading = false;
       });
-      _addMessage(ChatMessage(
-        text: S.current.welcomeMessage,
-        isUser: false,
-      ));
     } catch (e) {
       await _usage.markInitFinished();
       if (!mounted) return;
       _initError = e.toString();
       _lastAIError = e.toString();
-      _enterMockMode();
+      await _enterMockMode();
     }
   }
 
@@ -139,12 +173,15 @@ class _ChatScreenState extends State<ChatScreen> {
       _isLoading = false;
       _initError = null;
     });
-    if (_messages.isEmpty) {
-      _addMessage(ChatMessage(
-        text: S.current.welcomeMessage,
-        isUser: false,
-      ));
-    }
+  }
+
+  // ---------------------------------------------------------------------
+  // Mesaj listesi
+  // ---------------------------------------------------------------------
+
+  void _onDraftChanged() {
+    // Yazmaya başlayınca açık anket kartı "SENTINEL> soru" izine döner.
+    if (_messageController.text.trim().isNotEmpty) _closeOpenSurvey();
   }
 
   void _addMessage(ChatMessage message) {
@@ -164,43 +201,122 @@ class _ChatScreenState extends State<ChatScreen> {
     });
   }
 
-  Future<void> _sendMessage() async {
-    final text = _messageController.text.trim();
-    if (text.isEmpty || !_isModelLoaded) return;
+  /// Mock modda kısa bir "veri işleniyor" beklemesi (maketteki akış).
+  Future<void> _mockPause() =>
+      Future<void>.delayed(const Duration(milliseconds: 600));
 
+  // ---------------------------------------------------------------------
+  // Anket akışı
+  // ---------------------------------------------------------------------
+
+  void _onQuickPick(QuickPick pick) {
+    if (_isLoading || !_isModelLoaded) return;
+    _messageController.clear();
+    _startSurvey(
+      pick: pick,
+      question: pick.question(_lang),
+    );
+  }
+
+  void _onManualPick() {
+    _closeOpenSurvey();
+    _inputFocus.requestFocus();
+  }
+
+  Future<void> _startSurvey({
+    required QuickPick pick,
+    required String question,
+  }) async {
+    final node = SurveyTrees.trees[pick.id];
+    if (node == null) return;
+    _closeOpenSurvey();
+    _pendingSkill = _skillRouter.byId(pick.skillId, _lang);
+    _pendingQuestion = question;
+    _surveyPath.clear();
+    setState(() => _selectedPickId = pick.id);
+    _addMessage(ChatMessage.user(question));
+    setState(() => _isLoading = true);
+    await _mockPause();
+    if (!mounted) return;
+    setState(() => _isLoading = false);
+    _addMessage(ChatMessage.survey(node, 1));
+  }
+
+  /// Açık anket kartlarını "SENTINEL> soru" izine çevirir.
+  void _closeOpenSurvey() {
+    var changed = false;
+    for (var i = 0; i < _messages.length; i++) {
+      final m = _messages[i];
+      if (m.kind == MessageKind.survey && m.survey != null) {
+        _messages[i] = ChatMessage.asked(m.survey!.question(_lang));
+        changed = true;
+      }
+    }
+    if (changed) setState(() {});
+  }
+
+  Future<void> _onSurveyChoose(ChatMessage msg, SurveyOption opt) async {
+    if (_isLoading) return;
+    final step = msg.step;
+    _closeOpenSurvey();
+    _surveyPath.add(opt.label(_lang));
+    _addMessage(ChatMessage.user('► ${opt.label(_lang)}'));
+    if (opt.next != null) {
+      setState(() => _isLoading = true);
+      await _mockPause();
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      _addMessage(ChatMessage.survey(opt.next!, step + 1));
+    } else if (opt.answerKey != null) {
+      await _finishSurvey(opt.answerKey!);
+    }
+  }
+
+  Future<void> _onSurveySkip(ChatMessage msg) async {
+    if (_isLoading || msg.survey == null) return;
+    final key = msg.survey!.defaultAnswerKey();
+    _closeOpenSurvey();
+    final skipped = _lang == 'en' ? 'not sure' : 'bilmiyorum';
+    _surveyPath.add(skipped);
+    _addMessage(ChatMessage.user('► $skipped'));
+    await _finishSurvey(key);
+  }
+
+  Future<void> _finishSurvey(String answerKey) async {
     if (!await _usage.canAskQuestion()) {
-      _addMessage(ChatMessage(
-        text: S.format(S.current.dailyLimitReached,
+      _addMessage(ChatMessage.ai(
+        S.format(S.current.dailyLimitReached,
             {'limit': UsageService.dailyLimit.toString()}),
-        isUser: false,
         typingDone: true,
       ));
       return;
     }
-
-    _messageController.clear();
-    _addMessage(ChatMessage(text: text, isUser: true, typingDone: true));
     setState(() => _isLoading = true);
+    final situation = _surveyPath.join(', ');
 
     if (_mockMode) {
-      final skill = _skillRouter.match(text);
-      final mockResponse = skill != null
-          ? skill.body
-          : S.current.mockResponseNoSkill;
+      // TODO(en): cevaplar şimdilik yalnızca TR.
+      final ans = SurveyTrees.answers[answerKey];
+      final text = ans != null
+          ? ans.toSkillText()
+          : (_pendingSkill?.body ?? S.current.mockResponseNoSkill);
+      await _mockPause();
       await _usage.recordQuestion();
       await _syncUsage();
       if (!mounted) return;
       setState(() => _isLoading = false);
-      _addMessage(ChatMessage(text: mockResponse, isUser: false));
+      _addMessage(ChatMessage.ai(text, typingDone: true));
       return;
     }
 
     try {
-      final skill = _skillRouter.match(text);
+      final userMessage = _lang == 'en'
+          ? '${_pendingQuestion ?? ''} Situation: $situation.'
+          : '${_pendingQuestion ?? ''} Durum: $situation.';
       final formattedPrompt = PromptBuilder.build(
-        userMessage: text,
-        skill: skill,
-        language: S.language.value,
+        userMessage: userMessage,
+        skill: _pendingSkill,
+        language: _lang,
       );
       final sw = Stopwatch()..start();
       final response = await _aiService.generateResponse(formattedPrompt);
@@ -210,7 +326,75 @@ class _ChatScreenState extends State<ChatScreen> {
       await _syncUsage();
       if (!mounted) return;
       setState(() => _isLoading = false);
-      _addMessage(ChatMessage(text: response, isUser: false));
+      _addMessage(ChatMessage.ai(response));
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      _showError(S.format(S.current.genericError, {'error': e.toString()}));
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // Serbest metin
+  // ---------------------------------------------------------------------
+
+  Future<void> _sendMessage() async {
+    final text = _messageController.text.trim();
+    if (text.isEmpty || !_isModelLoaded || _isLoading) return;
+
+    // Metin bir senaryoya bağlanıyorsa aynı anket akışı.
+    final treeId = SurveyTrees.routeText(text);
+    final pick = treeId == null ? null : SurveyTrees.pickById(treeId);
+    if (pick != null) {
+      _messageController.clear();
+      await _startSurvey(pick: pick, question: text);
+      return;
+    }
+
+    if (!await _usage.canAskQuestion()) {
+      _addMessage(ChatMessage.ai(
+        S.format(S.current.dailyLimitReached,
+            {'limit': UsageService.dailyLimit.toString()}),
+        typingDone: true,
+      ));
+      return;
+    }
+
+    _messageController.clear();
+    _closeOpenSurvey();
+    setState(() => _selectedPickId = null);
+    _addMessage(ChatMessage.user(text));
+    setState(() => _isLoading = true);
+
+    if (_mockMode) {
+      final skill = _skillRouter.match(text);
+      final mockResponse =
+          skill != null ? skill.body : S.current.mockResponseNoSkill;
+      await _mockPause();
+      await _usage.recordQuestion();
+      await _syncUsage();
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      _addMessage(ChatMessage.ai(mockResponse, typingDone: true));
+      return;
+    }
+
+    try {
+      final skill = _skillRouter.match(text);
+      final formattedPrompt = PromptBuilder.build(
+        userMessage: text,
+        skill: skill,
+        language: _lang,
+      );
+      final sw = Stopwatch()..start();
+      final response = await _aiService.generateResponse(formattedPrompt);
+      sw.stop();
+      _lastResponseMs = sw.elapsedMilliseconds;
+      await _usage.recordQuestion();
+      await _syncUsage();
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      _addMessage(ChatMessage.ai(response));
     } catch (e) {
       if (!mounted) return;
       setState(() => _isLoading = false);
@@ -224,11 +408,18 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
+  // ---------------------------------------------------------------------
+  // SOS
+  // ---------------------------------------------------------------------
+
   Future<void> _onSOSPressed() async {
     if (_isBunker) {
+      final end = await showSOSEndDialog(context, _theme);
+      if (end != true) return;
       await _usage.deactivateSOS();
       _stopSOSTicker();
       await _syncUsage();
+      if (!mounted) return;
       setState(() => _theme = HavenTheme.normal);
       return;
     }
@@ -242,25 +433,20 @@ class _ChatScreenState extends State<ChatScreen> {
     }
 
     if (!mounted) return;
-    final confirmed = await showSOSConfirmDialog(context);
+    final confirmed = await showSOSConfirmDialog(context, _theme);
     if (confirmed == true) {
       await _usage.activateSOS();
       await _syncUsage();
       _startSOSTicker();
+      if (!mounted) return;
       setState(() => _theme = HavenTheme.bunker);
     }
   }
 
   Future<void> _syncUsage() async {
-    final premium = await _usage.isPremium();
-    final used = await _usage.questionsToday();
     final remaining = await _usage.sosRemaining();
     if (!mounted) return;
-    setState(() {
-      _premium = premium;
-      _questionsUsed = used;
-      _sosRemaining = remaining;
-    });
+    setState(() => _sosRemaining = remaining);
   }
 
   void _startSOSTicker() {
@@ -272,6 +458,7 @@ class _ChatScreenState extends State<ChatScreen> {
       if (remaining == Duration.zero) {
         _stopSOSTicker();
         await _usage.deactivateSOS();
+        if (!mounted) return;
         setState(() => _theme = HavenTheme.normal);
       }
     });
@@ -288,6 +475,10 @@ class _ChatScreenState extends State<ChatScreen> {
     final s = d.inSeconds.remainder(60).toString().padLeft(2, '0');
     return '${h.toString().padLeft(2, '0')}:$m:$s';
   }
+
+  // ---------------------------------------------------------------------
+  // Diğer
+  // ---------------------------------------------------------------------
 
   void _openSettings() {
     Navigator.of(context)
@@ -306,42 +497,86 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _clearChat() {
-    setState(() => _messages.clear());
+    setState(() {
+      _messages.clear();
+      _selectedPickId = null;
+      _surveyPath.clear();
+      _pendingSkill = null;
+      _pendingQuestion = null;
+    });
   }
+
+  void _onNewPressed() {
+    if (_isLoading) return;
+    _messageController.clear();
+    _clearChat();
+    if (_scrollController.hasClients) _scrollController.jumpTo(0);
+  }
+
+  int get _page =>
+      1 +
+      _messages
+          .where((m) => m.kind == MessageKind.user && !m.text.startsWith('►'))
+          .length;
+
+  String _formatTime(DateTime dt) {
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${two(dt.hour)}:${two(dt.minute)}:${two(dt.second)}';
+  }
+
+  String _formatDate(DateTime dt) {
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${two(dt.day)}.${two(dt.month)}';
+  }
+
+  // ---------------------------------------------------------------------
+  // Build
+  // ---------------------------------------------------------------------
 
   @override
   Widget build(BuildContext context) {
+    final t = _theme;
+    final wide = MediaQuery.sizeOf(context).width >= _wideBreakpoint;
     return AnimatedContainer(
       duration: _modeTransition,
-      color: _theme.background,
+      color: t.hBg,
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: SafeArea(
           child: Stack(
             children: [
-              Center(
-                child: Container(
-                  constraints: const BoxConstraints(maxWidth: 480),
-                  child: Column(
-                    children: [
-                      _buildHeader(),
-                      if (_mockMode) _buildMockBanner(),
-                      if (!_mockMode && _isModelLoaded) _buildAIActiveBanner(),
-                      Expanded(
-                        child: _isModelLoaded
-                            ? _buildChatArea()
-                            : _buildLoadingScreen(),
+              Container(
+                color: t.background,
+                child: Column(
+                  children: [
+                    _buildHeader(),
+                    HazardStripe(colorA: t.hazardA, colorB: t.hazardB),
+                    if (_mockMode) _buildMockBanner(),
+                    if (!_mockMode && _isModelLoaded) _buildAIActiveBanner(),
+                    Expanded(
+                      child: _isModelLoaded
+                          ? _buildBody(wide)
+                          : _buildLoadingScreen(),
+                    ),
+                    if (_isModelLoaded && !wide && _hasUserMessage)
+                      QuickPicksRow(
+                        theme: t,
+                        lang: _lang,
+                        selectedId: _selectedPickId,
+                        onPick: _onQuickPick,
                       ),
-                      if (_isModelLoaded) _buildDisclaimerBar(),
-                      if (_isModelLoaded) _buildInputArea(),
-                    ],
+                    if (_isModelLoaded) _buildInputArea(wide),
+                  ],
+                ),
+              ),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: CRTOverlay(
+                    lineColor: t.scanline,
+                    vignette: _isBunker,
                   ),
                 ),
               ),
-              if (_isBunker)
-                const Positioned.fill(
-                  child: IgnorePointer(child: CRTOverlay()),
-                ),
             ],
           ),
         ),
@@ -349,18 +584,494 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
+  Widget _buildBody(bool wide) {
+    final t = _theme;
+    final chat = _buildChatList(wide);
+    final body = wide
+        ? Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              LayoutBuilder(builder: (context, c) {
+                final w = math.min(380.0, math.max(300.0, c.maxWidth * 0.42));
+                return SizedBox(
+                  width: w,
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(24, 12, 6, 16),
+                    child: QuickPicksGrid(
+                      theme: t,
+                      lang: _lang,
+                      columns: 2,
+                      rowMinHeight: 56,
+                      selectedId: _selectedPickId,
+                      onPick: _onQuickPick,
+                      onOther: _onManualPick,
+                    ),
+                  ),
+                );
+              }),
+              Expanded(child: chat),
+            ],
+          )
+        : chat;
+    return Stack(
+      children: [
+        Positioned.fill(child: body),
+        // Sol cilt çizgisi: x=14, 2 px kesik.
+        Positioned(
+          left: 14,
+          top: 0,
+          bottom: 0,
+          width: 2,
+          child: IgnorePointer(
+            child: CustomPaint(
+              painter: DashPainter(color: t.binder, thickness: 2),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildChatList(bool wide) {
+    final t = _theme;
+    final showGrid = !wide && !_hasUserMessage;
+    final showEmpty = wide && _messages.isEmpty;
+    final head = <Widget>[
+      BootTerminal(
+        key: const ValueKey('boot'),
+        theme: t,
+        header: S.field.bootHeader,
+        lines: _bootLines,
+        animate: !_bootDone,
+        onDone: () => _bootDone = true,
+      ),
+      if (showGrid)
+        QuickPicksGrid(
+          key: const ValueKey('picks'),
+          theme: t,
+          lang: _lang,
+          columns: 2,
+          selectedId: _selectedPickId,
+          onPick: _onQuickPick,
+          onOther: _onManualPick,
+        ),
+      if (showEmpty) _buildEmptyState(),
+    ];
+    final count = head.length + _messages.length + (_isLoading ? 1 : 0);
+    return ListView.builder(
+      controller: _scrollController,
+      padding: EdgeInsets.fromLTRB(wide ? 12 : 24, 12, 12, 12),
+      itemCount: count,
+      itemBuilder: (context, index) {
+        Widget child;
+        if (index < head.length) {
+          child = head[index];
+        } else if (index - head.length < _messages.length) {
+          final i = index - head.length;
+          child = KeyedSubtree(
+            key: ObjectKey(_messages[i]),
+            child: _buildMessage(_messages[i]),
+          );
+        } else {
+          child = _buildProcessing();
+        }
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: child,
+        );
+      },
+    );
+  }
+
+  Widget _buildEmptyState() {
+    final t = _theme;
+    final f = S.field;
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        border: Border.all(color: t.binder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            f.emptyTitle,
+            style: TextStyle(
+              fontFamily: HavenFonts.typewriter,
+              fontFamilyFallback: HavenFonts.fallback,
+              color: t.paperMuted,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            f.emptyBody,
+            style: TextStyle(
+              fontFamily: HavenFonts.typewriter,
+              fontFamilyFallback: HavenFonts.fallback,
+              color: t.paperMuted,
+              fontSize: 14,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMessage(ChatMessage m) {
+    switch (m.kind) {
+      case MessageKind.user:
+        return _buildUserMessage(m);
+      case MessageKind.survey:
+        return SurveyCard(
+          theme: _theme,
+          lang: _lang,
+          node: m.survey!,
+          step: m.step,
+          timestamp: _formatTime(m.timestamp),
+          onChoose: (opt) => _onSurveyChoose(m, opt),
+          onSkip: () => _onSurveySkip(m),
+        );
+      case MessageKind.asked:
+        return Text(
+          'SENTINEL> ${m.text}',
+          style: TextStyle(
+            fontFamily: HavenFonts.terminal,
+            fontFamilyFallback: HavenFonts.fallback,
+            color: _theme.termDim,
+            fontSize: 16,
+          ),
+        );
+      case MessageKind.ai:
+        return _buildAIResponse(m);
+    }
+  }
+
+  Widget _buildProcessing() {
+    final t = _theme;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+      decoration: BoxDecoration(
+        color: t.termBg,
+        border: Border.all(color: t.termLine),
+      ),
+      child: Text(
+        '${S.field.processing} █',
+        style: TextStyle(
+          fontFamily: HavenFonts.terminal,
+          fontFamilyFallback: HavenFonts.fallback,
+          color: t.termDim,
+          fontSize: 18,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildUserMessage(ChatMessage message) {
+    final t = _theme;
+    return Align(
+      alignment: Alignment.centerRight,
+      child: FractionallySizedBox(
+        widthFactor: 0.85,
+        alignment: Alignment.centerRight,
+        child: Align(
+          alignment: Alignment.centerRight,
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+            decoration: BoxDecoration(
+              color: t.paperBg,
+              border: Border(
+                top: BorderSide(color: t.paperLine),
+                right: BorderSide(color: t.paperLine),
+                bottom: BorderSide(color: t.paperLine),
+                left: BorderSide(color: t.hazardA, width: 4),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '${S.field.operatorLabel} · ${_formatTime(message.timestamp)}',
+                  style: TextStyle(
+                    fontFamily: HavenFonts.mono,
+                    color: t.paperMuted,
+                    fontSize: 10,
+                    letterSpacing: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  message.text,
+                  style: TextStyle(
+                    fontFamily: HavenFonts.typewriter,
+                    fontFamilyFallback: HavenFonts.fallback,
+                    color: t.ink,
+                    fontSize: 15,
+                    height: 1.4,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAIResponse(ChatMessage message) {
+    final t = _theme;
+    final ts = _formatTime(message.timestamp);
+    if (message.typingDone) {
+      return GuideCard(theme: t, text: message.text, timestamp: ts);
+    }
+    return GuideCard(
+      theme: t,
+      text: message.text,
+      timestamp: ts,
+      typingChild: TypingText(
+        key: ValueKey('typing_${message.timestamp.microsecondsSinceEpoch}'),
+        text: message.text,
+        style: TextStyle(
+          fontFamily: HavenFonts.typewriter,
+          fontFamilyFallback: HavenFonts.fallback,
+          color: t.ink,
+          fontSize: 15,
+          height: 1.5,
+        ),
+        cursorColor: t.ink,
+        onProgress: _scrollToBottom,
+        onComplete: () {
+          if (!mounted) return;
+          setState(() => message.typingDone = true);
+        },
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------------------
+  // Başlık
+  // ---------------------------------------------------------------------
+
+  Widget _buildHeader() {
+    final t = _theme;
+    final f = S.field;
+    final sub = f.headerSub;
+    return AnimatedContainer(
+      duration: _modeTransition,
+      decoration: BoxDecoration(
+        color: t.hBg,
+        border: Border(bottom: BorderSide(color: t.hBorder)),
+      ),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
+      child: Row(
+        children: [
+          Semantics(
+            button: true,
+            label: f.settings,
+            child: InkWell(
+              onTap: _openSettings,
+              child: Container(
+                width: 44,
+                height: 44,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: t.hSurface,
+                  border: Border.all(color: t.hLine),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Text(
+                  '[=]',
+                  style: TextStyle(
+                    fontFamily: HavenFonts.mono,
+                    color: t.hText,
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.wifi_off, size: 16, color: t.hText),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'HAVEN PROTOCOL',
+                          maxLines: 1,
+                          style: TextStyle(
+                            fontFamily: HavenFonts.stencil,
+                            fontFamilyFallback: HavenFonts.fallback,
+                            color: t.hText,
+                            fontSize: 15,
+                            letterSpacing: 2,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  _sosActive ? 'SOS T-${_formatDuration(_sosRemaining)}' : sub,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: HavenFonts.mono,
+                    color: _sosActive ? t.roBad : t.hSub,
+                    fontSize: _sosActive ? 11 : 9,
+                    fontWeight: _sosActive ? FontWeight.bold : null,
+                    letterSpacing: 1,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          InkWell(
+            onTap: _onNewPressed,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(border: Border.all(color: t.hLine)),
+              child: Text(
+                f.newButton,
+                style: TextStyle(
+                  fontFamily: HavenFonts.mono,
+                  color: t.hText,
+                  fontSize: 11,
+                  letterSpacing: 1.5,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          _buildSOSButton(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSOSButton() {
+    final t = _theme;
+    final label = _isBunker ? S.field.sosActiveButton : 'SOS';
+    return Transform.rotate(
+      angle: -2 * math.pi / 180,
+      child: Material(
+        color: const Color(0xFFB3261E),
+        child: InkWell(
+          onTap: _onSOSPressed,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: _isBunker ? t.roBad : const Color(0xFF2B2416),
+                width: 2,
+              ),
+            ),
+            child: Text(
+              label,
+              style: const TextStyle(
+                fontFamily: HavenFonts.stencil,
+                fontFamilyFallback: HavenFonts.fallback,
+                color: Color(0xFFF5EFD8),
+                fontSize: 15,
+                letterSpacing: 1.5,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMockBanner() {
+    final t = _theme;
+    final f = S.field;
+    return Container(
+      width: double.infinity,
+      color: t.roBg,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      child: Text(
+        _lastAIError == null
+            ? S.current.mockBanner
+            : '${S.current.mockBanner}\n${f.reasonLabel}: $_lastAIError',
+        maxLines: 4,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          fontFamily: HavenFonts.mono,
+          color: t.roWarn,
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+          letterSpacing: 0.5,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAIActiveBanner() {
+    final t = _theme;
+    return Container(
+      width: double.infinity,
+      color: t.roBg,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      child: Text(
+        _lastResponseMs == null
+            ? '✓ GEMMA 2 AI · GERÇEK MODEL AKTİF'
+            : '✓ GEMMA 2 AI · GERÇEK MODEL AKTİF · son yanıt ${(_lastResponseMs! / 1000).toStringAsFixed(1)} sn',
+        style: TextStyle(
+          fontFamily: HavenFonts.mono,
+          color: t.roGood,
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+          letterSpacing: 0.5,
+        ),
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------------------
+  // Yükleme / hata
+  // ---------------------------------------------------------------------
+
   Widget _buildLoadingScreen() {
     if (_initError != null) return _buildErrorScreen();
-    return Center(
+    final t = _theme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 12, 12, 12),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          CircularProgressIndicator(color: _theme.primary),
-          const SizedBox(height: 20),
+          BootTerminal(
+            theme: t,
+            header: S.field.bootHeader,
+            lines: _bootLines,
+            animate: !_bootDone,
+            onDone: () => _bootDone = true,
+          ),
+          const SizedBox(height: 16),
           Text(
             S.current.loadingModel,
-            textAlign: TextAlign.center,
-            style: TextStyle(color: _theme.textMuted, fontSize: 14),
+            style: TextStyle(
+              fontFamily: HavenFonts.terminal,
+              fontFamilyFallback: HavenFonts.fallback,
+              color: t.paperMuted,
+              fontSize: 18,
+            ),
           ),
         ],
       ),
@@ -369,6 +1080,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Widget _buildErrorScreen() {
     final s = S.current;
+    final t = _theme;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -380,9 +1092,10 @@ class _ChatScreenState extends State<ChatScreen> {
               s.initErrorTitle,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: _theme.urgent,
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
+                fontFamily: HavenFonts.stencil,
+                fontFamilyFallback: HavenFonts.fallback,
+                color: t.stamp,
+                fontSize: 15,
                 letterSpacing: 2,
               ),
             ),
@@ -391,18 +1104,13 @@ class _ChatScreenState extends State<ChatScreen> {
               child: Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: _theme.surface,
-                  border: Border.all(color: _theme.urgent),
-                  borderRadius: BorderRadius.circular(4),
+                  color: t.paperBg,
+                  border: Border.all(color: t.stamp),
                 ),
                 child: SingleChildScrollView(
                   child: Text(
-                    _initError ?? '—',
-                    style: TextStyle(
-                      color: _theme.textPrimary,
-                      fontSize: 11,
-                      height: 1.5,
-                    ),
+                    _initError ?? '-',
+                    style: TextStyle(color: t.ink, fontSize: 11, height: 1.5),
                   ),
                 ),
               ),
@@ -431,20 +1139,21 @@ class _ChatScreenState extends State<ChatScreen> {
     required bool filled,
     required VoidCallback onTap,
   }) {
-    return GestureDetector(
+    final t = _theme;
+    return InkWell(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14),
+        constraints: const BoxConstraints(minHeight: 48),
+        alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: filled ? _theme.primary : _theme.surface,
-          border: Border.all(color: _theme.primary),
-          borderRadius: BorderRadius.circular(4),
+          color: filled ? t.sendBg : Colors.transparent,
+          border: Border.all(color: t.paperLine, width: 2),
         ),
         child: Text(
           label,
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: filled ? Colors.white : _theme.primary,
+            color: filled ? t.sendText : t.ink,
             fontSize: 13,
             fontWeight: FontWeight.bold,
             letterSpacing: 2,
@@ -454,488 +1163,109 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
-  Widget _buildMockBanner() {
-    return Container(
-      width: double.infinity,
-      color: _theme.critical.withValues(alpha: 0.2),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      child: Text(
-        _lastAIError == null
-            ? S.current.mockBanner
-            : '${S.current.mockBanner}\nSEBEP: $_lastAIError',
-        style: TextStyle(
-          color: _theme.critical,
-          fontSize: 10,
-          fontWeight: FontWeight.bold,
-          letterSpacing: 0.5,
-        ),
-      ),
-    );
-  }
+  // ---------------------------------------------------------------------
+  // Yazı kutusu
+  // ---------------------------------------------------------------------
 
-  Widget _buildAIActiveBanner() {
-    return Container(
-      width: double.infinity,
-      color: _theme.primary.withValues(alpha: 0.15),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      child: Text(
-        _lastResponseMs == null
-            ? '✓ GEMMA 2 AI — GERÇEK MODEL AKTİF'
-            : '✓ GEMMA 2 AI — GERÇEK MODEL AKTİF · son yanıt ${(_lastResponseMs! / 1000).toStringAsFixed(1)} sn',
-        style: TextStyle(
-          color: _theme.primary,
-          fontSize: 10,
-          fontWeight: FontWeight.bold,
-          letterSpacing: 0.5,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildChatArea() {
+  Widget _buildInputArea(bool wide) {
+    final t = _theme;
+    final f = S.field;
+    final lineColor = _inputFocus.hasFocus ? t.termText : t.inputLine;
     return AnimatedContainer(
       duration: _modeTransition,
-      color: _theme.background,
-      child: ListView.builder(
-        controller: _scrollController,
-        padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
-        itemCount: _messages.length + (_isLoading ? 1 : 0) + 1,
-        itemBuilder: (context, index) {
-          if (index == 0) return _buildOfflineBanner();
-          final adjusted = index - 1;
-          if (adjusted == _messages.length) return _buildTypingIndicator();
-          final message = _messages[adjusted];
-          return Padding(
-            key: ValueKey('msg_$adjusted'),
-            padding: const EdgeInsets.only(bottom: 10),
-            child: message.isUser
-                ? _buildUserMessage(message)
-                : _buildAIResponse(message),
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildOfflineBanner() {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        decoration: BoxDecoration(
-          color: _theme.disclaimerBg,
-          border: Border.all(color: _theme.disclaimerBorder),
-          borderRadius: BorderRadius.circular(2),
-        ),
-        child: Text(
-          '══ TÜM VERİLER CİHAZDA — İNTERNET GEREKMİYOR ══',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: _theme.disclaimerText,
-            fontSize: 9,
-            letterSpacing: 1,
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTypingIndicator() {
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Row(
-        children: [
-          Text(
-            S.current.thinking,
-            style: TextStyle(
-              color: _theme.textMuted,
-              fontStyle: FontStyle.italic,
-              fontSize: 14,
-            ),
-          ),
-          const SizedBox(width: 8),
-          SizedBox(
-            width: 16,
-            height: 16,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              color: _theme.textMuted,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return AnimatedContainer(
-      duration: _modeTransition,
-      decoration: BoxDecoration(
-        color: _theme.headerBg,
-        border: Border(
-          bottom: BorderSide(color: _theme.headerBorder, width: 2),
-        ),
-      ),
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
+      color: t.inputBar,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              GestureDetector(
-                onTap: _openSettings,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: _theme.surface,
-                    border: Border.all(color: _theme.headerBorder),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Text(
-                    '[=]',
-                    style: TextStyle(
-                      color: _theme.textMuted,
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      'HAVEN PROTOCOL',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: _theme.primary,
-                        letterSpacing: 2,
-                      ),
-                    ),
-                    const SizedBox(height: 1),
-                    Text(
-                      _isBunker
-                          ? S.current.appTaglineSosActive
-                          : S.current.appTagline,
-                      style: TextStyle(
-                        fontSize: 9,
-                        color: _theme.primaryDim,
-                        letterSpacing: 1,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              _buildSOSButton(),
-            ],
-          ),
-          const SizedBox(height: 8),
-          _buildInfoBar(),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildInfoBar() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: _theme.surface,
-        border: Border.all(color: _theme.headerBorder),
-        borderRadius: BorderRadius.circular(3),
-      ),
-      child: Row(
-        children: [
-          if (_sosActive) ...[
-            Expanded(
-              child: Text(
-                '${S.current.sosActiveLabel}  ${_formatDuration(_sosRemaining)}',
-                style: TextStyle(
-                  color: _theme.urgent,
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1,
-                ),
-              ),
-            ),
-          ] else ...[
-            Expanded(
-              child: Text(
-                _premium
-                    ? S.current.quotaPremium
-                    : S.format(S.current.quotaLabel, {
-                        'used': _questionsUsed.toString(),
-                        'total': UsageService.dailyLimit.toString(),
-                      }),
-                style: TextStyle(
-                  color: _theme.textPrimary,
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1,
-                ),
-              ),
-            ),
-            if (!_premium)
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    colors: [Color(0xFF8B6914), Color(0xFFC9A227)],
-                  ),
-                  borderRadius: BorderRadius.circular(2),
-                ),
-                child: Text(
-                  S.current.premiumBadge,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 8,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1,
-                  ),
-                ),
-              ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSOSButton() {
-    return GestureDetector(
-      onTap: _onSOSPressed,
-      child: AnimatedContainer(
-        duration: _modeTransition,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: _theme.sosGradient,
-          ),
-          borderRadius: BorderRadius.circular(4),
-          border: Border.all(color: _theme.sosBorder),
-          boxShadow: [
-            BoxShadow(
-              color: _theme.sosGradient.first.withValues(alpha: 0.4),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Text(
-          S.current.sosButton,
-          style: TextStyle(
-            color: _theme.sosText,
-            fontSize: 13,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 1,
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildUserMessage(ChatMessage message) {
-    final timestamp = _formatTime(message.timestamp);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              S.current.userLabel,
-              style: TextStyle(
-                fontSize: 8,
-                color: _theme.userLabel,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1,
-              ),
-            ),
-            Text(
-              '[$timestamp UTC]',
-              style: TextStyle(fontSize: 8, color: _theme.textSubtle),
-            ),
-          ],
-        ),
-        const SizedBox(height: 1),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.fromLTRB(10, 7, 10, 7),
-          decoration: BoxDecoration(
-            color: _theme.userBg,
-            border: Border(
-              left: BorderSide(color: _theme.userBorder, width: 3),
-            ),
-            borderRadius: const BorderRadius.only(
-              topRight: Radius.circular(4),
-              bottomRight: Radius.circular(4),
-            ),
-          ),
-          child: Text(
-            message.text,
-            style: TextStyle(
-              color: _theme.messageText,
-              fontSize: 13,
-              height: 1.55,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildAIResponse(ChatMessage message) {
-    final timestamp = _formatTime(message.timestamp);
-    final textStyle = TextStyle(
-      color: _theme.messageText,
-      fontSize: 13,
-      height: 1.6,
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              S.current.aiLabel,
-              style: TextStyle(
-                fontSize: 8,
-                color: _theme.aiLabel,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1,
-              ),
-            ),
-            Text(
-              '[$timestamp UTC]',
-              style: TextStyle(fontSize: 8, color: _theme.textSubtle),
-            ),
-          ],
-        ),
-        const SizedBox(height: 1),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.fromLTRB(10, 7, 10, 7),
-          decoration: BoxDecoration(
-            color: _theme.aiBg,
-            border: Border(
-              left: BorderSide(color: _theme.aiBorder, width: 3),
-            ),
-            borderRadius: const BorderRadius.only(
-              topRight: Radius.circular(4),
-              bottomRight: Radius.circular(4),
-            ),
-          ),
-          child: message.typingDone
-              ? StructuredResponse(text: message.text, theme: _theme)
-              : TypingText(
-                  key: ValueKey(
-                      'typing_${message.timestamp.microsecondsSinceEpoch}'),
-                  text: message.text,
-                  style: textStyle,
-                  cursorColor: _theme.cursor,
-                  onProgress: _scrollToBottom,
-                  onComplete: () {
-                    if (!mounted) return;
-                    setState(() => message.typingDone = true);
-                  },
-                ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildDisclaimerBar() {
-    return AnimatedContainer(
-      duration: _modeTransition,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      decoration: BoxDecoration(
-        color: _theme.disclaimerBg,
-        border: Border(top: BorderSide(color: _theme.disclaimerBorder)),
-      ),
-      child: Text(
-        S.current.disclaimerBar,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: _theme.disclaimerText,
-          fontSize: 9,
-          letterSpacing: 0.5,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildInputArea() {
-    return AnimatedContainer(
-      duration: _modeTransition,
-      color: _theme.inputBg,
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 20),
-      child: Container(
-        decoration: BoxDecoration(
-          color: _theme.inputFieldBg,
-          border: Border.all(color: _theme.inputBorder),
-          borderRadius: BorderRadius.circular(4),
-        ),
-        child: Row(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 0, 4, 0),
-              child: Text(
-                '>',
-                style: TextStyle(
-                  color: _theme.inputPrompt,
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-            Expanded(
-              child: TextField(
-                controller: _messageController,
-                enabled: !_isLoading,
-                style: TextStyle(fontSize: 13, color: _theme.inputText),
-                decoration: InputDecoration(
-                  hintText: S.current.inputHint,
-                  hintStyle: TextStyle(
-                    color: _theme.inputText.withValues(alpha: 0.4),
+          // 3 px çift üst çizgi
+          Container(height: 1, color: t.paperLine),
+          const SizedBox(height: 1),
+          Container(height: 1, color: t.paperLine),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  f.inputPrompt,
+                  style: TextStyle(
+                    fontFamily: HavenFonts.mono,
+                    color: t.prompt,
                     fontSize: 13,
+                    fontWeight: FontWeight.bold,
                   ),
-                  border: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 12),
                 ),
-                onSubmitted: (_) => _sendMessage(),
-              ),
-            ),
-            Container(
-              color: _theme.sendBg,
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              child: GestureDetector(
-                onTap: _isLoading ? null : _sendMessage,
-                child: Text(
-                  '▶',
-                  style: TextStyle(color: _theme.primary, fontSize: 14),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    controller: _messageController,
+                    focusNode: _inputFocus,
+                    enabled: !_isLoading,
+                    textInputAction: TextInputAction.send,
+                    cursorColor: t.inputText,
+                    style: TextStyle(
+                      fontFamily: HavenFonts.typewriter,
+                      fontFamilyFallback: HavenFonts.fallback,
+                      fontSize: 15,
+                      color: t.inputText,
+                    ),
+                    decoration: InputDecoration(
+                      isDense: true,
+                      hintText: f.inputHint,
+                      hintStyle: TextStyle(
+                        fontFamily: HavenFonts.typewriter,
+                        fontFamilyFallback: HavenFonts.fallback,
+                        color: t.inputText.withValues(alpha: 0.45),
+                        fontSize: 15,
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                      border: UnderlineInputBorder(
+                        borderSide: BorderSide(color: lineColor, width: 2),
+                      ),
+                      enabledBorder: UnderlineInputBorder(
+                        borderSide: BorderSide(color: t.inputLine, width: 2),
+                      ),
+                      disabledBorder: UnderlineInputBorder(
+                        borderSide: BorderSide(
+                            color: t.inputLine.withValues(alpha: 0.5),
+                            width: 2),
+                      ),
+                      focusedBorder: UnderlineInputBorder(
+                        borderSide: BorderSide(color: t.termText, width: 2),
+                      ),
+                    ),
+                    onSubmitted: (_) => _sendMessage(),
+                  ),
                 ),
-              ),
+                const SizedBox(width: 10),
+                Semantics(
+                  button: true,
+                  label: f.send,
+                  child: Material(
+                    color: t.sendBg,
+                    child: InkWell(
+                      onTap: _isLoading ? null : _sendMessage,
+                      child: SizedBox(
+                        width: 44,
+                        height: 48,
+                        child: Icon(Icons.arrow_forward,
+                            color: t.sendText, size: 22),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+          StatusStrip(
+            theme: t,
+            left: f.statusLeft,
+            right: '${_isBunker ? f.modeBunker : f.modeField} · '
+                '${f.pageLabel} $_page · ${_formatDate(DateTime.now())}',
+          ),
+        ],
       ),
     );
-  }
-
-  String _formatTime(DateTime dt) {
-    String two(int n) => n.toString().padLeft(2, '0');
-    return '${two(dt.hour)}:${two(dt.minute)}:${two(dt.second)}';
   }
 
   @override
@@ -943,21 +1273,48 @@ class _ChatScreenState extends State<ChatScreen> {
     _sosTicker?.cancel();
     _messageController.dispose();
     _scrollController.dispose();
+    _inputFocus.dispose();
     _aiService.dispose();
     super.dispose();
   }
 }
 
+enum MessageKind { user, ai, survey, asked }
+
 class ChatMessage {
   final String text;
-  final bool isUser;
+  final MessageKind kind;
+  final SurveyNode? survey;
+  final int step;
   final DateTime timestamp;
   bool typingDone;
 
   ChatMessage({
     required this.text,
-    required this.isUser,
+    required this.kind,
+    this.survey,
+    this.step = 1,
     DateTime? timestamp,
     this.typingDone = false,
-  }) : timestamp = timestamp ?? DateTime.now().toUtc();
+  }) : timestamp = timestamp ?? DateTime.now();
+
+  ChatMessage.user(String text)
+      : this(text: text, kind: MessageKind.user, typingDone: true);
+
+  ChatMessage.ai(String text, {bool typingDone = false})
+      : this(text: text, kind: MessageKind.ai, typingDone: typingDone);
+
+  ChatMessage.survey(SurveyNode node, int step)
+      : this(
+          text: '',
+          kind: MessageKind.survey,
+          survey: node,
+          step: step,
+          typingDone: true,
+        );
+
+  ChatMessage.asked(String question)
+      : this(text: question, kind: MessageKind.asked, typingDone: true);
+
+  bool get isUser => kind == MessageKind.user;
 }

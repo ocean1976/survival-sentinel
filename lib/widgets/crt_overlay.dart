@@ -37,7 +37,8 @@ class _CRTPainter extends CustomPainter {
         colors: [Colors.transparent, Color(0x66000000)],
         stops: [0.6, 1.0],
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
-    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), vignettePaint);
+    canvas.drawRect(
+        Rect.fromLTWH(0, 0, size.width, size.height), vignettePaint);
   }
 
   @override

@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 /// 2. `_tr` ve `_en` const sabitlerinde değer sağla
 /// 3. Kullanım yerinde `S.current.xxx` olarak çağır
 ///
-/// `S.language` bir `ValueNotifier` — `main.dart`'ta wrap edilen
+/// `S.language` bir `ValueNotifier` - `main.dart`'ta wrap edilen
 /// `ValueListenableBuilder` değişikliği yakalar ve uygulamayı rebuild eder.
 @immutable
 class AppStrings {
@@ -22,8 +22,8 @@ class AppStrings {
   final String userLabel;
   final String aiLabel;
   final String quotaLabel;          // 'SORU: x/y' param'lı
-  final String quotaPremium;        // 'PREMIUM — SINIRSIZ'
-  final String sosActiveLabel;      // '[!] SOS — SINIRSIZ ERİŞİM'
+  final String quotaPremium;        // 'PREMIUM - SINIRSIZ'
+  final String sosActiveLabel;      // '[!] SOS - SINIRSIZ ERİŞİM'
   final String premiumBadge;        // '[*] PREMIUM'
   final String dailyLimitReached;   // parametreli
   final String sosCooldownMessage;  // parametreli
@@ -319,8 +319,8 @@ class AppStrings {
     userLabel: 'KULLANICI@haven:~\$',
     aiLabel: 'HAVEN://response',
     quotaLabel: 'SORU: {used}/{total}',
-    quotaPremium: 'PREMIUM — SINIRSIZ',
-    sosActiveLabel: '[!] SOS — SINIRSIZ ERİŞİM',
+    quotaPremium: 'PREMIUM - SINIRSIZ',
+    sosActiveLabel: '[!] SOS - SINIRSIZ ERİŞİM',
     premiumBadge: '[*] PREMIUM',
     dailyLimitReached:
         'Günlük {limit} soru limitiniz doldu.\nYarın sıfırlanır. Acil bir durumdaysanız SOS modunu kullanın veya Premium\'a yükseltin.',
@@ -334,9 +334,9 @@ class AppStrings {
     retryButton: 'TEKRAR DENE',
     demoModeButton: 'DEMO MODUNDA DEVAM ET',
     mockBanner:
-        '⚠ DEMO MODU — Model yüklenemedi, yanıtlar önceden hazırlanmış protokollerden gelir.',
+        '⚠ DEMO MODU - Model yüklenemedi, yanıtlar önceden hazırlanmış protokollerden gelir.',
     mockResponseNoSkill:
-        'Demo modundasın — bu konuda hazır bir protokol yok.\nŞunları deneyebilirsin: deprem, yangın, ilk yardım, su, barınak, sel, tornado, orman yangını, tsunami, nükleer, kimyasal, pandemi.\n\n⚕️ Bu bilgi profesyonel yardımın yerini almaz.',
+        'Demo modundasın - bu konuda hazır bir protokol yok.\nŞunları deneyebilirsin: deprem, yangın, ilk yardım, su, barınak, sel, tornado, orman yangını, tsunami, nükleer, kimyasal, pandemi.\n\n⚕️ Bu bilgi profesyonel yardımın yerini almaz.',
     realAiRow: 'Gerçek AI (deneysel)',
     realAiEnabled: 'Aktif',
     realAiDisabled: 'Kapalı',
@@ -366,7 +366,7 @@ class AppStrings {
     fontSize: 'Font Boyutu',
     fontSizeNormal: 'Normal',
     statusRow: 'Durum',
-    statusFreeFormat: 'Ücretsiz — {used}/{total} soru',
+    statusFreeFormat: 'Ücretsiz - {used}/{total} soru',
     statusPremium: 'Premium',
     upgradeRow: '[*] Premium\'a Yükselt',
     upgradeValue: '\$5\'dan',
@@ -383,9 +383,9 @@ class AppStrings {
     comingSoon: 'Yakında',
     sourcesDialogTitle: 'Kaynaklar',
     sourcesDialogBody:
-        '• FM 21-76 — US Army Survival Manual\n'
-        '• FM 3-05.70 — Updated Survival Manual\n'
-        '• NWSS — Nuclear War Survival Skills\n'
+        '• FM 21-76 - US Army Survival Manual\n'
+        '• FM 3-05.70 - Updated Survival Manual\n'
+        '• NWSS - Nuclear War Survival Skills\n'
         '• FEMA P-2064 "Are You Ready?"\n'
         '• Ready.gov\n'
         '• CDC\n'
@@ -398,7 +398,7 @@ class AppStrings {
     onbWelcomeLabel: 'HAVEN://welcome',
     onbWelcomeTitle: 'Hoş geldin.',
     onbWelcomeBody:
-        'Haven Protocol — afet ve acil durumlar için tasarlanmış, %100 offline çalışan hayatta kalma asistanın.',
+        'Haven Protocol - afet ve acil durumlar için tasarlanmış, %100 offline çalışan hayatta kalma asistanın.',
     onbTagOffline: 'OFFLINE',
     onbTagLifeSaving: 'LIFE-SAVING',
     onbTagNoTracking: 'NO TRACKING',
@@ -410,12 +410,12 @@ class AppStrings {
         'FEMA ve FM 21-76 protokollerine göre adım adım rehber.',
     onbFeatureFirstAidTitle: 'İlk yardım ve kurtarma',
     onbFeatureFirstAidSub:
-        'CPR, kanama, yanık, kırık — kısa ve uygulanabilir.',
+        'CPR, kanama, yanık, kırık - kısa ve uygulanabilir.',
     onbFeatureChemNucTitle: 'Kimyasal, nükleer, pandemi',
     onbFeatureChemNucSub:
         'CDC ve WHO verileriyle hazırlanmış kritik müdahaleler.',
     onbFeatureShelterTitle: 'Barınak, su, sinyal',
-    onbFeatureShelterSub: 'Doğada hayatta kalma — Army FM kaynaklı.',
+    onbFeatureShelterSub: 'Doğada hayatta kalma - Army FM kaynaklı.',
     onbContinueButton: 'DEVAM →',
     onbSetupLabel: 'MODEL KURULUMU',
     onbSetupTitleIdle: 'AI modelini indir.',
@@ -453,11 +453,11 @@ class AppStrings {
     onbErrorResumable: 'İndirme kaldığı yerden devam edebilir.',
     onbRetryButton: 'TEKRAR DENE',
     premiumCurrentStatus: 'MEVCUT DURUM',
-    premiumFreeLabel: 'ÜCRETSİZ — SINIRLI ERİŞİM',
+    premiumFreeLabel: 'ÜCRETSİZ - SINIRLI ERİŞİM',
     premiumFeatureUnlimited: 'Sınırsız soru hakkı',
     premiumFeatureAllTopics: 'Tüm hayatta kalma konularına erişim',
     premiumFeatureDarkMode: 'Karanlık mod (Bunker) ayarlardan açılabilir',
-    premiumFeatureLifetime: 'Tek seferlik ödeme — abonelik yok',
+    premiumFeatureLifetime: 'Tek seferlik ödeme - abonelik yok',
     premiumTier1: 'DESTEKLEYİCİ',
     premiumTier2: 'GELİŞTİRİCİ DESTEKÇİSİ',
     premiumTier3: 'KORUYUCU',
@@ -473,15 +473,15 @@ class AppStrings {
     offlineBadge: 'OFFLINE',
     disclaimerBar: '[+] THIS INFORMATION DOES NOT REPLACE PROFESSIONAL HELP',
     welcomeMessage:
-        'Haven Protocol is online. Is this an emergency?\nDescribe your situation — I\'ll guide you step by step.',
+        'Haven Protocol is online. Is this an emergency?\nDescribe your situation - I\'ll guide you step by step.',
     loadingModel: 'Loading AI model...\nThis may take a minute.',
     thinking: 'Thinking...',
     inputHint: 'What happened? Describe your situation...',
     userLabel: 'USER@haven:~\$',
     aiLabel: 'HAVEN://response',
     quotaLabel: 'QUESTIONS: {used}/{total}',
-    quotaPremium: 'PREMIUM — UNLIMITED',
-    sosActiveLabel: '[!] SOS — UNLIMITED ACCESS',
+    quotaPremium: 'PREMIUM - UNLIMITED',
+    sosActiveLabel: '[!] SOS - UNLIMITED ACCESS',
     premiumBadge: '[*] PREMIUM',
     dailyLimitReached:
         'You\'ve reached your daily limit of {limit} questions.\nIt resets tomorrow. In a real emergency, activate SOS mode or upgrade to Premium.',
@@ -495,9 +495,9 @@ class AppStrings {
     retryButton: 'RETRY',
     demoModeButton: 'CONTINUE IN DEMO MODE',
     mockBanner:
-        '⚠ DEMO MODE — Model unavailable, answers come from pre-built protocols.',
+        '⚠ DEMO MODE - Model unavailable, answers come from pre-built protocols.',
     mockResponseNoSkill:
-        'You\'re in demo mode — no pre-built protocol for this topic.\nTry: earthquake, fire, first aid, water, shelter, flood, tornado, wildfire, tsunami, nuclear, chemical, pandemic.\n\n⚕️ This information does not replace professional help.',
+        'You\'re in demo mode - no pre-built protocol for this topic.\nTry: earthquake, fire, first aid, water, shelter, flood, tornado, wildfire, tsunami, nuclear, chemical, pandemic.\n\n⚕️ This information does not replace professional help.',
     realAiRow: 'Real AI (experimental)',
     realAiEnabled: 'Enabled',
     realAiDisabled: 'Disabled',
@@ -527,7 +527,7 @@ class AppStrings {
     fontSize: 'Font Size',
     fontSizeNormal: 'Normal',
     statusRow: 'Status',
-    statusFreeFormat: 'Free — {used}/{total} questions',
+    statusFreeFormat: 'Free - {used}/{total} questions',
     statusPremium: 'Premium',
     upgradeRow: '[*] Upgrade to Premium',
     upgradeValue: 'from \$5',
@@ -544,9 +544,9 @@ class AppStrings {
     comingSoon: 'Coming soon',
     sourcesDialogTitle: 'Sources',
     sourcesDialogBody:
-        '• FM 21-76 — US Army Survival Manual\n'
-        '• FM 3-05.70 — Updated Survival Manual\n'
-        '• NWSS — Nuclear War Survival Skills\n'
+        '• FM 21-76 - US Army Survival Manual\n'
+        '• FM 3-05.70 - Updated Survival Manual\n'
+        '• NWSS - Nuclear War Survival Skills\n'
         '• FEMA P-2064 "Are You Ready?"\n'
         '• Ready.gov\n'
         '• CDC\n'
@@ -560,7 +560,7 @@ class AppStrings {
     onbWelcomeLabel: 'HAVEN://welcome',
     onbWelcomeTitle: 'Welcome.',
     onbWelcomeBody:
-        'Haven Protocol — a 100% offline survival assistant built for disasters and emergencies.',
+        'Haven Protocol - a 100% offline survival assistant built for disasters and emergencies.',
     onbTagOffline: 'OFFLINE',
     onbTagLifeSaving: 'LIFE-SAVING',
     onbTagNoTracking: 'NO TRACKING',
@@ -572,12 +572,12 @@ class AppStrings {
         'Step-by-step guides based on FEMA and FM 21-76 protocols.',
     onbFeatureFirstAidTitle: 'First aid and rescue',
     onbFeatureFirstAidSub:
-        'CPR, bleeding, burns, fractures — short and actionable.',
+        'CPR, bleeding, burns, fractures - short and actionable.',
     onbFeatureChemNucTitle: 'Chemical, nuclear, pandemic',
     onbFeatureChemNucSub:
         'Critical response drawn from CDC and WHO guidance.',
     onbFeatureShelterTitle: 'Shelter, water, signaling',
-    onbFeatureShelterSub: 'Wilderness survival — sourced from Army FM.',
+    onbFeatureShelterSub: 'Wilderness survival - sourced from Army FM.',
     onbContinueButton: 'CONTINUE →',
     onbSetupLabel: 'MODEL SETUP',
     onbSetupTitleIdle: 'Download the AI model.',
@@ -615,11 +615,11 @@ class AppStrings {
     onbErrorResumable: 'The download can resume from where it stopped.',
     onbRetryButton: 'RETRY',
     premiumCurrentStatus: 'CURRENT STATUS',
-    premiumFreeLabel: 'FREE — LIMITED ACCESS',
+    premiumFreeLabel: 'FREE - LIMITED ACCESS',
     premiumFeatureUnlimited: 'Unlimited questions',
     premiumFeatureAllTopics: 'Access to all survival topics',
     premiumFeatureDarkMode: 'Dark mode (Bunker) available in settings',
-    premiumFeatureLifetime: 'One-time purchase — no subscription',
+    premiumFeatureLifetime: 'One-time purchase - no subscription',
     premiumTier1: 'SUPPORTER',
     premiumTier2: 'DEVELOPER BACKER',
     premiumTier3: 'GUARDIAN',
@@ -690,6 +690,8 @@ class FieldStrings {
   final String sosEndConfirm;
   final String send;
   final String settings;
+  final String sosCancel;
+  final String sosStart;
 
   const FieldStrings({
     required this.headerSub,
@@ -725,6 +727,8 @@ class FieldStrings {
     required this.sosEndConfirm,
     required this.send,
     required this.settings,
+    required this.sosCancel,
+    required this.sosStart,
   });
 
   static const FieldStrings tr = FieldStrings(
@@ -762,6 +766,8 @@ class FieldStrings {
     sosEndConfirm: 'NORMAL MODA DÖN',
     send: 'Gönder',
     settings: 'Ayarlar',
+    sosCancel: 'VAZGEÇ',
+    sosStart: 'SOS BAŞLAT',
   );
 
   static const FieldStrings en = FieldStrings(
@@ -799,5 +805,7 @@ class FieldStrings {
     sosEndConfirm: 'RETURN TO NORMAL',
     send: 'Send',
     settings: 'Settings',
+    sosCancel: 'CANCEL',
+    sosStart: 'START SOS',
   );
 }

@@ -72,8 +72,7 @@ class _TypingTextState extends State<TypingText> {
             text: _cursorOn ? '█' : ' ',
             style: widget.style.copyWith(color: widget.cursorColor),
           ),
-          if (!_done)
-            const TextSpan(text: ''),
+          if (!_done) const TextSpan(text: ''),
         ],
       ),
     );

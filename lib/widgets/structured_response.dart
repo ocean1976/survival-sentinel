@@ -41,8 +41,8 @@ class StructuredResponse extends StatelessWidget {
       // Divider between PROTOKOL and KRİTİK blocks
       if (i + 1 < parsed.blocks.length) {
         final next = parsed.blocks[i + 1];
-        final needsDivider = block.kind == BlockKind.protocol &&
-            next.kind == BlockKind.critical;
+        final needsDivider =
+            block.kind == BlockKind.protocol && next.kind == BlockKind.critical;
         widgets.add(SizedBox(height: needsDivider ? 10 : 8));
         if (needsDivider) {
           widgets.add(Container(
@@ -84,12 +84,9 @@ class StructuredResponse extends StatelessWidget {
   }
 
   Widget _urgent(UrgentBlock block) {
-    final bg = _isBunker
-        ? const Color(0xFF1A0C08)
-        : const Color(0xFFF5E8E4);
-    final border = _isBunker
-        ? const Color(0xFF3A1818)
-        : const Color(0xFFE8C8C0);
+    final bg = _isBunker ? const Color(0xFF1A0C08) : const Color(0xFFF5E8E4);
+    final border =
+        _isBunker ? const Color(0xFF3A1818) : const Color(0xFFE8C8C0);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(10, 8, 10, 9),
@@ -201,9 +198,7 @@ class StructuredResponse extends StatelessWidget {
   }
 
   Widget _inlineDisclaimer() {
-    final bg = _isBunker
-        ? const Color(0xFF0A0C06)
-        : const Color(0xFFD8DCD4);
+    final bg = _isBunker ? const Color(0xFF0A0C06) : const Color(0xFFD8DCD4);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
