@@ -1,0 +1,37 @@
+# Değişiklik Günlüğü
+
+## 2026-12-11: Fold 7 tasarım turu (kâğıt kılavuz + fosfor terminal)
+
+Kaynak: `CLAUDE_CODE_HANDOFF.md`, `docs/design/DESIGN_SPEC.md`, `docs/design/theme_tokens.json`, `docs/design/survey_tree.json`, maketler (`docs/mockups/`, `Haven_Mobil.html`).
+
+### Yapılanlar
+
+| Adım | İçerik |
+|---|---|
+| 0 | Durum tespiti: Parça A repoda yoktu; `nCtx` zaten 4096; crash-loop kontrolü zaten çağrılıyordu; `flutter analyze` temizdi. |
+| 1 | P0-1: model yanıtına debug log (prompt karakter, süre, token/sn). P0-3: kısa system prompt (stoik tutum, hazırlık zihniyeti, tıbbi kurallar), `Kaynak/Sources` etiketi dile göre, `SYSTEM_PROMPT.md` kodla birebir. P0-4: first_aid (TR/EN) ve fracture tıbbi satırları düzeltildi. |
+| 2 | Yazı tipleri: Black Ops One (OFL), Special Elite (Apache 2.0), VT323 (OFL); `pubspec.yaml` aileleri. |
+| 3 | `HavenTheme`: theme_tokens alanları (normal + bunker), normal zemin `#CDC7AC`, `HavenFonts`. `CRTOverlay` `lineColor` / `vignette` parametreli, her modda çizilir. |
+| 4 | `lib/models/survey_tree.dart`: 7 hızlı seçim, 7 ağaç, 28 cevap, boot satırları, `routeText`, `toSkillText`. JSON ile birebir doğrulandı. |
+| 5 | Widget'lar: `field_widgets.dart` (HazardStripe, BracketCard, Stamp, BootTerminal, StatusStrip, DashedLine), `quick_picks.dart` (QuickPicksGrid, QuickPicksRow, SurveyCard), `guide_card.dart` (kâğıt kılavuz kaydı), yeni SOS penceresi. `SkillRouter.byId`. |
+| 6 | `chat_screen.dart` yeniden yazıldı: başlık, tehlike şeridi, cilt çizgisi, boot terminali, anket akışı (hızlı seçim ve yazıdan), bunker modu ve `SOS T-` sayacı, `OPR>` yazı kutusu ve durum satırı. Mock banner `SEBEP:` satırıyla korundu. |
+| 7 | Testler: `test/survey_tree_test.dart`, `test/chat_screen_test.dart` (412 ve 880 px, yazı ölçeği 1.0 / 1.3 / 2.0, taşma yok). |
+
+### Tasarım kararları (kullanıcı onaylı)
+
+- Geniş ekranda (≥ 600 dp, Fold iç ekran) DESIGN_SPEC'teki "4 sütun" yerine `Haven_Mobil.html` maketindeki iki panel: solda kalıcı hızlı seçim paneli (2 sütun), sağda sohbet.
+- Sayfa numarası ve tarih başlıktan alt durum satırına taşındı (maketteki gibi; dar ekranda başlık kesilmesin diye).
+
+### Atlananlar
+
+- P0-2: crash-loop kontrolü zaten çağrılıyordu. `isMockMode()` ile otomatik denemeyi kapatma kısmı eklenmedi; şu an her açılışta gerçek model denenir, başarısızsa mock'a düşülür (Mayıs 2026 "Default to real Gemma" kararı korunuyor).
+- P1, P2 maddeleri bu turun kapsamı dışında.
+- `reference/parcaA_oct2026/` taslakları repoya eklenmedi (derlenmeyen Dart analyze'ı kırar); içerikleri yeni dosyalara taşındı.
+
+### Bilinen eksikler
+
+- 28 anket cevabı yalnızca TR; EN dilde de TR cevap gösterilir (`TODO(en)`).
+- Gerçek model hâlâ Gemma 2 2B (llama_cpp_dart); Gemma 4 E2B + flutter_gemma sonraki tur.
+- Günlük soru sayacı ve premium rozeti yeni başlıkta gösterilmiyor (limit kontrolü çalışıyor, limit dolunca mesaj çıkar).
+- Hızlı seçim ikonları Material Icons; maketteki çizgi ikonlar sonraki tur.
+- Ayarlar ekranının yeni tasarımı (`Haven_Ayarlar.html`) sonraki tur.
