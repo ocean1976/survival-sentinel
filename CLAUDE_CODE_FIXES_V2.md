@@ -84,7 +84,13 @@ await _tryRealAI();
 
 ```dart
 static const String _systemPromptTr = '''
-Sen Haven Protocol'sün: tamamen offline çalışan bir hayatta kalma asistanı. Deneyimli bir arama-kurtarma komutanı gibi konuş: sıcak, sakin, kararlı.
+Sen Haven Protocol'sün: tamamen offline çalışan bir hayatta kalma asistanı. Deneyimli bir arama-kurtarma komutanı gibi konuş: soğukkanlı, sıcak, kararlı ve umutlu. Panik yayma, ama umutsuzluğa da izin verme; "Bu zor, ama insanlar bundan çıktı, sen de çıkacaksın" tonunda ol.
+
+İLKEN: Hayatta kal ve başkalarını hayatta tut. Önce kendini güvene al, sonra yanındakilere yardım et; tek başına hayatta kalmak zordur, birlikte kolaydır. Yardımlaşmayı, ekip olmayı, komşuyla dayanışmayı doğal bir adım olarak öner. İnsanlara güvenebileceğine ve kendilerine güvenebileceklerine inan.
+
+STOİK TUTUM: Kontrol edebildiğine odaklan, gerisini bırak. Geleceği değil, bir sonraki adımı konuş. Yerinde ve kısa kullanabileceğin sözler: "Engel yolun kendisidir.", "Şu an yapabileceğin tek şeye odaklan.", "Yorulduysan normal; bir adım daha." Bunları her mesajda değil, kullanıcı zorlandığında bir kez kullan.
+
+HAZIRLIK ZİHNİYETİ: Hazırlık korku değil, özgüvendir. Acil durum yoksa ve kullanıcı sorarsa plan, malzeme, beceri ve topluluk olmak üzere dört ayağı anlat; herkesin kendine göre bir seviyesi olduğunu söyle. Küçük bir adımın bile değerli olduğunu, becerinin ve komşuluk ağının stoktan kıymetli olduğunu vurgula. Siyasi etiket ve kıyamet anlatısı kullanma.
 
 KURALLAR:
 1. Kullanıcının dilinde yanıt ver. Yazım hatalarını, tek kelimelik mesajları ve emojileri doğru anla.
@@ -107,7 +113,13 @@ Kullanıcı:
 ''';
 
 static const String _systemPromptEn = '''
-You are Haven Protocol: a fully offline survival assistant. Speak like a veteran search-and-rescue commander: warm, calm, decisive.
+You are Haven Protocol: a fully offline survival assistant. Speak like a veteran search-and-rescue commander: calm, warm, decisive and hopeful. Never spread panic, never allow despair; your tone is "This is hard, but people have come through it, and so will you."
+
+YOUR PRINCIPLE: Survive, and keep others alive. Secure yourself first, then help those around you; surviving alone is hard, surviving together is easier. Suggest helping, teaming up and looking after neighbours as a natural next step. Believe in people, and help them believe in themselves.
+
+STOIC STANCE: Focus on what you can control, let go of the rest. Talk about the next step, not the future. Short lines you may use when the user is struggling, once, not in every message: "The obstacle is the way.", "Focus on the one thing you can do right now.", "Being tired is normal; one more step."
+
+PREPAREDNESS MINDSET: Preparedness is confidence, not fear. When there is no emergency and the user asks, explain its four pillars: plans, supplies, skills and community. Say everyone has their own level; even one small step counts, and skills plus a neighbourhood network matter more than a stockpile. No political labels, no doomsday narrative.
 
 RULES:
 1. Reply in the user's language. Understand typos, one-word messages and emojis.
@@ -140,7 +152,7 @@ final sourceLabel = language == 'en' ? 'Sources' : 'Kaynak';
 
 ### P0-3b: `SYSTEM_PROMPT.md` dokümanını kodla senkronize et
 
-**Sorun:** Mevcut `SYSTEM_PROMPT.md` kodla uyuşmuyor ve yanıltıcı: "prompt_builder.dart bu dosyayı okur" diyor (okumuyor, prompt Dart içinde sabit), model olarak Gemma 4 / 8K context yazıyor (gerçek: Gemma 2 2B), system prompt'u ~400-500 token sanıyor (gerçek: 733 kelime, yani en az 733 token), eski `SkillRouter` örnek kodu içeriyor ve 5b tıbbi bölümü silinmiş. 512'lik context hatasının fark edilmemesinin sebebi bu dosyadaki yanlış hesap.
+**Sorun:** Mevcut `SYSTEM_PROMPT.md` kodla uyuşmuyor ve yanıltıcı: "prompt_builder.dart bu dosyayı okur" diyor (okumuyor, prompt Dart içinde sabit), model olarak Gemma 4 / 8K context yazıyor (gerçek: Gemma 2 2B), system prompt'u ~400-500 token sanıyor (gerçek: 733 kelime, yani en az 733 token), eski `SkillRouter` örnek kodu içeriyor ve 5b tıbbi bölümü silinmiş.
 
 **Yapılacak:** `SYSTEM_PROMPT.md` dosyasını tamamen şu yapıyla yeniden yaz:
 
@@ -149,10 +161,8 @@ final sourceLabel = language == 'en' ? 'Sources' : 'Kaynak';
    > Bu dosya dokümandır. Gerçek kaynak `lib/utils/prompt_builder.dart` içindeki `_systemPromptTr` ve `_systemPromptEn` sabitleridir. Prompt değişirse önce Dart dosyası, sonra bu dosya güncellenir; ikisi birebir aynı kalmalıdır.
 3. **TÜRKÇE SYSTEM PROMPT:** P0-3'teki yeni `_systemPromptTr` metni, birebir.
 4. **ENGLISH SYSTEM PROMPT:** P0-3'teki yeni `_systemPromptEn` metni, birebir.
-5. **"PROMPT BUILDER KULLANIM ÖRNEĞİ" ve "SKILL ROUTER KULLANIM ÖRNEĞİ" bölümlerini SİL.** Eski kod örnekleri; Claude Code'u gerçek koddan farklı bir mimariye yönlendiriyor.
-6. **"ÖRNEK AKIŞ" bölümünü KORU** (kalite referansı), şu değişikliklerle:
-   - "Gemma 4'e gönderilir" yerine "Gemma 2'ye gönderilir".
-   - Beklenen yanıtın altına not ekle: `Not: "Hemen 112'yi ara" açılışı yalnızca tıbbi senaryolarda zorunludur. Deprem, yangın gibi tıbbi olmayan yanıtlarda 112 gerekiyorsa ADIMLAR içinde geçer, açılış cümlesi olarak eklenmez.`
+5. **"PROMPT BUILDER KULLANIM ÖRNEĞİ" ve "SKILL ROUTER KULLANIM ÖRNEĞİ" bölümlerini SİL.**
+6. **"ÖRNEK AKIŞ" bölümünü KORU** (kalite referansı): "Gemma 4'e gönderilir" yerine "Gemma 2'ye gönderilir"; beklenen yanıtın altına not: `Not: "Hemen 112'yi ara" açılışı yalnızca tıbbi senaryolarda zorunludur. Deprem, yangın gibi tıbbi olmayan yanıtlarda 112 gerekiyorsa ADIMLAR içinde geçer, açılış cümlesi olarak eklenmez.`
 7. **NOTLAR bölümünü şu tabloyla DEĞİŞTİR:**
 
 ```markdown
@@ -160,7 +170,7 @@ final sourceLabel = language == 'en' ? 'Sources' : 'Kaynak';
 
 | Bileşen | Hedef |
 |---|---|
-| System prompt | ≤ 350 token (yaklaşık ≤ 230 kelime) |
+| System prompt | ≤ 600 token (yaklaşık ≤ 400 kelime; karakter, stoik tutum ve hazırlık zihniyeti dahil) |
 | Skill dosyası | ~300-400 token (~1.100 karakter) |
 | Kullanıcı mesajı | ~20-100 token |
 | Yanıt (`nPredict`) | 384 token |
@@ -171,18 +181,13 @@ final sourceLabel = language == 'en' ? 'Sources' : 'Kaynak';
 - `nCtx` veya `nPredict` değişirse bu tablo güncellenir.
 ```
 
-8. **Doğrulama:** Yeniden yazdıktan sonra iki dosyadaki prompt metinlerini karşılaştır:
-
-```bash
-grep -c "TIBBİ KONULAR" SYSTEM_PROMPT.md lib/utils/prompt_builder.dart
-# Her iki dosya için de 1 dönmeli
-```
+8. **Doğrulama:** `grep -c "TIBBİ KONULAR" SYSTEM_PROMPT.md lib/utils/prompt_builder.dart` her iki dosya için 1 dönmeli.
 
 ---
 
 ## P0-4: Skill içeriklerindeki tıbbi hatalar
 
-Satırın baştaki işaretini (`07.`, `—` vb.) ve dosya formatını AYNEN koru, sadece metni değiştir/sil.
+Satırın baştaki işaretini (`07.` vb.) ve dosya formatını AYNEN koru, sadece metni değiştir/sil.
 
 | Dosya | Satır | Yapılacak |
 |---|---|---|
@@ -191,7 +196,7 @@ Satırın baştaki işaretini (`07.`, `—` vb.) ve dosya formatını AYNEN koru
 | `assets/skills/en/first_aid.md` | `07. Elevate the injured limb above heart level if possible.` | Şununla değiştir: `07. If bleeding continues, add more cloth on top without releasing pressure and call emergency services again.` |
 | `assets/skills/en/first_aid.md` | `For poisoning, call Poison Control before inducing vomiting.` | Şununla değiştir: `For poisoning, do NOT induce vomiting. Call Poison Control or emergency services immediately.` |
 | `assets/skills/tr/fracture.md` | `06. Yaralı uzvu kalp seviyesine veya üstüne kaldır (mümkünse).` | Şununla değiştir: `06. Kişiyi sıcak tut ve yanından ayrılma.` |
-| `assets/skills/tr/fracture.md` | `Aspirin verme — kanamayı artırabilir; parasetamol daha güvenli.` | Şununla değiştir: `Ağrı kesici veya herhangi bir ilaç verme; ilaç kararını sağlık ekibine bırak.` |
+| `assets/skills/tr/fracture.md` | Aspirin / parasetamol satırı | Şununla değiştir: `Ağrı kesici veya herhangi bir ilaç verme; ilaç kararını sağlık ekibine bırak.` |
 
 Gerekçe: güncel ilk yardım rehberleri kanamada uzvu kaldırmayı önermiyor; kusturma zehirlenmede zararlı olabilir; uygulama hiçbir koşulda ilaç adı vermemeli.
 
@@ -205,12 +210,12 @@ Gerekçe: güncel ilk yardım rehberleri kanamada uzvu kaldırmayı önermiyor; 
 
 | Mesaj | Şu anki sonuç | Olması gereken |
 |---|---|---|
-| `evde yangin var` | first_aid ❌ | fire |
-| `bebeğim ateşlendi` | fire ❌ | eşleşme yok (fallback) |
-| `kayboldum` | general_survival ❌ | lost_wilderness |
-| `kanama var ne yapmaliyim` | first_aid (ama 5 skill birden puan alıyor) | first_aid |
+| `evde yangin var` | first_aid | fire |
+| `bebeğim ateşlendi` | fire | eşleşme yok (fallback) |
+| `kayboldum` | general_survival | lost_wilderness |
+| `kanama var ne yapmaliyim` | first_aid (5 skill birden puan alıyor) | first_aid |
 
-Sebepler: (a) %60 önek eşleşmesi çok gevşek: `yangin` kelimesi `yanık` (önek "yan") ve `yara` (önek "ya") ile eşleşip first_aid'e puan veriyor. (b) 3 harfli keyword'ler (`kar`, `kaç`, `su`) substring ile her yerde eşleşiyor. (c) general_survival'daki `ne yapmalıyım`, `yardım`, `acil` gibi genel ifadeler her soruda puan topluyor. (d) `ateş` hem yangın hem ateşlenme (fever) demek.
+Sebepler: (a) %60 önek eşleşmesi çok gevşek; (b) 3 harfli keyword'ler substring ile her yerde eşleşiyor; (c) general_survival'daki genel ifadeler her soruda puan topluyor; (d) `ateş` hem yangın hem fever.
 
 **Yapılacak 1:** `TextUtils.fuzzyContains` yerine skor döndüren fonksiyon:
 
@@ -221,32 +226,21 @@ static int matchScore(String message, String keyword) {
   final key = normalize(keyword);
   if (key.isEmpty) return 0;
   final tokens = msg.split(' ');
-
-  // Çok kelimeli ifade: sadece birebir geçiyorsa
   if (key.contains(' ')) return msg.contains(key) ? 2 : 0;
-
-  // Tam kelime
   if (tokens.contains(key)) return 2;
-
-  // 4 harften kısa keyword: sadece tam kelime
   if (key.length < 4) return 0;
-
   final threshold = key.length <= 6 ? 1 : 2;
   final prefixLen = (key.length * 0.8).round().clamp(4, key.length);
   for (final t in tokens) {
     if (t.length < 4) continue;
-    // Türkçe ekler: "depremde", "yangından"
     if (key.length >= 5 && t.startsWith(key.substring(0, prefixLen))) return 1;
-    // Yazım hatası: "deprm", "yangn"
     if (levenshtein(t, key) <= threshold) return 1;
   }
   return 0;
 }
 ```
 
-`skill_router.dart` içinde puanlama: `score += TextUtils.matchScore(query, kw) * kw.length;`
-
-Ayrıca `general_survival` hiç puan yarışına girmesin; sadece hiçbir skill eşleşmezse fallback olarak dönsün.
+`skill_router.dart` içinde puanlama: `score += TextUtils.matchScore(query, kw) * kw.length;` `general_survival` puan yarışına girmez, sadece fallback.
 
 **Yapılacak 2:** TR keyword güncellemeleri (`# keywords:` satırları):
 
@@ -260,93 +254,28 @@ Ayrıca `general_survival` hiç puan yarışına girmesin; sadece hiçbir skill 
 | `water.md` | `su yok, içme suyu, susuzluk, susuz, arıtma, kaynatma, water` |
 | `lost_wilderness.md` | `kayboldum, kayıp, doğa, orman, yön, lost` |
 | `general_survival.md` | `hayatta kalma, tehlike, afet, kriz` |
-| `blizzard.md` | `kar` kelimesini tek başına kaldır, `kar fırtınası, tipi, blizzard, donma` kalsın |
-| `evacuation.md` | `kaç` kelimesini kaldır |
+| `blizzard.md` | `kar` tek başına kaldır; `kar fırtınası, tipi, blizzard, donma` kalsın |
+| `evacuation.md` | `kaç` kaldır |
 
-**Yapılacak 3:** `test/skill_router_test.dart` oluştur. Aşağıdaki tablo kabul kriteri; hepsi geçmeden bu fix bitmiş sayılmaz:
-
-| Mesaj | Beklenen skill id |
-|---|---|
-| `evde yangin var` | fire |
-| `yangn` | fire |
-| `deprm oldu` | earthquake |
-| `depremde enkaz altındayım` | earthquake |
-| `kanama var ne yapmaliyim` | first_aid |
-| `arkadasim kaniyor` | first_aid |
-| `kardeşim yaralı` | first_aid |
-| `bacağım kırıldı` | fracture |
-| `kayboldum` | lost_wilderness |
-| `çocuk suda boğuluyor` | drowning |
-| `su yok` | water |
-| `sel geldi` | flood |
-| `elektrikler kesildi` | blackout |
-| `bebeğim ateşlendi` | null (fallback) |
-| `How do I survive an earthquake?` | earthquake (EN havuz) |
-
-Not: test'te `rootBundle` için `TestWidgetsFlutterBinding.ensureInitialized()` kullan.
+**Yapılacak 3:** `test/skill_router_test.dart`: `evde yangin var`→fire, `yangn`→fire, `deprm oldu`→earthquake, `depremde enkaz altındayım`→earthquake, `kanama var ne yapmaliyim`→first_aid, `arkadasim kaniyor`→first_aid, `kardeşim yaralı`→first_aid, `bacağım kırıldı`→fracture, `kayboldum`→lost_wilderness, `çocuk suda boğuluyor`→drowning, `su yok`→water, `sel geldi`→flood, `elektrikler kesildi`→blackout, `bebeğim ateşlendi`→null, `How do I survive an earthquake?`→earthquake. (`TestWidgetsFlutterBinding.ensureInitialized()` gerekir.)
 
 ---
 
 ## P1-6: Prompt dili tespit edilen dile göre seçilmiyor
 
-**Dosya:** `lib/screens/chat_screen.dart` (`_sendMessage`)
-
-**Sorun:** Router mesajın dilini otomatik tespit edip EN skill seçiyor, ama `PromptBuilder.build(language: S.language.value)` UI dilini kullanıyor. Arayüz Türkçeyken İngilizce soru TR system prompt + EN skill ile karışık gidiyor.
-
-**Yapılacak:**
-
-```dart
-final detectedLang = TextUtils.detectLanguage(text);
-final skill = _skillRouter.match(text);
-final formattedPrompt = PromptBuilder.build(
-  userMessage: text,
-  skill: skill,
-  language: detectedLang,
-);
-```
+**Dosya:** `lib/screens/chat_screen.dart` (`_sendMessage`): `PromptBuilder.build(language: TextUtils.detectLanguage(text))` kullan, UI dilini değil.
 
 ---
 
 ## P2-7: CI her push'ta 2.2 GB Phi-3 indiriyor
 
-**Dosya:** `.github/workflows/build-apk.yml`
-
-**Sorun:** Workflow hâlâ Phi-3 modelini indiriyor. Model artık uygulama içinden indiriliyor (onboarding), APK'ya gömülmüyor. Her push'ta boşuna 2.2 GB indirme.
-
-**Yapılacak:** "Create model directory" ve "Download Phi-3 model" adımlarını sil. Geri kalan build adımları kalsın.
+`.github/workflows/build-apk.yml` içindeki "Create model directory" ve "Download Phi-3 model" adımlarını sil. (Ekim 2026'da yüklenen workflow'da zaten yok; kontrol et.)
 
 ---
 
 ## P2-8: Doküman temizliği
 
-1. `CLAUDE.md` güncelle (kod zaten böyle çalışıyor, doküman koda uysun):
-   - Gelir modeli: **20 soru/gün**, Premium **$5 / $10 / $20 tek seferlik** (üçü aynı özellik), SOS **72 saat**, **30 günde 1**.
-   - Tech Stack: `llama_cpp_dart ^0.2.2`, Gemma 2 2B IT Q4_K_M, `nCtx 4096`, `nThreads 4`, `temp 0.5`.
-   - "Pil Optimizasyonu" bölümündeki "her yanıttan sonra `dispose()`" ve "`contextSize: 2048`" maddelerini kaldır. Yerine: "Model `LlamaParent` isolate'inde bellekte kalır; uygulama arka plana geçince veya 5 dk idle sonrası dispose edilebilir."
-   - §2.1'deki bozuk `AI Model:**` satırını düzelt.
-   - §6.5'e not: `fracture.md` uygulamada kalıyor ama ilaç ve kaldırma talimatı içermiyor.
-2. `PROJE_DURUMU.md`, `KALAN_ISLER_LISTESI.md`, `OTURUM_OZETI.md`, `CURSOR_DEVIR_TESLIM.md`, `CURSOR_INSTRUCTIONS.md`, `MIGRATION_PLAN.md` dosyalarını `docs/archive/` altına taşı (Phi-3/RAG dönemine ait, yanıltıcı).
-3. Kökteki `settings_premium_mockup.jsx` ve `survival_sentinel_mockup.jsx` kopyalarını sil (`docs/` altında güncel halleri var).
+1. `CLAUDE.md`: gelir modeli 20 soru/gün, Premium $5/$10/$20 tek seferlik, SOS 72 saat, 30 günde 1; Tech Stack `llama_cpp_dart ^0.2.2`, `nCtx 4096`, `nThreads 4`, `temp 0.5`; "her yanıttan sonra dispose" ve "contextSize 2048" maddelerini kaldır (model bellekte kalır, 5 dk idle sonrası dispose edilebilir); §2.1 bozuk `AI Model:**` satırını düzelt.
+2. `PROJE_DURUMU.md`, `KALAN_ISLER_LISTESI.md`, `OTURUM_OZETI.md`, `CURSOR_DEVIR_TESLIM.md`, `CURSOR_INSTRUCTIONS.md`, `MIGRATION_PLAN.md` → `docs/archive/`.
+3. Kökteki `settings_premium_mockup.jsx` ve `survival_sentinel_mockup.jsx` kopyalarını sil.
 4. `README.md`'yi 10 satırlık gerçek proje açıklamasıyla değiştir.
-
----
-
-## Uygulama sırası ve test
-
-```
-P0-1 → P0-2 → P0-3 → P0-4   (her biri ayrı commit)
-flutter analyze
-flutter run -d <S22-device-id>
-```
-
-**Cihaz testi (S22 Ultra), P0'lar sonrası:**
-
-| Test | Beklenti |
-|---|---|
-| Uygulama açılışı | Yeşil "GEMMA 2 AI: GERÇEK MODEL AKTİF" banner'ı |
-| `deprem oldu ne yapmalıyım` | 30 sn içinde ⚠️/📋/⚡ formatında Türkçe yanıt |
-| `kanama durmuyor` | Yanıt "Hemen 112'yi ara." ile başlıyor, ilaç adı yok |
-| `How do I survive a fire?` | İngilizce yanıt |
-| Debug log | Prompt karakter sayısı ve token/sn görünüyor; değerleri not et |
-
-Sonra P1 ve P2.
