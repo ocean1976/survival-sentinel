@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Yön A: Fosfor terminal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ph{text-shadow:0 0 6px rgba(92,227,138,0.45)}
+a{color:#5CE38A}a:hover{color:#8CF0B0}
+</style>
+</helmet>
+<div style="position: relative; width: 412px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: #050806; color: #5CE38A; font-family: 'VT323', 'Space Mono', monospace; font-size: 19px; line-height: 1.3; overflow: hidden">
+  <div style="padding: 12px 14px 8px; border-bottom: 1px solid #1F4A2E">
+    <div class="ph" style="font-size: 17px; letter-spacing: 1px; color: #2E8A52">╔══════════════════════════════════════╗</div>
+    <div class="ph" style="display: flex; justify-content: space-between; font-size: 22px; letter-spacing: 2px; padding: 0 6px">
+      <span>║ HAVEN PROTOCOL</span><span style="color: #FF6B4A">[SOS] ║</span>
+    </div>
+    <div class="ph" style="display: flex; justify-content: space-between; font-size: 17px; color: #2E8A52; padding: 0 6px">
+      <span>║ AĞ: YOK · YEREL AI · 04.10</span><span>[=] ║</span>
+    </div>
+    <div class="ph" style="font-size: 17px; letter-spacing: 1px; color: #2E8A52">╚══════════════════════════════════════╝</div>
+  </div>
+  <div style="flex: 1 1 auto; min-height: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+    <div class="ph">
+      <div>&gt; SENTINEL ÇEKİRDEĞİ YÜKLENDİ .......... OK</div>
+      <div>&gt; VERİ CİHAZDA · İNTERNET GEREKMEZ ..... OK</div>
+      <div>&gt; OPERATÖR BAĞLANDI [14:32:07]</div>
+      <div style="color: #2E8A52">&gt; durum bildir: numara seç veya yaz_</div>
+    </div>
+    <div style="border: 1px dashed #2E8A52; padding: 8px 10px">
+      <div class="ph" style="color: #2E8A52; font-size: 16px; letter-spacing: 2px">DURUM BİLDİR</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; margin-top: 4px">
+        <a href="#" class="ph" style="text-decoration: none; color: #FF6B4A; min-height: 44px; display: flex; align-items: center">[1] NEFES ALMIYOR</a>
+        <a href="#" class="ph" style="text-decoration: none; color: #FF6B4A; min-height: 44px; display: flex; align-items: center">[2] KANAMA</a>
+        <a href="#" class="ph" style="text-decoration: none; min-height: 44px; display: flex; align-items: center">[3] YANGIN</a>
+        <a href="#" class="ph" style="text-decoration: none; min-height: 44px; display: flex; align-items: center">[4] DEPREM</a>
+        <a href="#" class="ph" style="text-decoration: none; min-height: 44px; display: flex; align-items: center">[5] SEL</a>
+        <a href="#" class="ph" style="text-decoration: none; min-height: 44px; display: flex; align-items: center">[6] KAYBOLDUM</a>
+        <a href="#" class="ph" style="text-decoration: none; min-height: 44px; display: flex; align-items: center">[7] SU YOK</a>
+        <a href="#" class="ph" style="text-decoration: none; color: #2E8A52; min-height: 44px; display: flex; align-items: center">[0] YAZARIM</a>
+      </div>
+    </div>
+    <div class="ph" style="color: #B8FFD0">OPR&gt; 3</div>
+    <div class="ph" style="color: #2E8A52">SENTINEL&gt; yangın nerede? [1] bina [2] orman [3] araç</div>
+    <div class="ph" style="color: #B8FFD0">OPR&gt; 1</div>
+    <div style="border: 1px solid #5CE38A; padding: 8px 10px; background: #071009">
+      <div class="ph" style="color: #FF6B4A; font-size: 21px">▲ ACİL: EŞYA TOPLAMA. EĞİLEREK HEMEN ÇIK, 112'Yİ DIŞARIDAN ARA.</div>
+      <div class="ph" style="margin-top: 6px; color: #2E8A52">» PROTOKOL</div>
+      <div class="ph">01 Yere yakın kal; duman yukarıdadır.</div>
+      <div class="ph">02 Kapıyı elinin tersiyle yokla; sıcaksa açma.</div>
+      <div class="ph">03 Asansör yok, merdiven.</div>
+      <div class="ph" style="margin-top: 6px; color: #2E8A52">◆ KRİTİK: ölümlerin çoğu dumandan.</div>
+    </div>
+  </div>
+  <div style="padding: 8px 14px 12px; border-top: 1px solid #1F4A2E; display: flex; gap: 8px; align-items: center">
+    <span class="ph" style="color: #B8FFD0">OPR&gt;</span>
+    <input type="text" placeholder="durumu bildir..." style="flex: 1 1 auto; min-width: 0; min-height: 44px; background: #050806; border: 1px solid #2E8A52; color: #5CE38A; font-family: inherit; font-size: 19px; padding: 0 10px">
+    <button type="button" style="min-height: 44px; min-width: 48px; background: #1F4A2E; border: 1px solid #5CE38A; color: #B8FFD0; font-family: inherit; font-size: 19px; cursor: pointer">GÖNDER</button>
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(92,227,138,0.08) 0, rgba(92,227,138,0.08) 1px, transparent 1px, transparent 3px)"></div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px rgba(0,0,0,0.75)"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":412,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

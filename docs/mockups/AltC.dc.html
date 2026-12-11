@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Yön C: Taktik HUD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=Orbitron:wght@600;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#6FD3FF}a:hover{color:#B5EAFF}
+</style>
+</helmet>
+<div style="position: relative; width: 412px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: #0B0F14; color: #D5E3EE; font-family: 'Share Tech Mono', 'Space Mono', monospace; font-size: 14px; line-height: 1.45; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(111,211,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(111,211,255,0.06) 1px, transparent 1px); background-size: 24px 24px"></div>
+  <div style="padding: 10px 14px 8px; border-bottom: 1px solid #1E3442; display: flex; justify-content: space-between; align-items: center">
+    <div>
+      <div style="font-family: 'Orbitron', 'Space Mono', monospace; font-weight: 800; font-size: 16px; letter-spacing: 3px; color: #6FD3FF">HAVEN PROTOCOL</div>
+      <div style="font-size: 11px; letter-spacing: 2px; color: #7FA3B8">SENTINEL · OFFLINE · SEKTÖR TR-34</div>
+    </div>
+    <div style="display: flex; gap: 6px">
+      <button type="button" aria-label="Ayarlar" style="min-height: 44px; min-width: 44px; background: transparent; border: 1px solid #1E3442; color: #6FD3FF; font-family: inherit; font-size: 13px; cursor: pointer">[=]</button>
+      <button type="button" style="min-height: 44px; min-width: 60px; background: #B3261E; border: 1px solid #FF6B4A; color: #FFFFFF; font-family: 'Orbitron', monospace; font-weight: 800; font-size: 12px; letter-spacing: 2px; cursor: pointer">SOS</button>
+    </div>
+  </div>
+  <div style="display: flex; justify-content: space-between; padding: 6px 14px; background: #0E151C; border-bottom: 1px solid #1E3442; font-size: 11px; letter-spacing: 1px; color: #7FA3B8">
+    <span>PİL <span style="color: #D5E3EE">62%</span></span><span>GPS <span style="color: #FFB347">KAPALI</span></span><span>AĞ <span style="color: #FF6B4A">YOK</span></span><span style="color: #D5E3EE">14:32:07</span>
+  </div>
+  <div style="flex: 1 1 auto; min-height: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+    <div style="position: relative; border: 1px solid #1E3442; padding: 10px 12px; background: rgba(14,21,28,0.9)">
+      <span aria-hidden="true" style="position: absolute; top: -1px; left: -1px; width: 12px; height: 12px; border-top: 2px solid #6FD3FF; border-left: 2px solid #6FD3FF"></span><span aria-hidden="true" style="position: absolute; top: -1px; right: -1px; width: 12px; height: 12px; border-top: 2px solid #6FD3FF; border-right: 2px solid #6FD3FF"></span><span aria-hidden="true" style="position: absolute; bottom: -1px; left: -1px; width: 12px; height: 12px; border-bottom: 2px solid #6FD3FF; border-left: 2px solid #6FD3FF"></span><span aria-hidden="true" style="position: absolute; bottom: -1px; right: -1px; width: 12px; height: 12px; border-bottom: 2px solid #6FD3FF; border-right: 2px solid #6FD3FF"></span>
+      <div style="font-size: 10px; letter-spacing: 2px; color: #6FD3FF">SENTINEL · 14:32:07</div>
+      <div>Sistem hazır. Tehdidi seç, konumu doğrula. Seninleyim.</div>
+    </div>
+    <div>
+      <div style="font-size: 10px; letter-spacing: 2px; color: #7FA3B8; margin-bottom: 6px">TEHDİT SEÇ</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+        <button type="button" style="min-height: 52px; text-align: left; padding: 6px 10px; background: rgba(255,107,74,0.1); border: 1px solid #FF6B4A; color: #FF6B4A; font-family: inherit; font-size: 13px; cursor: pointer"><span style="font-size: 10px; letter-spacing: 2px; display: block">TBB-01 ◉</span>NEFES ALMIYOR</button>
+        <button type="button" style="min-height: 52px; text-align: left; padding: 6px 10px; background: rgba(255,107,74,0.1); border: 1px solid #FF6B4A; color: #FF6B4A; font-family: inherit; font-size: 13px; cursor: pointer"><span style="font-size: 10px; letter-spacing: 2px; display: block">TBB-02 ◉</span>KANAMA</button>
+        <button type="button" style="min-height: 52px; text-align: left; padding: 6px 10px; background: rgba(111,211,255,0.12); border: 1px solid #6FD3FF; color: #D5E3EE; font-family: inherit; font-size: 13px; cursor: pointer"><span style="font-size: 10px; letter-spacing: 2px; display: block; color: #6FD3FF">YNG-03 ◉ SEÇİLİ</span>YANGIN</button>
+        <button type="button" style="min-height: 52px; text-align: left; padding: 6px 10px; background: transparent; border: 1px solid #1E3442; color: #D5E3EE; font-family: inherit; font-size: 13px; cursor: pointer"><span style="font-size: 10px; letter-spacing: 2px; display: block; color: #7FA3B8">DPR-04 ○</span>DEPREM</button>
+        <button type="button" style="min-height: 52px; text-align: left; padding: 6px 10px; background: transparent; border: 1px solid #1E3442; color: #D5E3EE; font-family: inherit; font-size: 13px; cursor: pointer"><span style="font-size: 10px; letter-spacing: 2px; display: block; color: #7FA3B8">SEL-05 ○</span>SEL</button>
+        <button type="button" style="min-height: 52px; text-align: left; padding: 6px 10px; background: transparent; border: 1px solid #1E3442; color: #D5E3EE; font-family: inherit; font-size: 13px; cursor: pointer"><span style="font-size: 10px; letter-spacing: 2px; display: block; color: #7FA3B8">KYP-06 ○</span>KAYBOLDUM</button>
+      </div>
+    </div>
+    <div>
+      <div style="font-size: 10px; letter-spacing: 2px; color: #7FA3B8; margin-bottom: 6px">KONUM DOĞRULA · YANGIN NEREDE?</div>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap">
+        <button type="button" style="min-height: 44px; padding: 0 12px; background: #6FD3FF; border: none; color: #0B0F14; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">BİNA İÇİ</button>
+        <button type="button" style="min-height: 44px; padding: 0 12px; background: transparent; border: 1px solid #6FD3FF; color: #6FD3FF; font-family: inherit; font-size: 13px; cursor: pointer">ORMAN</button>
+        <button type="button" style="min-height: 44px; padding: 0 12px; background: transparent; border: 1px solid #6FD3FF; color: #6FD3FF; font-family: inherit; font-size: 13px; cursor: pointer">ARAÇ</button>
+      </div>
+    </div>
+    <div style="position: relative; border: 1px solid #FFB347; padding: 10px 12px; background: rgba(255,179,71,0.06)">
+      <div style="display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 2px; color: #FFB347"><span>▲ ACİL EYLEM</span><span>GÜVEN: YÜKSEK</span></div>
+      <div style="font-weight: 700; color: #FFD79A; margin-top: 4px">Eşya toplama. Eğilerek hemen çık, 112'yi dışarıdan ara.</div>
+      <div style="font-size: 10px; letter-spacing: 2px; color: #6FD3FF; margin-top: 8px">» PROTOKOL</div>
+      <div><span style="color: #6FD3FF">01</span> Yere yakın kal; duman yukarıdadır.</div>
+      <div><span style="color: #6FD3FF">02</span> Kapıyı elinin tersiyle yokla; sıcaksa açma.</div>
+      <div><span style="color: #6FD3FF">03</span> Asansör yok, merdiven.</div>
+    </div>
+  </div>
+  <div style="padding: 8px 14px 12px; border-top: 1px solid #1E3442; background: #0E151C; display: flex; gap: 8px; align-items: center">
+    <span style="color: #6FD3FF; font-size: 12px; letter-spacing: 1px">OPR&gt;</span>
+    <input type="text" placeholder="durumu bildir..." style="flex: 1 1 auto; min-width: 0; min-height: 44px; background: #0B0F14; border: 1px solid #1E3442; color: #D5E3EE; font-family: inherit; font-size: 14px; padding: 0 10px">
+    <button type="button" aria-label="Gönder" style="min-height: 44px; min-width: 48px; background: #6FD3FF; border: none; color: #0B0F14; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">►</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":412,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
