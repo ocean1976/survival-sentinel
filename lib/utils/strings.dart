@@ -640,10 +640,164 @@ class S {
   /// Mevcut dile ait metinler.
   static AppStrings get current => AppStrings.forLang(language.value);
 
+  /// Saha kılavuzu tasarımının metinleri.
+  static FieldStrings get field =>
+      language.value == 'en' ? FieldStrings.en : FieldStrings.tr;
+
   /// `{used}` gibi parametreleri değiştir.
   static String format(String template, Map<String, String> params) {
     var out = template;
     params.forEach((k, v) => out = out.replaceAll('{$k}', v));
     return out;
   }
+}
+
+/// Saha kılavuzu / terminal tasarımının metinleri (DESIGN_SPEC v3).
+/// `S.field` ile çağrılır. Anket ve hızlı seçim metinleri `survey_tree.dart`
+/// içindedir.
+@immutable
+class FieldStrings {
+  final String headerSub; // 'SAHA KILAVUZU · FM-HP-01'
+  final String pageLabel; // 'SAYFA'
+  final String newButton;
+  final String sosActiveButton;
+  final String bootHeader;
+  final String pickSection;
+  final String notClassified;
+  final String manualCode;
+  final String manualLabel;
+  final String operatorLabel;
+  final String processing;
+  final String surveyAsks;
+  final String surveyStep;
+  final String surveySkip;
+  final String guideRecord;
+  final String urgentStamp;
+  final String protocolTitle;
+  final String noteLabel;
+  final String disclaimer;
+  final String inputPrompt;
+  final String inputHint;
+  final String statusLeft;
+  final String modeField;
+  final String modeBunker;
+  final String emptyTitle;
+  final String emptyBody;
+  final String reasonLabel;
+  final String sosProtocol;
+  final String sosEndTitle;
+  final String sosEndBody;
+  final String sosEndConfirm;
+  final String send;
+  final String settings;
+
+  const FieldStrings({
+    required this.headerSub,
+    required this.pageLabel,
+    required this.newButton,
+    required this.sosActiveButton,
+    required this.bootHeader,
+    required this.pickSection,
+    required this.notClassified,
+    required this.manualCode,
+    required this.manualLabel,
+    required this.operatorLabel,
+    required this.processing,
+    required this.surveyAsks,
+    required this.surveyStep,
+    required this.surveySkip,
+    required this.guideRecord,
+    required this.urgentStamp,
+    required this.protocolTitle,
+    required this.noteLabel,
+    required this.disclaimer,
+    required this.inputPrompt,
+    required this.inputHint,
+    required this.statusLeft,
+    required this.modeField,
+    required this.modeBunker,
+    required this.emptyTitle,
+    required this.emptyBody,
+    required this.reasonLabel,
+    required this.sosProtocol,
+    required this.sosEndTitle,
+    required this.sosEndBody,
+    required this.sosEndConfirm,
+    required this.send,
+    required this.settings,
+  });
+
+  static const FieldStrings tr = FieldStrings(
+    headerSub: 'SAHA KILAVUZU · FM-HP-01',
+    pageLabel: 'SAYFA',
+    newButton: 'YENİ',
+    sosActiveButton: 'SOS AKTİF',
+    bootHeader: '╔═ SENTINEL TERMİNALİ ═══╗',
+    pickSection: 'BÖLÜM 1 · DURUMU İŞARETLE',
+    notClassified: 'GİZLİ DEĞİL',
+    manualCode: 'MANUEL',
+    manualLabel: 'Diğer: kendim yazarım',
+    operatorLabel: 'OPERATÖR',
+    processing: 'SENTINEL> veri işleniyor',
+    surveyAsks: 'SENTINEL SORUYOR',
+    surveyStep: 'ADIM',
+    surveySkip: '[0] bilmiyorum, geç',
+    guideRecord: 'KILAVUZ KAYDI',
+    urgentStamp: 'ACİL',
+    protocolTitle: 'PROTOKOL',
+    noteLabel: 'NOT',
+    disclaimer:
+        'Bu bilgi profesyonel yardımın yerini almaz. İmkân bulduğunda 112\'yi ara.',
+    inputPrompt: 'OPR>',
+    inputHint: 'buraya yaz...',
+    statusLeft: 'SİNYAL: YOK · VERİ: CİHAZDA',
+    modeField: 'MOD: SAHA',
+    modeBunker: 'MOD: BUNKER',
+    emptyTitle: 'Durumunu seç veya yaz.',
+    emptyBody: 'Yanıtlar bu alanda görünecek.',
+    reasonLabel: 'SEBEP',
+    sosProtocol: 'SOS PROTOKOLÜ',
+    sosEndTitle: 'SOS AKTİF',
+    sosEndBody: 'Bunker modundan çıkıp normal moda dönülsün mü?',
+    sosEndConfirm: 'NORMAL MODA DÖN',
+    send: 'Gönder',
+    settings: 'Ayarlar',
+  );
+
+  static const FieldStrings en = FieldStrings(
+    headerSub: 'FIELD MANUAL · FM-HP-01',
+    pageLabel: 'PAGE',
+    newButton: 'NEW',
+    sosActiveButton: 'SOS ON',
+    bootHeader: '╔═ SENTINEL TERMINAL ═══╗',
+    pickSection: 'SECTION 1 · MARK YOUR SITUATION',
+    notClassified: 'UNCLASSIFIED',
+    manualCode: 'MANUAL',
+    manualLabel: 'Other: I will type',
+    operatorLabel: 'OPERATOR',
+    processing: 'SENTINEL> processing data',
+    surveyAsks: 'SENTINEL ASKS',
+    surveyStep: 'STEP',
+    surveySkip: '[0] don\'t know, skip',
+    guideRecord: 'GUIDE RECORD',
+    urgentStamp: 'URGENT',
+    protocolTitle: 'PROTOCOL',
+    noteLabel: 'NOTE',
+    disclaimer:
+        'This does not replace professional help. Call emergency services when you can.',
+    inputPrompt: 'OPR>',
+    inputHint: 'type here...',
+    statusLeft: 'SIGNAL: NONE · DATA: ON DEVICE',
+    modeField: 'MODE: FIELD',
+    modeBunker: 'MODE: BUNKER',
+    emptyTitle: 'Pick your situation or type.',
+    emptyBody: 'Answers will appear here.',
+    reasonLabel: 'REASON',
+    sosProtocol: 'SOS PROTOCOL',
+    sosEndTitle: 'SOS ACTIVE',
+    sosEndBody: 'Leave bunker mode and return to normal mode?',
+    sosEndConfirm: 'RETURN TO NORMAL',
+    send: 'Send',
+    settings: 'Settings',
+  );
 }

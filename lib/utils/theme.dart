@@ -323,3 +323,13 @@ class HavenTheme {
     scanline: Color.fromRGBO(92, 227, 138, 0.07),
   );
 }
+
+/// Yazı tipi aileleri (pubspec.yaml fonts). Yüklenemezse SpaceMono'ya düşer.
+class HavenFonts {
+  HavenFonts._();
+  static const String stencil = 'BlackOpsOne';
+  static const String typewriter = 'SpecialElite';
+  static const String terminal = 'VT323';
+  static const String mono = 'SpaceMono';
+  static const List<String> fallback = ['SpaceMono'];
+}
