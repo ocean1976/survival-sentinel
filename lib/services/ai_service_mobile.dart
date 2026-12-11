@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:llama_cpp_dart/llama_cpp_dart.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -86,12 +87,15 @@ class AIServicePlatform {
     }
 
     final buf = StringBuffer();
+    final sw = Stopwatch()..start();
+    var tokenCount = 0;
     final completer = Completer<void>();
     StreamSubscription<String>? sub;
     StreamSubscription<CompletionEvent>? completionSub;
 
     sub = llama.stream.listen((token) {
       buf.write(token);
+      tokenCount++;
     });
 
     // v0.2.2: completions emits CompletionEvent
@@ -110,6 +114,14 @@ class AIServicePlatform {
     } finally {
       await sub.cancel();
       await completionSub.cancel();
+      sw.stop();
+      if (kDebugMode) {
+        final secs = sw.elapsedMilliseconds / 1000;
+        final tps = secs > 0 ? (tokenCount / secs).toStringAsFixed(1) : '-';
+        debugPrint('[Haven AI] prompt=${formattedPrompt.length} chr, '
+            'sure=${secs.toStringAsFixed(1)} sn, '
+            'token=$tokenCount, ~$tps token/sn');
+      }
     }
 
     return buf.toString().trim();
