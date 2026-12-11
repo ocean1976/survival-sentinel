@@ -53,6 +53,17 @@ class SkillRouter {
     _pools[lang] = skills;
   }
 
+  /// Dosya id'sine göre skill döndürür (hızlı seçim butonları için).
+  /// İstenen dilde yoksa diğer dildeki sürümü verir.
+  Skill? byId(String id, String lang) {
+    for (final pool in [_pools[lang] ?? <Skill>[], ..._pools.values]) {
+      for (final skill in pool) {
+        if (skill.id == id) return skill;
+      }
+    }
+    return null;
+  }
+
   /// Mesajın diline ve içeriğine göre en iyi skill'i seç.
   /// Dil otomatik tespit edilir.
   Skill? match(String query) {
