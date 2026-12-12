@@ -112,7 +112,9 @@ class GuideChunk {
     if (stamp != null) buf.writeln('[$stamp]');
     buf.writeln(title.toUpperCase());
     buf.writeln();
-    buf.writeln(body.trim());
+    // Kaynak metinde kalan "?." / "!." gibi çift noktalama ekranda düzelir.
+    buf.writeln(body.trim().replaceAllMapped(
+        RegExp(r'([?!])\.'), (m) => m.group(1)!));
     if (sourceLine != null) {
       buf.writeln();
       buf.writeln(sourceLine);

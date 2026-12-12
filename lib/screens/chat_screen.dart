@@ -9,6 +9,7 @@ import '../models/survey_tree.dart';
 import '../models/content_card.dart';
 import '../models/guide_chunk.dart';
 import '../services/ai_service.dart';
+import '../services/clarifier.dart';
 import '../services/content_safety.dart';
 import '../services/content_store.dart';
 import '../services/follow_up.dart';
@@ -379,6 +380,17 @@ class _ChatScreenState extends State<ChatScreen> {
   bool _handleLocalKey(String key) {
     const more = '${GuidedFlow.prefix}more:';
     if (key == '${GuidedFlow.prefix}done') return true;
+    if (key == '${GuidedFlow.prefix}showchunks') {
+      for (final c in _lastChunks) {
+        _addMessage(ChatMessage.ai(_chunkText(c), typingDone: true));
+      }
+      return true;
+    }
+    final asked = Clarifier.questionFromKey(key, _lang);
+    if (asked != null) {
+      unawaited(_sendMessage(preset: asked));
+      return true;
+    }
     if (!key.startsWith(more)) return false;
     final chunks = _content.store.chunksForScenario(key.substring(more.length),
         lang: _lang, stage: _flow?.stage ?? 'unknown');
@@ -486,6 +498,15 @@ class _ChatScreenState extends State<ChatScreen> {
   Future<void> _onSurveyChoose(ChatMessage msg, SurveyOption opt) async {
     if (_isLoading) return;
     final step = msg.step;
+    final asked = opt.answerKey == null
+        ? null
+        : Clarifier.questionFromKey(opt.answerKey!, _lang);
+    if (asked != null) {
+      // Seçenek tam bir soruya dönüşür; soru kullanıcı mesajı olarak görünür.
+      _closeOpenSurvey();
+      await _sendMessage(preset: asked);
+      return;
+    }
     _closeOpenSurvey();
     _surveyPath.add(opt.label(_lang));
     _addMessage(ChatMessage.user('► ${opt.label(_lang)}'));
@@ -552,8 +573,9 @@ class _ChatScreenState extends State<ChatScreen> {
   // Serbest metin
   // ---------------------------------------------------------------------
 
-  Future<void> _sendMessage() async {
-    final text = _messageController.text.trim();
+  /// [preset]: netleştirme seçeneğinden gelen hazır soru (kutudan değil).
+  Future<void> _sendMessage({String? preset}) async {
+    final text = (preset ?? _messageController.text).trim();
     if (text.isEmpty || !_isModelLoaded || _isLoading) return;
 
     // İçerik güvenliği (1. katman: giriş): küfür, cinsellik, suç modele
@@ -606,6 +628,37 @@ class _ChatScreenState extends State<ChatScreen> {
 
     // v2 yönlendirici: model olmadan, yazım hatası toleranslı.
     final route = IntentRouter.route(text);
+
+    // Kısa ve belirsiz mesaj ("su", "nkler"): uzun metin dökmeden önce
+    // seçenekli tek soru. Konusu belli kısa mesajlar akışlarına gider.
+    final noOwnTopic = route.kind == RouteKind.none ||
+        (route.kind == RouteKind.clarifyOnce &&
+            route.categoryId == null &&
+            route.legacyTreeId == null);
+    if (noOwnTopic && Clarifier.isShort(text)) {
+      final m = Clarifier.match(text);
+      final singleWord = !IntentRouter.normalize(text).contains(' ');
+      final unknown =
+          m == null && singleWord && _skillRouter.match(text) == null;
+      if (m != null || (unknown && _flow != null)) {
+        _messageController.clear();
+        _closeOpenSurvey();
+        setState(() => _selectedPickId = null);
+        _addMessage(ChatMessage.user(text));
+        if (m != null) {
+          _addMessage(
+              ChatMessage.survey(Clarifier.nodeFor(m.$1, typo: m.$2), 1));
+        } else {
+          _addMessage(ChatMessage.ai(
+              S.format(S.current.clarifyUnknown, {'text': text}),
+              typingDone: true,
+              casual: true));
+          _flow!.reset();
+          _addMessage(ChatMessage.survey(_flow!.categoryPicker(_lang), 1));
+        }
+        return;
+      }
+    }
     final flow = _flow;
     switch (route.kind) {
       case RouteKind.legacyTree:
@@ -660,9 +713,7 @@ class _ChatScreenState extends State<ChatScreen> {
       _messageController.clear();
       _closeOpenSurvey();
       _addMessage(ChatMessage.user(text));
-      for (final c in chunks) {
-        _addMessage(ChatMessage.ai(_chunkText(c), typingDone: true));
-      }
+      await _answerFromChunks(text, chunks);
       return;
     }
 
@@ -685,7 +736,39 @@ class _ChatScreenState extends State<ChatScreen> {
   /// Karma mod: skill eşleşirse onunla (kaynaklı), eşleşmezse modelin genel
   /// bilgisiyle yanıt; ikincisi "KAYNAK DOĞRULAMASI YOK" etiketi taşır.
   /// Sağlık ve güvenlik kapıları bu noktadan önce çalışmış olur.
-  Future<void> _answerWithModel(String text, {String? followUpOf}) async {
+  /// Rehber parçası bulundu: ham metin yerine kısa model özeti (parça
+  /// bağlamda), altında "Ayrıntılı rehberi göster". Model yoksa ham metin.
+  Future<void> _answerFromChunks(String text, List<GuideChunk> chunks) async {
+    if (_mockMode) {
+      for (final c in chunks) {
+        _addMessage(ChatMessage.ai(_chunkText(c), typingDone: true));
+      }
+      return;
+    }
+    await _answerWithModel(text, chunks: chunks);
+    if (!mounted) return;
+    _lastChunks = chunks;
+    _addMessage(ChatMessage.survey(
+      SurveyNode(
+        questionTr: V2Strings.tr.morePrompt,
+        questionEn: V2Strings.en.morePrompt,
+        options: [
+          SurveyOption(
+              labelTr: V2Strings.tr.moreOption,
+              labelEn: V2Strings.en.moreOption,
+              answerKey: '${GuidedFlow.prefix}showchunks'),
+        ],
+        skipAnswerKey: '${GuidedFlow.prefix}done',
+      ),
+      1,
+    ));
+  }
+
+  /// "Ayrıntılı rehberi göster" için son bulunan parçalar.
+  List<GuideChunk> _lastChunks = const [];
+
+  Future<void> _answerWithModel(String text,
+      {String? followUpOf, List<GuideChunk>? chunks}) async {
     if (!await _usage.canAskQuestion()) {
       _addMessage(ChatMessage.ai(
         S.format(S.current.dailyLimitReached,
@@ -700,15 +783,15 @@ class _ChatScreenState extends State<ChatScreen> {
     // onaylı indeks aranır).
     String? extra;
     var history = const <HistoryTurn>[];
-    if (followUpOf != null) {
-      final chunks =
-          _content.store.searchChunks(followUpOf, lang: _lang, limit: 1);
-      if (chunks.isNotEmpty) {
-        final t = _chunkText(chunks.first);
+    if (followUpOf != null || chunks != null) {
+      final found = chunks ??
+          _content.store.searchChunks(followUpOf!, lang: _lang, limit: 1);
+      if (found.isNotEmpty) {
+        final t = _chunkText(found.first);
         // 4096 token bağlama skill ve geçmişle birlikte sığsın.
         extra = t.length > 1500 ? '${t.substring(0, 1500)}...' : t;
       }
-      history = _recentTurns();
+      if (followUpOf != null) history = _recentTurns();
     }
     // Pencere doldu (en eski turlar modele gitmiyor): bir kez sakin bir not.
     String? footnote;
@@ -844,9 +927,7 @@ class _ChatScreenState extends State<ChatScreen> {
       return;
     }
     if (hits.isEmpty) {
-      for (final c in chunks) {
-        _addMessage(ChatMessage.ai(_chunkText(c), typingDone: true));
-      }
+      await _answerFromChunks(text, chunks);
       return;
     }
     if (!await _usage.canAskQuestion()) {
