@@ -11,6 +11,7 @@ import '../models/guide_chunk.dart';
 import '../services/ai_service.dart';
 import '../services/content_safety.dart';
 import '../services/content_store.dart';
+import '../services/follow_up.dart';
 import '../services/guided_flow.dart';
 import '../services/haven_content.dart';
 import '../services/health_policy.dart';
@@ -78,6 +79,10 @@ class _ChatScreenState extends State<ChatScreen> {
   // Anket durumu
   String? _selectedPickId;
   String? _pendingQuestion;
+
+  /// Son konu (yazılan soru ya da seçilen senaryo): takip mesajları
+  /// ("detay ver", "devam") buna bağlanır.
+  String? _lastTopic;
   final List<String> _surveyPath = [];
 
   // v2 karar ağacı akışı (risk, aşama, konu) ve onaylı içerik.
@@ -445,6 +450,7 @@ class _ChatScreenState extends State<ChatScreen> {
     if (node == null) return;
     _closeOpenSurvey();
     _pendingQuestion = question;
+    _lastTopic = question;
     _surveyPath.clear();
     setState(() => _selectedPickId = pick.id);
     _addMessage(ChatMessage.user(question));
@@ -577,6 +583,22 @@ class _ChatScreenState extends State<ChatScreen> {
       return;
     }
 
+    // Takip mesajı ("detay ver", "devam", "neden"): yeni konu değil. Akışlara
+    // girmez; son konu, son turlar ve konunun içeriğiyle modele gider.
+    final topic = _lastTopic;
+    if (topic != null &&
+        FollowUp.isFollowUp(text) &&
+        !IntentRouter.isHealthQuestion(text) &&
+        FollowUp.continuesTopic(IntentRouter.route(text),
+            IntentRouter.route(topic))) {
+      _messageController.clear();
+      _closeOpenSurvey();
+      _addMessage(ChatMessage.user(text));
+      await _answerWithModel(text, followUpOf: topic);
+      return;
+    }
+    _lastTopic = text;
+
     // v2 yönlendirici: model olmadan, yazım hatası toleranslı.
     final route = IntentRouter.route(text);
     final flow = _flow;
@@ -658,7 +680,7 @@ class _ChatScreenState extends State<ChatScreen> {
   /// Karma mod: skill eşleşirse onunla (kaynaklı), eşleşmezse modelin genel
   /// bilgisiyle yanıt; ikincisi "KAYNAK DOĞRULAMASI YOK" etiketi taşır.
   /// Sağlık ve güvenlik kapıları bu noktadan önce çalışmış olur.
-  Future<void> _answerWithModel(String text) async {
+  Future<void> _answerWithModel(String text, {String? followUpOf}) async {
     if (!await _usage.canAskQuestion()) {
       _addMessage(ChatMessage.ai(
         S.format(S.current.dailyLimitReached,
@@ -667,8 +689,23 @@ class _ChatScreenState extends State<ChatScreen> {
       ));
       return;
     }
-    final skill = _skillRouter.match(text);
-    final unverified = skill == null;
+    final skill = _skillRouter.match(text) ??
+        (followUpOf == null ? null : _skillRouter.match(followUpOf));
+    // Takipte konunun rehber parçası da bağlama girer (production'da yalnız
+    // onaylı indeks aranır).
+    String? extra;
+    var history = const <HistoryTurn>[];
+    if (followUpOf != null) {
+      final chunks =
+          _content.store.searchChunks(followUpOf, lang: _lang, limit: 1);
+      if (chunks.isNotEmpty) {
+        final t = _chunkText(chunks.first);
+        // 4096 token bağlama skill ve geçmişle birlikte sığsın.
+        extra = t.length > 1500 ? '${t.substring(0, 1500)}...' : t;
+      }
+      history = _recentTurns();
+    }
+    final unverified = skill == null && extra == null;
     setState(() => _isLoading = true);
 
     if (_mockMode) {
@@ -689,6 +726,8 @@ class _ChatScreenState extends State<ChatScreen> {
         userMessage: text,
         skill: skill,
         language: _lang,
+        extraContext: extra,
+        history: history,
       );
       final sw = Stopwatch()..start();
       final response = await _aiService.generateResponse(formattedPrompt);
@@ -716,6 +755,23 @@ class _ChatScreenState extends State<ChatScreen> {
     _addMessage(ChatMessage.ai(S.current.selfHarmSupport,
         typingDone: true, casual: true));
     _openUrgentScreen();
+  }
+
+  /// Son 4 tur (şimdiki kullanıcı mesajı hariç): kullanıcı soruları ve
+  /// metinli yanıtlar. Anket kartları atlanır.
+  List<HistoryTurn> _recentTurns() {
+    final turns = <HistoryTurn>[];
+    // Son eleman şimdiki takip mesajıdır.
+    for (var i = _messages.length - 2; i >= 0 && turns.length < 4; i--) {
+      final m = _messages[i];
+      if (m.text.trim().isEmpty) continue;
+      if (m.kind == MessageKind.user || m.kind == MessageKind.asked) {
+        turns.add(HistoryTurn(true, m.text));
+      } else if (m.kind == MessageKind.ai) {
+        turns.add(HistoryTurn(false, m.text));
+      }
+    }
+    return turns.reversed.toList();
   }
 
   void _showRefusal() {
@@ -915,6 +971,7 @@ class _ChatScreenState extends State<ChatScreen> {
       _selectedPickId = null;
       _surveyPath.clear();
       _pendingQuestion = null;
+      _lastTopic = null;
     });
   }
 

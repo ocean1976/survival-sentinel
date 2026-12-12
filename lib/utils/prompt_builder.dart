@@ -121,6 +121,8 @@ User:
     required String userMessage,
     Skill? skill,
     String language = 'tr',
+    String? extraContext,
+    List<HistoryTurn> history = const [],
   }) {
     var systemPrompt = language == 'en' ? _systemPromptEn : _systemPromptTr;
     if (skill == null) {
@@ -138,9 +140,35 @@ User:
             '$sourceLabel: ${skill.sources.join(', ')}\n\n'
             '${skill.body}';
 
-    final fullSystem = systemPrompt.replaceAll('{SKILL_CONTENT}', skillContent);
+    final context = extraContext == null || extraContext.trim().isEmpty
+        ? skillContent
+        : (skill == null ? extraContext.trim() : '$skillContent\n\n${extraContext.trim()}');
+    final fullSystem = systemPrompt.replaceAll('{SKILL_CONTENT}', context);
 
-    return '$fullSystem${sanitizeUser(userMessage)}';
+    return '$fullSystem${historyBlock(history, language)}'
+        '${sanitizeUser(userMessage)}';
+  }
+
+  /// Önceki turlar (en yeni sonda). Her tur kısaltılır ki 4096 token
+  /// bağlama skill ile birlikte sığsın.
+  static const int historyCharsPerTurn = 600;
+
+  static String historyBlock(List<HistoryTurn> history, String language) {
+    if (history.isEmpty) return '';
+    final en = language == 'en';
+    final b = StringBuffer(en
+        ? '(Earlier in this conversation. The new message may refer to it; continue the same topic.)\n'
+        : '(Bu sohbette daha önce konuşulanlar. Yeni mesaj bunlara atıf yapıyor olabilir; aynı konudan devam et.)\n');
+    for (final t in history) {
+      final who = t.isUser ? (en ? 'User' : 'Kullanıcı') : 'Haven';
+      var text = sanitizeUser(t.text.trim());
+      if (text.length > historyCharsPerTurn) {
+        text = '${text.substring(0, historyCharsPerTurn)}...';
+      }
+      b.writeln('$who: $text');
+    }
+    b.writeln(en ? '\nNew message:' : '\nYeni mesaj:');
+    return b.toString();
   }
 
   /// v2: yalnız onaylı kartlarla bağlam. Kart metni veri olarak işaretlenir;
@@ -167,4 +195,11 @@ User:
           r'<\s*\|?\s*/?\s*(start_of_turn|end_of_turn|bos|eos|turn|channel|think|system|tool_call|tool_response|image|audio)\s*\|?\s*>',
           caseSensitive: false),
       ' ');
+}
+
+/// Modele verilen önceki sohbet turu.
+class HistoryTurn {
+  final bool isUser;
+  final String text;
+  const HistoryTurn(this.isUser, this.text);
 }
