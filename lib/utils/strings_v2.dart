@@ -26,6 +26,7 @@ class V2Strings {
   final String stageAltPrompt;
   final String morePrompt;
   final String moreOption;
+  final String healthRedirect;
 
   const V2Strings({
     required this.topicsCode,
@@ -54,13 +55,14 @@ class V2Strings {
     required this.stageAltPrompt,
     required this.morePrompt,
     required this.moreOption,
+    required this.healthRedirect,
   });
 
   static V2Strings of(String lang) => lang == 'en' ? en : tr;
 
   static const tr = V2Strings(
-    topicsCode: 'KNU-08',
-    topicsLabel: 'Konular: hazırlık, salgın, iletişim...',
+    topicsCode: 'KNU-06',
+    topicsLabel: 'Konular: hazırlık, iletişim, su, nükleer...',
     pickCategory: 'Hangi konu?',
     clarifyPrompt: 'Tam olarak hangisi? Bir seçenek işaretle.',
     emergencyButton: 'ACİL YARDIM',
@@ -94,11 +96,13 @@ class V2Strings {
         'Seçtiğiniz aşama için kart yok. Bu konuda şu aşamanın kartı var:',
     morePrompt: 'Daha fazla ayrıntı ister misin?',
     moreOption: 'Ayrıntılı rehberi göster',
+    healthRedirect:
+        '▲ Bu uygulama sağlık, ilk yardım veya hastalık konusunda bilgi vermez. Biri yaralı, hasta ya da tehlikedeyse hemen yerel acil servisi arayın. Numara için ACİL YARDIM ekranı açıldı.',
   );
 
   static const en = V2Strings(
-    topicsCode: 'TPC-08',
-    topicsLabel: 'Topics: preparedness, outbreaks, comms...',
+    topicsCode: 'TPC-06',
+    topicsLabel: 'Topics: preparedness, comms, water, nuclear...',
     pickCategory: 'Which topic?',
     clarifyPrompt: 'Which one exactly? Mark one option.',
     emergencyButton: 'HELP',
@@ -132,5 +136,7 @@ class V2Strings {
         'No card for the stage you picked. This topic has a card for:',
     morePrompt: 'Want more detail?',
     moreOption: 'Show the detailed guide',
+    healthRedirect:
+        '▲ This app does not give health, first aid or illness information. If someone is injured, ill or in danger, call local emergency services now. The EMERGENCY HELP screen is open for the number.',
   );
 }

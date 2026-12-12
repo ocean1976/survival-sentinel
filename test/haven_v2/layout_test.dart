@@ -145,7 +145,7 @@ void main() {
             tester,
             d,
             const UrgentScreen(
-                theme: HavenTheme.normal, scenarioKey: 'firstaid_emergency'),
+                theme: HavenTheme.normal, scenarioKey: 'water_emergency'),
             scale: scale,
             waitForChat: false);
         expect(find.text('ACİL YARDIM'), findsOneWidget);
@@ -162,6 +162,23 @@ void main() {
       });
     }
   }
+
+  testWidgets('v1: sağlık sorusu model cevabı yerine acil ekranı açar',
+      (tester) async {
+    await pumpApp(tester, devices[4], const ChatScreen());
+    // Hızlı seçimlerde sağlık (nefes / kanama) yok.
+    expect(find.textContaining('Nefes almıyor'), findsNothing);
+    expect(find.textContaining('Ciddi kanama'), findsNothing);
+    await tester.enterText(find.byType(TextField), 'grip oldum ne yapayım');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await settle(tester);
+    expect(find.byType(UrgentScreen), findsOneWidget);
+    expect(find.textContaining('TASLAK'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('urgent-back')));
+    await settle(tester);
+    expect(find.textContaining('sağlık, ilk yardım veya hastalık'),
+        findsOneWidget);
+  });
 
   testWidgets('T03 / T19: "nfs almyo" soru sormadan acil ekranı açar',
       (tester) async {

@@ -3,6 +3,7 @@ import '../models/question_tree.dart';
 import '../models/survey_tree.dart';
 import '../utils/strings_v2.dart';
 import 'content_store.dart';
+import 'health_policy.dart';
 import 'intent_router.dart';
 
 /// v2 karar ağacı akışı: risk kapısı -> aşama -> konu -> onaylı kart.
@@ -16,7 +17,10 @@ enum FlowOutcomeKind {
   cards,
   legacyTree,
   unavailable,
-  safeRedirect
+  safeRedirect,
+
+  /// Sağlık konusu: v1'de içerik yok, statik ACİL YARDIM ekranı.
+  health
 }
 
 class FlowOutcome {
@@ -39,6 +43,7 @@ class FlowOutcome {
 
   static const urgent = FlowOutcome._(FlowOutcomeKind.urgent);
   static const safeRedirect = FlowOutcome._(FlowOutcomeKind.safeRedirect);
+  static const health = FlowOutcome._(FlowOutcomeKind.health);
   factory FlowOutcome.ask(SurveyNode n) =>
       FlowOutcome._(FlowOutcomeKind.ask, node: n);
   factory FlowOutcome.unavailable({String? category, String? scenario}) =>
@@ -99,10 +104,11 @@ class GuidedFlow {
         questionEn: V2Strings.en.pickCategory,
         options: [
           for (final c in trees.categories)
-            SurveyOption(
-                labelTr: c.label.tr,
-                labelEn: c.label.en,
-                answerKey: '${prefix}cat:${c.id}'),
+            if (!HealthPolicy.categoryOff(c.id))
+              SurveyOption(
+                  labelTr: c.label.tr,
+                  labelEn: c.label.en,
+                  answerKey: '${prefix}cat:${c.id}'),
         ],
         skipAnswerKey: '${prefix}unavailable',
       );
@@ -114,6 +120,7 @@ class GuidedFlow {
     bool skipRisk = false,
   }) {
     reset();
+    if (HealthPolicy.categoryOff(id)) return FlowOutcome.health;
     categoryId = id;
     scenarioKey = scenario;
     this.stage = stage;
@@ -130,6 +137,9 @@ class GuidedFlow {
       case RouteKind.safeRedirect:
         reset();
         return FlowOutcome.safeRedirect;
+      case RouteKind.health:
+        reset();
+        return FlowOutcome.health;
       case RouteKind.clarifyOrUrgent:
         reset();
         _candidates = d.candidates;
@@ -164,6 +174,7 @@ class GuidedFlow {
       case 'clar':
         _clarifyUsed++;
         picks++;
+        if (HealthPolicy.categoryOff(value)) return FlowOutcome.health;
         categoryId = value;
         _candidates = const [];
         return _next(lang: null);
@@ -336,7 +347,7 @@ class GuidedFlow {
       questionEn: V2Strings.en.clarifyPrompt,
       options: [
         for (final id in ids)
-          if (trees.category(id) != null)
+          if (trees.category(id) != null && !HealthPolicy.categoryOff(id))
             SurveyOption(
                 labelTr: trees.category(id)!.label.tr,
                 labelEn: trees.category(id)!.label.en,

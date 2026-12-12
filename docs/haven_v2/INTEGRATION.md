@@ -2,6 +2,19 @@
 
 Bu belge `docs/haven_v2/` paketinin (GPT hazırladı) uygulamaya nasıl bağlandığını anlatır. Paket ve kartlar taslaktır; hukuk, editoryal, güvenlik ve klinik onay verilmiş sayılmaz.
 
+## v1 sağlık kararı (2026-12-12)
+
+Kullanıcı kararı: sağlık içeriği v1'den tamamen çıkar. Uygulama: `lib/services/health_policy.dart` (`HealthPolicy.enabled = false`).
+
+- `first_aid` ve `pandemic` kategorileri kategori seçicide ve açıklama sorusunda yok; bu kategorilere giden her yol (seçim, serbest metin, model önerisi) statik ACİL YARDIM ekranına gider.
+- Bu kategorilerin 8 GPT kartı ve 24 v3 bölümü `assets/haven/` kopyalarından çıkarıldı (uygulama paketine girmez). Yükleyici ayrıca bu kategorileri reddeder. Asıl GPT dosyaları `docs/haven_v2/` altında değişmeden durur.
+- Eski hızlı seçimlerden "Nefes almıyor / bilinçsiz" ve "Ciddi kanama" ağaçları ile 8 cevap (CPR, turnike, kanama) koddan silindi. Kalan 5 hızlı seçim yeniden numaralandı (YNG-01 ... SU-05, KNU-06). Sel cevabındaki yara satırı nötrleştirildi.
+- Modele bağlam olan eski skill dosyalarından `first_aid` (TR/EN), `pandemic`, `fracture`, `heatstroke`, `drowning` silindi; `shelter`, `blizzard`, `general_survival` içindeki hipotermi ve yaralı tedavi satırları "yerel acil servisi ara" ile değiştirildi.
+- Yönlendirici sağlık sorusunu (`RouteKind.health`, yazım hatalı da) acil sinyallerden sonra, her şeyden önce yakalar. Sohbet ekranında ayrıca son kapı var: sağlık sorusu rehber aramasına ve modele hiç gitmez. System prompt kuralı 4: sağlık sorusuna yalnız "Bu uygulama sağlık bilgisi vermez. Hemen yerel acil servisi ara."
+- Acil sinyaller (nefes yok, bilinçsiz, durmayan kanama, boğulma) yine soru sormadan acil ekranı açar. ACİL YARDIM düğmesi ve ülke bazlı numara değişmedi.
+- Onboarding metinleri güncellendi (CPR, kanama, pandemi vaadi kalktı).
+- Geri açmak için: klinik inceleme + `HealthPolicy.enabled = true` + kart ve bölümleri tekrar paketlemek. Onay kapısındaki klinik inceleme koşulu yerinde duruyor.
+
 ## Mimari
 
 | Katman | Dosya | Görev |
@@ -17,9 +30,9 @@ Varlıklar: `assets/haven/question_trees.json` (docs ile birebir), `sources.csv`
 
 ## Mevcut tasarımla birleşme
 
-- 7 hızlı seçim, 7 anket ağacı ve tasarım aynen duruyor. Kılavuz kartına tek satır eklendi: `KNU-08 Konular`. 10 v2 kategorisi oradan açılır ve mevcut anket kartlarıyla sorulur.
-- Örtüşen senaryolar: kayboldum -> `outdoor_lost`, içme suyu -> `food_water`, nefes/kanama -> `firstaid_emergency` (acil).
-- Eski 28 hazır cevap `legacy.*` taslak kart olarak depoya girer; onaylı değildir.
+- Tasarım aynen duruyor. v1'de 5 hızlı seçim ve 5 anket ağacı var (sağlık ağaçları çıktı). Kılavuz kartına tek satır eklendi: `KNU-06 Konular`. 10 v2 kategorisi oradan açılır ve mevcut anket kartlarıyla sorulur.
+- Örtüşen senaryolar: kayboldum -> `outdoor_lost`, içme suyu -> `food_water`.
+- Eski hazır cevaplar (v1'de 20) `legacy.*` taslak kart olarak depoya girer; onaylı değildir.
 - Anket sonucu artık statik karttır (model beklemez). Serbest sohbet model ile sürer.
 
 ## İçerik kapısı
@@ -35,7 +48,7 @@ Varlıklar: `assets/haven/question_trees.json` (docs ile birebir), `sources.csv`
 ## Uzun rehber bölümleri (knowledge v3)
 
 - Paket: `docs/haven_v2/knowledge_v3/` (README, SOURCE_AUDIT, VALIDATION_REPORT, `guides/*.md`, `guides.json`, `rag_chunks.json`, `SOURCES_EXPANDED.csv`). `cards.json` v3 paketindekiyle bayt bayt aynı.
-- Uygulamaya `assets/haven/rag_chunks.json` (124 tek dilli bölüm, 150-259 kelime) ve genişletilmiş kaynak kaydı (`assets/haven/sources.csv` = `SOURCES_EXPANDED.csv`, 25 kaynak) girer. Yeniden bölümleme gerekmedi.
+- Uygulamaya `assets/haven/rag_chunks.json` (v1'de sağlık hariç 100 tek dilli bölüm; pakette 124) ve genişletilmiş kaynak kaydı (`assets/haven/sources.csv` = `SOURCES_EXPANDED.csv`, 25 kaynak) girer. Yeniden bölümleme gerekmedi.
 - Model: `lib/models/guide_chunk.dart`. Depo: `ContentStore.loadChunksJson`, `searchChunks`, `chunksForScenario`.
 - İki ayrı indeks: production indeksi yalnız onaylı bölümler (`review_state approved`, `publication_allowed true`, rights/editor/safety, sağlıkta clinical, bütün `sources[]` kayıtta ve hiçbiri `reference_only` değil). Review önizleme indeksi taslakları da içerir ve yalnız debug kapısında sorgulanır. Model bağlamına yalnız onaylı içerik girer.
 - Kullanım: kart gösterildikten sonra "Ayrıntılı rehberi göster" seçeneği (aynı senaryo, aynı dil, aynı aşama, en çok 2 bölüm) ve eşleşmeyen serbest metinde takip araması. Kısa kart hızlı cevap, uzun bölüm takip içindir; acil ekran bölümlere hiç bağlı değil.
@@ -47,7 +60,7 @@ Varlıklar: `assets/haven/question_trees.json` (docs ile birebir), `sources.csv`
 - Kaynak: bütün bölümlerin kaynakları kayıtta; IFRC01 (reference_only) ve FEMA05 (erişilemedi) hiçbir bölümde yok.
 - Güvenlik: talimat enjeksiyonu yok, operasyonel/teknik zararlı içerik yok. İki bölümdeki ("Bu rehber silahlar ... hakkında ayrıntı sağlamaz") feragat cümlesi ilk denemede filtreye takıldı; filtre düzeltildi, cümle zararsız.
 - Sayısal değerler: `food_hygiene.food_freezer`, `food_assessment`, `food_aftercare` bölümlerinde 48/24 saat, 4°C ve 2 saat değerleri var. SOURCE_POLICY'ye göre (FSG01: "sıcaklık ve süre değerleri yalnız uzman onaylı kartlarda") bu bölümler yayından önce özellikle uzman onayı istemeli.
-- Kartlarla çelişki: GPT kartlarıyla çelişki görmedim; bölümler kartlardan daha temkinli. Çelişki eski 28 hazır cevapta: turnike, çamaşır suyu damla dozu, CPR adımları gibi uygulamalı talimatlar içeriyorlar, v3 bölümleri bunları bilinçli olarak vermiyor. Eski cevaplar taslak kalmalı, klinik inceleme olmadan onaylanmamalı.
+- Kartlarla çelişki: GPT kartlarıyla çelişki görmedim; bölümler kartlardan daha temkinli. Çelişki eski 28 hazır cevaptaydı (turnike, CPR adımları); v1 sağlık kararıyla bunlar silindi. Çamaşır suyu damla dozu (su ağacı) taslak kalmalı, uzman onayı olmadan yayınlanmamalı.
 - GPT raporundaki kelime sayıları ve 124/120 bölüm sayısı testle doğrulandı.
 
 ## Kart şeması (`cards.json`)

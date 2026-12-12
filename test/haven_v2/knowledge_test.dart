@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:survival_sentinel/models/guide_chunk.dart';
 import 'package:survival_sentinel/models/question_tree.dart';
 import 'package:survival_sentinel/services/content_store.dart';
+import 'package:survival_sentinel/services/health_policy.dart';
 
 /// Knowledge v3 (rag_chunks.json): yükleme, kaynak/lisans, onay kapısı,
 /// tekilleştirme ve acil senaryo ayrımı.
@@ -63,20 +64,27 @@ void main() {
 
   group('paket', () {
     test('assets kopyaları docs ile aynı', () {
-      expect(read('assets/haven/rag_chunks.json'),
-          read('docs/haven_v2/knowledge_v3/rag_chunks.json'));
+      // v1: sağlık bölümleri pakete girmez (HealthPolicy).
+      final docs =
+          (jsonDecode(read('docs/haven_v2/knowledge_v3/rag_chunks.json'))
+                  as List)
+              .where((c) => !HealthPolicy.categories.contains(c['category']))
+              .toList();
+      expect(jsonDecode(read('assets/haven/rag_chunks.json')), docs);
       expect(
           read('assets/haven/sources.csv'),
           read('docs/haven_v2/knowledge_v3/SOURCES_EXPANDED.csv')
               .replaceFirst('﻿', ''));
     });
 
-    test('124 bölüm yüklenir, hiçbiri reddedilmez, şema ve eşlemeler tutarlı',
+    test('100 bölüm (sağlık hariç) yüklenir, hiçbiri reddedilmez, şema tutarlı',
         () {
       final s = loadStore(ContentGate.review);
       expect(s.rejected, isEmpty, reason: s.rejected.join('\n'));
       final chunks = s.allChunks;
-      expect(chunks.length, 124);
+      expect(chunks.length, 100);
+      expect(chunks.where((c) => HealthPolicy.categories.contains(c.category)),
+          isEmpty);
       final cardIds = s.allCards.map((c) => c.cardId).toSet();
       for (final c in chunks) {
         final words = c.body.trim().split(RegExp(r'\s+')).length;
@@ -147,9 +155,12 @@ void main() {
           chunkJson(id: 'a')..['publication_allowed'] = false));
       s.addChunk(GuideChunk.fromJson(chunkJson(
           id: 'b',
-          category: 'first_aid',
-          scenarios: ['firstaid_prepared'],
+          category: 'fallout',
+          scenarios: ['fallout_help'],
+          clinical: true,
           reviews: {'rights': true, 'editor': true, 'safety': true})));
+      s.addChunk(GuideChunk.fromJson(chunkJson(
+          id: 'h', category: 'first_aid', scenarios: ['firstaid_prepared'])));
       s.addChunk(
           GuideChunk.fromJson(chunkJson(id: 'c', extraSources: ['IFRC01'])));
       s.rebuildIndex();
@@ -159,6 +170,7 @@ void main() {
       expect(s.chunkApprovalProblems(byId['b']!), contains('clinical review'));
       expect(s.chunkApprovalProblems(byId['c']!),
           contains('reference_only source IFRC01'));
+      expect(byId.containsKey('h'), isFalse); // v1 sağlık kapalı
       expect(s.indexedChunkCount, 0);
     });
 
@@ -206,9 +218,16 @@ void main() {
   test('VALIDATION_REPORT sayıları ile yüklenen veri uyumlu', () {
     final r =
         jsonDecode(read('docs/haven_v2/knowledge_v3/VALIDATION_REPORT.json'));
-    final s = loadStore(ContentGate.review);
-    expect(s.allChunks.length, r['chunk_count']);
-    expect(s.allChunks.map((c) => c.contentSha256).toSet().length,
+    final docs = (jsonDecode(read('docs/haven_v2/knowledge_v3/rag_chunks.json'))
+            as List)
+        .cast<Map<String, dynamic>>();
+    expect(docs.length, r['chunk_count']);
+    expect(docs.map((c) => c['content_sha256']).toSet().length,
         r['unique_content_chunks']);
+    final s = loadStore(ContentGate.review);
+    final kept = docs
+        .where((c) => !HealthPolicy.categories.contains(c['category']))
+        .toList();
+    expect(s.allChunks.length, kept.length);
   });
 }

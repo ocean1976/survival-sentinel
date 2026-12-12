@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../models/content_card.dart';
 import '../models/guide_chunk.dart';
 import '../models/survey_tree.dart';
+import 'health_policy.dart';
 import 'intent_router.dart';
 
 /// Hangi kartların kullanıcıya açılacağını belirleyen kapı.
@@ -175,6 +176,10 @@ class ContentStore {
   }
 
   void addChunk(GuideChunk c) {
+    if (HealthPolicy.categoryOff(c.category)) {
+      rejected.add(RejectedCard(c.chunkId, 'health content disabled in v1'));
+      return;
+    }
     if (_chunks.any((x) => x.chunkId == c.chunkId)) {
       rejected.add(RejectedCard(c.chunkId, 'duplicate chunk_id'));
       return;
@@ -292,6 +297,10 @@ class ContentStore {
   }
 
   void addCard(ContentCard card) {
+    if (HealthPolicy.categoryOff(card.category)) {
+      rejected.add(RejectedCard(card.cardId, 'health content disabled in v1'));
+      return;
+    }
     if (_cards.any((c) => c.cardId == card.cardId)) {
       rejected.add(RejectedCard(card.cardId, 'duplicate card_id'));
       return;
@@ -312,6 +321,7 @@ class ContentStore {
   void addLegacyAnswers() {
     SurveyTrees.answers.forEach((key, ans) {
       final tree = SurveyTrees.treeIdForAnswer(key);
+      if (HealthPolicy.legacyTreeOff(tree)) return;
       final link = legacyTreeScenario[tree];
       addCard(ContentCard(
         cardId: 'legacy.$key',
@@ -330,8 +340,6 @@ class ContentStore {
 
   /// Eski anket ağaçlarının v2 kategori ve senaryolarına bağlantısı.
   static const Map<String, ScenarioLink> legacyTreeScenario = {
-    'breath': ScenarioLink('first_aid', 'firstaid_emergency'),
-    'blood': ScenarioLink('first_aid', 'firstaid_emergency'),
     'lost': ScenarioLink('outdoor', 'outdoor_lost'),
     'water': ScenarioLink('food_hygiene', 'food_water'),
     'fire': ScenarioLink('disaster', 'legacy_fire'),

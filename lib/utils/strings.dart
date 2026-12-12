@@ -336,7 +336,7 @@ class AppStrings {
     mockBanner:
         '⚠ DEMO MODU - Model yüklenemedi, yanıtlar önceden hazırlanmış protokollerden gelir.',
     mockResponseNoSkill:
-        'Demo modundasın - bu konuda hazır bir protokol yok.\nŞunları deneyebilirsin: deprem, yangın, ilk yardım, su, barınak, sel, tornado, orman yangını, tsunami, nükleer, kimyasal, pandemi.\n\n⚕️ Bu bilgi profesyonel yardımın yerini almaz.',
+        'Demo modundasın - bu konuda hazır bir protokol yok.\nŞunları deneyebilirsin: deprem, yangın, su, barınak, sel, tornado, orman yangını, tsunami, nükleer, kimyasal.\n\n⚕️ Bu bilgi profesyonel yardımın yerini almaz.',
     realAiRow: 'Gerçek AI (deneysel)',
     realAiEnabled: 'Aktif',
     realAiDisabled: 'Kapalı',
@@ -408,12 +408,12 @@ class AppStrings {
     onbFeatureDisastersTitle: 'Deprem, yangın, sel, tsunami',
     onbFeatureDisastersSub:
         'FEMA ve FM 21-76 protokollerine göre adım adım rehber.',
-    onbFeatureFirstAidTitle: 'İlk yardım ve kurtarma',
+    onbFeatureFirstAidTitle: 'Acil yardım çağrısı',
     onbFeatureFirstAidSub:
-        'CPR, kanama, yanık, kırık - kısa ve uygulanabilir.',
-    onbFeatureChemNucTitle: 'Kimyasal, nükleer, pandemi',
+        'Tek dokunuşla ülkene göre acil numara. Sağlık bilgisi vermez.',
+    onbFeatureChemNucTitle: 'Kimyasal ve nükleer uyarılar',
     onbFeatureChemNucSub:
-        'CDC ve WHO verileriyle hazırlanmış kritik müdahaleler.',
+        'Korunma ve resmî uyarılara uyma adımları.',
     onbFeatureShelterTitle: 'Barınak, su, sinyal',
     onbFeatureShelterSub: 'Doğada hayatta kalma - Army FM kaynaklı.',
     onbContinueButton: 'DEVAM →',
@@ -497,7 +497,7 @@ class AppStrings {
     mockBanner:
         '⚠ DEMO MODE - Model unavailable, answers come from pre-built protocols.',
     mockResponseNoSkill:
-        'You\'re in demo mode - no pre-built protocol for this topic.\nTry: earthquake, fire, first aid, water, shelter, flood, tornado, wildfire, tsunami, nuclear, chemical, pandemic.\n\n⚕️ This information does not replace professional help.',
+        'You\'re in demo mode - no pre-built protocol for this topic.\nTry: earthquake, fire, water, shelter, flood, tornado, wildfire, tsunami, nuclear, chemical.\n\n⚕️ This information does not replace professional help.',
     realAiRow: 'Real AI (experimental)',
     realAiEnabled: 'Enabled',
     realAiDisabled: 'Disabled',
@@ -570,12 +570,12 @@ class AppStrings {
     onbFeatureDisastersTitle: 'Earthquake, fire, flood, tsunami',
     onbFeatureDisastersSub:
         'Step-by-step guides based on FEMA and FM 21-76 protocols.',
-    onbFeatureFirstAidTitle: 'First aid and rescue',
+    onbFeatureFirstAidTitle: 'Emergency call',
     onbFeatureFirstAidSub:
-        'CPR, bleeding, burns, fractures - short and actionable.',
-    onbFeatureChemNucTitle: 'Chemical, nuclear, pandemic',
+        'One tap to your country\'s emergency number. No health advice.',
+    onbFeatureChemNucTitle: 'Chemical and nuclear alerts',
     onbFeatureChemNucSub:
-        'Critical response drawn from CDC and WHO guidance.',
+        'Protection steps and following official alerts.',
     onbFeatureShelterTitle: 'Shelter, water, signaling',
     onbFeatureShelterSub: 'Wilderness survival - sourced from Army FM.',
     onbContinueButton: 'CONTINUE →',

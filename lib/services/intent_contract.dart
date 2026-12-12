@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../models/question_tree.dart';
+import 'health_policy.dart';
 import 'intent_router.dart';
 
 /// RUNTIME_PROMPT.md "Intent sınıflandırma çıktısı" sözleşmesi.
@@ -102,6 +103,7 @@ class IntentContract {
     if (model == null) return deterministic;
     if (deterministic.kind == RouteKind.urgent ||
         deterministic.kind == RouteKind.safeRedirect ||
+        deterministic.kind == RouteKind.health ||
         deterministic.kind == RouteKind.clarifyOrUrgent) {
       return deterministic; // model riski düşüremez
     }
@@ -119,6 +121,18 @@ class IntentContract {
         kind: RouteKind.safeRedirect,
         raw: deterministic.raw,
         normalized: deterministic.normalized,
+        reasonCode: 'outside_scope',
+      );
+    }
+    if (deterministic.kind == RouteKind.none &&
+        model.route == 'CATEGORY' &&
+        HealthPolicy.categoryOff(model.categoryId)) {
+      // v1: model sağlık kategorisi önerirse acil ekrana (cevap yok).
+      return RouteDecision(
+        kind: RouteKind.health,
+        raw: deterministic.raw,
+        normalized: deterministic.normalized,
+        protectedTokens: deterministic.protectedTokens,
         reasonCode: 'outside_scope',
       );
     }

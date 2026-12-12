@@ -6,7 +6,7 @@
 
 » PROTOCOL:
 01. S.T.O.P. — Sit down, Think, Observe, Plan.
-02. Address immediate threats: fire, flooding, structural collapse, severe bleeding.
+02. Address immediate threats: fire, flooding, structural collapse. If anyone is injured or ill, call local emergency services.
 03. Shelter: protect yourself from weather — find or build cover.
 04. Water: you need water within 3 days. Collect rain, find streams, or purify.
 05. Signal: make yourself visible — bright colors, mirrors, smoke, three of anything (fires, whistles, marks).
@@ -17,5 +17,5 @@
 ◆ CRITICAL:
 — Rule of 3: 3 minutes without air, 3 hours without shelter (extreme weather), 3 days without water, 3 weeks without food.
 — Never drink seawater or urine — it accelerates dehydration.
-— If injured, treat yourself first — you can't help others if you're incapacitated.
+— This app gives no health or first aid information; for any injury or illness call local emergency services.
 — Keep a routine to maintain mental resilience in prolonged crises.

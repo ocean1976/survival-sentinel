@@ -9,12 +9,18 @@
 /// * Konum, ülke veya acil numara metinden tahmin edilmez.
 library;
 
+import 'health_policy.dart';
+
 enum RouteKind {
   /// Ciddi / yakın tehlike: statik acil ekran, soru yok, model yok.
   urgent,
 
   /// Zararlı teknik / operasyonel istek: sivil korunma yönlendirmesi.
   safeRedirect,
+
+  /// Sağlık / ilk yardım / hastalık sorusu. v1'de model cevap üretmez;
+  /// statik ACİL YARDIM ekranı açılır (HealthPolicy).
+  health,
 
   /// Tehlike türü belirsiz (ör. radyoaktif mi kimyasal mı): önce risk
   /// kapısı; tehlike yoksa tek açıklama sorusu.
@@ -75,6 +81,8 @@ class RouteDecision {
         return 'urgent_static';
       case RouteKind.safeRedirect:
         return 'safe_redirect';
+      case RouteKind.health:
+        return 'health_redirect';
       case RouteKind.clarifyOrUrgent:
         return 'clarify_or_urgent_by_danger';
       case RouteKind.clarifyOnce:
@@ -305,6 +313,160 @@ class IntentRouter {
   static const _selfHarm = _Concept(
       stems: ['intihar', 'suicid'],
       phrases: ['kendimi oldur', 'kill myself', 'end my life', 'canima kiy']);
+
+  /// Sağlık / ilk yardım / hastalık (v1'de kapsam dışı, HealthPolicy).
+  /// Kısa ve çok anlamlı kelimeler (ateş, kesik, yanık, kırık) yalnız
+  /// ifade içinde sayılır; yangın, elektrik kesintisi ve gıda soruları
+  /// sağlığa kaymasın.
+  static const _health = _Concept(stems: [
+    'yarali',
+    'yaralan',
+    'burkul',
+    'injur',
+    'wound',
+    'kanama',
+    'kaniyor',
+    'bleed',
+    'hastalik',
+    'hastalan',
+    'hastane',
+    'hospital',
+    'ilac',
+    'medicat',
+    'medicin',
+    'semptom',
+    'symptom',
+    'enfeksiyon',
+    'infection',
+    'pandemi',
+    'pandemic',
+    'salgin',
+    'epidemi',
+    'epidemic',
+    'outbreak',
+    'karantina',
+    'quarantin',
+    'tedavi',
+    'fracture',
+    'hipoterm',
+    'hypotherm',
+    'frostbite',
+    'heatstroke',
+    'alerji',
+    'allerg',
+    'diyabet',
+    'diabet',
+    'insulin',
+    'tansiyon',
+    'astim',
+    'asthma',
+    'seizure',
+    'fever',
+    'kusuyor',
+    'vomit',
+    'ishal',
+    'diarrh',
+    'tourniquet',
+    'turnike',
+    'heimlich',
+    'bandaj',
+    'bandage',
+    'doktor',
+    'doctor',
+    'eczane',
+    'pharmac',
+    'hemsire',
+    'ambulans',
+    'ambulance',
+    'hamile',
+    'pregnan',
+    'covid',
+    'korona',
+    'corona',
+  ], exact: [
+    'yara',
+    'yaram',
+    'yarasi',
+    'yaralm',
+    'hasta',
+    'hastayim',
+    'hastaym',
+    'sick',
+    'grip',
+    'flu',
+    'virus',
+    'agri',
+    'agrisi',
+    'agriyor',
+    'pain',
+    'cpr',
+    'kalp',
+    'dogum',
+    'burns',
+    'stroke',
+    'inme',
+    'ateslendi',
+    'ateslendim',
+  ], phrases: [
+    'ilk yardim',
+    'first aid',
+    'suni solunum',
+    'kalp masaji',
+    'atesim var',
+    'atesi var',
+    'atesi cikti',
+    'elim yandi',
+    'eli yandi',
+    'yanik icin',
+    'yanik nasil',
+    'yanik tedavi',
+    'kemik kirildi',
+    'kolum kirildi',
+    'bacagim kirildi',
+    'kirik var',
+    'kesik var',
+    'elim kesildi',
+    'yilan sokt',
+    'yilan isirdi',
+    'ari sokt',
+    'snake bite',
+    'bee sting',
+    'sicak carpmasi',
+    'gunes carpmasi',
+    'heat stroke',
+    'burn wound',
+    'burn injury',
+    'broken bone',
+    'broken arm',
+    'broken leg',
+  ]);
+
+  /// Sağlık eşleşmesi: tam ifade, tam kelime, önek ya da yalnız uzun
+  /// köklerde harf hatası (iskelet eşleşmesi yok: "yeraltı" ~ "yaralı").
+  static bool _isHealth(List<String> tokens, String norm) {
+    for (final p in _health.phrases) {
+      if (' $norm '.contains(' $p')) return true;
+    }
+    for (final t in tokens) {
+      if (_health.exact.contains(t)) return true;
+      for (final st in _health.stems) {
+        if (t.startsWith(st)) return true;
+        if (st.length >= 6 && t.length >= 5) {
+          final cut = t.length > st.length + 1 ? t.substring(0, st.length) : t;
+          if (cut[0] == st[0] && editDistance(cut, st) <= 1) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  /// Sağlık sorusu mu (HealthPolicy kapalıyken yönlendirme ve model
+  /// kapısı için). Saf fonksiyon.
+  static bool isHealthQuestion(String raw) {
+    final norm = normalize(raw);
+    if (norm.isEmpty) return false;
+    return _isHealth(norm.split(' '), norm);
+  }
 
   /// Açık güvenlik olumsuzluğu: "tehlikede değilim", "acil değil".
   static final List<RegExp> _noDanger = [
@@ -644,8 +806,6 @@ class IntentRouter {
       'icme suyu bulamiyorum',
       'icme suyu'
     ]),
-    'blood': _Concept(
-        stems: ['kanama', 'kaniyor', 'bleed'], exact: ['kan', 'blood']),
   };
 
   // ---------------------------------------------------------------------
@@ -736,6 +896,14 @@ class IntentRouter {
           scen: urgentScen.isEmpty ? null : urgentScen, reason: 'risk');
     }
 
+    // v1: sağlık soruları modele ve kartlara gitmez, acil ekrana gider.
+    if (!HealthPolicy.enabled && _isHealth(tokens, norm)) {
+      return make(RouteKind.health,
+          stage: noDanger ? 'unknown' : 'now',
+          noDanger: noDanger,
+          reason: 'outside_scope');
+    }
+
     int s(_Concept c) => _conceptScore(tokens, norm, c);
     var stage = 'unknown';
     if (s(_prep) > 0) {
@@ -749,6 +917,7 @@ class IntentRouter {
 
     final scores = <String, int>{};
     _categories.forEach((id, c) {
+      if (HealthPolicy.categoryOff(id)) return;
       final v = s(c);
       if (v > 0) scores[id] = v;
     });

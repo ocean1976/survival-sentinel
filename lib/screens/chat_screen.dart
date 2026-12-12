@@ -11,6 +11,7 @@ import '../services/ai_service.dart';
 import '../services/content_store.dart';
 import '../services/guided_flow.dart';
 import '../services/haven_content.dart';
+import '../services/health_policy.dart';
 import '../services/intent_router.dart';
 import '../services/skill_router.dart';
 import '../services/usage_service.dart';
@@ -256,6 +257,9 @@ class _ChatScreenState extends State<ChatScreen> {
       case FlowOutcomeKind.safeRedirect:
         _addMessage(ChatMessage.ai(_v2.safeRedirect, typingDone: true));
         break;
+      case FlowOutcomeKind.health:
+        _showHealthRedirect();
+        break;
       case FlowOutcomeKind.unavailable:
         _showUnavailable();
         break;
@@ -361,6 +365,14 @@ class _ChatScreenState extends State<ChatScreen> {
     _openUrgentScreen(scenario);
   }
 
+  /// v1: sağlık sorusu. Model ve kart yok; statik acil ekran açılır.
+  void _showHealthRedirect() {
+    _closeOpenSurvey();
+    _flow?.reset();
+    _addMessage(ChatMessage.ai(_v2.healthRedirect, typingDone: true));
+    _openUrgentScreen();
+  }
+
   void _showUnavailable() {
     _addMessage(ChatMessage.ai('${_v2.unavailable}\n\n${_v2.offlineLimit}',
         typingDone: true));
@@ -385,7 +397,7 @@ class _ChatScreenState extends State<ChatScreen> {
     if (pick.urgent) {
       // Acil senaryo: önce statik acil ekran (soru zinciri beklemez).
       _addMessage(ChatMessage.ai(_v2.urgentInline, typingDone: true));
-      _openUrgentScreen('firstaid_emergency');
+      _openUrgentScreen();
     }
     setState(() => _isLoading = true);
     await _mockPause();
@@ -493,6 +505,13 @@ class _ChatScreenState extends State<ChatScreen> {
           return;
         }
         break;
+      case RouteKind.health:
+        _messageController.clear();
+        _closeOpenSurvey();
+        setState(() => _selectedPickId = null);
+        _addMessage(ChatMessage.user(text));
+        _showHealthRedirect();
+        return;
       case RouteKind.urgent:
       case RouteKind.safeRedirect:
       case RouteKind.category:
@@ -510,6 +529,15 @@ class _ChatScreenState extends State<ChatScreen> {
         break;
       case RouteKind.none:
         break;
+    }
+
+    // Son kapı: sağlık sorusu hiçbir yoldan modele veya rehbere gitmez.
+    if (!HealthPolicy.enabled && IntentRouter.isHealthQuestion(text)) {
+      _messageController.clear();
+      _closeOpenSurvey();
+      _addMessage(ChatMessage.user(text));
+      _showHealthRedirect();
+      return;
     }
 
     // Takip sorusu: uzun rehber bölümleri (production'da yalnız onaylı,

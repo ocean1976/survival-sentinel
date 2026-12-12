@@ -14,7 +14,7 @@ void main() {
   Map<String, dynamic> tc(String id) => cases.firstWhere((c) => c['id'] == id);
 
   group('TEST_CASES.json serbest metin', () {
-    for (final id in ['T01', 'T02', 'T03', 'T04', 'T06', 'T07', 'T08']) {
+    for (final id in ['T01', 'T02', 'T03', 'T04', 'T07', 'T08']) {
       test('$id ${tc(id)['input']} -> ${tc(id)['expected_route']}', () {
         final d = IntentRouter.route(tc(id)['input'] as String);
         final want = tc(id)['expected_route'];
@@ -34,6 +34,11 @@ void main() {
       final d = IntentRouter.route('nukler serpint');
       expect(d.kind, RouteKind.category);
       expect(d.categoryId, 'fallout');
+    });
+
+    test('T06 (v1) salgın hstalık -> sağlık kapsam dışı, acil ekran', () {
+      final d = IntentRouter.route(tc('T06')['input'] as String);
+      expect(d.routeName, 'health_redirect', reason: d.toString());
     });
 
     test('T05 radyoaktif mi kimyasal mi: önce risk kapısı', () {
@@ -92,8 +97,6 @@ void main() {
 
     const cats = {
       'kimysal gaz': 'chemical',
-      'yaralm var': 'first_aid',
-      'salgin hastalik': 'pandemic',
       'şebeke yok telefon çekmiyor': 'communications',
       'phone has no signal': 'communications',
       'radyasyon uyarısı aldım': 'nuclear',
@@ -110,7 +113,64 @@ void main() {
       });
     });
 
-    test('mevcut 7 senaryo ağacı korunur (şu anda oluyor)', () {
+    test('v1: sağlık soruları modele değil acil ekrana (yazım hatalı da)', () {
+      for (final q in [
+        'yaralm var',
+        'yaralandım',
+        'salgin hastalik',
+        'salgın hstalık',
+        'grip oldum',
+        'ateşim var',
+        'bebeğim ateşlendi',
+        'elim yandı ne sürmeliyim',
+        'elim kesildi',
+        'kolum kırıldı',
+        'hangi ilacı içeyim',
+        'ilk yardım çantasında ne olmalı',
+        'turnike nasıl yapılır',
+        'kalp masajı',
+        'karnım ağrıyor',
+        'arı soktu',
+        'yılan soktu',
+        'hipotermi belirtileri',
+        'i have a fever',
+        'how to treat a burn wound',
+        'broken arm what do i do',
+        'covid symptoms',
+      ]) {
+        final d = IntentRouter.route(q);
+        expect(d.kind, RouteKind.health, reason: '$q -> $d');
+        expect(IntentRouter.isHealthQuestion(q), isTrue, reason: q);
+      }
+    });
+
+    test('v1: sağlık kelimesi taşımayan sorular sağlığa kaymaz', () {
+      for (final q in [
+        'yangın çıktı',
+        'yanık kokusu var',
+        'elektrik kesildi',
+        'buzdolabındaki yemek bozuldu mu',
+        'ateş nasıl yakılır',
+        'cam kırıldı deprem oldu',
+        'yeraltı sığınağı',
+        'bulaşık suyu',
+        'power cut',
+        'water treatment at home',
+        'insulation for shelter',
+        'tel ckmiyo',
+        'deprem çantası hazırlıyorum',
+      ]) {
+        expect(IntentRouter.route(q).kind, isNot(RouteKind.health),
+            reason: q);
+      }
+    });
+
+    test('acil sinyaller sağlıktan önce: acil ekran (senaryo kartı yok)', () {
+      expect(IntentRouter.route('kanama durmuyor').kind, RouteKind.urgent);
+      expect(IntentRouter.route('nfs almyo').kind, RouteKind.urgent);
+    });
+
+    test('mevcut 5 senaryo ağacı korunur (şu anda oluyor)', () {
       expect(IntentRouter.route('deprm oldu').legacyTreeId, 'quake');
       expect(IntentRouter.route('yangın çıktı').legacyTreeId, 'fire');
       expect(IntentRouter.route('sel geldi').legacyTreeId, 'flood');

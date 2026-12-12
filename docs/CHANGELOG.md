@@ -5,14 +5,15 @@
 Ayrıntı: `docs/haven_v2/INTEGRATION.md`.
 
 - `docs/haven_v2/` paketi, GPT'nin 40 taslak kartı (`cards.json`) ve `SOURCE_AUDIT.md` eklendi.
-- 10 v2 kategorisi mevcut 7 senaryoyla birleşti (`KNU-08 Konular` satırı). Risk, aşama, konu akışı modelsiz.
+- 10 v2 kategorisi mevcut senaryolarla birleşti (`KNU-06 Konular` satırı; v1'de sağlık dışı 8 kategori görünür). Risk, aşama, konu akışı modelsiz.
 - Yazım hatası toleranslı çevrimdışı yönlendirici (`nfs almyo`, `tel ckmiyo`, `kayboldm ormnda`).
 - Her ekranda ACİL YARDIM; statik acil ekranı, ülke seçimine bağlı numara, çevrimdışı uyarısı.
 - Onay kapısı: release'te yalnız onaylı kart; debug'da taslaklar damgalı. Taslaklar indekse girmez.
 - Ayarlar ekranındaki `Container` renk + dekorasyon hatası düzeltildi (debug'da kırmızı ekran veriyordu).
 - Yükleme ekranı küçük ekran + büyük yazıda kaydırılabilir.
 - Knowledge v3: 124 uzun rehber bölümü taslak olarak ayrı indekse bağlandı; kart sonrası "Ayrıntılı rehberi göster". Kaynak kaydı 25 kaynağa genişledi.
-- 123 test (önceki 14 dahil) geçiyor.
+- v1 sağlık kararı: ilk yardım ve pandemi kategorileri, kartları, rehber bölümleri, CPR / kanama hızlı seçimleri ve tıbbi skill dosyaları çıktı. Sağlık sorusu model cevabı yerine statik ACİL YARDIM ekranını açar (`HealthPolicy`).
+- 129 test (önceki 14 dahil) geçiyor.
 
 ## 2026-12-11: Fold 7 tasarım turu (kâğıt kılavuz + fosfor terminal)
 

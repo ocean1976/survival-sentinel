@@ -7,6 +7,7 @@ import 'package:survival_sentinel/models/question_tree.dart';
 import 'package:survival_sentinel/services/content_store.dart';
 import 'package:survival_sentinel/services/emergency_contacts.dart';
 import 'package:survival_sentinel/services/guided_flow.dart';
+import 'package:survival_sentinel/services/health_policy.dart';
 import 'package:survival_sentinel/services/intent_contract.dart';
 import 'package:survival_sentinel/services/intent_router.dart';
 
@@ -24,10 +25,10 @@ ContentStore loadStore(ContentGate gate, {DateTime? now}) {
 /// Bütün incelemeleri tamamlanmış örnek kart (yalnız test için).
 Map<String, dynamic> approvedCard({
   String id = 'test_kit_01',
-  String category = 'first_aid',
-  String scenario = 'firstaid_prepared',
+  String category = 'disaster',
+  String scenario = 'disaster_supplies',
   String stage = 'prep',
-  String source = 'NLM01',
+  String source = 'FEMA01',
   Map<String, dynamic>? reviews,
   Map<String, dynamic> extra = const {},
 }) =>
@@ -36,18 +37,18 @@ Map<String, dynamic> approvedCard({
       'category': category,
       'scenario_key': scenario,
       'stage': stage,
-      'title': {'tr': 'İlk yardım çantası', 'en': 'First-aid kit'},
+      'title': {'tr': 'Afet çantası', 'en': 'Emergency kit'},
       'summary': {'tr': 'Çantayı önceden hazırla.', 'en': 'Prepare a kit.'},
       'steps': {
         'tr': ['Çantayı kontrol et.', 'Gerekirse {EMERGENCY_NUMBER} ara.'],
         'en': ['Check the kit.', 'Call {EMERGENCY_NUMBER} if needed.'],
       },
       'keywords': {
-        'tr': ['ilk yardım çantası', 'hazırlık'],
-        'en': ['first aid kit']
+        'tr': ['afet çantası', 'hazırlık'],
+        'en': ['emergency kit']
       },
       'source_id': source,
-      'source_url': 'https://medlineplus.gov/firstaid.html',
+      'source_url': 'https://www.ready.gov/kit',
       'source_checked_date': '2026-12-12',
       'review_state': 'approved',
       'reviews': reviews ??
@@ -65,8 +66,12 @@ void main() {
     test('docs ve assets kopyaları aynı', () {
       expect(read('assets/haven/question_trees.json'),
           read('docs/haven_v2/QUESTION_TREES.json'));
-      expect(jsonDecode(read('assets/haven/cards.json')),
-          jsonDecode(read('docs/haven_v2/cards.json')));
+      // v1: sağlık kategorileri pakete girmez (HealthPolicy); geri kalan
+      // kartlar GPT kaynağıyla birebir aynı.
+      final docs = (jsonDecode(read('docs/haven_v2/cards.json')) as List)
+          .where((c) => !HealthPolicy.categories.contains(c['category']))
+          .toList();
+      expect(jsonDecode(read('assets/haven/cards.json')), docs);
     });
 
     test('QUESTION_TREES şema geçerli, 10 kategori, TR/EN', () {
@@ -96,17 +101,19 @@ void main() {
       expect(errs, contains('requires_model must be false'));
     });
 
-    test('GPT kartları: 40 kart, hepsi senaryoya eşli, hiçbiri reddedilmedi',
+    test('GPT kartları: 32 kart (sağlık hariç), hepsi senaryoya eşli',
         () {
       final s = loadStore(ContentGate.review);
       expect(s.rejected, isEmpty, reason: s.rejected.join('\n'));
       final gpt = s.allCards.where((c) => !c.legacy).toList();
-      expect(gpt.length, 40);
+      expect(gpt.length, 32);
+      expect(gpt.where((c) => HealthPolicy.categories.contains(c.category)),
+          isEmpty);
       for (final c in gpt) {
         expect(trees.findScenario(c.scenarioKey), isNotNull, reason: c.cardId);
         expect(s.source(c.sourceId), isNotNull, reason: c.cardId);
       }
-      expect(s.allCards.where((c) => c.legacy).length, 28);
+      expect(s.allCards.where((c) => c.legacy).length, 20);
     });
   });
 
@@ -133,15 +140,18 @@ void main() {
       final c = s.byId('test_kit_01')!;
       expect(s.approvalProblems(c), isEmpty);
       expect(s.isIndexed('test_kit_01'), isTrue);
-      expect(s.search('ilk yardim cantasi').first.card.cardId, 'test_kit_01');
+      expect(s.search('afet cantasi').first.card.cardId, 'test_kit_01');
     });
 
-    test('sağlık kartı klinik inceleme olmadan onaylanmaz', () {
+    test('v1: sağlık kartı tam onaylı olsa bile yüklenmez', () {
       final s = loadStore(ContentGate.production);
-      s.addCard(ContentCard.fromJson(approvedCard(
-          reviews: {'rights': true, 'editor': true, 'safety': true})));
-      expect(s.approvalProblems(s.byId('test_kit_01')!),
-          contains('clinical review'));
+      for (final cat in ['first_aid', 'pandemic']) {
+        s.addCard(ContentCard.fromJson(approvedCard(
+            id: 'h_$cat', category: cat, scenario: 'firstaid_prepared')));
+        expect(s.byId('h_$cat'), isNull);
+      }
+      expect(s.rejected.map((r) => r.reason).toSet(),
+          {'health content disabled in v1'});
     });
 
     test('reference_only kaynak karta dayanak olamaz (ticari dağıtım)', () {
@@ -164,20 +174,23 @@ void main() {
       expect(
           s.approvalProblems(s.byId('a')!), contains('source not in registry'));
       expect(s.approvalProblems(s.byId('b')!), contains('expired'));
-      expect(s.forScenario('firstaid_prepared', country: 'TR'), isEmpty);
-      expect(s.forScenario('firstaid_prepared', country: null), isEmpty);
+      expect(s.forScenario('disaster_supplies', country: 'TR'), isEmpty);
+      expect(s.forScenario('disaster_supplies', country: null), isEmpty);
       expect(
-          s.forScenario('firstaid_prepared', country: 'US').single.cardId, 'c');
+          s.forScenario('disaster_supplies', country: 'US').single.cardId, 'c');
     });
 
     test('acil senaryo kartı onaylansa da indekse girmez', () {
       final s = loadStore(ContentGate.production);
       s.addCard(ContentCard.fromJson(approvedCard(
-          id: 'urg', scenario: 'firstaid_emergency', stage: 'now')));
+          id: 'urg',
+          category: 'water_safety',
+          scenario: 'water_emergency',
+          stage: 'now')));
       s.rebuildIndex();
       expect(s.isApproved(s.byId('urg')!), isTrue);
       expect(s.isIndexed('urg'), isFalse);
-      expect(s.urgentCards(scenarioKey: 'firstaid_emergency').single.cardId,
+      expect(s.urgentCards(scenarioKey: 'water_emergency').single.cardId,
           'urg');
     });
 
@@ -234,7 +247,7 @@ void main() {
           expect(txt.contains('{'), isFalse, reason: c.cardId);
         }
       }
-      final c = s.byId('first_aid_emergency_01')!;
+      final c = s.byId('water_safety_emergency_01')!;
       expect(c.toSkillText('tr', emergencyNumber: '112'), contains('112'));
       expect(c.toSkillText('en'), contains('your local emergency number'));
     });
@@ -300,7 +313,7 @@ void main() {
 
     test('risk evet / emin değilim -> acil, soru zinciri yok', () {
       final f = flow(loadStore(ContentGate.review));
-      f.startCategory('first_aid');
+      f.startCategory('chemical');
       expect(f.answer('v2:risk:unsure').kind, FlowOutcomeKind.urgent);
       f.startCategory('water_safety');
       final o = f.answer('v2:risk:yes');
@@ -313,26 +326,27 @@ void main() {
       f.startCategory('outdoor');
       f.answer('v2:risk:no');
       f.answer('v2:stage:now');
-      f.startCategory('pandemic');
+      f.startCategory('communications');
       expect(f.stage, 'unknown');
       expect(f.scenarioKey, isNull);
       expect(f.picks, 0);
       expect(f.answer('v2:stage:prep').kind, FlowOutcomeKind.ask);
     });
 
-    test('T20 first_aid -> risk hayır -> hazırlık -> çanta: yalnız onaylı', () {
+    test('T20 (v1 uyarlaması) afet -> risk hayır -> hazırlık -> çanta: yalnız onaylı',
+        () {
       final s = loadStore(ContentGate.production);
       s.addCard(ContentCard.fromJson(approvedCard()));
       s.rebuildIndex();
       final f = flow(s);
-      f.startCategory('first_aid');
+      f.startCategory('disaster');
       f.answer('v2:risk:no');
       f.answer('v2:stage:prep');
-      final o = f.answer('v2:topic:firstaid_prepared');
+      final o = f.answer('v2:topic:disaster_supplies');
       expect(o.kind, FlowOutcomeKind.cards);
       expect(o.cards.map((c) => c.cardId), ['test_kit_01']);
       final line = s.sourceLine(o.cards.single, 'tr');
-      expect(line, contains('NIH/NLM'));
+      expect(line, contains('FEMA'));
       expect(line, contains('2026-12-12'));
     });
 
@@ -392,6 +406,59 @@ void main() {
       final r = f.answer('v2:risk:no');
       expect(r.kind, FlowOutcomeKind.cards);
       expect(r.cards.single.cardId, 'outdoor_lost_01');
+    });
+  });
+
+  group('v1 sağlık kapalı (HealthPolicy)', () {
+    GuidedFlow flow(ContentStore s) => GuidedFlow(trees: trees, store: s);
+
+    test('politika kapalı, kategori seçicide sağlık yok', () {
+      expect(HealthPolicy.enabled, isFalse);
+      final keys = flow(loadStore(ContentGate.review))
+          .categoryPicker('tr')
+          .options
+          .map((o) => o.answerKey)
+          .toList();
+      expect(keys.length, 8);
+      expect(keys, isNot(contains('v2:cat:first_aid')));
+      expect(keys, isNot(contains('v2:cat:pandemic')));
+    });
+
+    test('sağlık kategorisi ve açıklama seçimi acil ekrana gider', () {
+      final f = flow(loadStore(ContentGate.review));
+      expect(f.startCategory('first_aid').kind, FlowOutcomeKind.health);
+      expect(f.startCategory('pandemic').kind, FlowOutcomeKind.health);
+      expect(f.answer('v2:clar:first_aid').kind, FlowOutcomeKind.health);
+      expect(f.fromRoute(IntentRouter.route('elim kesildi ne yapayım')).kind,
+          FlowOutcomeKind.health);
+    });
+
+    test('review kapısında bile sağlık kartı ve eski CPR/kanama cevabı yok',
+        () {
+      final s = loadStore(ContentGate.review);
+      expect(
+          s.allCards.where((c) =>
+              HealthPolicy.categories.contains(c.category) ||
+              c.cardId.startsWith('legacy.cpr_') ||
+              c.cardId.startsWith('legacy.bleed_')),
+          isEmpty);
+      expect(s.urgentCards(scenarioKey: 'firstaid_emergency'), isEmpty);
+      for (final c in s.allCards) {
+        final t = c.toSkillText('tr').toLowerCase();
+        for (final w in ['turnike', 'cpr', 'kalp masajı', 'suni solunum']) {
+          expect(t.contains(w), isFalse, reason: '${c.cardId}: $w');
+        }
+      }
+    });
+
+    test('model sağlık kategorisi önerirse cevap değil acil ekran', () {
+      final det = IntentRouter.route('qwerty');
+      final model = IntentContract.parse(
+          '{"route":"CATEGORY","category_id":"first_aid","stage":"now","risk_signal":"none_detected","reason_code":"matched"}',
+          trees);
+      expect(IntentContract.merge(det, model).kind, RouteKind.health);
+      final h = IntentRouter.route('ateşim var ilaç alayım mı');
+      expect(IntentContract.merge(h, null).kind, RouteKind.health);
     });
   });
 }

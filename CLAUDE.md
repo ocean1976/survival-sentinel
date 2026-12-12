@@ -287,6 +287,8 @@ Future<String> generateResponse(String prompt) async {
 
 ## 6.5 TIBBİ İÇERİK VE HUKUKİ KORUMA
 
+> **v1 kararı (2026-12-12):** Sağlık içeriği v1'den tamamen çıkarıldı. İlk yardım, pandemi ve tıbbi uygulamalı talimat yok; AI sağlık sorusuna cevap üretmez, ACİL YARDIM ekranına yönlendirir. Ayrıntı: `lib/services/health_policy.dart`, `docs/haven_v2/INTEGRATION.md`. Aşağıdaki tıbbi senaryo listesi klinik incelemeden sonraki sürüm (v1.1+) içindir.
+
 ### Tıbbi İçerik Kuralları
 
 **6 medikal senaryo** (tıbbi listemiz 12'den 6'ya indirildi — yanlış müdahale riskini azaltmak için):
