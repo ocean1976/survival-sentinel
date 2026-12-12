@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../widgets/emergency_button.dart';
 import '../utils/strings.dart';
 import '../utils/theme.dart';

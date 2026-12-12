@@ -1,5 +1,5 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../widgets/emergency_button.dart';
 import '../services/content_store.dart';
 import '../services/model_downloader.dart';
@@ -77,8 +77,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       _error = null;
     });
     final result = await _connectivity.checkConnectivity();
-    final onWifi = result == ConnectivityResult.wifi ||
-        result == ConnectivityResult.ethernet;
+    final onWifi = result.contains(ConnectivityResult.wifi) ||
+        result.contains(ConnectivityResult.ethernet);
     setState(() {
       _onWifi = onWifi;
       _wifiChecked = true;

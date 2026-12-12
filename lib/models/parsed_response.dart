@@ -52,7 +52,9 @@ class ParsedResponse {
       blocks.any((b) => b.kind != BlockKind.plain);
 
   static ParsedResponse parse(String raw) {
-    final lines = raw.split('\n');
+    // Model bazen Markdown vurgusu ekler (**kalın**, __altı çizili__):
+    // işaretler ekranda ham görünmesin.
+    final lines = raw.replaceAll(RegExp(r'\*\*|__'), '').split('\n');
     final blocks = <ResponseBlock>[];
 
     BlockKind? current;
@@ -77,7 +79,7 @@ class ParsedResponse {
           final steps = joined
               .split('\n')
               .map(_stripListMarker)
-              .where((s) => s.isNotEmpty)
+              .where(_hasContent)
               .toList();
           if (steps.isEmpty) {
             blocks.add(PlainBlock(joined));
@@ -89,7 +91,7 @@ class ParsedResponse {
           final warnings = joined
               .split('\n')
               .map(_stripDashMarker)
-              .where((s) => s.isNotEmpty)
+              .where(_hasContent)
               .toList();
           if (warnings.isEmpty) {
             blocks.add(PlainBlock(joined));
@@ -193,8 +195,9 @@ class ParsedResponse {
   static String? _stripEmojiHeading(String line) {
     // Drop leading emoji + variation selector + optional "ACİL EYLEM:" label
     // so any trailing content on the same line becomes the block body.
-    var s = line.replaceFirst(
-        RegExp(r'^[⚠📋⚡]\uFE0F?\s*'), '');
+    // Alternasyon, karakter sınıfı değil: 📋 iki UTF-16 birimidir; sınıf
+    // yalnız yarısını silip "�" bırakıyordu (Fold 7'de boş "01." adımı).
+    var s = line.replaceFirst(RegExp(r'^(?:⚠|📋|⚡)\uFE0F?\s*'), '');
     // Strip optional uppercase label + colon
     final labelMatch =
         RegExp(r'^[A-ZÇĞİÖŞÜ][A-ZÇĞİÖŞÜ\s]*:?\s*', unicode: true)
@@ -215,12 +218,16 @@ class ParsedResponse {
     return rest.isEmpty ? null : rest;
   }
 
+  /// Boş ya da yalnız emoji / sembol olan adımlar ("01. ?") gösterilmez.
+  static bool _hasContent(String s) =>
+      RegExp(r'[\p{L}\p{N}]', unicode: true).hasMatch(s);
+
   static String _stripListMarker(String s) {
     final trimmed = s.trimLeft();
     // "1." "01." "1)" "- " "• "
     final numbered = RegExp(r'^\d+[\.\)]\s*').firstMatch(trimmed);
     if (numbered != null) return trimmed.substring(numbered.end).trim();
-    final bullet = RegExp(r'^[\-•]\s+').firstMatch(trimmed);
+    final bullet = RegExp(r'^[\-•*]\s+').firstMatch(trimmed);
     if (bullet != null) return trimmed.substring(bullet.end).trim();
     return trimmed.trim();
   }

@@ -2,18 +2,23 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb, kReleaseMode;
-import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
+import 'package:material_ui/material_ui.dart';
 
 import '../models/survey_tree.dart';
 import '../models/content_card.dart';
 import '../models/guide_chunk.dart';
 import '../services/ai_service.dart';
+import '../services/clarifier.dart';
+import '../services/content_safety.dart';
 import '../services/content_store.dart';
+import '../services/follow_up.dart';
 import '../services/guided_flow.dart';
 import '../services/haven_content.dart';
 import '../services/health_policy.dart';
 import '../services/intent_router.dart';
 import '../services/skill_router.dart';
+import '../services/small_talk.dart';
 import '../services/usage_service.dart';
 import '../utils/prompt_builder.dart';
 import '../utils/strings.dart';
@@ -47,6 +52,8 @@ class _ChatScreenState extends State<ChatScreen> {
 
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+  ChatMessage? _latestAi;
+  GlobalKey? _latestAiKey;
   final FocusNode _inputFocus = FocusNode();
   final AIService _aiService = AIService();
   late final SkillRouter _skillRouter = SkillRouter(language: S.language.value);
@@ -73,6 +80,13 @@ class _ChatScreenState extends State<ChatScreen> {
   // Anket durumu
   String? _selectedPickId;
   String? _pendingQuestion;
+
+  /// Son konu (yazılan soru ya da seçilen senaryo): takip mesajları
+  /// ("detay ver", "devam") buna bağlanır.
+  String? _lastTopic;
+
+  /// Bu konuda "başını hatırlamıyorum" notu bir kez gösterildi mi?
+  bool _memoryNoteShown = false;
   final List<String> _surveyPath = [];
 
   // v2 karar ağacı akışı (risk, aşama, konu) ve onaylı içerik.
@@ -199,8 +213,49 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _addMessage(ChatMessage message) {
-    setState(() => _messages.add(message));
-    _scrollToBottom();
+    setState(() {
+      _messages.add(message);
+      if (message.kind == MessageKind.ai) {
+        _latestAi = message;
+        _latestAiKey = GlobalKey();
+      }
+    });
+    if (message.kind == MessageKind.ai) {
+      _followLatestAi();
+    } else {
+      _scrollToBottom();
+    }
+  }
+
+  /// Son AI yanıtını izler: metin uzadıkça aşağı kayar, ama yanıtın başı
+  /// ekranın üstüne gelince durur. Kullanıcı cevabı baştan okur, yukarı
+  /// kaydırmak zorunda kalmaz.
+  void _followLatestAi() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_scrollController.hasClients) return;
+      final pos = _scrollController.position;
+      final ctx = _latestAiKey?.currentContext;
+      final box = ctx?.findRenderObject();
+      if (box == null || !box.attached) {
+        // Henüz çizilmedi (liste tembel kurulur): önce sona git, sonra tekrar.
+        _scrollController.jumpTo(pos.maxScrollExtent);
+        if (_latestAiKey?.currentContext == null) return;
+        _followLatestAi();
+        return;
+      }
+      final viewport = RenderAbstractViewport.maybeOf(box);
+      if (viewport == null) return;
+      // Yanıtın üst kenarını ekranın üstüne getiren kaydırma (küçük pay).
+      final top = viewport.getOffsetToReveal(box, 0.0).offset - 8;
+      final target = math.min(pos.maxScrollExtent, math.max(0.0, top));
+      if (target > pos.pixels + 1) {
+        _scrollController.animateTo(
+          target,
+          duration: const Duration(milliseconds: 120),
+          curve: Curves.easeOut,
+        );
+      }
+    });
   }
 
   void _scrollToBottom() {
@@ -261,7 +316,15 @@ class _ChatScreenState extends State<ChatScreen> {
         _showHealthRedirect();
         break;
       case FlowOutcomeKind.unavailable:
-        _showUnavailable();
+        // Karma mod: akışın sonunda onaylı içerik yoksa ve kullanıcı bir
+        // soru yazmışsa model yanıtlar (kaynak yoksa etiketli).
+        final q = _pendingQuestion;
+        if (q != null && _isModelLoaded && !ContentSafety.isUnsafe(q)) {
+          _pendingQuestion = null;
+          await _answerWithModel(q);
+        } else {
+          _showUnavailable();
+        }
         break;
       case FlowOutcomeKind.legacyTree:
         final pick = SurveyTrees.pickById(o.legacyTreeId!);
@@ -317,6 +380,17 @@ class _ChatScreenState extends State<ChatScreen> {
   bool _handleLocalKey(String key) {
     const more = '${GuidedFlow.prefix}more:';
     if (key == '${GuidedFlow.prefix}done') return true;
+    if (key == '${GuidedFlow.prefix}showchunks') {
+      for (final c in _lastChunks) {
+        _addMessage(ChatMessage.ai(_chunkText(c), typingDone: true));
+      }
+      return true;
+    }
+    final asked = Clarifier.questionFromKey(key, _lang);
+    if (asked != null) {
+      unawaited(_sendMessage(preset: asked));
+      return true;
+    }
     if (!key.startsWith(more)) return false;
     final chunks = _content.store.chunksForScenario(key.substring(more.length),
         lang: _lang, stage: _flow?.stage ?? 'unknown');
@@ -391,6 +465,8 @@ class _ChatScreenState extends State<ChatScreen> {
     if (node == null) return;
     _closeOpenSurvey();
     _pendingQuestion = question;
+    _lastTopic = question;
+    _memoryNoteShown = false;
     _surveyPath.clear();
     setState(() => _selectedPickId = pick.id);
     _addMessage(ChatMessage.user(question));
@@ -422,6 +498,15 @@ class _ChatScreenState extends State<ChatScreen> {
   Future<void> _onSurveyChoose(ChatMessage msg, SurveyOption opt) async {
     if (_isLoading) return;
     final step = msg.step;
+    final asked = opt.answerKey == null
+        ? null
+        : Clarifier.questionFromKey(opt.answerKey!, _lang);
+    if (asked != null) {
+      // Seçenek tam bir soruya dönüşür; soru kullanıcı mesajı olarak görünür.
+      _closeOpenSurvey();
+      await _sendMessage(preset: asked);
+      return;
+    }
     _closeOpenSurvey();
     _surveyPath.add(opt.label(_lang));
     _addMessage(ChatMessage.user('► ${opt.label(_lang)}'));
@@ -488,12 +573,92 @@ class _ChatScreenState extends State<ChatScreen> {
   // Serbest metin
   // ---------------------------------------------------------------------
 
-  Future<void> _sendMessage() async {
-    final text = _messageController.text.trim();
+  /// [preset]: netleştirme seçeneğinden gelen hazır soru (kutudan değil).
+  Future<void> _sendMessage({String? preset}) async {
+    final text = (preset ?? _messageController.text).trim();
     if (text.isEmpty || !_isModelLoaded || _isLoading) return;
+
+    // İçerik güvenliği (1. katman: giriş): küfür, cinsellik, suç modele
+    // hiç gitmez.
+    final safety = ContentSafety.check(text);
+    // Silah / patlayıcı yapımını mevcut yönlendirici kendi sivil korunma
+    // metniyle karşılar; onu ezmeyelim.
+    final routerHandles = safety == SafetyCategory.crime &&
+        IntentRouter.route(text).kind == RouteKind.safeRedirect;
+    if (safety != null && !routerHandles) {
+      _messageController.clear();
+      _closeOpenSurvey();
+      setState(() => _selectedPickId = null);
+      _addMessage(ChatMessage.user(text));
+      if (safety == SafetyCategory.selfHarm) {
+        _showSelfHarmSupport();
+      } else {
+        _showRefusal();
+      }
+      return;
+    }
+
+    // Selam / hal hatır / teşekkür: acil değil, model kısa sohbet eder.
+    // Günlük soru hakkından düşmez.
+    if (SmallTalk.isSmallTalk(text)) {
+      _messageController.clear();
+      _closeOpenSurvey();
+      setState(() => _selectedPickId = null);
+      _addMessage(ChatMessage.user(text));
+      await _answerSmallTalk(text);
+      return;
+    }
+
+    // Takip mesajı ("detay ver", "devam", "neden"): yeni konu değil. Akışlara
+    // girmez; son konu, son turlar ve konunun içeriğiyle modele gider.
+    final topic = _lastTopic;
+    if (topic != null &&
+        FollowUp.isFollowUp(text) &&
+        !IntentRouter.isHealthQuestion(text) &&
+        FollowUp.continuesTopic(IntentRouter.route(text),
+            IntentRouter.route(topic))) {
+      _messageController.clear();
+      _closeOpenSurvey();
+      _addMessage(ChatMessage.user(text));
+      await _answerWithModel(text, followUpOf: topic);
+      return;
+    }
+    _lastTopic = text;
+    _memoryNoteShown = false;
 
     // v2 yönlendirici: model olmadan, yazım hatası toleranslı.
     final route = IntentRouter.route(text);
+
+    // Kısa ve belirsiz mesaj ("su", "nkler"): uzun metin dökmeden önce
+    // seçenekli tek soru. Konusu belli kısa mesajlar akışlarına gider.
+    final noOwnTopic = route.kind == RouteKind.none ||
+        (route.kind == RouteKind.clarifyOnce &&
+            route.categoryId == null &&
+            route.legacyTreeId == null);
+    if (noOwnTopic && Clarifier.isShort(text)) {
+      final m = Clarifier.match(text);
+      final singleWord = !IntentRouter.normalize(text).contains(' ');
+      final unknown =
+          m == null && singleWord && _skillRouter.match(text) == null;
+      if (m != null || (unknown && _flow != null)) {
+        _messageController.clear();
+        _closeOpenSurvey();
+        setState(() => _selectedPickId = null);
+        _addMessage(ChatMessage.user(text));
+        if (m != null) {
+          _addMessage(
+              ChatMessage.survey(Clarifier.nodeFor(m.$1, typo: m.$2), 1));
+        } else {
+          _addMessage(ChatMessage.ai(
+              S.format(S.current.clarifyUnknown, {'text': text}),
+              typingDone: true,
+              casual: true));
+          _flow!.reset();
+          _addMessage(ChatMessage.survey(_flow!.categoryPicker(_lang), 1));
+        }
+        return;
+      }
+    }
     final flow = _flow;
     switch (route.kind) {
       case RouteKind.legacyTree:
@@ -548,9 +713,7 @@ class _ChatScreenState extends State<ChatScreen> {
       _messageController.clear();
       _closeOpenSurvey();
       _addMessage(ChatMessage.user(text));
-      for (final c in chunks) {
-        _addMessage(ChatMessage.ai(_chunkText(c), typingDone: true));
-      }
+      await _answerFromChunks(text, chunks);
       return;
     }
 
@@ -563,6 +726,49 @@ class _ChatScreenState extends State<ChatScreen> {
       return;
     }
 
+    _messageController.clear();
+    _closeOpenSurvey();
+    setState(() => _selectedPickId = null);
+    _addMessage(ChatMessage.user(text));
+    await _answerWithModel(text);
+  }
+
+  /// Karma mod: skill eşleşirse onunla (kaynaklı), eşleşmezse modelin genel
+  /// bilgisiyle yanıt; ikincisi "KAYNAK DOĞRULAMASI YOK" etiketi taşır.
+  /// Sağlık ve güvenlik kapıları bu noktadan önce çalışmış olur.
+  /// Rehber parçası bulundu: ham metin yerine kısa model özeti (parça
+  /// bağlamda), altında "Ayrıntılı rehberi göster". Model yoksa ham metin.
+  Future<void> _answerFromChunks(String text, List<GuideChunk> chunks) async {
+    if (_mockMode) {
+      for (final c in chunks) {
+        _addMessage(ChatMessage.ai(_chunkText(c), typingDone: true));
+      }
+      return;
+    }
+    await _answerWithModel(text, chunks: chunks);
+    if (!mounted) return;
+    _lastChunks = chunks;
+    _addMessage(ChatMessage.survey(
+      SurveyNode(
+        questionTr: V2Strings.tr.morePrompt,
+        questionEn: V2Strings.en.morePrompt,
+        options: [
+          SurveyOption(
+              labelTr: V2Strings.tr.moreOption,
+              labelEn: V2Strings.en.moreOption,
+              answerKey: '${GuidedFlow.prefix}showchunks'),
+        ],
+        skipAnswerKey: '${GuidedFlow.prefix}done',
+      ),
+      1,
+    ));
+  }
+
+  /// "Ayrıntılı rehberi göster" için son bulunan parçalar.
+  List<GuideChunk> _lastChunks = const [];
+
+  Future<void> _answerWithModel(String text,
+      {String? followUpOf, List<GuideChunk>? chunks}) async {
     if (!await _usage.canAskQuestion()) {
       _addMessage(ChatMessage.ai(
         S.format(S.current.dailyLimitReached,
@@ -571,15 +777,32 @@ class _ChatScreenState extends State<ChatScreen> {
       ));
       return;
     }
-
-    _messageController.clear();
-    _closeOpenSurvey();
-    setState(() => _selectedPickId = null);
-    _addMessage(ChatMessage.user(text));
+    final skill = _skillRouter.match(text) ??
+        (followUpOf == null ? null : _skillRouter.match(followUpOf));
+    // Takipte konunun rehber parçası da bağlama girer (production'da yalnız
+    // onaylı indeks aranır).
+    String? extra;
+    var history = const <HistoryTurn>[];
+    if (followUpOf != null || chunks != null) {
+      final found = chunks ??
+          _content.store.searchChunks(followUpOf!, lang: _lang, limit: 1);
+      if (found.isNotEmpty) {
+        final t = _chunkText(found.first);
+        // 4096 token bağlama skill ve geçmişle birlikte sığsın.
+        extra = t.length > 1500 ? '${t.substring(0, 1500)}...' : t;
+      }
+      if (followUpOf != null) history = _recentTurns();
+    }
+    // Pencere doldu (en eski turlar modele gitmiyor): bir kez sakin bir not.
+    String? footnote;
+    if (followUpOf != null && !_memoryNoteShown && _historyTruncated) {
+      footnote = S.current.memoryWindowNote;
+      _memoryNoteShown = true;
+    }
+    final unverified = skill == null && extra == null;
     setState(() => _isLoading = true);
 
     if (_mockMode) {
-      final skill = _skillRouter.match(text);
       final mockResponse =
           skill != null ? skill.body : S.current.mockResponseNoSkill;
       await _mockPause();
@@ -587,16 +810,18 @@ class _ChatScreenState extends State<ChatScreen> {
       await _syncUsage();
       if (!mounted) return;
       setState(() => _isLoading = false);
-      _addMessage(ChatMessage.ai(mockResponse, typingDone: true));
+      _addMessage(ChatMessage.ai(mockResponse,
+          typingDone: true, unverified: unverified, footnote: footnote));
       return;
     }
 
     try {
-      final skill = _skillRouter.match(text);
       final formattedPrompt = PromptBuilder.build(
         userMessage: text,
         skill: skill,
         language: _lang,
+        extraContext: extra,
+        history: history,
       );
       final sw = Stopwatch()..start();
       final response = await _aiService.generateResponse(formattedPrompt);
@@ -606,11 +831,87 @@ class _ChatScreenState extends State<ChatScreen> {
       await _syncUsage();
       if (!mounted) return;
       setState(() => _isLoading = false);
-      _addMessage(ChatMessage.ai(response));
+      // 3. katman: model çıktısı da filtreden geçer.
+      if (ContentSafety.isUnsafe(response)) {
+        _showRefusal();
+        return;
+      }
+      _addMessage(ChatMessage.ai(response,
+          unverified: unverified, footnote: footnote));
     } catch (e) {
       if (!mounted) return;
       setState(() => _isLoading = false);
       _showError(S.format(S.current.genericError, {'error': e.toString()}));
+    }
+  }
+
+  /// İntihar / kendine zarar: model yok; şefkatli kısa mesaj ve acil ekranı.
+  void _showSelfHarmSupport() {
+    _addMessage(ChatMessage.ai(S.current.selfHarmSupport,
+        typingDone: true, casual: true));
+    _openUrgentScreen();
+  }
+
+  /// Son 4 tur (şimdiki kullanıcı mesajı hariç): kullanıcı soruları ve
+  /// metinli yanıtlar. Anket kartları atlanır.
+  static const int _historyTurns = 4;
+
+  /// Son [_historyTurns] dışında da metinli tur kaldıysa true.
+  bool _historyTruncated = false;
+
+  List<HistoryTurn> _recentTurns() {
+    final turns = <HistoryTurn>[];
+    _historyTruncated = false;
+    // Son eleman şimdiki takip mesajıdır.
+    for (var i = _messages.length - 2; i >= 0; i--) {
+      final m = _messages[i];
+      if (m.text.trim().isEmpty) continue;
+      final isUser = m.kind == MessageKind.user || m.kind == MessageKind.asked;
+      if (!isUser && m.kind != MessageKind.ai) continue;
+      if (turns.length >= _historyTurns) {
+        _historyTruncated = true;
+        break;
+      }
+      turns.add(HistoryTurn(isUser, m.text));
+    }
+    return turns.reversed.toList();
+  }
+
+  void _showRefusal() {
+    _addMessage(
+        ChatMessage.ai(S.current.safetyRefusal, typingDone: true, casual: true));
+  }
+
+  Future<void> _answerSmallTalk(String text) async {
+    if (_mockMode) {
+      await _mockPause();
+      if (!mounted) return;
+      _addMessage(ChatMessage.ai(S.current.smallTalkFallback,
+          typingDone: true, casual: true));
+      return;
+    }
+    setState(() => _isLoading = true);
+    try {
+      final sw = Stopwatch()..start();
+      final response = await _aiService.generateResponse(
+          PromptBuilder.buildChat(userMessage: text, language: _lang));
+      sw.stop();
+      _lastResponseMs = sw.elapsedMilliseconds;
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      final clean = response.trim();
+      if (ContentSafety.isUnsafe(clean)) {
+        _showRefusal();
+        return;
+      }
+      _addMessage(ChatMessage.ai(
+          clean.isEmpty ? S.current.smallTalkFallback : clean,
+          casual: true));
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      _addMessage(ChatMessage.ai(S.current.smallTalkFallback,
+          typingDone: true, casual: true));
     }
   }
 
@@ -621,13 +922,12 @@ class _ChatScreenState extends State<ChatScreen> {
     // production: searchChunks yalnız onaylı indeksi sorgular.
     final chunks = _content.store.searchChunks(text, lang: _lang);
     if (hits.isEmpty && chunks.isEmpty) {
-      _showUnavailable();
+      // Karma mod: onaylı içerik yok, skill ya da genel bilgiyle yanıt.
+      await _answerWithModel(text);
       return;
     }
     if (hits.isEmpty) {
-      for (final c in chunks) {
-        _addMessage(ChatMessage.ai(_chunkText(c), typingDone: true));
-      }
+      await _answerFromChunks(text, chunks);
       return;
     }
     if (!await _usage.canAskQuestion()) {
@@ -658,6 +958,10 @@ class _ChatScreenState extends State<ChatScreen> {
       await _usage.recordQuestion();
       if (!mounted) return;
       setState(() => _isLoading = false);
+      if (ContentSafety.isUnsafe(response)) {
+        _showRefusal();
+        return;
+      }
       _addMessage(ChatMessage.ai(
           '$response\n\n${_content.store.sourceLine(cards.first, _lang)}'));
     } catch (_) {
@@ -768,6 +1072,8 @@ class _ChatScreenState extends State<ChatScreen> {
       _selectedPickId = null;
       _surveyPath.clear();
       _pendingQuestion = null;
+      _lastTopic = null;
+      _memoryNoteShown = false;
     });
   }
 
@@ -941,9 +1247,12 @@ class _ChatScreenState extends State<ChatScreen> {
           child = head[index];
         } else if (index - head.length < _messages.length) {
           final i = index - head.length;
+          final m = _messages[i];
           child = KeyedSubtree(
-            key: ObjectKey(_messages[i]),
-            child: _buildMessage(_messages[i]),
+            key: ObjectKey(m),
+            child: identical(m, _latestAi)
+                ? KeyedSubtree(key: _latestAiKey, child: _buildMessage(m))
+                : _buildMessage(m),
           );
         } else {
           child = _buildProcessing();
@@ -1097,12 +1406,21 @@ class _ChatScreenState extends State<ChatScreen> {
     final t = _theme;
     final ts = _formatTime(message.timestamp);
     if (message.typingDone) {
-      return GuideCard(theme: t, text: message.text, timestamp: ts);
+      return GuideCard(
+          theme: t,
+          text: message.text,
+          timestamp: ts,
+          casual: message.casual,
+          unverified: message.unverified,
+          footnote: message.footnote);
     }
     return GuideCard(
       theme: t,
       text: message.text,
       timestamp: ts,
+      casual: message.casual,
+      unverified: message.unverified,
+      footnote: message.footnote,
       typingChild: TypingText(
         key: ValueKey('typing_${message.timestamp.microsecondsSinceEpoch}'),
         text: message.text,
@@ -1114,7 +1432,7 @@ class _ChatScreenState extends State<ChatScreen> {
           height: 1.5,
         ),
         cursorColor: t.ink,
-        onProgress: _scrollToBottom,
+        onProgress: _followLatestAi,
         onComplete: () {
           if (!mounted) return;
           setState(() => message.typingDone = true);
@@ -1309,8 +1627,8 @@ class _ChatScreenState extends State<ChatScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       child: Text(
         _lastResponseMs == null
-            ? '✓ GEMMA 2 AI · GERÇEK MODEL AKTİF'
-            : '✓ GEMMA 2 AI · GERÇEK MODEL AKTİF · son yanıt ${(_lastResponseMs! / 1000).toStringAsFixed(1)} sn',
+            ? '✓ GEMMA 4 AI · GERÇEK MODEL AKTİF'
+            : '✓ GEMMA 4 AI · GERÇEK MODEL AKTİF · son yanıt ${(_lastResponseMs! / 1000).toStringAsFixed(1)} sn',
         style: TextStyle(
           fontFamily: HavenFonts.mono,
           color: t.roGood,
@@ -1568,6 +1886,15 @@ class ChatMessage {
   final DateTime timestamp;
   bool typingDone;
 
+  /// Sohbet yanıtı: acil kart süsü olmadan gösterilir.
+  final bool casual;
+
+  /// Kaynaksız model yanıtı: "kaynak doğrulaması yok" etiketi.
+  final bool unverified;
+
+  /// Yanıtın altında arayüzün eklediği küçük not (model metni değil).
+  final String? footnote;
+
   ChatMessage({
     required this.text,
     required this.kind,
@@ -1575,13 +1902,26 @@ class ChatMessage {
     this.step = 1,
     DateTime? timestamp,
     this.typingDone = false,
+    this.casual = false,
+    this.unverified = false,
+    this.footnote,
   }) : timestamp = timestamp ?? DateTime.now();
 
   ChatMessage.user(String text)
       : this(text: text, kind: MessageKind.user, typingDone: true);
 
-  ChatMessage.ai(String text, {bool typingDone = false})
-      : this(text: text, kind: MessageKind.ai, typingDone: typingDone);
+  ChatMessage.ai(String text,
+      {bool typingDone = false,
+      bool casual = false,
+      bool unverified = false,
+      String? footnote})
+      : this(
+            text: text,
+            kind: MessageKind.ai,
+            typingDone: typingDone,
+            casual: casual,
+            unverified: unverified,
+            footnote: footnote);
 
   ChatMessage.survey(SurveyNode node, int step)
       : this(

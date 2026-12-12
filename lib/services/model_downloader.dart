@@ -3,25 +3,32 @@ import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
-/// Gemma 2 2B IT GGUF modelini Hugging Face'ten indirir.
+/// Gemma 4 E2B IT modelini (LiteRT-LM .litertlm) Hugging Face'ten indirir.
 /// - Uygulama belgeler dizinine kaydeder.
 /// - Range request ile resume destekler (.part dosyası).
 /// - SHA-256 checksum doğrular.
 /// - Rapor etmek için bayt ve hız callback'i sağlar.
 class ModelDownloader {
-  /// Gemma 2 2B Instruct, Q4_K_M quantization (bartowski build).
-  /// Source: https://huggingface.co/bartowski/gemma-2-2b-it-GGUF
+  /// Gemma 4 E2B Instruct, LiteRT-LM build (Apache 2.0).
+  /// Source: https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm
+  /// Pinned to a fixed revision so the checksum below stays valid.
   static const String modelUrl =
-      'https://huggingface.co/bartowski/gemma-2-2b-it-GGUF/resolve/main/gemma-2-2b-it-Q4_K_M.gguf';
+      'https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/b3ca0d2f076785a8f4b2219ddbd2bdb99954eae1/gemma-4-E2B-it.litertlm';
 
-  static const String modelFileName = 'gemma-2-2b-it-Q4_K_M.gguf';
+  static const String modelFileName = 'gemma-4-E2B-it.litertlm';
 
-  /// SHA-256 of the upstream file, verified on Hugging Face LFS metadata.
+  /// SHA-256 of the upstream file at the pinned revision.
   static const String expectedSha256 =
-      'e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787';
+      '181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c';
 
-  /// Upstream content-length as of publish time.
-  static const int expectedBytes = 1708582752; // ~1.63 GB
+  /// Upstream content-length at the pinned revision.
+  static const int expectedBytes = 2588147712; // ~2.6 GB
+
+  /// Older model files from previous app versions. Deleted after the new
+  /// model is ready so the phone gets its storage back.
+  static const List<String> legacyFileNames = [
+    'gemma-2-2b-it-Q4_K_M.gguf',
+  ];
 
   Future<File> modelFile() async {
     final dir = await getApplicationDocumentsDirectory();
@@ -38,7 +45,20 @@ class ModelDownloader {
     if (!f.existsSync()) return false;
     // Dosya yarım kalmış olabilir — en azından boyut kontrolü yap.
     final len = await f.length();
-    return len > 100 * 1024 * 1024; // >100 MB ise hazırdır varsayımı
+    return len == expectedBytes;
+  }
+
+  /// Eski model dosyalarını (ve yarım kalan .part'larını) siler.
+  Future<void> deleteLegacyFiles() async {
+    final dir = await getApplicationDocumentsDirectory();
+    for (final name in legacyFileNames) {
+      for (final path in ['${dir.path}/$name', '${dir.path}/$name.part']) {
+        final f = File(path);
+        try {
+          if (f.existsSync()) await f.delete();
+        } catch (_) {}
+      }
+    }
   }
 
   Future<int> existingPartBytes() async {
@@ -56,6 +76,9 @@ class ModelDownloader {
     try {
       final finalFile = await modelFile();
       final partFile = await _partFile();
+
+      // Önceki sürümün modeli (Gemma 2) yer kaplamasın.
+      await deleteLegacyFiles();
 
       // Zaten tam dosya varsa doğrula ve bitir.
       if (finalFile.existsSync()) {

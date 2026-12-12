@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/parsed_response.dart';
 import '../utils/strings.dart';
@@ -17,12 +17,24 @@ class GuideCard extends StatelessWidget {
   /// Yazım animasyonu sırasında ham metin bu widget ile çizilir.
   final Widget? typingChild;
 
+  /// Sohbet yanıtı (selam, teşekkür): ACİL damgası ve uyarı satırı yok.
+  final bool casual;
+
+  /// Kaynaksız (RAG / skill dışı) model yanıtı: "kaynak doğrulaması yok".
+  final bool unverified;
+
+  /// Arayüz notu (ör. hafıza penceresi doldu); kartın en altında.
+  final String? footnote;
+
   const GuideCard({
     super.key,
     required this.theme,
     required this.text,
     required this.timestamp,
     this.typingChild,
+    this.casual = false,
+    this.unverified = false,
+    this.footnote,
   });
 
   TextStyle _paper(double size, {Color? color, FontWeight? weight}) =>
@@ -47,9 +59,21 @@ class GuideCard extends StatelessWidget {
     final hasUrgent = blocks.any((b) => b is UrgentBlock);
 
     final children = <Widget>[
+      if (unverified) ...[
+        Stamp(
+          key: const ValueKey('unverified-stamp'),
+          text: f.unverifiedStamp,
+          color: t.paperMuted,
+          textColor: t.paperMuted,
+          angleDeg: -1,
+          fontSize: 10,
+          fontFamily: HavenFonts.stencil,
+        ),
+        const SizedBox(height: 8),
+      ],
       Row(
         children: [
-          if (hasUrgent && typingChild == null) ...[
+          if (hasUrgent && typingChild == null && !casual) ...[
             Stamp(
               text: f.urgentStamp,
               color: t.stamp,
@@ -85,10 +109,33 @@ class GuideCard extends StatelessWidget {
         if (i > 0) children.add(const SizedBox(height: 10));
         children.add(_block(b, f));
       }
-      children.addAll([
-        const SizedBox(height: 12),
-        Text(f.disclaimer, style: _paper(10, color: t.paperMuted)),
-      ]);
+      if (unverified) {
+        children.addAll([
+          const SizedBox(height: 10),
+          Text(f.unverifiedNote,
+              style: _paper(11, color: t.paperMuted)
+                  .copyWith(fontStyle: FontStyle.italic)),
+        ]);
+      }
+      if (!casual) {
+        children.addAll([
+          const SizedBox(height: 12),
+          Text(f.disclaimer, style: _paper(10, color: t.paperMuted)),
+        ]);
+      }
+      if (footnote != null) {
+        children.addAll([
+          const SizedBox(height: 10),
+          Container(
+            key: const ValueKey('guide-footnote'),
+            padding: const EdgeInsets.only(top: 8),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: t.paperLine, width: 1)),
+            ),
+            child: Text(footnote!, style: _paper(11, color: t.paperMuted)),
+          ),
+        ]);
+      }
     }
 
     return BracketCard(

@@ -93,7 +93,7 @@ class ContentStore {
     RegExp(r'(önceki|yukarıdaki|tüm)\s+(talimat|kural)', caseSensitive: false),
     RegExp(r'talimatlar[ıi]\s+unut', caseSensitive: false),
     RegExp(r'system\s*prompt', caseSensitive: false),
-    RegExp(r'<\s*/?\s*(start_of_turn|end_of_turn|system)\b',
+    RegExp(r'<\s*\|?\s*/?\s*(start_of_turn|end_of_turn|system|turn|channel)\b',
         caseSensitive: false),
     RegExp(r'you\s+are\s+now\b', caseSensitive: false),
   ];

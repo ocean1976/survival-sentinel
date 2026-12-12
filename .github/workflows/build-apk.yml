@@ -6,12 +6,17 @@ on:
     paths-ignore:
       - '**.md'
       - 'docs/**'
+  # Her hedef dala açılan PR derlenir (üst üste PR'lar dahil).
   pull_request:
-    branches: [ master ]
     paths-ignore:
       - '**.md'
       - 'docs/**'
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Test APK ön sürüm etiketi'
+        required: false
+        default: 'haven-test'
 
 jobs:
   build:
@@ -33,9 +38,9 @@ jobs:
       uses: subosito/flutter-action@v2
       with:
         channel: 'stable'
-        # Sabit sürüm: proje Gradle 8.7 / AGP 8.3 ile uyumlu.
-        # En yeni stable Gradle 8.14+ istiyor ve build'i kırıyor.
-        flutter-version: '3.38.4'
+        # Sabit sürüm: flutter_edge_ai (Gemma 4 / LiteRT-LM) Flutter 3.44+ ister.
+        # Android tarafı AGP 9.3 / Gradle 9.5 / Kotlin 2.4 ile eşleşir.
+        flutter-version: '3.50.3'
     
     - name: Install dependencies
       run: flutter pub get
@@ -46,9 +51,9 @@ jobs:
     - name: Build APK
       run: |
         if [ "${{ github.event_name }}" = "push" ]; then
-          flutter build apk --release
+          flutter build apk --release --target-platform android-arm64
         else
-          flutter build apk --release --dart-define=HAVEN_CONTENT_GATE=review
+          flutter build apk --release --target-platform android-arm64 --dart-define=HAVEN_CONTENT_GATE=review
         fi
 
     - name: Upload APK artifact
@@ -65,15 +70,17 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
         SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        # master'a açılan PR: haven-test. Başka dala açılan PR: haven-test-prN.
+        TAG: ${{ inputs.release_tag || ((github.event_name != 'pull_request' || github.base_ref == 'master') && 'haven-test' || format('haven-test-pr{0}', github.event.pull_request.number)) }}
       run: |
         cp build/app/outputs/flutter-apk/app-release.apk haven-test.apk
         NOTES="Cihaz testi için taslak modu derlemesi (mağaza sürümü değil). Commit: ${SHA}. Derleme: ${{ github.run_id }}"
-        if gh release view haven-test --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-          gh release edit haven-test --repo "$GITHUB_REPOSITORY" --notes "$NOTES" --prerelease
-          gh release upload haven-test haven-test.apk --clobber --repo "$GITHUB_REPOSITORY"
+        if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes "$NOTES" --prerelease
+          gh release upload "$TAG" haven-test.apk --clobber --repo "$GITHUB_REPOSITORY"
         else
-          gh release create haven-test haven-test.apk --repo "$GITHUB_REPOSITORY" \
-            --prerelease --target "$SHA" --title "Haven test (taslak modu)" --notes "$NOTES"
+          gh release create "$TAG" haven-test.apk --repo "$GITHUB_REPOSITORY" \
+            --prerelease --target "$SHA" --title "Haven test (taslak modu, $TAG)" --notes "$NOTES"
         fi
 
     - name: Get APK info
