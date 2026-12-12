@@ -1,5 +1,7 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart'
+    show kIsWeb, LicenseRegistry, LicenseEntryWithLineBreaks;
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'screens/chat_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'services/model_downloader.dart';
@@ -8,6 +10,11 @@ import 'utils/strings.dart';
 import 'utils/theme.dart';
 
 void main() {
+  // Gemma 4 lisansı Flutter'ın lisans ekranında görünsün (Apache 2.0, §4).
+  LicenseRegistry.addLicense(() async* {
+    final text = await rootBundle.loadString('assets/licenses/gemma4.txt');
+    yield LicenseEntryWithLineBreaks(const ['Gemma 4 E2B'], text);
+  });
   runApp(const HavenProtocolApp());
 }
 

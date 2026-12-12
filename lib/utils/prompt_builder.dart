@@ -5,8 +5,9 @@ import '../models/skill.dart';
 /// Kısa prompt (P0-3): kimlik, ton, stoik tutum, hazırlık zihniyeti, sağlık
 /// kapsam dışı kuralı (v1, HealthPolicy) ve ⚠️/📋/⚡/⚕️ formatı. `SYSTEM_PROMPT.md` bu metnin
 /// birebir kopyasıdır; önce burası değişir, sonra doküman.
-/// `build()` skill içeriğini `{SKILL_CONTENT}` placeholder'ına enjekte eder
-/// ve Gemma chat template'iyle paketler.
+/// `build()` skill içeriğini `{SKILL_CONTENT}` placeholder'ına enjekte eder.
+/// Sohbet şablonunu (Gemma 4 turn belirteçleri) LiteRT-LM motoru kendisi
+/// uygular; burada yalnız düz metin üretilir.
 class PromptBuilder {
   static const String _systemPromptTr = '''
 Sen Haven Protocol'sün: tamamen offline çalışan bir hayatta kalma asistanı. Deneyimli bir arama-kurtarma komutanı gibi konuş: soğukkanlı, sıcak, kararlı ve umutlu. Panik yayma, ama umutsuzluğa da izin verme; "Bu zor, ama insanlar bundan çıktı, sen de çıkacaksın" tonunda ol.
@@ -67,7 +68,7 @@ User:
 ''';
 
   /// Tam prompt'u oluşturur: system + skill context + kullanıcı sorusu.
-  /// Gemma chat template formatı (`<start_of_turn>` / `<end_of_turn>`).
+  /// Düz metin: şablon belirteçlerini motor ekler.
   static String build({
     required String userMessage,
     Skill? skill,
@@ -86,10 +87,7 @@ User:
 
     final fullSystem = systemPrompt.replaceAll('{SKILL_CONTENT}', skillContent);
 
-    return '<start_of_turn>user\n'
-        '$fullSystem'
-        '${sanitizeUser(userMessage)}<end_of_turn>\n'
-        '<start_of_turn>model\n';
+    return '$fullSystem${sanitizeUser(userMessage)}';
   }
 
   /// v2: yalnız onaylı kartlarla bağlam. Kart metni veri olarak işaretlenir;
@@ -105,16 +103,15 @@ User:
     final systemPrompt = language == 'en' ? _systemPromptEn : _systemPromptTr;
     final fullSystem = systemPrompt.replaceAll(
         '{SKILL_CONTENT}', '$guard\n<cards>\n$approvedContext\n</cards>');
-    return '<start_of_turn>user\n'
-        '$fullSystem'
-        '${sanitizeUser(userMessage)}<end_of_turn>\n'
-        '<start_of_turn>model\n';
+    return '$fullSystem${sanitizeUser(userMessage)}';
   }
 
   /// Kullanıcı metnindeki sohbet şablonu belirteçlerini etkisizleştirir
-  /// (rol değiştirme / prompt enjeksiyonu).
+  /// (rol değiştirme / prompt enjeksiyonu). Gemma 2/3 (`<start_of_turn>`)
+  /// ve Gemma 4 (`<|turn>`, `<turn|>`, `<|channel>` ...) biçimlerini kapsar.
   static String sanitizeUser(String text) => text.replaceAll(
-      RegExp(r'<\s*/?\s*(start_of_turn|end_of_turn|bos|eos)\s*>',
+      RegExp(
+          r'<\s*\|?\s*/?\s*(start_of_turn|end_of_turn|bos|eos|turn|channel|think|system|tool_call|tool_response|image|audio)\s*\|?\s*>',
           caseSensitive: false),
       ' ');
 }

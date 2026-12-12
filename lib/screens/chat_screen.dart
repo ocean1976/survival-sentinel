@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb, kReleaseMode;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/survey_tree.dart';
 import '../models/content_card.dart';
@@ -1309,8 +1309,8 @@ class _ChatScreenState extends State<ChatScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       child: Text(
         _lastResponseMs == null
-            ? '✓ GEMMA 2 AI · GERÇEK MODEL AKTİF'
-            : '✓ GEMMA 2 AI · GERÇEK MODEL AKTİF · son yanıt ${(_lastResponseMs! / 1000).toStringAsFixed(1)} sn',
+            ? '✓ GEMMA 4 AI · GERÇEK MODEL AKTİF'
+            : '✓ GEMMA 4 AI · GERÇEK MODEL AKTİF · son yanıt ${(_lastResponseMs! / 1000).toStringAsFixed(1)} sn',
         style: TextStyle(
           fontFamily: HavenFonts.mono,
           color: t.roGood,
