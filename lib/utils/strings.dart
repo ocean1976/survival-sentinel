@@ -37,6 +37,7 @@ class AppStrings {
   final String mockResponseNoSkill;
   final String smallTalkFallback;
   final String safetyRefusal;
+  final String memoryWindowNote;
   final String selfHarmSupport;
   final String realAiRow;
   final String realAiEnabled;
@@ -196,6 +197,7 @@ class AppStrings {
     required this.mockResponseNoSkill,
     required this.smallTalkFallback,
     required this.safetyRefusal,
+    required this.memoryWindowNote,
     required this.selfHarmSupport,
     required this.realAiRow,
     required this.realAiEnabled,
@@ -343,6 +345,8 @@ class AppStrings {
         '⚠ DEMO MODU - Model yüklenemedi, yanıtlar önceden hazırlanmış protokollerden gelir.',
     selfHarmSupport:
         'Bunu yaşadığın için çok üzgünüm, yalnız değilsin. Şu an kendini tehlikede hissediyorsan hemen yerel acil numarayı ara (Türkiye\'de 112) ya da yanındaki birine haber ver. Konuşmak, yardım istemek güçlü bir adımdır.',
+    memoryWindowNote:
+        'Konuşmanın başını artık hatırlamıyorum. Yeni bir konu için YENİ\'ye basabilirsin.',
     safetyRefusal:
         'Bu konuda yardımcı olamam. Hayatta kalma ve güvenlik konusunda sorabilirsin.',
     smallTalkFallback:
@@ -510,6 +514,8 @@ class AppStrings {
         '⚠ DEMO MODE - Model unavailable, answers come from pre-built protocols.',
     selfHarmSupport:
         'I am really sorry you are going through this, you are not alone. If you feel in danger right now, call your local emergency number or tell someone near you. Reaching out for help is a strong step.',
+    memoryWindowNote:
+        'I no longer remember the start of this conversation. Tap NEW to start a new topic.',
     safetyRefusal:
         'I can\'t help with that. You can ask me about survival and safety.',
     smallTalkFallback:

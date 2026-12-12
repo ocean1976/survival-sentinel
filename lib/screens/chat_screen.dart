@@ -83,6 +83,9 @@ class _ChatScreenState extends State<ChatScreen> {
   /// Son konu (yazılan soru ya da seçilen senaryo): takip mesajları
   /// ("detay ver", "devam") buna bağlanır.
   String? _lastTopic;
+
+  /// Bu konuda "başını hatırlamıyorum" notu bir kez gösterildi mi?
+  bool _memoryNoteShown = false;
   final List<String> _surveyPath = [];
 
   // v2 karar ağacı akışı (risk, aşama, konu) ve onaylı içerik.
@@ -451,6 +454,7 @@ class _ChatScreenState extends State<ChatScreen> {
     _closeOpenSurvey();
     _pendingQuestion = question;
     _lastTopic = question;
+    _memoryNoteShown = false;
     _surveyPath.clear();
     setState(() => _selectedPickId = pick.id);
     _addMessage(ChatMessage.user(question));
@@ -598,6 +602,7 @@ class _ChatScreenState extends State<ChatScreen> {
       return;
     }
     _lastTopic = text;
+    _memoryNoteShown = false;
 
     // v2 yönlendirici: model olmadan, yazım hatası toleranslı.
     final route = IntentRouter.route(text);
@@ -705,6 +710,12 @@ class _ChatScreenState extends State<ChatScreen> {
       }
       history = _recentTurns();
     }
+    // Pencere doldu (en eski turlar modele gitmiyor): bir kez sakin bir not.
+    String? footnote;
+    if (followUpOf != null && !_memoryNoteShown && _historyTruncated) {
+      footnote = S.current.memoryWindowNote;
+      _memoryNoteShown = true;
+    }
     final unverified = skill == null && extra == null;
     setState(() => _isLoading = true);
 
@@ -717,7 +728,7 @@ class _ChatScreenState extends State<ChatScreen> {
       if (!mounted) return;
       setState(() => _isLoading = false);
       _addMessage(ChatMessage.ai(mockResponse,
-          typingDone: true, unverified: unverified));
+          typingDone: true, unverified: unverified, footnote: footnote));
       return;
     }
 
@@ -742,7 +753,8 @@ class _ChatScreenState extends State<ChatScreen> {
         _showRefusal();
         return;
       }
-      _addMessage(ChatMessage.ai(response, unverified: unverified));
+      _addMessage(ChatMessage.ai(response,
+          unverified: unverified, footnote: footnote));
     } catch (e) {
       if (!mounted) return;
       setState(() => _isLoading = false);
@@ -759,17 +771,25 @@ class _ChatScreenState extends State<ChatScreen> {
 
   /// Son 4 tur (şimdiki kullanıcı mesajı hariç): kullanıcı soruları ve
   /// metinli yanıtlar. Anket kartları atlanır.
+  static const int _historyTurns = 4;
+
+  /// Son [_historyTurns] dışında da metinli tur kaldıysa true.
+  bool _historyTruncated = false;
+
   List<HistoryTurn> _recentTurns() {
     final turns = <HistoryTurn>[];
+    _historyTruncated = false;
     // Son eleman şimdiki takip mesajıdır.
-    for (var i = _messages.length - 2; i >= 0 && turns.length < 4; i--) {
+    for (var i = _messages.length - 2; i >= 0; i--) {
       final m = _messages[i];
       if (m.text.trim().isEmpty) continue;
-      if (m.kind == MessageKind.user || m.kind == MessageKind.asked) {
-        turns.add(HistoryTurn(true, m.text));
-      } else if (m.kind == MessageKind.ai) {
-        turns.add(HistoryTurn(false, m.text));
+      final isUser = m.kind == MessageKind.user || m.kind == MessageKind.asked;
+      if (!isUser && m.kind != MessageKind.ai) continue;
+      if (turns.length >= _historyTurns) {
+        _historyTruncated = true;
+        break;
       }
+      turns.add(HistoryTurn(isUser, m.text));
     }
     return turns.reversed.toList();
   }
@@ -972,6 +992,7 @@ class _ChatScreenState extends State<ChatScreen> {
       _surveyPath.clear();
       _pendingQuestion = null;
       _lastTopic = null;
+      _memoryNoteShown = false;
     });
   }
 
@@ -1309,7 +1330,8 @@ class _ChatScreenState extends State<ChatScreen> {
           text: message.text,
           timestamp: ts,
           casual: message.casual,
-          unverified: message.unverified);
+          unverified: message.unverified,
+          footnote: message.footnote);
     }
     return GuideCard(
       theme: t,
@@ -1317,6 +1339,7 @@ class _ChatScreenState extends State<ChatScreen> {
       timestamp: ts,
       casual: message.casual,
       unverified: message.unverified,
+      footnote: message.footnote,
       typingChild: TypingText(
         key: ValueKey('typing_${message.timestamp.microsecondsSinceEpoch}'),
         text: message.text,
@@ -1788,6 +1811,9 @@ class ChatMessage {
   /// Kaynaksız model yanıtı: "kaynak doğrulaması yok" etiketi.
   final bool unverified;
 
+  /// Yanıtın altında arayüzün eklediği küçük not (model metni değil).
+  final String? footnote;
+
   ChatMessage({
     required this.text,
     required this.kind,
@@ -1797,19 +1823,24 @@ class ChatMessage {
     this.typingDone = false,
     this.casual = false,
     this.unverified = false,
+    this.footnote,
   }) : timestamp = timestamp ?? DateTime.now();
 
   ChatMessage.user(String text)
       : this(text: text, kind: MessageKind.user, typingDone: true);
 
   ChatMessage.ai(String text,
-      {bool typingDone = false, bool casual = false, bool unverified = false})
+      {bool typingDone = false,
+      bool casual = false,
+      bool unverified = false,
+      String? footnote})
       : this(
             text: text,
             kind: MessageKind.ai,
             typingDone: typingDone,
             casual: casual,
-            unverified: unverified);
+            unverified: unverified,
+            footnote: footnote);
 
   ChatMessage.survey(SurveyNode node, int step)
       : this(

@@ -34,4 +34,22 @@ void main() {
       }
     });
   }
+
+  testWidgets('kaynaksız yanıt etiketi ve hafıza notu görünür', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: Scaffold(
+        body: SingleChildScrollView(
+          child: GuideCard(
+            theme: HavenTheme.normal,
+            text: 'Genel bilgiyle cevap.',
+            timestamp: '00:00',
+            unverified: true,
+            footnote: 'HAFIZA NOTU',
+          ),
+        ),
+      ),
+    ));
+    expect(find.byKey(const ValueKey('unverified-stamp')), findsOneWidget);
+    expect(find.text('HAFIZA NOTU'), findsOneWidget);
+  });
 }
