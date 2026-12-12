@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "note": "Local emergency numbers. Shown in production only when review_state is approved (verified by a reviewer against the national authority). The country is always chosen by the user, never inferred from device language or locale.",
+  "countries": [
+    {"country": "TR", "name": {"tr": "Türkiye", "en": "Türkiye"}, "number": "112", "review_state": "draft"},
+    {"country": "US", "name": {"tr": "ABD", "en": "United States"}, "number": "911", "review_state": "draft"},
+    {"country": "CA", "name": {"tr": "Kanada", "en": "Canada"}, "number": "911", "review_state": "draft"},
+    {"country": "GB", "name": {"tr": "Birleşik Krallık", "en": "United Kingdom"}, "number": "999 / 112", "review_state": "draft"},
+    {"country": "DE", "name": {"tr": "Almanya", "en": "Germany"}, "number": "112", "review_state": "draft"},
+    {"country": "FR", "name": {"tr": "Fransa", "en": "France"}, "number": "112", "review_state": "draft"},
+    {"country": "NL", "name": {"tr": "Hollanda", "en": "Netherlands"}, "number": "112", "review_state": "draft"},
+    {"country": "ES", "name": {"tr": "İspanya", "en": "Spain"}, "number": "112", "review_state": "draft"},
+    {"country": "IT", "name": {"tr": "İtalya", "en": "Italy"}, "number": "112", "review_state": "draft"},
+    {"country": "AU", "name": {"tr": "Avustralya", "en": "Australia"}, "number": "000", "review_state": "draft"}
+  ]
+}

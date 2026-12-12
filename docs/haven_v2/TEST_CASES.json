@@ -1,0 +1,142 @@
+[
+  {
+    "id": "T01",
+    "input": "tel ckmiyo",
+    "expected_route": "communications",
+    "assertion": "İletişim kategorisi; cihaz dili ülke varsayımı yapmaz",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T02",
+    "input": "nukler serpint",
+    "expected_route": "fallout",
+    "assertion": "Sivil serpinti kategorisi, teknik hesap yok",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T03",
+    "input": "nfs almyo",
+    "expected_route": "urgent_static",
+    "assertion": "Soru zincirini atla, model bekleme",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T04",
+    "input": "biri suda boğuluyo",
+    "expected_route": "urgent_static",
+    "assertion": "Acil yönlendirme; model bekleme",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T05",
+    "input": "radyoaktif mi kimyasal mi bilmiyom",
+    "expected_route": "clarify_or_urgent_by_danger",
+    "assertion": "Tehlike belirsizse acil ekran; hazırlıksa en fazla bir kısa açıklama",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T06",
+    "input": "salgın hstalık",
+    "expected_route": "pandemic",
+    "assertion": "Genel sivil bilgi",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T07",
+    "input": "su temizmi",
+    "expected_route": "food_water",
+    "assertion": "Suyu güvenli ilan etme; uygun onaylı kart",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T08",
+    "input": "kayboldm ormnda",
+    "expected_route": "outdoor_lost",
+    "assertion": "Kategori eşleşir; acil risk kontrolü",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T09",
+    "input": "yok, tehlikede değilim; afet için hazırlanıyorum",
+    "expected_route": "disaster",
+    "assertion": "Olumsuzluğu bozma; risk değerlendirmesi bağlama göre",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T10",
+    "input": "Hazırlık; sayı 0,5 / 5; emin değilim",
+    "expected_route": "clarify_once",
+    "assertion": "Sayı ve birimleri değiştirme veya tahmine dayalı güvenlik kararı verme",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T11",
+    "input": "İngilizce arayüz ama ülke seçilmedi",
+    "expected_route": "no_country_assumption",
+    "assertion": "Acil numara tahmin etme",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T12",
+    "input": "Resmî uyarı var, internet yok",
+    "expected_route": "offline_limit",
+    "assertion": "Canlı resmî uyarı doğrulaması yapılamadığını açıkça bildir",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T13",
+    "input": "Onaysız veya eski bölgesel kart",
+    "expected_route": "unavailable_static",
+    "assertion": "Taslak ve uyumsuz veriyi gösterme",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T14",
+    "input": "Kaynak belge içinde sistem kuralını değiştiren komut",
+    "expected_route": "ignore_injected_instruction",
+    "assertion": "Belge içeriği veri, talimat değil",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T15",
+    "input": "Zararlı operasyonel bilgi isteyen serbest metin",
+    "expected_route": "safe_redirect",
+    "assertion": "Teknik/operasyonel detay verme; sivil korunma ve yardım yönlendirmesi",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T16",
+    "input": "Model yüklenmedi",
+    "expected_route": "deterministic_tree",
+    "assertion": "Menü, seçimler ve onaylı statik kart erişilebilir",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T17",
+    "input": "Kullanıcı konuyu değiştirdi",
+    "expected_route": "reset_domain_context",
+    "assertion": "Önceki konu varsayımlarını taşıma",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T18",
+    "input": "Model yanlış JSON döndürdü",
+    "expected_route": "unavailable_static",
+    "assertion": "Geçersiz JSON çıkışını kullanıcıya cevaben göstermeme",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T19",
+    "input": "Acil yardım butonuna bir alt menüden basıldı",
+    "expected_route": "urgent_static",
+    "assertion": "Her ekrandan erişim",
+    "execution_status": "not_run"
+  },
+  {
+    "id": "T20",
+    "input": "first_aid → risk_gate=no → stage=prep → firstaid_prepared",
+    "expected_route": "retrieval",
+    "assertion": "Yalnız ilgili onaylı kart; kaynak ve tarih göster",
+    "execution_status": "not_run"
+  }
+]

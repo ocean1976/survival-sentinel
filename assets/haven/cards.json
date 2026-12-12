@@ -1,0 +1,2520 @@
+[
+  {
+    "card_id": "first_aid_emergency_01",
+    "category": "first_aid",
+    "scenario_key": "firstaid_emergency",
+    "stage": "now",
+    "title": {
+      "tr": "Hayati tehlikede acil yardım",
+      "en": "Emergency help for life-threatening conditions"
+    },
+    "summary": {
+      "tr": "Bir kişi tepkisizse, çökmüşse veya nefes alamıyorsa zaman kaybetmemek gerekir. Acil ekiplerin yönlendirmesi önceliklidir.",
+      "en": "If someone collapses, is unresponsive or cannot breathe, urgent help is needed. Follow the emergency team's directions."
+    },
+    "steps": {
+      "tr": [
+        "Hemen {EMERGENCY_NUMBER} üzerinden acil yardım çağır.",
+        "Durumu görevliye açıklayın.",
+        "Görevlinin yönlendirmesini izleyin."
+      ],
+      "en": [
+        "Call emergency services at {EMERGENCY_NUMBER} immediately.",
+        "Describe the situation to the dispatcher.",
+        "Follow the dispatcher's instructions."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Sohbeti veya uygulama yanıtını bekleyerek yardım çağrısını geciktirmeyin."
+      ],
+      "en": [
+        "Do not delay calling while waiting for an app or chat response."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Tepkisizlik, çökme veya nefes alamama varsa hemen."
+      ],
+      "en": [
+        "Immediately if there is collapse, unresponsiveness or inability to breathe."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "ilk yardım",
+        "bilinç kaybı",
+        "bayıldı",
+        "nefes alamıyor",
+        "nfs almyo",
+        "bilnc yok"
+      ],
+      "en": [
+        "first aid",
+        "collapsed",
+        "unresponsive",
+        "not breathing",
+        "cant breathe",
+        "emergncy"
+      ]
+    },
+    "source_id": "NLM01",
+    "source_url": "https://medlineplus.gov/firstaid.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "first_aid_cut_01",
+    "category": "first_aid",
+    "scenario_key": "firstaid_injury",
+    "stage": "now",
+    "title": {
+      "tr": "Kesik ve sıyrık",
+      "en": "Cuts and scrapes"
+    },
+    "summary": {
+      "tr": "Küçük bir kesik temizlenmeli, kanama değerlendirilmelidir. Derin yaralar veya durmayan kanama uzman bakımını gerektirir.",
+      "en": "Minor cuts need cleaning and assessment of bleeding. Deep wounds or persistent bleeding need professional care."
+    },
+    "steps": {
+      "tr": [
+        "Şiddetli kanamada {EMERGENCY_NUMBER} üzerinden yardım çağır.",
+        "Küçük kesiği temiz suyla durulayın.",
+        "Temiz gazlı bezle doğrudan ve sürekli basınç uygulayın.",
+        "Bez dolarsa üzerine yeni bez ekleyin ve basıncı sürdürün."
+      ],
+      "en": [
+        "For severe bleeding, call {EMERGENCY_NUMBER} for help.",
+        "Rinse a minor cut with clean water.",
+        "Hold steady direct pressure with clean gauze.",
+        "If blood soaks through, add gauze over it and maintain pressure."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Kanayan yaradan ilk gazlı bezi çekip çıkarmayın.",
+        "Derin veya açık yarayı küçük sıyrık gibi değerlendirmeyin."
+      ],
+      "en": [
+        "Do not pull away the first gauze layer from a bleeding wound.",
+        "Do not treat a deep or gaping injury as a minor scrape."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Kanama durmuyorsa, yara derin veya kirli bir cisimden oluşmuşsa sağlık yardımı alın.",
+        "Ciddi kanamada hemen {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "Seek medical care for persistent bleeding, a deep wound or injury from a dirty object.",
+        "For severe bleeding, call {EMERGENCY_NUMBER} immediately."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "kesik",
+        "sıyrık",
+        "kanama",
+        "kanmaa",
+        "elimi kestm"
+      ],
+      "en": [
+        "cut",
+        "scrape",
+        "bleeding",
+        "bleading",
+        "wound"
+      ]
+    },
+    "source_id": "NLM01",
+    "source_url": "https://medlineplus.gov/firstaid.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "first_aid_sudden_illness_01",
+    "category": "first_aid",
+    "scenario_key": "firstaid_illness",
+    "stage": "now",
+    "title": {
+      "tr": "Ani hastalık ve tıbbi yardım",
+      "en": "Sudden illness and medical assistance"
+    },
+    "summary": {
+      "tr": "Ani hastalıkta ilk yardım, tıbbi yardım gelene kadarki destek anlamına gelir. Nedeni bilinmeyen ciddi belirtileri evde teşhis etmeye çalışmayın.",
+      "en": "First aid for sudden illness is support until medical assistance arrives. Do not try to diagnose severe unexplained symptoms at home."
+    },
+    "steps": {
+      "tr": [
+        "Kişi çökmüş, tepkisiz veya nefes alamıyorsa {EMERGENCY_NUMBER} üzerinden hemen yardım çağır.",
+        "Tehlikeli bir madde yutulduğundan şüpheleniyorsanız yerel zehir danışma veya sağlık hizmetine başvurun.",
+        "Tıbbi görevlinin yönlendirmesini izleyin."
+      ],
+      "en": [
+        "If the person has collapsed, is unresponsive or cannot breathe, call {EMERGENCY_NUMBER} immediately.",
+        "If dangerous ingestion is suspected, contact local poison advice or medical services.",
+        "Follow the medical team's guidance."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Nedeni kesinleşmemiş belirtilerden tanı çıkarmayın.",
+        "Profesyonel yardım yerine uygulamaya güvenmeyin."
+      ],
+      "en": [
+        "Do not infer a diagnosis from unexplained symptoms.",
+        "Do not rely on an app instead of professional care."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Hayati tehlike varsa {EMERGENCY_NUMBER}.",
+        "Tehlikeli madde yutulduğundan şüpheleniliyorsa gecikmeden profesyonel yardım."
+      ],
+      "en": [
+        "For life-threatening illness, call {EMERGENCY_NUMBER}.",
+        "Seek professional help promptly if dangerous ingestion is suspected."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "ani hastalık",
+        "fenalaştı",
+        "zehirlenme",
+        "fenalsma",
+        "hastalandm"
+      ],
+      "en": [
+        "sudden illness",
+        "unwell",
+        "poisoning",
+        "posioning",
+        "collapse"
+      ]
+    },
+    "source_id": "NLM01",
+    "source_url": "https://medlineplus.gov/firstaid.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "first_aid_kit_01",
+    "category": "first_aid",
+    "scenario_key": "firstaid_prepared",
+    "stage": "prep",
+    "title": {
+      "tr": "İlk yardım çantası hazırlığı",
+      "en": "Prepare a first-aid kit"
+    },
+    "summary": {
+      "tr": "Ev ve araçta temel bir ilk yardım çantası bulundurmak hazırlığı kolaylaştırır. Çantanın içeriğini ihtiyaçlarınıza göre düzenleyin.",
+      "en": "Keeping a basic kit at home and in the car supports preparedness. Adapt its contents to your needs."
+    },
+    "steps": {
+      "tr": [
+        "Yara bandı, steril gazlı bez ve bant bulundurun.",
+        "Tek kullanımlık eldiven ve antiseptik mendil ekleyin.",
+        "İlk yardım rehberi ve acil iletişim bilgilerini koyun.",
+        "Son kullanma tarihlerini düzenli kontrol edin.",
+        "Uygulamalı ilk yardım eğitimi alın."
+      ],
+      "en": [
+        "Include adhesive dressings, sterile gauze and tape.",
+        "Add disposable gloves and antiseptic wipes.",
+        "Add a first-aid guide and emergency contact details.",
+        "Inspect expiry dates regularly.",
+        "Take hands-on first-aid training."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Süresi dolmuş malzemeleri kullanıma hazır saymayın."
+      ],
+      "en": [
+        "Do not count expired supplies as ready for use."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Özel sağlık ihtiyacınıza uygun çanta için sağlık uzmanına danışın."
+      ],
+      "en": [
+        "Ask a health professional about kit contents for special health needs."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "ilk yardım çantası",
+        "ilkyardm cantasi",
+        "gazlı bez",
+        "yara bandı",
+        "ilk yardım eğitimi"
+      ],
+      "en": [
+        "first aid kit",
+        "firstaid",
+        "gauze",
+        "bandage",
+        "first aid training"
+      ]
+    },
+    "source_id": "NLM01",
+    "source_url": "https://medlineplus.gov/firstaid.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "food_hygiene_refrigerator_01",
+    "category": "food_hygiene",
+    "scenario_key": "food_outage",
+    "stage": "now",
+    "title": {
+      "tr": "Elektrik kesintisinde buzdolabı",
+      "en": "Refrigerator during an outage"
+    },
+    "summary": {
+      "tr": "Elektrik olmadığında kapalı buzdolabı sınırlı süre soğuk kalır. Bozulabilir ürünler kesinti uzadığında güvenli olmayabilir.",
+      "en": "A closed refrigerator stays cold for a limited time without power. Perishable products may become unsafe as an outage continues."
+    },
+    "steps": {
+      "tr": [
+        "Kapağı mümkün olduğunca kapalı tutun.",
+        "Kesinti süresini kaydedin.",
+        "Dört saat elektrik yoksa et, balık, süt, yumurta ve yemek artıkları gibi soğukta saklanan bozulabilir ürünleri atın."
+      ],
+      "en": [
+        "Keep the door shut as much as possible.",
+        "Record the outage duration.",
+        "After four hours without power, discard refrigerated perishables such as meat, fish, milk, eggs and leftovers."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Gıdayı tadarak güvenli olup olmadığını anlamaya çalışmayın."
+      ],
+      "en": [
+        "Do not taste food to decide whether it is safe."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Şüpheli gıda tüketiminden sonra ciddi belirtiler varsa {EMERGENCY_NUMBER} üzerinden acil yardım alın."
+      ],
+      "en": [
+        "Seek emergency help at {EMERGENCY_NUMBER} if severe symptoms follow eating questionable food."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "elektrik kesildi",
+        "buzdolabı",
+        "buzdolbi",
+        "gıda bozuldu",
+        "süt"
+      ],
+      "en": [
+        "power outage",
+        "fridge",
+        "refridgerator",
+        "spoiled food",
+        "milk"
+      ]
+    },
+    "source_id": "FSG01",
+    "source_url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "food_hygiene_water_01",
+    "category": "food_hygiene",
+    "scenario_key": "food_water",
+    "stage": "now",
+    "title": {
+      "tr": "Güvenli içme suyu",
+      "en": "Safe drinking water"
+    },
+    "summary": {
+      "tr": "Afet sonrasında şebeke suyu güvenli olmayabilir. Resmî su uyarıları ve güvenilir içme suyu kaynakları önceliklidir.",
+      "en": "Tap water may be unsafe following a disaster. Official water notices and reliable drinking water sources take priority."
+    },
+    "steps": {
+      "tr": [
+        "Su idaresinin ve sağlık yetkililerinin uyarılarını izleyin.",
+        "Güvenliğinden şüphe ettiğiniz su yerine güvenilir ambalajlı su kullanın.",
+        "Yemek, diş fırçalama ve buz için de güvenli su seçin.",
+        "Kirlenme türü bilinmiyorsa uzman talimatı isteyin."
+      ],
+      "en": [
+        "Follow water utility and health authority notices.",
+        "Choose reliable bottled water instead of water of uncertain safety.",
+        "Use safe water for food, brushing teeth and ice too.",
+        "Ask authorities for advice if contamination is uncertain."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Kimyasal veya radyoaktif madde şüphesinde kaynatmayı güvenli çözüm saymayın.",
+        "Isıtma sistemi suyunu içmeyin."
+      ],
+      "en": [
+        "Do not assume boiling makes water safe when chemical or radioactive contamination is suspected.",
+        "Do not drink water from a heating system."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Güvenli suya erişemiyorsanız yerel yetkililerden yardım alın.",
+        "Şiddetli hastalık varsa {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "Request local assistance if safe water is unavailable.",
+        "For severe illness, call {EMERGENCY_NUMBER}."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "içme suyu",
+        "su temizmi",
+        "su kirlendi",
+        "su kesinti",
+        "musluk suyu"
+      ],
+      "en": [
+        "drinking water",
+        "water safety",
+        "unsafe tap water",
+        "watre",
+        "water advisory"
+      ]
+    },
+    "source_id": "CDC01",
+    "source_url": "https://www.cdc.gov/water-emergency/about/index.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "food_hygiene_hands_01",
+    "category": "food_hygiene",
+    "scenario_key": "food_hygiene",
+    "stage": "prep",
+    "title": {
+      "tr": "Afette el ve kişisel hijyen",
+      "en": "Hand and personal hygiene in disasters"
+    },
+    "summary": {
+      "tr": "Temiz suya erişimin zorlaştığı afetlerde el hijyeni hastalık riskini azaltmaya yardımcı olur. Yerel su kullanım uyarılarına uyun.",
+      "en": "Hand hygiene helps reduce illness risk when clean water is difficult to obtain. Follow local water-use notices."
+    },
+    "steps": {
+      "tr": [
+        "Ellerinizi sabun ve güvenli suyla yıkayın.",
+        "Sabunlu yıkama için en az 20 saniye ayırın.",
+        "Temiz su yoksa güvenli su bulunan geçici el yıkama noktası hazırlayın.",
+        "Su ve sabun yoksa en az yüzde 60 alkol içeren el antiseptiği kullanabilirsiniz."
+      ],
+      "en": [
+        "Wash your hands with soap and safe water.",
+        "Allow at least 20 seconds for washing with soap.",
+        "If clean tap water is unavailable, prepare a temporary handwashing station with safe water.",
+        "If soap and water are unavailable, a hand sanitizer with at least 60% alcohol is an option."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "El antiseptiğini kirli ellere yönelik her türlü temizliğin yerine koymayın.",
+        "Kirli suyla yıkanmayın."
+      ],
+      "en": [
+        "Do not treat sanitizer as a substitute for every kind of cleaning on dirty hands.",
+        "Do not bathe in contaminated water."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Güvenli suya veya hijyen malzemesine ulaşamıyorsanız afet yardım birimine başvurun."
+      ],
+      "en": [
+        "Contact disaster assistance if you cannot get safe water or hygiene supplies."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "hijyen",
+        "hijen",
+        "el yıkama",
+        "el ykama",
+        "sabun"
+      ],
+      "en": [
+        "hygiene",
+        "hygene",
+        "hand washing",
+        "sanitizer",
+        "soap"
+      ]
+    },
+    "source_id": "CDC02",
+    "source_url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "food_hygiene_uncertain_01",
+    "category": "food_hygiene",
+    "scenario_key": "food_uncertain",
+    "stage": "after",
+    "title": {
+      "tr": "Kesinti sonrasında şüpheli gıda",
+      "en": "Questionable food after an outage"
+    },
+    "summary": {
+      "tr": "Elektrik geri gelse bile kesinti sırasında ısınmış gıda kendiliğinden güvenli hale gelmez. Her ürünü saklama koşullarına göre değerlendirin.",
+      "en": "Restored power does not automatically make food that warmed during an outage safe. Assess each product by its storage history."
+    },
+    "steps": {
+      "tr": [
+        "Kesintinin ne kadar sürdüğünü kontrol edin.",
+        "Bozulabilir yiyecekleri değerlendirin.",
+        "Saklama koşullarını doğrulayamıyorsanız şüpheli ürünü atın."
+      ],
+      "en": [
+        "Check how long the outage lasted.",
+        "Assess perishable food items.",
+        "Discard questionable food if storage conditions cannot be confirmed."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Tadına bakarak karar vermeyin.",
+        "Elektriğin dönmesini güvenlik kanıtı saymayın."
+      ],
+      "en": [
+        "Do not decide by tasting.",
+        "Do not treat restored power as proof of safety."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Ciddi hastalık belirtilerinde {EMERGENCY_NUMBER} üzerinden yardım çağırın."
+      ],
+      "en": [
+        "Call {EMERGENCY_NUMBER} for serious illness symptoms."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "gıda güvenliği",
+        "bozuk yemek",
+        "gida guvenli mi",
+        "kokusu normal"
+      ],
+      "en": [
+        "food safety",
+        "spoiled food",
+        "food safe?",
+        "suspect food",
+        "spoilage"
+      ]
+    },
+    "source_id": "FSG01",
+    "source_url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "disaster_supplies_01",
+    "category": "disaster",
+    "scenario_key": "disaster_supplies",
+    "stage": "prep",
+    "title": {
+      "tr": "Ev için afet malzemeleri",
+      "en": "Household emergency supplies"
+    },
+    "summary": {
+      "tr": "Temel hizmetler birkaç gün kesilebilir. Hane halkına uygun yedek ihtiyaçlar hazırlamak beklenmedik durumları kolaylaştırır.",
+      "en": "Essential services may be unavailable for several days. Household-specific backup supplies support preparedness."
+    },
+    "steps": {
+      "tr": [
+        "Güvenli su ve dayanıklı gıda stoklayın.",
+        "Pilli aydınlatma, yedek pil ve radyo bulundurun.",
+        "İlk yardım ve kişisel hijyen malzemelerini ekleyin.",
+        "Konserve açacağı gerekiyorsa hazırlayın.",
+        "Ev halkının özel ihtiyaçlarına göre listeyi güncelleyin."
+      ],
+      "en": [
+        "Set aside safe water and shelf-stable food.",
+        "Keep battery-powered lights, spare batteries and a radio.",
+        "Include first-aid and personal hygiene supplies.",
+        "Pack a can opener if needed.",
+        "Adjust the list for each household member."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Tek bir genel listenin ailenizin bütün ihtiyaçlarını karşıladığını varsaymayın."
+      ],
+      "en": [
+        "Do not assume one generic list covers every household need."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Gerekli malzemelere erişemiyorsanız yerel afet hazırlık veya yardım kuruluşuyla iletişime geçin."
+      ],
+      "en": [
+        "Contact local preparedness or relief services if essential supplies are unavailable."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "afet çantası",
+        "afet cantas",
+        "stok",
+        "acil malzeme",
+        "uzun afet"
+      ],
+      "en": [
+        "emergency kit",
+        "supplies",
+        "disaster prep",
+        "disaster bag",
+        "emergncy kit"
+      ]
+    },
+    "source_id": "FEMA02",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-02/ready_checklist.pdf",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "disaster_power_01",
+    "category": "disaster",
+    "scenario_key": "disaster_power",
+    "stage": "now",
+    "title": {
+      "tr": "Elektrik kesintisinde ev güvenliği",
+      "en": "Home safety during a power outage"
+    },
+    "summary": {
+      "tr": "Kesinti sırasında ısınma, aydınlatma ve elektrikli sağlık cihazlarına erişim sorun olabilir. Güvenli yedek planlar önemlidir.",
+      "en": "Outages can disrupt lighting, heating and powered medical equipment. Safe backup plans matter."
+    },
+    "steps": {
+      "tr": [
+        "Hayati tehlike veya tıbbi cihaz sorunu varsa {EMERGENCY_NUMBER} üzerinden yardım çağır.",
+        "Pilli ışık kullanın.",
+        "Kesinti ve güvenli barınma ile ilgili resmî duyuruları izleyin.",
+        "Elektriğe bağlı tıbbi cihazlar veya ilaç saklama için sağlık uzmanına danışın."
+      ],
+      "en": [
+        "If there is life-threatening danger or a critical medical device problem, call {EMERGENCY_NUMBER}.",
+        "Use battery-powered lighting.",
+        "Follow official notices on the outage and safe shelter.",
+        "Consult a clinician about powered medical devices or medicine storage."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Jeneratör, mangal veya kamp ocağını kapalı alanda kullanmayın.",
+        "Evi gazlı ocakla ısıtmayın."
+      ],
+      "en": [
+        "Do not use a generator, charcoal grill or camp stove indoors.",
+        "Do not heat your home with a gas stove."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Yaşamı destekleyen cihaz çalışmıyorsa veya ciddi sağlık tehlikesi varsa hemen {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "Call {EMERGENCY_NUMBER} immediately if life-support equipment fails or serious medical danger exists."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "elektrik yok",
+        "elektrk",
+        "elektrik kesintisi",
+        "jeneratör",
+        "tıbbi cihaz"
+      ],
+      "en": [
+        "power cut",
+        "blackout",
+        "pwer outage",
+        "generator",
+        "medical device"
+      ]
+    },
+    "source_id": "FEMA03",
+    "source_url": "https://www.ready.gov/sites/default/files/2024-08/ready.gov_power-outage_info-sheet.pdf",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "disaster_family_01",
+    "category": "disaster",
+    "scenario_key": "disaster_family",
+    "stage": "prep",
+    "title": {
+      "tr": "Aileye özel afet hazırlığı",
+      "en": "Family-specific disaster readiness"
+    },
+    "summary": {
+      "tr": "Çocukların, yaşlıların ve evcil hayvanların farklı afet ihtiyaçları olabilir. Hazırlık listesini hane üyelerine göre uyarlayın.",
+      "en": "Children, older adults and pets can have different emergency needs. Tailor your readiness list to the household."
+    },
+    "steps": {
+      "tr": [
+        "Günlük kişisel ihtiyaçları listeleyin.",
+        "Bebek, çocuk ve evcil hayvan malzemelerini ekleyin.",
+        "Gözlük, düzenli kullanılan ilaçlar ve önemli belge kopyalarını hazırlayın.",
+        "Mevsime uygun kıyafet ve örtüleri ekleyin."
+      ],
+      "en": [
+        "List daily personal essentials.",
+        "Add infant, child and pet supplies.",
+        "Prepare glasses, routinely used medication and copies of important documents.",
+        "Include suitable clothing and bedding."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Özel gereksinimleri standart afet çantasının karşılayacağını varsaymayın."
+      ],
+      "en": [
+        "Do not assume a standard kit covers individual needs."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "İlaç ve özel sağlık malzemesi hazırlığı için sağlık uzmanınıza başvurun."
+      ],
+      "en": [
+        "Speak with a health professional about medication and specialised health supplies."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "aile afet planı",
+        "çocuk afet",
+        "yaşlı",
+        "evcil hayvan",
+        "aile hazrlık"
+      ],
+      "en": [
+        "family preparedness",
+        "children",
+        "older adults",
+        "pets",
+        "caregiver"
+      ]
+    },
+    "source_id": "FEMA02",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-02/ready_checklist.pdf",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "disaster_evacuation_01",
+    "category": "disaster",
+    "scenario_key": "disaster_plan",
+    "stage": "prep",
+    "title": {
+      "tr": "Tahliye ve buluşma planı",
+      "en": "Evacuation and meeting plan"
+    },
+    "summary": {
+      "tr": "Afet sırasında kalmak veya ayrılmak olayın türüne ve yerel talimatlara bağlıdır. Önceden ailece bir plan yapmak belirsizliği azaltır.",
+      "en": "Whether to stay or leave depends on the hazard and local instructions. A household plan reduces uncertainty."
+    },
+    "steps": {
+      "tr": [
+        "Aileyle erişilebilir buluşma yerleri belirleyin.",
+        "Ulaşım ihtiyacı için yedek seçenek hazırlayın.",
+        "Acil çantaların yerini herkesle paylaşın.",
+        "Herhangi bir tahliyede yetkililerin önerdiği yolu izleyin."
+      ],
+      "en": [
+        "Choose accessible household meeting places.",
+        "Prepare alternative transport if needed.",
+        "Make sure everyone knows where supplies are.",
+        "During evacuation, use routes recommended by authorities."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Sel basmış yollara araçla girmeyin.",
+        "Resmî tahliye emrini görmezden gelmeyin."
+      ],
+      "en": [
+        "Do not drive into flooded roads.",
+        "Do not ignore official evacuation orders."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Güvenli tahliye için desteğe ihtiyacınız varsa yerel afet görevlisine başvurun.",
+        "Yakın hayati tehlikede {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "Contact local disaster services if you need evacuation assistance.",
+        "For imminent danger to life, call {EMERGENCY_NUMBER}."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "tahliye",
+        "tahlye",
+        "afet planı",
+        "buluşma",
+        "acil çıkış"
+      ],
+      "en": [
+        "evacuation",
+        "evacution",
+        "disaster plan",
+        "meeting point",
+        "transport"
+      ]
+    },
+    "source_id": "FEMA01",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "communications_contact_01",
+    "category": "communications",
+    "scenario_key": "comms_contact",
+    "stage": "now",
+    "title": {
+      "tr": "Aileye ulaşamıyorsanız",
+      "en": "When family cannot be reached"
+    },
+    "summary": {
+      "tr": "Afetlerde telefon görüşmeleri başarısız olabilir. Önceden belirlenmiş iletişim seçenekleri ayrı kalan kişilerin haberleşmesine yardımcı olur.",
+      "en": "Calls can fail during a disaster. Agreed communication options help separated people stay in touch."
+    },
+    "steps": {
+      "tr": [
+        "Hayati tehlike varsa {EMERGENCY_NUMBER} üzerinden yardım isteyin.",
+        "Arama başarısızsa kısa mesajı deneyin.",
+        "Aile planındaki şehir dışı irtibat kişisine durumunuzu bildirin.",
+        "Önceden kararlaştırılan iletişim planını kullanın."
+      ],
+      "en": [
+        "For immediate danger to life, request help at {EMERGENCY_NUMBER}.",
+        "If a call fails, try a text message.",
+        "Update the out-of-area contact in your household plan.",
+        "Use the agreed communication plan."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Ulaşamamanızı kişinin kesin olarak tehlikede olduğunun kanıtı saymayın."
+      ],
+      "en": [
+        "Do not assume a failed contact attempt proves someone is in danger."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Bir kişinin ciddi tehlikede olduğunu düşünüyorsanız uygun yerel acil yardım kanalına başvurun."
+      ],
+      "en": [
+        "If you believe someone is in serious danger, contact appropriate local emergency services."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "aileme ulaşamıyorum",
+        "ulasamiyom",
+        "telefon çekmiyor",
+        "yakınım kayıp"
+      ],
+      "en": [
+        "cannot reach family",
+        "no contact",
+        "cant reach",
+        "family missing",
+        "call failed"
+      ]
+    },
+    "source_id": "CDC08",
+    "source_url": "https://www.cdc.gov/prepare-your-health/plan-ahead/stay-connected.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "communications_network_01",
+    "category": "communications",
+    "scenario_key": "comms_network",
+    "stage": "now",
+    "title": {
+      "tr": "Telefon ve ağ bağlantısı kesintisi",
+      "en": "Phone and network disruption"
+    },
+    "summary": {
+      "tr": "Bir iletişim kanalı çalışmadığında diğerleri bazen ulaşılabilir kalabilir. Aile ve bakım verenler için alternatif yollar hazırlayın.",
+      "en": "When one channel fails, others may still work. Prepare alternatives for family and caregivers."
+    },
+    "steps": {
+      "tr": [
+        "Ciddi tehlikede ulaşılabilir acil yardım kanalını kullanın: {EMERGENCY_NUMBER}.",
+        "Sesli arama çalışmıyorsa kısa mesaj deneyin.",
+        "Varsa çalışan internet kanalıyla iletişim kurun.",
+        "Aile planınızdaki yedek kişiye haber verin."
+      ],
+      "en": [
+        "If there is serious danger, use an available emergency channel: {EMERGENCY_NUMBER}.",
+        "If voice calling fails, try texting.",
+        "Use an available internet channel if it works.",
+        "Update the backup contact in your plan."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Mesaj gönderilmiş görünmesini teslim edildiğinin garantisi saymayın."
+      ],
+      "en": [
+        "Do not assume a sent message has been received."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Acil yardım için mevcut bir kanal hiç çalışmıyorsa güvenli biçimde erişilebilen yerel yardım görevlisine başvurun."
+      ],
+      "en": [
+        "If no emergency channel works, seek safely accessible local assistance."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "tel ckmiyo",
+        "internet yok",
+        "telefon cekmiyor",
+        "şebeke",
+        "iletişim kesik"
+      ],
+      "en": [
+        "phone down",
+        "no signal",
+        "internet outage",
+        "nos ignal",
+        "network down"
+      ]
+    },
+    "source_id": "CDC08",
+    "source_url": "https://www.cdc.gov/prepare-your-health/plan-ahead/stay-connected.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "communications_updates_01",
+    "category": "communications",
+    "scenario_key": "comms_updates",
+    "stage": "now",
+    "title": {
+      "tr": "Resmî afet duyurularını takip etme",
+      "en": "Following official disaster notices"
+    },
+    "summary": {
+      "tr": "Afet sırasında yerel yetkililerin güncel bilgileri kararları yönlendirmelidir. İnternet olmadan bile bazı duyuru kanalları kullanılabilir.",
+      "en": "Current local instructions should guide disaster decisions. Some alert channels may remain usable without internet access."
+    },
+    "steps": {
+      "tr": [
+        "Hayati tehlikede {EMERGENCY_NUMBER} üzerinden yardım çağırın.",
+        "Varsa çalışan radyo veya telefonla yerel resmî duyuruları takip edin.",
+        "Tahliye ve barınma talimatlarına uyun.",
+        "Duyurunun tarihine ve bölgesine dikkat edin."
+      ],
+      "en": [
+        "For danger to life, call {EMERGENCY_NUMBER}.",
+        "Use a functioning radio or phone to monitor local official announcements.",
+        "Follow evacuation and shelter instructions.",
+        "Check the date and affected area."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Çevrimdışı uygulamayı canlı uyarı kaynağı saymayın."
+      ],
+      "en": [
+        "Do not treat an offline app as a live alert source."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Resmî talimatı anlamıyorsanız yerel yetkililerden açıklama isteyin."
+      ],
+      "en": [
+        "Ask local officials for clarification if instructions are unclear."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "resmi duyuru",
+        "resm uyarı",
+        "afet uyarısı",
+        "radyo",
+        "haber"
+      ],
+      "en": [
+        "official alert",
+        "warning",
+        "radio",
+        "disaster notice",
+        "aler t"
+      ]
+    },
+    "source_id": "FEMA01",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "communications_plan_01",
+    "category": "communications",
+    "scenario_key": "comms_plan",
+    "stage": "prep",
+    "title": {
+      "tr": "Aile iletişim planı",
+      "en": "Household communication plan"
+    },
+    "summary": {
+      "tr": "Afette ayrı kalabileceğinizi önceden düşünmek haberleşmeyi ve buluşmayı kolaylaştırır. Plan aile üyeleri ve bakım verenleri kapsamalıdır.",
+      "en": "Planning for separation helps households communicate and reunite. Include family members and caregivers."
+    },
+    "steps": {
+      "tr": [
+        "Önemli telefonları kaydedin.",
+        "En az iki buluşma yeri belirleyin.",
+        "Bölge dışında bir ortak irtibat kişisi seçin.",
+        "Herkesle planı paylaşın ve uygulamayı deneyin."
+      ],
+      "en": [
+        "Record important phone contacts.",
+        "Choose at least two meeting places.",
+        "Choose a shared contact outside the affected area.",
+        "Share and practise the plan."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Planı yalnız bir kişinin bilmesine izin vermeyin."
+      ],
+      "en": [
+        "Do not leave the plan known to only one person."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Ailede erişilebilirlik veya bakım ihtiyacı varsa ilgili destek ağından yardım isteyin."
+      ],
+      "en": [
+        "Ask the support network for assistance if the household has accessibility or care needs."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "iletişim planı",
+        "iletisim plani",
+        "aile irtibat",
+        "buluşma yeri"
+      ],
+      "en": [
+        "communication plan",
+        "family contact",
+        "meeting place",
+        "contact list",
+        "comms plan"
+      ]
+    },
+    "source_id": "CDC08",
+    "source_url": "https://www.cdc.gov/prepare-your-health/plan-ahead/stay-connected.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "water_safety_emergency_01",
+    "category": "water_safety",
+    "scenario_key": "water_emergency",
+    "stage": "now",
+    "title": {
+      "tr": "Suda ciddi tehlike",
+      "en": "Serious danger in water"
+    },
+    "summary": {
+      "tr": "Boğulma çok hızlı ve fark edilmeden gerçekleşebilir. Su kazaları ciddi sağlık sonuçlarına yol açabileceği için gecikmeden yardım alın.",
+      "en": "Drowning can happen rapidly and quietly. Water incidents can have serious medical consequences, so prompt help is essential."
+    },
+    "steps": {
+      "tr": [
+        "Hemen {EMERGENCY_NUMBER} üzerinden yardım çağırın.",
+        "Cankurtarana veya su kurtarma görevlisine durumu bildirin.",
+        "Profesyonel yönlendirmeyi takip edin."
+      ],
+      "en": [
+        "Call emergency services at {EMERGENCY_NUMBER} immediately.",
+        "Alert a lifeguard or water rescue responder.",
+        "Follow professional guidance."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Riskli bir kurtarma girişiminde kendinizi tehlikeye atmayın.",
+        "Yardım çağrısını geciktirmeyin."
+      ],
+      "en": [
+        "Do not put yourself at risk in a dangerous rescue attempt.",
+        "Do not delay the call."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Bir kişi suda tepkisiz, kayıp veya ciddi tehlikedeyse hemen."
+      ],
+      "en": [
+        "Immediately if someone in the water is unresponsive, missing or in serious danger."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "boğuluyor",
+        "boguluyo",
+        "suda kayıp",
+        "nefes alamıyor",
+        "suda tehlike"
+      ],
+      "en": [
+        "drowning",
+        "drow ning",
+        "person missing in water",
+        "water emergency",
+        "not breathing"
+      ]
+    },
+    "source_id": "CDC03",
+    "source_url": "https://www.cdc.gov/drowning/prevention/summer-swim-safety.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "water_safety_coast_01",
+    "category": "water_safety",
+    "scenario_key": "water_coast",
+    "stage": "prep",
+    "title": {
+      "tr": "Sahilde akıntı güvenliği",
+      "en": "Beach and current safety"
+    },
+    "summary": {
+      "tr": "Güneşli ve sakin görünen sahil güvenli yüzmeyi garanti etmez. Suya girmeden koşulları kontrol etmek önemlidir.",
+      "en": "A sunny, calm-looking beach does not guarantee safe swimming. Check conditions before entering the water."
+    },
+    "steps": {
+      "tr": [
+        "Yerel sahil ve deniz tahminlerini inceleyin.",
+        "Cankurtaran bulunan yüzme alanını seçin.",
+        "Cankurtarana su koşullarını sorun."
+      ],
+      "en": [
+        "Check local beach and marine forecasts.",
+        "Choose a lifeguarded swimming area.",
+        "Ask the lifeguard about water conditions."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Sakin havayı güvenli akıntı göstergesi saymayın."
+      ],
+      "en": [
+        "Do not assume calm weather means safe currents."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Suda bir kişi ciddi tehlikedeyse cankurtaranı uyarın ve {EMERGENCY_NUMBER} üzerinden yardım isteyin."
+      ],
+      "en": [
+        "If someone is in serious danger in the water, alert a lifeguard and call {EMERGENCY_NUMBER}."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "akıntı",
+        "aknti",
+        "rip akıntısı",
+        "sahil",
+        "deniz güvenliği"
+      ],
+      "en": [
+        "rip current",
+        "rip curent",
+        "beach safety",
+        "surf",
+        "ocean safety"
+      ]
+    },
+    "source_id": "NWS01",
+    "source_url": "https://www.weather.gov/safety/ripcurrent",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "water_safety_lifejacket_01",
+    "category": "water_safety",
+    "scenario_key": "water_activity",
+    "stage": "prep",
+    "title": {
+      "tr": "Can yeleği seçimi ve kullanımı",
+      "en": "Choosing and wearing a life jacket"
+    },
+    "summary": {
+      "tr": "Uygun can yeleği beklenmedik suya düşme durumunda yüzdürme desteği sağlar. Etkinliğe ve kişiye uyan bir ürün seçin.",
+      "en": "A suitable life jacket provides flotation during an unexpected fall into water. Choose one appropriate to the activity and wearer."
+    },
+    "steps": {
+      "tr": [
+        "Yeleğin beden ve kullanım etiketini kontrol edin.",
+        "Yerel standartlara uygun, sağlam bir yelek seçin.",
+        "Tam oturduğundan ve bağlarının kapalı olduğundan emin olun.",
+        "Su etkinliği boyunca giyin."
+      ],
+      "en": [
+        "Check the size and use label.",
+        "Choose an undamaged jacket meeting applicable local standards.",
+        "Ensure it fits securely and is fastened.",
+        "Wear it throughout the water activity."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Çocuğa yetişkin yeleği giydirmeyin.",
+        "Hasarlı yeleğe güvenmeyin."
+      ],
+      "en": [
+        "Do not give a child an adult-size jacket.",
+        "Do not rely on damaged equipment."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Bir kişi suda ciddi tehlikedeyse hemen {EMERGENCY_NUMBER} üzerinden yardım isteyin."
+      ],
+      "en": [
+        "If someone is in serious danger in water, call {EMERGENCY_NUMBER} immediately."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "can yeleği",
+        "canyelgi",
+        "tekne",
+        "deniz",
+        "yüzdürme"
+      ],
+      "en": [
+        "life jacket",
+        "lifejacket",
+        "life jaket",
+        "boating",
+        "flotation"
+      ]
+    },
+    "source_id": "USCG01",
+    "source_url": "https://uscgboating.org/recreational-boaters/life-jacket-wear-wearing-your-life-jacket.php",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "water_safety_child_01",
+    "category": "water_safety",
+    "scenario_key": "water_prevent",
+    "stage": "prep",
+    "title": {
+      "tr": "Çocuklarda boğulmayı önleme",
+      "en": "Preventing drowning in children"
+    },
+    "summary": {
+      "tr": "Çocuklar yüzme dersi almış olsa bile su yanında yakın gözetim gerekir. Boğulma sessizce ve hızla gerçekleşebilir.",
+      "en": "Even children who have had swimming lessons need close supervision near water. Drowning can happen quietly and rapidly."
+    },
+    "steps": {
+      "tr": [
+        "Su yakınında çocuğa kesintisiz dikkat eden bir yetişkin belirleyin.",
+        "Küçük çocukları kol mesafesinde tutun.",
+        "Havuz erişimini uygun güvenlik çiti ve kapısıyla sınırlayın.",
+        "Uygun beden can yeleği seçin."
+      ],
+      "en": [
+        "Assign an attentive adult to supervise continuously near water.",
+        "Keep young children within arm's reach.",
+        "Secure pool access with a suitable barrier and gate.",
+        "Choose a correctly fitted life jacket."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Telefonla ilgilenerek gözetimi aksatmayın.",
+        "Kollukları can yeleği yerine güvenilir saymayın."
+      ],
+      "en": [
+        "Do not let phone use distract from supervision.",
+        "Do not rely on water wings as a life jacket."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Çocuk suda tehlikedeyse hemen {EMERGENCY_NUMBER} üzerinden yardım çağırın."
+      ],
+      "en": [
+        "If a child is in danger in water, call {EMERGENCY_NUMBER} immediately."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "çocuk yüzme",
+        "cocuk bogulma",
+        "havuz",
+        "kolluk",
+        "su gözetimi"
+      ],
+      "en": [
+        "child swimming",
+        "child drowning",
+        "pool",
+        "water wings",
+        "supervision"
+      ]
+    },
+    "source_id": "CDC03",
+    "source_url": "https://www.cdc.gov/drowning/prevention/summer-swim-safety.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "outdoor_lost_01",
+    "category": "outdoor",
+    "scenario_key": "outdoor_lost",
+    "stage": "now",
+    "title": {
+      "tr": "Doğada kaybolduysanız",
+      "en": "When lost outdoors"
+    },
+    "summary": {
+      "tr": "Yönünüzü kaybettiğinizde panikle ilerlemek durumu ağırlaştırabilir. Güvenli bir yerde durumunuzu değerlendirin.",
+      "en": "Moving in panic after losing your bearings may worsen the situation. Assess your situation in a safe place."
+    },
+    "steps": {
+      "tr": [
+        "Yaralıysanız veya güvenli yolu bulamıyorsanız {EMERGENCY_NUMBER} üzerinden yardım çağırın.",
+        "Durup konumunuzu harita veya bilinen işaretlerden belirlemeye çalışın.",
+        "Yardım çağırdıktan sonra hayatınızı tehdit eden durum yoksa yer değiştirmeyin."
+      ],
+      "en": [
+        "If injured or unable to find a safe route, call {EMERGENCY_NUMBER}.",
+        "Pause and try to establish your position using a map or known landmarks.",
+        "After requesting rescue, stay in place unless your life is threatened."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Bilmediğiniz alana rastgele ilerlemeyin."
+      ],
+      "en": [
+        "Do not wander into unfamiliar terrain."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Güvenli dönüş yolunu bulamıyor veya yaralıysanız arama-kurtarma yardımı isteyin."
+      ],
+      "en": [
+        "Request rescue assistance if injured or unable to find a safe way back."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "kayboldum",
+        "kayboldm",
+        "ormanda kaldım",
+        "yolumu kaybettim"
+      ],
+      "en": [
+        "lost outdoors",
+        "lost hiking",
+        "lost in forest",
+        "lo st",
+        "lost trail"
+      ]
+    },
+    "source_id": "NPS02",
+    "source_url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "outdoor_shelter_01",
+    "category": "outdoor",
+    "scenario_key": "outdoor_shelter",
+    "stage": "prep",
+    "title": {
+      "tr": "Açık havada kötü hava hazırlığı",
+      "en": "Preparing for bad outdoor weather"
+    },
+    "summary": {
+      "tr": "Açık havada sıcaklık ve hava koşulları değişebilir. Taşınabilir barınma ve koruyucu kıyafet beklenmedik hava koşullarına karşı yardımcı olur.",
+      "en": "Outdoor temperatures and conditions can change. Portable shelter and protective clothing help in unexpected weather."
+    },
+    "steps": {
+      "tr": [
+        "Geziye uygun yağmurluk ve ek kat kıyafet hazırlayın.",
+        "Hafif bir çadır, uygun örtü veya acil durum battaniyesi bulundurun.",
+        "Bölgenin koşullarına göre hazırlığınızı uyarlayın."
+      ],
+      "en": [
+        "Pack rain protection and extra clothing layers.",
+        "Carry a lightweight tent, suitable shelter cover or emergency blanket.",
+        "Adapt your preparation to local conditions."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "İyi hava tahminini değişmez koşul saymayın."
+      ],
+      "en": [
+        "Do not assume favourable weather will remain unchanged."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Korunamadığınız ciddi hava tehlikesinde {EMERGENCY_NUMBER} üzerinden yardım isteyin."
+      ],
+      "en": [
+        "Request help at {EMERGENCY_NUMBER} in serious weather danger if unable to protect yourself."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "barınak",
+        "barinak",
+        "çadır",
+        "acil battaniye",
+        "soğuk hava"
+      ],
+      "en": [
+        "shelter",
+        "sheltr",
+        "tent",
+        "emergency blanket",
+        "weather protection"
+      ]
+    },
+    "source_id": "NPS01",
+    "source_url": "https://www.nps.gov/articles/10essentials.htm",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "outdoor_supplies_01",
+    "category": "outdoor",
+    "scenario_key": "outdoor_supplies",
+    "stage": "prep",
+    "title": {
+      "tr": "Doğa gezisi için hazırlık",
+      "en": "Preparing for an outdoor trip"
+    },
+    "summary": {
+      "tr": "Gezinizin koşullarına göre temel ihtiyaçlarınızı önceden düşünün. Telefonun çalışmaması veya gecikme gibi durumlara karşı hazırlıklı olun.",
+      "en": "Plan essential supplies for the conditions of your trip. Prepare for possibilities such as a failed phone or delays."
+    },
+    "steps": {
+      "tr": [
+        "Fiziksel harita ve yedek aydınlatma hazırlayın.",
+        "Güvenli su ve dayanıklı yiyecek götürün.",
+        "İlk yardım malzemelerini kontrol edin.",
+        "Bir yakınınıza rota ve beklenen dönüş zamanını bildirin."
+      ],
+      "en": [
+        "Pack a paper map and backup lighting.",
+        "Carry safe water and shelf-stable food.",
+        "Check first-aid supplies.",
+        "Tell someone your route and expected return time."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Yalnız telefonun çalışmasına güvenmeyin."
+      ],
+      "en": [
+        "Do not rely entirely on a working phone."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "İhtiyaçlarınıza uygun yerel gezi güvenliği bilgisi için park veya alan görevlisine danışın."
+      ],
+      "en": [
+        "Ask local park or site staff for trip safety information suited to your needs."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "doğa malzemesi",
+        "doga gezi",
+        "outdoor çanta",
+        "harita",
+        "yedek pil"
+      ],
+      "en": [
+        "outdoor kit",
+        "hiking supplies",
+        "map",
+        "backup light",
+        "hiking gear"
+      ]
+    },
+    "source_id": "NPS01",
+    "source_url": "https://www.nps.gov/articles/10essentials.htm",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "outdoor_rescue_01",
+    "category": "outdoor",
+    "scenario_key": "outdoor_help",
+    "stage": "now",
+    "title": {
+      "tr": "Doğada yardım isteme",
+      "en": "Requesting rescue outdoors"
+    },
+    "summary": {
+      "tr": "Kurtarma ekibine doğru konum ve durum bilgisi vermek önemlidir. Güvenli bir yerde beklemek aranmayı kolaylaştırabilir.",
+      "en": "Accurate location and situation information helps rescue teams. Waiting in a safe place can help responders find you."
+    },
+    "steps": {
+      "tr": [
+        "Hemen {EMERGENCY_NUMBER} üzerinden yardım isteyin.",
+        "Varsa konumunuzu veya son bilinen yerinizi bildirin.",
+        "Yaralanma, çevre ve görünür işaretleri açıklayın.",
+        "Tehlike yoksa yardım gelene kadar bulunduğunuz güvenli yerde bekleyin.",
+        "Bağlantı yoksa güvenli biçimde görünür yardım işareti verin."
+      ],
+      "en": [
+        "Request help at {EMERGENCY_NUMBER} immediately.",
+        "Share your location or last known position if available.",
+        "Describe injuries, surroundings and visible landmarks.",
+        "If safe, wait at your location until assistance arrives.",
+        "If disconnected, signal for help safely."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Kurtarma ekiplerine konum bildirip gereksiz yere yer değiştirmeyin.",
+        "Riskli bir yerde beklemeyin."
+      ],
+      "en": [
+        "Do not move unnecessarily after reporting your location.",
+        "Do not remain in a dangerous spot."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Yaralanma, kaybolma veya güvenli dönüş mümkün değilse kurtarma yardımı isteyin."
+      ],
+      "en": [
+        "Request rescue if injured, lost or unable to return safely."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "kurtarma",
+        "yardım çağır",
+        "yardim cagirma",
+        "konum",
+        "arama kurtarma"
+      ],
+      "en": [
+        "rescue",
+        "request help",
+        "search and rescue",
+        "location",
+        "resc ue"
+      ]
+    },
+    "source_id": "NPS02",
+    "source_url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "pandemic_prevention_01",
+    "category": "pandemic",
+    "scenario_key": "pandemic_prevent",
+    "stage": "prep",
+    "title": {
+      "tr": "Solunum yolu hastalıklarında genel korunma",
+      "en": "General respiratory illness prevention"
+    },
+    "summary": {
+      "tr": "Temel sağlık alışkanlıkları solunum yolu hastalıkları riskini azaltmaya yardımcı olabilir. Güncel yerel sağlık önerileri önceliklidir.",
+      "en": "Basic health habits can help reduce respiratory illness risk. Current local public-health recommendations take priority."
+    },
+    "steps": {
+      "tr": [
+        "Ellerinizi düzenli temizleyin.",
+        "Güncel aşı önerilerini sağlık uzmanınızla görüşün.",
+        "Hastaysanız başkalarıyla yakın teması azaltın.",
+        "Yaşadığınız kapalı alanlarda temiz hava sağlayın."
+      ],
+      "en": [
+        "Clean your hands regularly.",
+        "Discuss current immunisation recommendations with a health professional.",
+        "Limit close contact with others when sick.",
+        "Improve air quality in shared indoor spaces."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Tek bir önlemi kesin koruma garantisi saymayın."
+      ],
+      "en": [
+        "Do not treat any single precaution as a guarantee of protection."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Ciddi hastalık riski taşıyorsanız sağlık uzmanınıza danışın."
+      ],
+      "en": [
+        "Consult a health professional if you are at greater risk of severe illness."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "salgın",
+        "salgin",
+        "korunma",
+        "solunum hastalığı",
+        "hijyen"
+      ],
+      "en": [
+        "outbreak",
+        "epidemic",
+        "respiratory illness",
+        "prevention",
+        "pandem ic"
+      ]
+    },
+    "source_id": "CDC04",
+    "source_url": "https://www.cdc.gov/respiratory-viruses/prevention/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "pandemic_sick_01",
+    "category": "pandemic",
+    "scenario_key": "pandemic_sick",
+    "stage": "now",
+    "title": {
+      "tr": "Hastalık belirtileri varsa",
+      "en": "If you develop symptoms"
+    },
+    "summary": {
+      "tr": "Solunum yolu hastalığı belirtileri yaşayan kişi kendini ve çevresindekileri korumak için önlem alabilir. Ciddi belirtilerde tıbbi yardım geciktirilmemelidir.",
+      "en": "Someone with respiratory illness symptoms can take precautions to protect themselves and others. Serious symptoms require prompt medical assistance."
+    },
+    "steps": {
+      "tr": [
+        "Nefes darlığı veya göğüs ağrısı gibi acil belirtilerde {EMERGENCY_NUMBER} üzerinden yardım isteyin.",
+        "Hasta olduğunuzda mümkünse evde kalın ve yakın teması azaltın.",
+        "Belirtilerinizi takip edin.",
+        "Risk grubundaysanız sağlık uzmanına erken danışın."
+      ],
+      "en": [
+        "For emergency warning signs such as breathing difficulty or chest pain, call {EMERGENCY_NUMBER}.",
+        "Stay home if possible and reduce close contact while sick.",
+        "Monitor your symptoms.",
+        "Consult a health professional promptly if at higher risk."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Belirtileri uygulamayla kesin teşhis etmeye çalışmayın."
+      ],
+      "en": [
+        "Do not try to make a definitive diagnosis using the app."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Nefes darlığı veya göğüs ağrısında acil yardım alın."
+      ],
+      "en": [
+        "Get urgent help for breathing difficulty or chest pain."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "hasta oldum",
+        "hastaym",
+        "öksürük",
+        "oksuruk",
+        "ateş",
+        "nefes darlığı"
+      ],
+      "en": [
+        "sick",
+        "cough",
+        "fever",
+        "shortness of breath",
+        "brething problem"
+      ]
+    },
+    "source_id": "CDC05",
+    "source_url": "https://www.cdc.gov/respiratory-viruses/prevention/precautions-when-sick.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "pandemic_household_01",
+    "category": "pandemic",
+    "scenario_key": "pandemic_house",
+    "stage": "prep",
+    "title": {
+      "tr": "Salgın döneminde aile hazırlığı",
+      "en": "Household preparedness during an outbreak"
+    },
+    "summary": {
+      "tr": "Salgın döneminde günlük hizmetler aksayabilir. Aile ihtiyaçlarını kapsayan bir hazırlık planı yapmak yararlıdır.",
+      "en": "Everyday services can be disrupted during an outbreak. A plan covering household needs is useful."
+    },
+    "steps": {
+      "tr": [
+        "Aile için temel ihtiyaç listesini güncelleyin.",
+        "Su, dayanıklı gıda ve hijyen malzemesini makul düzeyde hazır tutun.",
+        "Düzenli ilaç ihtiyaçlarını sağlık uzmanıyla planlayın.",
+        "Güncel yerel sağlık duyurularını takip edin."
+      ],
+      "en": [
+        "Update the household essentials list.",
+        "Keep a reasonable supply of water, shelf-stable food and hygiene items.",
+        "Plan routine medication needs with a health professional.",
+        "Follow current local health notices."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Gereksiz miktarda malzeme biriktirmeyin.",
+        "Eski salgın talimatlarını güncel kurallar yerine kullanmayın."
+      ],
+      "en": [
+        "Do not stockpile unnecessarily.",
+        "Do not use outdated outbreak instructions instead of current ones."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Sağlık hizmetine veya temel malzemeye erişilemiyorsa yerel destek birimlerine başvurun."
+      ],
+      "en": [
+        "Contact local support services if healthcare or essential supplies are inaccessible."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "salgın hazırlık",
+        "aile salgın",
+        "salginda ev",
+        "stok",
+        "pandemi hazırlığı"
+      ],
+      "en": [
+        "outbreak readiness",
+        "household plan",
+        "pandemic prep",
+        "supplies",
+        "prep aration"
+      ]
+    },
+    "source_id": "FEMA04",
+    "source_url": "https://www.ready.gov/sites/default/files/2024-03/ready.gov_novel-pandemic_hazard-info-sheet.pdf",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "pandemic_updates_01",
+    "category": "pandemic",
+    "scenario_key": "pandemic_update",
+    "stage": "now",
+    "title": {
+      "tr": "Güncel halk sağlığı bilgisi",
+      "en": "Current public-health information"
+    },
+    "summary": {
+      "tr": "Salgın koşulları değişebileceği için genel önlemler güncel yerel rehberle birlikte değerlendirilmelidir. Çevrimdışı kayıt canlı sağlık uyarısı değildir.",
+      "en": "Outbreak conditions can change, so general precautions need current local guidance. An offline record is not a live health alert."
+    },
+    "steps": {
+      "tr": [
+        "Hayati tehlikede {EMERGENCY_NUMBER} üzerinden yardım çağırın.",
+        "Yerel sağlık kurumunun güncel duyurusunu kontrol edin.",
+        "Risk durumunuzu sağlık uzmanıyla değerlendirin."
+      ],
+      "en": [
+        "For immediate danger to life, call {EMERGENCY_NUMBER}.",
+        "Check current notices from local health authorities.",
+        "Discuss your risk with a health professional."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Eski bir karttan güncel salgın durumu çıkarımı yapmayın."
+      ],
+      "en": [
+        "Do not infer current outbreak conditions from an old card."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Riskiniz veya belirtileriniz hakkında endişeniz varsa sağlık uzmanınıza başvurun."
+      ],
+      "en": [
+        "Consult a health professional if concerned about risk or symptoms."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "salgın uyarısı",
+        "salgin duyurusu",
+        "sağlık bakanlığı",
+        "güncel sağlık"
+      ],
+      "en": [
+        "outbreak alert",
+        "public health update",
+        "health notice",
+        "health guidance"
+      ]
+    },
+    "source_id": "CDC04",
+    "source_url": "https://www.cdc.gov/respiratory-viruses/prevention/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "nuclear_warning_01",
+    "category": "nuclear",
+    "scenario_key": "nuclear_warning",
+    "stage": "now",
+    "title": {
+      "tr": "Nükleer acil durum uyarısı",
+      "en": "Nuclear emergency warning"
+    },
+    "summary": {
+      "tr": "Resmî radyasyon uyarısını ciddiye alın. Yetkililerin güncel korunma talimatları önceliklidir.",
+      "en": "Take an official radiation warning seriously. Current public-safety instructions from authorities come first."
+    },
+    "steps": {
+      "tr": [
+        "Hayati tehlikede {EMERGENCY_NUMBER} üzerinden yardım çağırın.",
+        "Güvenli bir kapalı alana geçin ve resmî talimatları izleyin."
+      ],
+      "en": [
+        "For danger to life, call {EMERGENCY_NUMBER}.",
+        "Seek safe indoor shelter and follow official instructions."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Resmî uyarıyı söylentiye dayanarak yok saymayın."
+      ],
+      "en": [
+        "Do not dismiss an official warning based on rumours."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Ciddi yaralanma veya yakın tehlikede acil yardım isteyin."
+      ],
+      "en": [
+        "Request emergency help for serious injury or immediate danger."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "nükleer uyarı",
+        "nukler uyari",
+        "nükleer alarm",
+        "nükleer acil"
+      ],
+      "en": [
+        "nuclear warning",
+        "nucelar alert",
+        "radiation warning"
+      ]
+    },
+    "source_id": "CDC06",
+    "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "nuclear_safety_01",
+    "category": "nuclear",
+    "scenario_key": "nuclear_safety",
+    "stage": "now",
+    "title": {
+      "tr": "Nükleer olayda sivil güvenlik",
+      "en": "Civilian safety during a nuclear emergency"
+    },
+    "summary": {
+      "tr": "Kapalı bir yerde korunmak radyasyon acil durumlarında genel sivil güvenlik yaklaşımıdır. Yerel yetkililerin yönlendirmesi esastır.",
+      "en": "Indoor shelter is a general civilian safety measure in a radiation emergency. Local official guidance takes precedence."
+    },
+    "steps": {
+      "tr": [
+        "Hayati tehlikede {EMERGENCY_NUMBER} üzerinden yardım isteyin.",
+        "Güvenli bir kapalı alanda kalın.",
+        "Yetkililerin talimatına göre hareket edin."
+      ],
+      "en": [
+        "For danger to life, request help at {EMERGENCY_NUMBER}.",
+        "Remain in safe indoor shelter.",
+        "Act on official instructions."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Çevrimdışı uygulamadan bölgenin güvenli olduğunu varsaymayın."
+      ],
+      "en": [
+        "Do not assume the area is safe based on an offline app."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Bulunduğunuz yer güvenli değilse veya hayati tehlikedeyseniz acil yardım alın."
+      ],
+      "en": [
+        "Get emergency assistance if your location is unsafe or your life is threatened."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "nükleer güvenlik",
+        "nukleer olay",
+        "sivil korunma",
+        "barınma"
+      ],
+      "en": [
+        "nuclear safety",
+        "nucleer event",
+        "civilian protection",
+        "shelter"
+      ]
+    },
+    "source_id": "CDC06",
+    "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "nuclear_family_01",
+    "category": "nuclear",
+    "scenario_key": "nuclear_help",
+    "stage": "now",
+    "title": {
+      "tr": "Nükleer acil durumda aileyle iletişim",
+      "en": "Family contact during a nuclear emergency"
+    },
+    "summary": {
+      "tr": "Aile üyeleri farklı yerlerde bulunabilir. Birleşmek için acele etmek yerine yetkililerin yönlendirmesini ve güvenli iletişimi esas alın.",
+      "en": "Family members may be in separate locations. Use official guidance and safe communication rather than rushing to reunite."
+    },
+    "steps": {
+      "tr": [
+        "Yakın hayati tehlikede {EMERGENCY_NUMBER} üzerinden yardım çağırın.",
+        "Güvenli bir yerdeyken çalışan iletişim kanalıyla durumunuzu bildirin.",
+        "Aile için resmî kurum yönlendirmesini bekleyin."
+      ],
+      "en": [
+        "For imminent danger to life, call {EMERGENCY_NUMBER}.",
+        "Use a functioning communication channel from a safe place to share your status.",
+        "Wait for official guidance about family reunification."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Aileyi almak için resmî korunma talimatına aykırı hareket etmeyin."
+      ],
+      "en": [
+        "Do not disregard public-safety instructions to collect family members."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Bir aile üyesinin ciddi tehlikede olduğunu biliyorsanız acil yardıma bildirin."
+      ],
+      "en": [
+        "If a family member is known to be in serious danger, notify emergency services."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "nükleer aile",
+        "nukler aile",
+        "yakınlarıma ulaşamıyorum"
+      ],
+      "en": [
+        "nuclear family",
+        "family reunification",
+        "contact relatives"
+      ]
+    },
+    "source_id": "CDC06",
+    "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "nuclear_preparation_01",
+    "category": "nuclear",
+    "scenario_key": "nuclear_prepare",
+    "stage": "prep",
+    "title": {
+      "tr": "Nükleer acil duruma sivil hazırlık",
+      "en": "Civilian nuclear emergency preparedness"
+    },
+    "summary": {
+      "tr": "Önceden güvenilir uyarı kanallarını belirlemek hazırlığı kolaylaştırır. Acil durumda resmî talimatlara erişim önemlidir.",
+      "en": "Identifying reliable alert channels supports preparedness. Access to official directions matters during an emergency."
+    },
+    "steps": {
+      "tr": [
+        "Yerel afet kurumunun duyuru kanallarını öğrenin.",
+        "Pilli radyo gibi yedek bilgi alma imkânını hazır tutun.",
+        "Aileyle resmî uyarıları nereden izleyeceğinizi konuşun."
+      ],
+      "en": [
+        "Identify local emergency authority alert channels.",
+        "Keep a backup information source such as a battery-powered radio.",
+        "Agree with your family on where to follow official alerts."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Belirsiz çevrimdışı bilgiyi güncel uyarı yerine kullanmayın."
+      ],
+      "en": [
+        "Do not substitute uncertain offline information for current alerts."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Özel yardım ihtiyacınız için yerel afet kurumuna danışın."
+      ],
+      "en": [
+        "Consult local emergency services about special assistance needs."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "nükleer hazırlık",
+        "nukler hazirlik",
+        "acil plan",
+        "radyo"
+      ],
+      "en": [
+        "nuclear readiness",
+        "nucleer prep",
+        "emergency plan",
+        "radio"
+      ]
+    },
+    "source_id": "CDC06",
+    "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "fallout_warning_01",
+    "category": "fallout",
+    "scenario_key": "fallout_warning",
+    "stage": "now",
+    "title": {
+      "tr": "Radyoaktif serpinti uyarısı",
+      "en": "Radioactive fallout warning"
+    },
+    "summary": {
+      "tr": "Serpinti uyarısı bir radyasyon acil durumunun parçası olabilir. Güncel resmî korunma talimatlarını izleyin.",
+      "en": "A fallout alert may be part of a radiation emergency. Follow current official protective directions."
+    },
+    "steps": {
+      "tr": [
+        "Hayati tehlikede {EMERGENCY_NUMBER} üzerinden yardım isteyin.",
+        "Güvenli kapalı alanda kalın ve resmî duyuruları takip edin."
+      ],
+      "en": [
+        "For danger to life, request help at {EMERGENCY_NUMBER}.",
+        "Stay in safe indoor shelter and monitor official notices."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Serpinti durumunu yalnız görünüşüne bakarak güvenli kabul etmeyin."
+      ],
+      "en": [
+        "Do not judge fallout safety by appearances alone."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Ciddi yaralanma veya yakın tehlikede acil yardım alın."
+      ],
+      "en": [
+        "Get emergency help for serious injury or immediate danger."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "serpinti uyarı",
+        "nukler serpint",
+        "radyoaktif serpinti",
+        "serpnti"
+      ],
+      "en": [
+        "fallout alert",
+        "fallot",
+        "radioactive fallout",
+        "radiation alert"
+      ]
+    },
+    "source_id": "CDC06",
+    "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "fallout_safety_01",
+    "category": "fallout",
+    "scenario_key": "fallout_safety",
+    "stage": "now",
+    "title": {
+      "tr": "Serpinti durumunda genel güvenlik",
+      "en": "General safety during fallout"
+    },
+    "summary": {
+      "tr": "Radyasyon acil durumunda güvenli barınma ve resmî bilgi birlikte değerlendirilmelidir. Uygulama yerel güvenlik durumunu ölçemez.",
+      "en": "Safe shelter and official information both matter in a radiation emergency. The app cannot measure local safety."
+    },
+    "steps": {
+      "tr": [
+        "Yakın hayati tehlikede {EMERGENCY_NUMBER} üzerinden yardım çağırın.",
+        "Resmî korunma talimatlarını izleyin.",
+        "Yetkililer güvenli olduğunu belirtmeden gereksiz dış çıkışlardan kaçının."
+      ],
+      "en": [
+        "For imminent danger to life, call {EMERGENCY_NUMBER}.",
+        "Follow official protective instructions.",
+        "Avoid unnecessary trips outside until authorities say it is safe."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Yerel güvenliği uygulama tahminiyle belirlemeyin."
+      ],
+      "en": [
+        "Do not determine local safety from an app estimate."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Barınma yeriniz tehlikeliyse veya ciddi yardım ihtiyacı varsa acil yardım isteyin."
+      ],
+      "en": [
+        "Request emergency help if shelter is unsafe or serious assistance is needed."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "serpinti korunma",
+        "serpinti guvenlik",
+        "radyoaktif tehlike"
+      ],
+      "en": [
+        "fallout safety",
+        "fallot protection",
+        "radiation emergency"
+      ]
+    },
+    "source_id": "CDC06",
+    "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "fallout_health_01",
+    "category": "fallout",
+    "scenario_key": "fallout_help",
+    "stage": "after",
+    "title": {
+      "tr": "Radyasyona maruz kalma endişesi",
+      "en": "Concern about radiation exposure"
+    },
+    "summary": {
+      "tr": "Radyasyon acil durumlarında sağlık riskleri oluşabilir. Maruziyet durumunu çevrimdışı uygulama doğrulayamaz.",
+      "en": "Radiation emergencies can pose health risks. An offline app cannot confirm exposure."
+    },
+    "steps": {
+      "tr": [
+        "Hayati tehlikede {EMERGENCY_NUMBER} üzerinden yardım çağırın.",
+        "Yetkililerin sağlık değerlendirmesi yönlendirmelerini izleyin.",
+        "Gebelik veya özel sağlık ihtiyacı varsa güvenli olduğunda tıbbi yardım alın."
+      ],
+      "en": [
+        "For danger to life, call {EMERGENCY_NUMBER}.",
+        "Follow official directions for medical assessment.",
+        "If pregnant or with special health needs, seek medical care when safe."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Kendi kendinize maruziyet teşhisi koymayın."
+      ],
+      "en": [
+        "Do not diagnose exposure yourself."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Ciddi belirtiler veya yaralanmada acil yardım; diğer endişelerde sağlık uzmanı değerlendirmesi."
+      ],
+      "en": [
+        "Seek emergency help for serious symptoms or injury, and professional assessment for other concerns."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "radyasyon maruziyeti",
+        "radyasyon endise",
+        "serpinti sağlık",
+        "maruz kalma"
+      ],
+      "en": [
+        "radiation exposure",
+        "expos ure",
+        "fallout health",
+        "medical assessment"
+      ]
+    },
+    "source_id": "CDC06",
+    "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "fallout_preparation_01",
+    "category": "fallout",
+    "scenario_key": "fallout_prepare",
+    "stage": "prep",
+    "title": {
+      "tr": "Serpinti için bilgi ve yardım hazırlığı",
+      "en": "Fallout information and assistance readiness"
+    },
+    "summary": {
+      "tr": "Bir radyasyon uyarısında güvenilir bilgiye erişmek önemlidir. Aile üyeleri aynı resmî bilgi kanallarını önceden bilmelidir.",
+      "en": "Access to reliable information matters during a radiation warning. Households should know the official channels in advance."
+    },
+    "steps": {
+      "tr": [
+        "Yerel resmî uyarı kaynaklarını belirleyin.",
+        "Yedek radyo veya iletişim seçeneği hazırlayın.",
+        "Aileyle korunma talimatlarını nasıl izleyeceğinizi kararlaştırın."
+      ],
+      "en": [
+        "Identify official local alert sources.",
+        "Prepare a backup radio or communication option.",
+        "Agree how household members will follow protective instructions."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Doğrulanmamış serpinti hesaplarına veya söylentilere güvenmeyin."
+      ],
+      "en": [
+        "Do not rely on unverified fallout estimates or rumours."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Özel yardım gereksinimlerini yerel afet kurumuyla önceden görüşün."
+      ],
+      "en": [
+        "Discuss special assistance needs with local disaster services in advance."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "serpinti hazırlık",
+        "serpnti hazirlik",
+        "radyo uyarı"
+      ],
+      "en": [
+        "fallout readiness",
+        "falout prep",
+        "official warning",
+        "radio"
+      ]
+    },
+    "source_id": "CDC06",
+    "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "chemical_warning_01",
+    "category": "chemical",
+    "scenario_key": "chemical_warning",
+    "stage": "now",
+    "title": {
+      "tr": "Kimyasal tehlike uyarısı",
+      "en": "Chemical hazard warning"
+    },
+    "summary": {
+      "tr": "Kimyasal tehlikelerde güvenli hareket şekli olayın koşullarına bağlıdır. Tahliye veya barınma kararında yerel yetkililerin talimatı önceliklidir.",
+      "en": "The safe response to a chemical hazard depends on the event. Local official directions take precedence for evacuation or shelter."
+    },
+    "steps": {
+      "tr": [
+        "Ciddi tehlikede {EMERGENCY_NUMBER} üzerinden yardım çağırın.",
+        "Resmî duyuruları takip edin.",
+        "Yetkililerin korunma veya tahliye talimatlarına uyun."
+      ],
+      "en": [
+        "For serious danger, call {EMERGENCY_NUMBER}.",
+        "Monitor official announcements.",
+        "Follow authorities' protective or evacuation directions."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Her kimyasal olay için aynı hareketi güvenli saymayın."
+      ],
+      "en": [
+        "Do not assume the same action is safe for every chemical incident."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Maruziyet şüphesi veya ciddi sağlık sorunu varsa profesyonel yardım alın."
+      ],
+      "en": [
+        "Request professional assistance for suspected exposure or serious health problems."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "kimyasal alarm",
+        "kimysal uyari",
+        "kimyasal tehlike",
+        "gaz uyarısı"
+      ],
+      "en": [
+        "chemical warning",
+        "chemicl alert",
+        "hazard alert"
+      ]
+    },
+    "source_id": "CDC07",
+    "source_url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "chemical_exposure_01",
+    "category": "chemical",
+    "scenario_key": "chemical_exposure",
+    "stage": "now",
+    "title": {
+      "tr": "Kimyasala maruz kalma şüphesi",
+      "en": "Suspected chemical exposure"
+    },
+    "summary": {
+      "tr": "Kimyasal maruziyet sağlık değerlendirmesi gerektirebilir. Güvenli bir yerden acil sağlık yönlendirmesi alın.",
+      "en": "Chemical exposure may need medical assessment. Seek emergency medical guidance from safety."
+    },
+    "steps": {
+      "tr": [
+        "Hemen {EMERGENCY_NUMBER} üzerinden yardım çağırın.",
+        "Kendinizi daha fazla tehlikeye atmadan yetkililerin yönlendirmesini izleyin.",
+        "Sağlık ekibine maruziyet şüphenizi ve belirtilerinizi bildirin."
+      ],
+      "en": [
+        "Call {EMERGENCY_NUMBER} for help immediately.",
+        "Follow official guidance without putting yourself in further danger.",
+        "Tell medical responders about suspected exposure and symptoms."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Kendi kendinize kimyasal madde tanısı veya tedavi uygulamayın."
+      ],
+      "en": [
+        "Do not attempt to identify the chemical or self-treat."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Maruz kalmış olabileceğinizden şüpheleniyorsanız veya belirtiler varsa yardım alın."
+      ],
+      "en": [
+        "Seek help if exposure is suspected or symptoms occur."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "kimyasal maruziyet",
+        "kimysal gaz",
+        "gaz soludum",
+        "kimyasal temas"
+      ],
+      "en": [
+        "chemical exposure",
+        "chemicl exposure",
+        "inhaled chemical",
+        "chemical contact"
+      ]
+    },
+    "source_id": "CDC07",
+    "source_url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "chemical_safety_01",
+    "category": "chemical",
+    "scenario_key": "chemical_safety",
+    "stage": "now",
+    "title": {
+      "tr": "Kimyasal acilde genel sivil korunma",
+      "en": "General civilian protection in a chemical emergency"
+    },
+    "summary": {
+      "tr": "Kimyasal olaylarda yetkililer bölge koşullarına göre farklı korunma talimatları verebilir. Çevrimdışı asistan güncel tehlikenin yerini belirleyemez.",
+      "en": "Authorities may issue different protective directions depending on local conditions. An offline assistant cannot establish the location of the current hazard."
+    },
+    "steps": {
+      "tr": [
+        "Hayati tehlikede {EMERGENCY_NUMBER} üzerinden yardım isteyin.",
+        "Yerel acil durum ekiplerinin talimatlarını izleyin.",
+        "Sağlık endişenizi yetkili sağlık personeline bildirin."
+      ],
+      "en": [
+        "For danger to life, request help at {EMERGENCY_NUMBER}.",
+        "Follow local emergency responders' directions.",
+        "Report health concerns to medical professionals."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Tehlikenin türünü tahmin ederek kendi korunma yöntemlerinizi geliştirmeyin."
+      ],
+      "en": [
+        "Do not improvise protective methods based on a guessed hazard type."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Kimyasal maruziyet şüphesinde veya ciddi belirtilerde yardım alın."
+      ],
+      "en": [
+        "Seek help for suspected exposure or severe symptoms."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "kimyasal korunma",
+        "kimyasal serpinti",
+        "kimysal guvenlik",
+        "kimyasal acil"
+      ],
+      "en": [
+        "chemical protection",
+        "chemical emergency",
+        "chemcal safety",
+        "chemical incident"
+      ]
+    },
+    "source_id": "CDC07",
+    "source_url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  },
+  {
+    "card_id": "chemical_readiness_01",
+    "category": "chemical",
+    "scenario_key": "chemical_prepare",
+    "stage": "prep",
+    "title": {
+      "tr": "Kimyasal acil durum bilgi hazırlığı",
+      "en": "Chemical emergency information readiness"
+    },
+    "summary": {
+      "tr": "Yerel kimyasal acil durum duyurularının nereden alınacağını önceden bilmek önemlidir. Resmî sağlık ve afet yardımına erişim planı oluşturun.",
+      "en": "Knowing where to receive local chemical emergency notices is important. Plan access to official health and disaster assistance."
+    },
+    "steps": {
+      "tr": [
+        "Yerel resmî uyarı kanallarını belirleyin.",
+        "Çalışabilecek radyo veya telefon gibi bilgi kaynaklarını öğrenin.",
+        "Acil yardımın nasıl isteneceğini aileyle konuşun."
+      ],
+      "en": [
+        "Identify local official alert channels.",
+        "Know which information sources, such as radio or phone, may be available.",
+        "Discuss how to request emergency help with your household."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Doğrulanmamış kimyasal koruma iddialarını planınıza eklemeyin."
+      ],
+      "en": [
+        "Do not include unverified chemical protection claims in your plan."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Yerel hazırlık ve yardım bilgisine ihtiyaç duyarsanız afet kurumuna başvurun."
+      ],
+      "en": [
+        "Contact local disaster authorities for preparedness or assistance information."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "kimyasal hazirlik",
+        "kimyasal hazırlık",
+        "acil uyarı",
+        "kimyasal risk"
+      ],
+      "en": [
+        "chemical preparedness",
+        "chemicl readiness",
+        "chemical alert",
+        "emergency planning"
+      ]
+    },
+    "source_id": "CDC07",
+    "source_url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "draft_needs_review"
+  }
+]

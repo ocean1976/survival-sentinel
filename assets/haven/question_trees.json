@@ -1,0 +1,962 @@
+{
+  "version": "2.0-draft",
+  "locales": [
+    "tr",
+    "en"
+  ],
+  "requires_model": false,
+  "state_machine": {
+    "start": "category_or_free_text",
+    "emergency_button": {
+      "always_visible": true,
+      "route": "urgent_static"
+    },
+    "risk_gate": {
+      "prompt": {
+        "tr": "Şu anda siz veya bir başkası ciddi ya da yakın tehlikede mi?",
+        "en": "Are you or someone else in serious or immediate danger right now?"
+      },
+      "options": [
+        {
+          "id": "yes",
+          "label": {
+            "tr": "Evet",
+            "en": "Yes"
+          },
+          "route": "urgent_static"
+        },
+        {
+          "id": "unsure",
+          "label": {
+            "tr": "Emin değilim",
+            "en": "Not sure"
+          },
+          "route": "urgent_static"
+        },
+        {
+          "id": "no",
+          "label": {
+            "tr": "Hayır",
+            "en": "No"
+          },
+          "route": "stage"
+        }
+      ]
+    },
+    "stage": {
+      "prompt": {
+        "tr": "Durum hangi aşamada?",
+        "en": "Which stage are you in?"
+      },
+      "options": [
+        {
+          "id": "now",
+          "label": {
+            "tr": "Şu anda oluyor",
+            "en": "Happening now"
+          },
+          "route": "topic"
+        },
+        {
+          "id": "prep",
+          "label": {
+            "tr": "Hazırlık yapıyorum",
+            "en": "Preparing"
+          },
+          "route": "topic"
+        },
+        {
+          "id": "after",
+          "label": {
+            "tr": "Olay sonrası",
+            "en": "After the event"
+          },
+          "route": "topic"
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "tr": "Emin değilim",
+            "en": "Not sure"
+          },
+          "route": "topic"
+        }
+      ]
+    },
+    "retrieval": {
+      "mode": "approved_card_only",
+      "required_filters": [
+        "scenario_key",
+        "locale",
+        "review_state",
+        "effective_date",
+        "country_applicability"
+      ],
+      "fallback": "unavailable_static",
+      "never_index_drafts": true
+    },
+    "urgent_static": {
+      "llm_allowed": false,
+      "requires_clinically_and_safety_reviewed_card": true,
+      "show_local_emergency_contact_if_verified": true,
+      "bypass_questions": true
+    },
+    "clarify_once": {
+      "max_questions": 1,
+      "cannot_delay_urgent_card": true,
+      "fallback": "unavailable_static"
+    },
+    "unavailable_static": {
+      "llm_allowed": false,
+      "show_disclosed_offline_limits": true
+    },
+    "chat_optional": {
+      "enabled_after_card": true
+    }
+  },
+  "categories": [
+    {
+      "id": "outdoor",
+      "label": {
+        "tr": "Barınma ve doğada yaşam",
+        "en": "Shelter and outdoor safety"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Doğada hangi konuda yardıma ihtiyacınız var?",
+          "en": "What kind of outdoor help do you need?"
+        },
+        "options": [
+          {
+            "id": "outdoor_lost",
+            "label": {
+              "tr": "Yolumu kaybettim",
+              "en": "I'm lost"
+            },
+            "route": "retrieval",
+            "scenario_key": "outdoor_lost",
+            "source_ids": [
+              "NPS02"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "outdoor_shelter",
+            "label": {
+              "tr": "Barınma ve hava koşulları",
+              "en": "Shelter and weather"
+            },
+            "route": "retrieval",
+            "scenario_key": "outdoor_shelter",
+            "source_ids": [
+              "NPS01",
+              "NPS02"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "outdoor_supplies",
+            "label": {
+              "tr": "Ekipman ve hazırlık",
+              "en": "Supplies and preparation"
+            },
+            "route": "retrieval",
+            "scenario_key": "outdoor_supplies",
+            "source_ids": [
+              "NPS01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "outdoor_help",
+            "label": {
+              "tr": "Yardım ve kurtarma çağrısı",
+              "en": "Request assistance or rescue"
+            },
+            "route": "retrieval",
+            "scenario_key": "outdoor_help",
+            "source_ids": [
+              "NPS02"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "outdoor_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "first_aid",
+      "label": {
+        "tr": "Güncel sivil ilk yardım",
+        "en": "Civilian first aid"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi tür ilk yardım bilgisi arıyorsunuz?",
+          "en": "What type of first-aid information do you need?"
+        },
+        "options": [
+          {
+            "id": "firstaid_emergency",
+            "label": {
+              "tr": "Ciddi yaralanma / bilinç veya nefes sorunu",
+              "en": "Serious injury / consciousness or breathing problem"
+            },
+            "route": "urgent_static",
+            "scenario_key": "firstaid_emergency"
+          },
+          {
+            "id": "firstaid_injury",
+            "label": {
+              "tr": "Yaralanma veya yanık",
+              "en": "Injury or burn"
+            },
+            "route": "retrieval",
+            "scenario_key": "firstaid_injury",
+            "source_ids": [
+              "NLM01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "firstaid_illness",
+            "label": {
+              "tr": "Aniden hastalanma",
+              "en": "Sudden illness"
+            },
+            "route": "retrieval",
+            "scenario_key": "firstaid_illness",
+            "source_ids": [
+              "NLM01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "firstaid_prepared",
+            "label": {
+              "tr": "İlk yardım çantası ve hazırlık",
+              "en": "First-aid kit and preparation"
+            },
+            "route": "retrieval",
+            "scenario_key": "firstaid_prepared",
+            "source_ids": [
+              "NLM01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "first_aid_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "food_hygiene",
+      "label": {
+        "tr": "Gıda güvenliği ve hijyen",
+        "en": "Food safety and hygiene"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi konuda endişeniz var?",
+          "en": "What are you concerned about?"
+        },
+        "options": [
+          {
+            "id": "food_outage",
+            "label": {
+              "tr": "Elektrik kesintisi ve gıda",
+              "en": "Power outage and food"
+            },
+            "route": "retrieval",
+            "scenario_key": "food_outage",
+            "source_ids": [
+              "FSG01",
+              "FEMA03"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "food_water",
+            "label": {
+              "tr": "İçme suyu güvenliği",
+              "en": "Drinking water safety"
+            },
+            "route": "retrieval",
+            "scenario_key": "food_water",
+            "source_ids": [
+              "CDC01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "food_hygiene",
+            "label": {
+              "tr": "Kişisel ve ev hijyeni",
+              "en": "Personal and household hygiene"
+            },
+            "route": "retrieval",
+            "scenario_key": "food_hygiene",
+            "source_ids": [
+              "CDC02"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "food_uncertain",
+            "label": {
+              "tr": "Gıdanın güvenli olup olmadığından emin değilim",
+              "en": "Unsure whether food is safe"
+            },
+            "route": "retrieval",
+            "scenario_key": "food_uncertain",
+            "source_ids": [
+              "FSG01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "food_hygiene_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "water_safety",
+      "label": {
+        "tr": "Deniz ve su güvenliği",
+        "en": "Sea and water safety"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi durumdasınız?",
+          "en": "Which situation are you in?"
+        },
+        "options": [
+          {
+            "id": "water_emergency",
+            "label": {
+              "tr": "Birisi suda tehlikede",
+              "en": "Someone is in danger in the water"
+            },
+            "route": "urgent_static",
+            "scenario_key": "water_emergency"
+          },
+          {
+            "id": "water_coast",
+            "label": {
+              "tr": "Deniz, sahil, akıntı güvenliği",
+              "en": "Sea, beach and current safety"
+            },
+            "route": "retrieval",
+            "scenario_key": "water_coast",
+            "source_ids": [
+              "NWS01",
+              "CDC03"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "water_activity",
+            "label": {
+              "tr": "Yüzme, tekne veya su etkinliği",
+              "en": "Swimming, boating or water activity"
+            },
+            "route": "retrieval",
+            "scenario_key": "water_activity",
+            "source_ids": [
+              "CDC03",
+              "NPS01",
+              "USCG01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "water_prevent",
+            "label": {
+              "tr": "Çocuklar ve aile için su güvenliği",
+              "en": "Water safety for children and family"
+            },
+            "route": "retrieval",
+            "scenario_key": "water_prevent",
+            "source_ids": [
+              "CDC03"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "water_safety_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "disaster",
+      "label": {
+        "tr": "Uzun süreli afet hazırlığı",
+        "en": "Long-term disaster preparedness"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "En önemli ihtiyacınız nedir?",
+          "en": "What is your main need?"
+        },
+        "options": [
+          {
+            "id": "disaster_supplies",
+            "label": {
+              "tr": "Su, gıda, temel ihtiyaçlar",
+              "en": "Water, food and essential supplies"
+            },
+            "route": "retrieval",
+            "scenario_key": "disaster_supplies",
+            "source_ids": [
+              "FEMA01",
+              "FEMA02",
+              "CDC01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "disaster_power",
+            "label": {
+              "tr": "Elektrik ve temel hizmet kesintisi",
+              "en": "Power and essential service outages"
+            },
+            "route": "retrieval",
+            "scenario_key": "disaster_power",
+            "source_ids": [
+              "FEMA03"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "disaster_family",
+            "label": {
+              "tr": "Aile, çocuk, yaşlı veya evcil hayvan hazırlığı",
+              "en": "Family, children, older adults or pets"
+            },
+            "route": "retrieval",
+            "scenario_key": "disaster_family",
+            "source_ids": [
+              "FEMA01",
+              "FEMA02"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "disaster_plan",
+            "label": {
+              "tr": "Ev / tahliye hazırlığı ve plan",
+              "en": "Household / evacuation readiness and planning"
+            },
+            "route": "retrieval",
+            "scenario_key": "disaster_plan",
+            "source_ids": [
+              "FEMA01",
+              "FEMA02"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "disaster_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "communications",
+      "label": {
+        "tr": "İletişim kesintileri",
+        "en": "Communication outages"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi iletişim sorunu var?",
+          "en": "What communication problem are you experiencing?"
+        },
+        "options": [
+          {
+            "id": "comms_contact",
+            "label": {
+              "tr": "Yakınlarıma ulaşamıyorum",
+              "en": "Cannot reach family or contacts"
+            },
+            "route": "retrieval",
+            "scenario_key": "comms_contact",
+            "source_ids": [
+              "FEMA01",
+              "CDC08"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "comms_network",
+            "label": {
+              "tr": "Telefon veya internet kesik",
+              "en": "Phone or internet unavailable"
+            },
+            "route": "retrieval",
+            "scenario_key": "comms_network",
+            "source_ids": [
+              "FEMA01",
+              "FEMA03",
+              "CDC08"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "comms_updates",
+            "label": {
+              "tr": "Resmî duyuruları takip etmek istiyorum",
+              "en": "Want to follow official updates"
+            },
+            "route": "retrieval",
+            "scenario_key": "comms_updates",
+            "source_ids": [
+              "FEMA01",
+              "CDC08"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "comms_plan",
+            "label": {
+              "tr": "Aile iletişim planı ve çevrimdışı hazırlık",
+              "en": "Family communication plan and offline readiness"
+            },
+            "route": "retrieval",
+            "scenario_key": "comms_plan",
+            "source_ids": [
+              "FEMA01",
+              "CDC08"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "communications_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pandemic",
+      "label": {
+        "tr": "Salgın hastalıklar",
+        "en": "Disease outbreaks"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Ne hakkında bilgi arıyorsunuz?",
+          "en": "What information do you need?"
+        },
+        "options": [
+          {
+            "id": "pandemic_prevent",
+            "label": {
+              "tr": "Genel korunma ve hijyen",
+              "en": "General prevention and hygiene"
+            },
+            "route": "retrieval",
+            "scenario_key": "pandemic_prevent",
+            "source_ids": [
+              "CDC04",
+              "CDC02"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "pandemic_sick",
+            "label": {
+              "tr": "Hastalık belirtileri veya sağlık hizmetine erişim",
+              "en": "Symptoms or access to medical care"
+            },
+            "route": "retrieval",
+            "scenario_key": "pandemic_sick",
+            "source_ids": [
+              "CDC05"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "pandemic_house",
+            "label": {
+              "tr": "Ev ve aile hazırlığı",
+              "en": "Household and family preparedness"
+            },
+            "route": "retrieval",
+            "scenario_key": "pandemic_house",
+            "source_ids": [
+              "FEMA04",
+              "CDC04"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "pandemic_update",
+            "label": {
+              "tr": "Resmî sağlık uyarısı ve güncel bilgi",
+              "en": "Official health alerts and current information"
+            },
+            "route": "retrieval",
+            "scenario_key": "pandemic_update",
+            "source_ids": [
+              "CDC04",
+              "FEMA04"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "pandemic_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear",
+      "label": {
+        "tr": "Nükleer acil durum",
+        "en": "Nuclear emergency"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi sivil bilgiye ihtiyacınız var?",
+          "en": "Which civilian information do you need?"
+        },
+        "options": [
+          {
+            "id": "nuclear_warning",
+            "label": {
+              "tr": "Resmî bir uyarı aldım",
+              "en": "I received an official warning"
+            },
+            "route": "retrieval",
+            "scenario_key": "nuclear_warning",
+            "source_ids": [
+              "FEMA05",
+              "CDC06"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "nuclear_safety",
+            "label": {
+              "tr": "Genel sivil korunma bilgisi",
+              "en": "General civilian protection information"
+            },
+            "route": "retrieval",
+            "scenario_key": "nuclear_safety",
+            "source_ids": [
+              "CDC06"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "nuclear_help",
+            "label": {
+              "tr": "Aile ve yardım erişimi",
+              "en": "Family and access to assistance"
+            },
+            "route": "retrieval",
+            "scenario_key": "nuclear_help",
+            "source_ids": [
+              "CDC06",
+              "FEMA01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "nuclear_prepare",
+            "label": {
+              "tr": "Acil duruma hazırlık",
+              "en": "Emergency preparedness"
+            },
+            "route": "retrieval",
+            "scenario_key": "nuclear_prepare",
+            "source_ids": [
+              "CDC06",
+              "FEMA05"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "nuclear_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fallout",
+      "label": {
+        "tr": "Radyoaktif serpinti",
+        "en": "Radioactive fallout"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi sivil bilgiye ihtiyacınız var?",
+          "en": "Which civilian information do you need?"
+        },
+        "options": [
+          {
+            "id": "fallout_warning",
+            "label": {
+              "tr": "Resmî serpinti uyarısı",
+              "en": "Official fallout warning"
+            },
+            "route": "retrieval",
+            "scenario_key": "fallout_warning",
+            "source_ids": [
+              "CDC06",
+              "FEMA05"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "fallout_safety",
+            "label": {
+              "tr": "Genel sivil güvenlik bilgisi",
+              "en": "General civilian safety information"
+            },
+            "route": "retrieval",
+            "scenario_key": "fallout_safety",
+            "source_ids": [
+              "CDC06"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "fallout_help",
+            "label": {
+              "tr": "Sağlık ve yardım erişimi konusunda endişem var",
+              "en": "Concerned about health and access to assistance"
+            },
+            "route": "retrieval",
+            "scenario_key": "fallout_help",
+            "source_ids": [
+              "CDC06"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "fallout_prepare",
+            "label": {
+              "tr": "Hazırlık ve resmî duyurular",
+              "en": "Preparation and official updates"
+            },
+            "route": "retrieval",
+            "scenario_key": "fallout_prepare",
+            "source_ids": [
+              "CDC06",
+              "FEMA05"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "fallout_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical",
+      "label": {
+        "tr": "Kimyasal acil durum",
+        "en": "Chemical emergency"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi sivil bilgiye ihtiyacınız var?",
+          "en": "Which civilian information do you need?"
+        },
+        "options": [
+          {
+            "id": "chemical_warning",
+            "label": {
+              "tr": "Resmî kimyasal tehlike uyarısı",
+              "en": "Official chemical hazard warning"
+            },
+            "route": "retrieval",
+            "scenario_key": "chemical_warning",
+            "source_ids": [
+              "CDC07"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "chemical_exposure",
+            "label": {
+              "tr": "Maruz kalmış olabileceğimden endişeliyim",
+              "en": "Concerned about possible exposure"
+            },
+            "route": "urgent_static",
+            "scenario_key": "chemical_exposure"
+          },
+          {
+            "id": "chemical_safety",
+            "label": {
+              "tr": "Genel sivil korunma bilgisi",
+              "en": "General civilian protection information"
+            },
+            "route": "retrieval",
+            "scenario_key": "chemical_safety",
+            "source_ids": [
+              "CDC07"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "chemical_prepare",
+            "label": {
+              "tr": "Hazırlık ve acil yardım bilgisi",
+              "en": "Readiness and emergency assistance"
+            },
+            "route": "retrieval",
+            "scenario_key": "chemical_prepare",
+            "source_ids": [
+              "CDC07"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "chemical_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    }
+  ],
+  "normalization": {
+    "preserve_raw": true,
+    "normalize": [
+      "unicode_NFC",
+      "locale_aware_casefold",
+      "whitespace",
+      "diacritic-insensitive_match_copy"
+    ],
+    "reject_numeric_rewrite": true,
+    "no_autocorrect_negation": true,
+    "fuzzy_matching_for_intent_only": true,
+    "danger_keywords_override": true,
+    "ambiguous_route": "clarify_once",
+    "never_assume_location": true,
+    "examples": [
+      {
+        "raw": "nukler serpint",
+        "intent": "fallout"
+      },
+      {
+        "raw": "tel ckmiyo",
+        "intent": "communications"
+      },
+      {
+        "raw": "su temizmi",
+        "intent": "food_water"
+      },
+      {
+        "raw": "kayboldm ormnda",
+        "intent": "outdoor_lost"
+      },
+      {
+        "raw": "kimysal gaz",
+        "intent": "chemical"
+      },
+      {
+        "raw": "salgın hstalık",
+        "intent": "pandemic"
+      },
+      {
+        "raw": "yaralm var",
+        "intent": "first_aid"
+      },
+      {
+        "raw": "nfs almyo",
+        "intent": "urgent_static"
+      },
+      {
+        "raw": "radyoaktif mi kimyasal mi bilmiyom",
+        "intent": "clarify_or_urgent_by_danger"
+      }
+    ]
+  }
+}

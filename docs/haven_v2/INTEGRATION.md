@@ -1,0 +1,67 @@
+# Haven v2 entegrasyonu (2026-12-12)
+
+Bu belge `docs/haven_v2/` paketinin (GPT hazırladı) uygulamaya nasıl bağlandığını anlatır. Paket ve kartlar taslaktır; hukuk, editoryal, güvenlik ve klinik onay verilmiş sayılmaz.
+
+## Mimari
+
+| Katman | Dosya | Görev |
+|---|---|---|
+| Karar ağacı | `lib/models/question_tree.dart` | `QUESTION_TREES.json` şema doğrulama + ayrıştırma (10 kategori, TR/EN, risk kapısı, aşama) |
+| Akış | `lib/services/guided_flow.dart` | Risk -> aşama -> konu (en çok 3 seçim). Saf Dart, model ve ağ yok |
+| Yönlendirici | `lib/services/intent_router.dart` | Yazım hatası toleranslı çevrimdışı niyet eşleşmesi (normalize, sesli harf düşürme, Damerau-Levenshtein). Tehlike kelimeleri her şeyi ezer, olumsuzluk ve sayılar korunur, zararlı istek güvenli yönlendirmeye |
+| İçerik | `lib/models/content_card.dart`, `lib/services/content_store.dart` | `cards.json` yükleyici, `SOURCES.csv` kayıt, onay kapısı, yalnız onaylı kartlardan BM25 indeks |
+| Acil | `lib/screens/urgent_screen.dart`, `lib/widgets/emergency_button.dart`, `lib/services/emergency_contacts.dart` | Her ekranda ACİL YARDIM. Statik ekran, model yok. Numara yalnız kullanıcının seçtiği ülkeden ve doğrulanmış tablodan |
+| Model sözleşmesi | `lib/services/intent_contract.dart` | İleride model intent sınıflandırırsa JSON şeması + allowlist. Model riski düşüremez |
+
+Varlıklar: `assets/haven/question_trees.json` (docs ile birebir), `sources.csv`, `cards.json` (docs ile birebir), `emergency_numbers.json`.
+
+## Mevcut tasarımla birleşme
+
+- 7 hızlı seçim, 7 anket ağacı ve tasarım aynen duruyor. Kılavuz kartına tek satır eklendi: `KNU-08 Konular`. 10 v2 kategorisi oradan açılır ve mevcut anket kartlarıyla sorulur.
+- Örtüşen senaryolar: kayboldum -> `outdoor_lost`, içme suyu -> `food_water`, nefes/kanama -> `firstaid_emergency` (acil).
+- Eski 28 hazır cevap `legacy.*` taslak kart olarak depoya girer; onaylı değildir.
+- Anket sonucu artık statik karttır (model beklemez). Serbest sohbet model ile sürer.
+
+## İçerik kapısı
+
+- `--dart-define=HAVEN_CONTENT_GATE=production|review`. Belirtilmezse release = production, debug/profile = review.
+- production: yalnız onaylı kartlar. review: taslaklar `TASLAK · İNCELENMEDİ` damgasıyla görünür. Taslaklar hiçbir modda arama indeksine girmez.
+- Onay koşulları: `review_state: approved`, `reviews.rights/editor/safety` true, sağlık kategorilerinde (`first_aid`, `pandemic`) `clinical` true, kaynak `SOURCES.csv` içinde, `reference_only` kaynak dayanak olamaz, `source_checked_date` dolu, tarih geçerli, ülke uyumlu.
+- Production'da serbest metin önce onaylı kart aramasına gider; eşleşme yoksa model cevap üretmez, "onaylı içerik yok" çıkar.
+- Acil senaryolar (`firstaid_emergency`, `water_emergency`, `chemical_exposure`) yalnız acil ekranda gösterilir, indekse girmez.
+- `{EMERGENCY_NUMBER}` doğrulanmış numara yoksa "yerel acil numarası" olur; yer tutucu asla ham gösterilmez.
+- Senaryo başına tek aşama var. Aşama uyuşmazsa ilgisiz kart gösterilmez; kullanıcıya diğer aşamanın kartı sorulur.
+
+## Kart şeması (`cards.json`)
+
+Liste veya `{"cards": [...]}`. Zorunlu: `card_id`, `category`, `scenario_key`, `title`, `steps`. Çok dilli alanlar `{"tr": .., "en": ..}` veya `title_tr`/`title_en`. Diğer alanlar: `stage` (now/prep/after), `summary`, `do_not`, `seek_help_if`, `keywords`, `source_id`, `source_url`, `source_checked_date`, `review_state` (`approved`, `draft*`, `review_required`, `rejected`, `retired`), `reviews` (`{"rights":true,"editor":true,"safety":true,"clinical":true}`), `reviewer`, `effective_date`, `expires_at`, `country_applicability`, `version`. Talimat benzeri metin veya operasyonel zararlı içerik taşıyan kart yüklenmez.
+
+## TEST_CASES.json eşlemesi
+
+| ID | Test | Durum |
+|---|---|---|
+| T01-T04, T06-T08 | `test/haven_v2/intent_router_test.dart` "TEST_CASES.json serbest metin" | geçti |
+| T05 | router + `content_test.dart` "T05 belirsiz tehlike" | geçti |
+| T09, T10 | `intent_router_test.dart` | geçti |
+| T11 | `content_test.dart` "acil numara", `layout_test.dart` acil ekran | geçti |
+| T12 | `layout_test.dart` acil ekran (çevrimdışı sınırlama) | geçti |
+| T13 | `content_test.dart` "production: taslaklar görünmez", "onaysız senaryo" | geçti |
+| T14 | `content_test.dart` "talimat enjeksiyonu reddedilir" | geçti |
+| T15 | router, kart yükleyici ve sohbet ekranı testleri | geçti |
+| T16 | `content_test.dart` "model yokken" | geçti |
+| T17 | `content_test.dart` "konu değişince" | geçti |
+| T18 | `content_test.dart` "bozuk JSON" | geçti |
+| T19 | `layout_test.dart` anket ortası, "nfs almyo", ayarlar ekranı | geçti |
+| T20 | `content_test.dart` "T20" (örnek onaylı kart, kaynak ve tarih) | geçti |
+
+## Cihaz uyumluluğu
+
+`test/haven_v2/layout_test.dart`: 360x640, iPhone SE, iPhone 15, iPhone 15 Pro Max, Fold 7 dış/iç/iç yatay, Android tablet, iPad 11, iPad Pro yatay; safe area ve yazı ölçeği x1 / x2; taşma hata sayılır. iOS derlemesi ve gerçek iPhone testi burada yapılamadı (macOS gerekir). 360x640 ve yazı x2'de sohbet alanı yaklaşık 130 px kalır; kullanılabilir ama sıkışık.
+
+## Yapılmayanlar
+
+- SQLite FTS5 yerine bellek içi BM25 (kart sayısı yüzlerle sınırlı; yerel kütüphane yok).
+- Ses tanıma yok.
+- Model intent sınıflandırması bağlanmadı; yalnız sözleşme ve doğrulayıcı hazır.
+- Model değişikliği bu turda yok. Not: Gemma 2 2B lisans nedeniyle değiştirilecek; öneri Gemma 4 E2B (Apache 2.0), çalışma zamanı olarak flutter_edge_ai değerlendiriliyor.
+- Acil numara tablosu taslak; production'da numara görünmesi için ülke ülke doğrulanıp `approved` yapılmalı.
