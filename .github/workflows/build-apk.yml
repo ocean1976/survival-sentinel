@@ -12,6 +12,11 @@ on:
       - '**.md'
       - 'docs/**'
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Test APK ön sürüm etiketi'
+        required: false
+        default: 'haven-test'
 
 jobs:
   build:
@@ -65,15 +70,16 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
         SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        TAG: ${{ inputs.release_tag || 'haven-test' }}
       run: |
         cp build/app/outputs/flutter-apk/app-release.apk haven-test.apk
         NOTES="Cihaz testi için taslak modu derlemesi (mağaza sürümü değil). Commit: ${SHA}. Derleme: ${{ github.run_id }}"
-        if gh release view haven-test --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-          gh release edit haven-test --repo "$GITHUB_REPOSITORY" --notes "$NOTES" --prerelease
-          gh release upload haven-test haven-test.apk --clobber --repo "$GITHUB_REPOSITORY"
+        if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes "$NOTES" --prerelease
+          gh release upload "$TAG" haven-test.apk --clobber --repo "$GITHUB_REPOSITORY"
         else
-          gh release create haven-test haven-test.apk --repo "$GITHUB_REPOSITORY" \
-            --prerelease --target "$SHA" --title "Haven test (taslak modu)" --notes "$NOTES"
+          gh release create "$TAG" haven-test.apk --repo "$GITHUB_REPOSITORY" \
+            --prerelease --target "$SHA" --title "Haven test (taslak modu, $TAG)" --notes "$NOTES"
         fi
 
     - name: Get APK info
