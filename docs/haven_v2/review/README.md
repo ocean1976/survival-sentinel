@@ -13,3 +13,20 @@ v1'de sağlık içeriği yok, bu yüzden klinik inceleme yerine sahip onayı kul
 - Eski cevaplardan 6'sı kaldırıldı (`SurveyTrees.removedAnswers`); 14'ü taslak olarak kalır, kaynakları olmadığı için yayında görünmez.
 
 Yeni içerik (ör. yangın, deprem, sel rehberleri) aynı yöntemle ön kontrolden geçirilir.
+
+## RAG v5 (22 konu), 2026-12-12
+
+Sahip paketi gönderip "incele, onayladım, uygula" dedi; kararlar Claude ön
+incelemesi, sahip yetkisiyle verildi. Araç: `python3 -I tools/review/import_v5.py <açılmış_paket>`,
+kayıt: `docs/haven_v2/review/precheck_v5.json`.
+
+- Kartlar (48): 35 onay, 4 düzeltme (deprem sarsıntı: "çök-kapan-tutun", masa yoksa iç duvar;
+  yangın kaçış: dumanda eğilerek ilerle; kış ve CO: kapalı alanda jeneratör/mangal/yakıtlı ısıtıcı
+  kullanmayın), 9 red (orman yangını dumanı, sıcak çarpması, trafik kazası, tıbbi cihaz,
+  çocuk bakımı, 4 ruh sağlığı kartı).
+- Bölümler: yalnız 12 yeni kategori eklendi; eski 8 kategorinin onaylı v3 metni korunur
+  (v5'te nükleer/serpinti/kimyasal statik-yalnız oldu). v3 ile aynı metinler v3 kararını aldı.
+  Sağlık bölümleri ve `mental_resilience` reddedildi; uygulamaya hitap eden cümleler çıkarıldı.
+- `guides/*.md` ve `STATIC_REVIEW_SECTIONS.json` paket gereği editoryal; indekslenmez.
+- `mental_resilience` HealthPolicy kategorisi oldu; v5 urgent_static senaryoları
+  `ContentStore.urgentScenarios` içinde (yalnız acil ekranda).

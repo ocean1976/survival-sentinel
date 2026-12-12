@@ -75,10 +75,26 @@ class ContentStore {
 
   /// Acil senaryolar: kartları yalnız deterministik acil ekranda görünür;
   /// arama indeksine ve sohbet cevabına girmez (SOURCE_AUDIT.md).
+  /// v5 (2026-12-12): QUESTION_TREES içindeki tüm urgent_static rotaları.
   static const urgentScenarios = {
     'firstaid_emergency',
     'water_emergency',
     'chemical_exposure',
+    'quake_shaking',
+    'quake_trapped',
+    'fire_escape',
+    'wildfire_alert',
+    'flood_warning',
+    'flood_water',
+    'tsunami_warning',
+    'weather_tornado',
+    'weather_lightning',
+    'home_gas',
+    'home_co',
+    'home_electrical',
+    'transport_stranded',
+    'transport_collision',
+    'mental_crisis',
   };
 
   /// Sağlık incelemesi gerektiren kategoriler.

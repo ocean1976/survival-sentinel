@@ -2726,5 +2726,3270 @@
     },
     "reviewer": "owner (Murattt)",
     "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "earthquake_quake_prep_01",
+    "category": "earthquake",
+    "scenario_key": "quake_prep",
+    "stage": "prep",
+    "title": {
+      "tr": "Deprem öncesi ev ve aile hazırlığı",
+      "en": "Household and family earthquake preparedness"
+    },
+    "summary": {
+      "tr": "Deprem hazırlığı, düşebilecek eşyaların riskini azaltmayı ve aile üyelerinin acil durum düzenini bilmelerini kapsar. Bina güvenliği için yetkili uzman değerlendirmesi önemlidir.",
+      "en": "Earthquake readiness includes reducing hazards from falling objects and making sure household members understand the emergency plan. Structural safety requires appropriate professional assessment."
+    },
+    "steps": {
+      "tr": [
+        "Evde düşme, kırılma ve erişim risklerini gözden geçirin.",
+        "Aile iletişim ve buluşma planını hazırlayın.",
+        "Temel afet malzemelerini erişilebilir yerde bulundurun.",
+        "Bina ve sabitleme işlemleri için uygun uzman desteği alın."
+      ],
+      "en": [
+        "Review household falling-object, breakage and access hazards.",
+        "Create a household communication and reunification plan.",
+        "Keep emergency supplies accessible.",
+        "Obtain suitable professional advice about building and securing items."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Bina güvenliğini yalnız görünüşünden değerlendirmeyin.",
+        "Yetkisiz yapısal değişiklik yapmayın."
+      ],
+      "en": [
+        "Do not judge structural safety by appearance alone.",
+        "Do not make unauthorised structural alterations."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Yapısal güvenlik endişesinde yetkili kuruma veya uzmana başvurun."
+      ],
+      "en": [
+        "For structural concerns, request assessment by the appropriate authority or professional."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "deprem hazırlık",
+        "deprem hazirlik",
+        "sarsıntı",
+        "afet çantası"
+      ],
+      "en": [
+        "earthquake preparedness",
+        "earthquke prep",
+        "shaking",
+        "emergency kit"
+      ]
+    },
+    "source_id": "CDC17",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "earthquake_quake_shaking_01",
+    "category": "earthquake",
+    "scenario_key": "quake_shaking",
+    "stage": "now",
+    "title": {
+      "tr": "Deprem sırasında korunma",
+      "en": "Protection during earthquake shaking"
+    },
+    "summary": {
+      "tr": "Sarsıntı sırasında düşen ve savrulan cisimlerden korunmak önceliklidir. Çoğu durumda çök, kapan ve tutun yaklaşımı önerilir.",
+      "en": "Protecting yourself from falling and moving objects is the priority during shaking. In most circumstances, drop, cover and hold on is recommended."
+    },
+    "steps": {
+      "tr": [
+        "İçerideyseniz sarsıntı sırasında içeride kalın.",
+        "Yere çökün; mümkünse sağlam bir masanın altına girip baş ve boynunuzu koruyun ve tutunun. Masa yoksa iç duvar dibinde baş ve boynunuzu kollarınızla koruyun.",
+        "Dışarıdaysanız binalardan, direklerden ve devrilebilecek nesnelerden uzak açık alanda kalın."
+      ],
+      "en": [
+        "If indoors, remain indoors during shaking.",
+        "Drop to the ground; where possible take cover under a sturdy table, protect your head and neck and hold on. If there is no table, protect your head and neck with your arms next to an interior wall.",
+        "If outdoors, remain in an open area away from buildings, poles and objects that might fall."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Sarsıntı sürerken çıkışa doğru koşmayın.",
+        "Asansöre yönelmeyin."
+      ],
+      "en": [
+        "Do not rush toward exits during shaking.",
+        "Do not head for an elevator."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Sarsıntı sonrasında ciddi yaralanma veya hayati tehlike varsa {EMERGENCY_NUMBER} üzerinden yardım isteyin."
+      ],
+      "en": [
+        "When shaking stops, request help at {EMERGENCY_NUMBER} for serious injury or danger to life."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "deprem oluyor",
+        "sarsinti",
+        "deprem anı",
+        "çök kapan tutun"
+      ],
+      "en": [
+        "earthquake now",
+        "earthquke",
+        "shaking",
+        "drop cover hold"
+      ]
+    },
+    "source_id": "CDC18",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "earthquake_quake_after_01",
+    "category": "earthquake",
+    "scenario_key": "quake_after",
+    "stage": "after",
+    "title": {
+      "tr": "Deprem sonrasında artçı ve hasar endişesi",
+      "en": "Aftershocks and damage concerns following an earthquake"
+    },
+    "summary": {
+      "tr": "Ana sarsıntıdan sonra artçı sarsıntılar ve hasarlı çevre tehlike oluşturabilir. Güvenli dönüş kararı yerel yetkililerin yönlendirmesine bağlıdır.",
+      "en": "Aftershocks and damaged surroundings can remain dangerous after the main shaking. Decisions about return depend on applicable official directions."
+    },
+    "steps": {
+      "tr": [
+        "Artçı sarsıntıya hazırlıklı olun.",
+        "Hasarlı bina ve düşmüş enerji hatlarından uzak durun.",
+        "Ciddi yaralanmaları sağlık ekiplerine bildirin.",
+        "Resmî güvenli dönüş talimatını takip edin."
+      ],
+      "en": [
+        "Be prepared for aftershocks.",
+        "Stay away from damaged buildings and fallen power lines.",
+        "Report serious injuries to healthcare responders.",
+        "Follow official instructions concerning safe return."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Hasarlı bir yapıya eşya almak için girmeyin.",
+        "Elektrik veya gaz sisteminde kendi başınıza işlem yapmayın."
+      ],
+      "en": [
+        "Do not enter a damaged structure to retrieve belongings.",
+        "Do not attempt work on electrical or gas systems yourself."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Yakın tehlike veya ağır yaralanmada {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "Call {EMERGENCY_NUMBER} for imminent danger or severe injury."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "deprem sonrası",
+        "artci",
+        "hasarlı bina",
+        "eve dönüş"
+      ],
+      "en": [
+        "after earthquake",
+        "aftershocks",
+        "damaged building",
+        "return home"
+      ]
+    },
+    "source_id": "CDC19",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "earthquake_quake_trapped_01",
+    "category": "earthquake",
+    "scenario_key": "quake_trapped",
+    "stage": "now",
+    "title": {
+      "tr": "Deprem sonrası mahsur kalma ve yardım",
+      "en": "Trapped after an earthquake and seeking help"
+    },
+    "summary": {
+      "tr": "Mahsur kaldığınızı düşünüyorsanız yardım erişimi önceliklidir. Kurtarma ekibine bilinen konum ve gözlemlenen durumu aktarın.",
+      "en": "If you believe you are trapped, access to appropriate rescue assistance takes priority. Give responders your known location and observed circumstances."
+    },
+    "steps": {
+      "tr": [
+        "Ulaşılabiliyorsa {EMERGENCY_NUMBER} üzerinden yardım çağırın.",
+        "Güvenli biçimde kısa mesaj veya uygun yardım işareti kullanın.",
+        "Kurtarma görevlisinin yönlendirmesini izleyin."
+      ],
+      "en": [
+        "If possible, call {EMERGENCY_NUMBER}.",
+        "Use an available safe text message or appropriate means of signalling for help.",
+        "Follow directions from qualified rescuers."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Güvenli olmadığı bilinen bir yapıda kendi başınıza riskli kurtarma girişimine başlamayın.",
+        "Uzun uygulama sohbetini acil yardımın yerine koymayın."
+      ],
+      "en": [
+        "Do not attempt a dangerous rescue inside an unsafe structure yourself.",
+        "Do not replace emergency assistance with an extended app conversation."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Mahsur kalma, ciddi yaralanma veya yakın tehlikede acil yardım isteyin."
+      ],
+      "en": [
+        "Seek urgent help when trapped, seriously injured or in imminent danger."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "enkaz",
+        "mahsur kaldm",
+        "deprem yardım",
+        "kurtarma"
+      ],
+      "en": [
+        "trapped earthquake",
+        "rubble",
+        "traped",
+        "rescue"
+      ]
+    },
+    "source_id": "CDC19",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "fire_fire_prep_01",
+    "category": "fire",
+    "scenario_key": "fire_prep",
+    "stage": "prep",
+    "title": {
+      "tr": "Ev yangını için hazırlık ve çıkış planı",
+      "en": "Household fire preparedness and escape plan"
+    },
+    "summary": {
+      "tr": "Ev yangınında hızlı çıkış için önceden anlaşılmış bir plan gerekir. Duman alarmları ve engelsiz güvenli çıkışlar hazırlığın önemli parçasıdır.",
+      "en": "Preparing an agreed exit plan in advance supports rapid escape from a home fire. Smoke alarms and unobstructed appropriate exits are important elements."
+    },
+    "steps": {
+      "tr": [
+        "Evdeki uygun çıkışları ve dışarıda güvenli buluşma yerini belirleyin.",
+        "Duman alarmlarını üretici ve yerel kurallara göre kontrol edin.",
+        "Aileyle güvenli çıkış planını prova edin.",
+        "Özel yardım ihtiyacını dikkate alın."
+      ],
+      "en": [
+        "Identify appropriate exits and a safe outdoor meeting place.",
+        "Check smoke alarms according to manufacturer and local safety guidance.",
+        "Practise the household escape plan.",
+        "Consider individual support needs."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Çıkışları eşyayla kapatmayın.",
+        "Bir kişinin bütün planı tek başına bilmesine güvenmeyin."
+      ],
+      "en": [
+        "Do not obstruct exits with belongings.",
+        "Do not rely on only one person knowing the plan."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Alarm, bina ve erişilebilirlik konularında yetkili yangın güvenliği biriminden bilgi alın."
+      ],
+      "en": [
+        "Ask the relevant fire safety authority for alarm, building or accessibility advice."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "yangın hazırlık",
+        "yangin plani",
+        "duman alarmı",
+        "kaçış planı"
+      ],
+      "en": [
+        "fire preparation",
+        "fire escape plan",
+        "smoke alarm",
+        "home safety"
+      ]
+    },
+    "source_id": "USFA01",
+    "source_url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/index.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "fire_fire_escape_01",
+    "category": "fire",
+    "scenario_key": "fire_escape",
+    "stage": "now",
+    "title": {
+      "tr": "Ev yangınında hızlı ve güvenli tahliye",
+      "en": "Rapid safe evacuation from a home fire"
+    },
+    "summary": {
+      "tr": "Yangın veya duman alarmı ile karşılaşıldığında güvenli şekilde dışarı çıkmak önceliklidir. Dışarı ulaştıktan sonra acil yardım isteyin.",
+      "en": "When a fire or smoke alarm occurs, getting safely outside is the priority. Request emergency help once outside."
+    },
+    "steps": {
+      "tr": [
+        "Güvenli çıkış seçeneğini kullanarak hemen dışarı çıkın.",
+        "Duman varsa yere yakın, eğilerek ilerleyin.",
+        "Dışarıda {EMERGENCY_NUMBER} üzerinden yardım çağırın.",
+        "Buluşma yerinde kalın ve içeride kalan kişiler hakkında görevlilere bilgi verin."
+      ],
+      "en": [
+        "Leave immediately using an available safe exit.",
+        "If there is smoke, stay low and move under it.",
+        "Call {EMERGENCY_NUMBER} from outside.",
+        "Remain at the meeting place and tell responders about anyone who may still be inside."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Eşya toplamak veya kendi başınıza yangını söndürmek için gecikmeyin.",
+        "İçeri yeniden girmeyin."
+      ],
+      "en": [
+        "Do not delay escape to gather belongings or attempt to fight the fire yourself.",
+        "Do not re-enter the building."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Çıkamıyorsanız veya ciddi tehlike varsa güvenli şekilde acil yardım çağırın ve görevlilerin yönlendirmesini izleyin."
+      ],
+      "en": [
+        "If unable to escape or in serious danger, call for help safely and follow responders' directions."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "ev yanıyor",
+        "yangin var",
+        "duman",
+        "itfaiye"
+      ],
+      "en": [
+        "house fire",
+        "fire now",
+        "smoke",
+        "fire escape"
+      ]
+    },
+    "source_id": "USFA01",
+    "source_url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/index.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "fire_wildfire_alert_01",
+    "category": "fire",
+    "scenario_key": "wildfire_alert",
+    "stage": "now",
+    "title": {
+      "tr": "Orman yangını uyarısı ve resmî tahliye",
+      "en": "Wildfire alerts and official evacuation directions"
+    },
+    "summary": {
+      "tr": "Orman yangını koşulları değişebileceğinden yerel resmî talimatlar belirleyicidir. Tahliye emrini geciktirmeden takip edin.",
+      "en": "Wildfire conditions may change, so local official instructions are decisive. Follow an evacuation order without delaying."
+    },
+    "steps": {
+      "tr": [
+        "Yerel yangın ve afet duyurularını takip edin.",
+        "Tahliye talimatı varsa uygun güvenli şekilde uygulayın.",
+        "Ciddi tehlikede {EMERGENCY_NUMBER} üzerinden yardım isteyin.",
+        "Aile iletişim planını güvenli bir ortamda kullanın."
+      ],
+      "en": [
+        "Follow local fire and emergency notices.",
+        "If evacuation is ordered, act on appropriate official directions.",
+        "Call {EMERGENCY_NUMBER} for serious danger.",
+        "Use household communication arrangements from safety."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Yangın görülen alana yaklaşmayın.",
+        "Eski haritada görülen yolu güvenli kabul etmeyin."
+      ],
+      "en": [
+        "Do not approach an affected fire area.",
+        "Do not treat a route on an old map as confirmed safe."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Tahliye veya özel yardım gereksiniminde yerel yetkililere başvurun."
+      ],
+      "en": [
+        "Contact local officials if evacuation or special assistance is needed."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "orman yangını",
+        "orman yangini",
+        "wildfire",
+        "tahliye"
+      ],
+      "en": [
+        "wildfire alert",
+        "forest fire",
+        "wildfrie",
+        "evacuation"
+      ]
+    },
+    "source_id": "CDC20",
+    "source_url": "https://www.cdc.gov/wildfires/safety/how-to-safely-stay-safe-during-a-wildfire.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "fire_wildfire_smoke_01",
+    "category": "fire",
+    "scenario_key": "wildfire_smoke",
+    "stage": "now",
+    "title": {
+      "tr": "Orman yangını dumanı ve sağlık endişesi",
+      "en": "Wildfire smoke and healthcare concerns"
+    },
+    "summary": {
+      "tr": "Orman yangını dumanı solunum ve diğer sağlık endişelerine yol açabilir. Yerel hava kalitesi ve yetkili korunma açıklamalarını izleyin.",
+      "en": "Wildfire smoke may cause respiratory and other healthcare concerns. Follow local air-quality information and applicable official protective directions."
+    },
+    "steps": {
+      "tr": [
+        "Yerel hava kalitesi ve uyarı bilgisini kontrol edin.",
+        "Yetkililerin içeride kalma veya tahliye talimatlarına uyun.",
+        "Özel sağlık ihtiyacı varsa sağlık uzmanına danışın."
+      ],
+      "en": [
+        "Check relevant local air-quality and warning information.",
+        "Follow official shelter or evacuation directions.",
+        "Consult a healthcare professional about individual medical needs."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Duman görünmediği için havanın güvenli olduğunu varsaymayın.",
+        "Ciddi belirtilerde sağlık yardımını geciktirmeyin."
+      ],
+      "en": [
+        "Do not assume air is safe just because smoke is not visible.",
+        "Do not delay obtaining help for serious symptoms."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Nefes alma güçlüğü veya başka hayati tehlikede {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "For breathing difficulty or another threat to life, call {EMERGENCY_NUMBER}."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "yangın dumanı",
+        "duman soludum",
+        "hava kalitesi",
+        "orman yangini"
+      ],
+      "en": [
+        "wildfire smoke",
+        "smoke inhalation",
+        "air quality",
+        "smok"
+      ]
+    },
+    "source_id": "CDC20",
+    "source_url": "https://www.cdc.gov/wildfires/safety/how-to-safely-stay-safe-during-a-wildfire.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "rejected"
+  },
+  {
+    "card_id": "flood_tsunami_flood_warning_01",
+    "category": "flood_tsunami",
+    "scenario_key": "flood_warning",
+    "stage": "now",
+    "title": {
+      "tr": "Sel uyarısında güvenli hareket",
+      "en": "Safe action when a flood warning applies"
+    },
+    "summary": {
+      "tr": "Sel suyu hızla yükselebilir ve suyun derinliği dışarıdan anlaşılmayabilir. Yerel tahliye talimatına uygun hareket edin.",
+      "en": "Floodwater can rise rapidly, and its depth may not be apparent. Follow applicable local evacuation directions."
+    },
+    "steps": {
+      "tr": [
+        "Resmî sel uyarılarını takip edin.",
+        "Tahliye emri varsa gecikmeden uygulayın.",
+        "Sel suyundan uzak durun.",
+        "Yakın tehlikede {EMERGENCY_NUMBER} üzerinden yardım isteyin."
+      ],
+      "en": [
+        "Monitor official flood warnings.",
+        "Follow an evacuation order without delay.",
+        "Stay away from floodwater.",
+        "Request help at {EMERGENCY_NUMBER} in imminent danger."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Su basmış yolu yürüyerek veya araçla geçmeye çalışmayın.",
+        "Bariyerleri aşmayın."
+      ],
+      "en": [
+        "Do not attempt to walk or drive through a flooded road.",
+        "Do not bypass barricades."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Mahsur kalma, suyun yükselmesi veya ciddi tehlikede acil yardım isteyin."
+      ],
+      "en": [
+        "Seek emergency assistance if trapped, water is rising or serious danger is present."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "sel",
+        "su baskini",
+        "sel uyarısı",
+        "su yükseliyor"
+      ],
+      "en": [
+        "flood",
+        "flood warning",
+        "flooded road",
+        "rising water"
+      ]
+    },
+    "source_id": "NWS02",
+    "source_url": "https://www.weather.gov/safety/flood-during",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "flood_tsunami_flood_water_01",
+    "category": "flood_tsunami",
+    "scenario_key": "flood_water",
+    "stage": "now",
+    "title": {
+      "tr": "Sel suyu ve görünmeyen tehlikeler",
+      "en": "Floodwater and hazards that may not be visible"
+    },
+    "summary": {
+      "tr": "Sel suyu elektrik, kanalizasyon ve başka görünmeyen tehlikeler içerebilir. Suya girmeden güvenli yardım yolunu tercih edin.",
+      "en": "Floodwater may contain electrical, sewage and other hazards that cannot be seen. Choose safe access to assistance rather than entering the water."
+    },
+    "steps": {
+      "tr": [
+        "Sel suyundan ve düşmüş enerji hatlarından uzak durun.",
+        "Su basmış elektrikli ortama girmeyin.",
+        "Güvenli yardım hizmetine başvurun."
+      ],
+      "en": [
+        "Keep away from floodwater and fallen power lines.",
+        "Do not enter a flooded electrical environment.",
+        "Contact appropriate safe assistance services."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Suyun görünüşüne dayanarak güvenli kabul etmeyin.",
+        "Islak elektrikli cihazları kullanmayın."
+      ],
+      "en": [
+        "Do not assume water is safe because of its appearance.",
+        "Do not use wet electrical appliances."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Mahsur kalma veya elektrik tehlikesinde {EMERGENCY_NUMBER} üzerinden yardım isteyin."
+      ],
+      "en": [
+        "Request help at {EMERGENCY_NUMBER} if trapped or facing an electrical emergency."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "sel suyu",
+        "elektrik su",
+        "su basmis",
+        "floodwater"
+      ],
+      "en": [
+        "flood water",
+        "electrical hazard",
+        "flooded basement",
+        "floodwater"
+      ]
+    },
+    "source_id": "NWS02",
+    "source_url": "https://www.weather.gov/safety/flood-during",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "flood_tsunami_tsunami_warning_01",
+    "category": "flood_tsunami",
+    "scenario_key": "tsunami_warning",
+    "stage": "now",
+    "title": {
+      "tr": "Tsunami uyarısı veya doğal tehlike işaretleri",
+      "en": "Tsunami warnings or natural danger signs"
+    },
+    "summary": {
+      "tr": "Kıyıda güçlü sarsıntı veya resmî tsunami uyarısı ciddi tehlike gösterebilir. Yerel talimatlar ve güvenli iç kesim veya yüksek yer yönlendirmesi önceliklidir.",
+      "en": "Strong shaking near the coast or an official tsunami warning may indicate serious danger. Follow local directions and move towards appropriate inland or higher safe areas."
+    },
+    "steps": {
+      "tr": [
+        "Deprem sürüyorsa önce sarsıntıdan korunun.",
+        "Kıyıdan güvenli şekilde uzaklaşın; yüksek veya iç kesimdeki güvenli yere yönelin.",
+        "Resmî tahliye talimatlarını izleyin.",
+        "Yakın tehlikede yardım isteyin."
+      ],
+      "en": [
+        "If shaking continues, first protect yourself against it.",
+        "Move away from the coast safely towards suitable higher or inland safety.",
+        "Follow official evacuation directions.",
+        "Request assistance for imminent danger."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Dalgayı görmek için kıyıya yaklaşmayın.",
+        "İlk dalgadan sonra tehlikenin bittiğini varsaymayın."
+      ],
+      "en": [
+        "Do not go towards the shore to watch a wave.",
+        "Do not assume danger has ended after the first wave."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Yakın hayati tehlikede {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "For imminent danger to life, call {EMERGENCY_NUMBER}."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "tsunami",
+        "tsunamı",
+        "kıyı deprem",
+        "deniz uyarısı"
+      ],
+      "en": [
+        "tsunami warning",
+        "tsunamie",
+        "coastal earthquake",
+        "sea alert"
+      ]
+    },
+    "source_id": "NWS03",
+    "source_url": "https://www.weather.gov/safety/tsunami-during",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "flood_tsunami_flood_return_01",
+    "category": "flood_tsunami",
+    "scenario_key": "flood_return",
+    "stage": "after",
+    "title": {
+      "tr": "Sel sonrasında eve dönüş",
+      "en": "Returning home after a flood"
+    },
+    "summary": {
+      "tr": "Sel suyunun çekilmesi evi güvenli hale getirmez. Resmî dönüş talimatını ve uygun profesyonel incelemeyi bekleyin.",
+      "en": "Receding water does not establish that a home is safe. Await applicable official instructions and appropriate professional assessment."
+    },
+    "steps": {
+      "tr": [
+        "Yetkililer güvenli dönüşe izin verene kadar bekleyin.",
+        "Yapısal hasar ve elektrik tehlikesinde uzman isteyin.",
+        "İçme suyu ve gıda güvenliğini ayrıca değerlendirin."
+      ],
+      "en": [
+        "Wait for authorities to permit safe return.",
+        "Seek professional assistance for structural or electrical concerns.",
+        "Assess drinking-water and food safety separately."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Su birikintisinde elektrikli cihaz kullanmayın.",
+        "Gaz kokusu veya başka ciddi tehlikede içeri girmeyin."
+      ],
+      "en": [
+        "Do not use electrical equipment while standing in water.",
+        "Do not enter if gas or another serious hazard is suspected."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Yakın tehlikede {EMERGENCY_NUMBER}; güvenli inceleme için yetkili profesyonel."
+      ],
+      "en": [
+        "Call {EMERGENCY_NUMBER} in imminent danger; seek qualified assistance for safety inspection."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "sel sonrası",
+        "ev su basti",
+        "eve dönüş",
+        "flood cleanup"
+      ],
+      "en": [
+        "after flood",
+        "flooded home",
+        "return home",
+        "flood recovery"
+      ]
+    },
+    "source_id": "CDC21",
+    "source_url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "severe_weather_weather_tornado_01",
+    "category": "severe_weather",
+    "scenario_key": "weather_tornado",
+    "stage": "now",
+    "title": {
+      "tr": "Hortum veya şiddetli rüzgâr uyarısı",
+      "en": "Tornado or severe wind warning"
+    },
+    "summary": {
+      "tr": "Hortum uyarısında hızlı ve güvenli barınma önemlidir. Yetkili yerel hava ve afet açıklamalarına uyun.",
+      "en": "Rapid access to appropriate shelter matters during a tornado warning. Follow current local weather and emergency directions."
+    },
+    "steps": {
+      "tr": [
+        "Uygun sağlam binadaki güvenli alana yönelin.",
+        "Pencere ve geniş açık salonlardan uzak durun.",
+        "Yerel resmî uyarıları takip edin."
+      ],
+      "en": [
+        "Seek an appropriate protective location in a sturdy building.",
+        "Stay away from windows and large open rooms.",
+        "Monitor applicable official warnings."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Açık alanda hortumu izlemek için kalmayın.",
+        "Çadır veya hafif yapıyı güvenli barınak saymayın."
+      ],
+      "en": [
+        "Do not remain outdoors to watch the tornado.",
+        "Do not assume a tent or lightweight structure is suitable shelter."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Yakın tehlike veya yaralanmada {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "For imminent danger or serious injury, call {EMERGENCY_NUMBER}."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "hortum",
+        "tornado",
+        "şiddetli ruzgar",
+        "fırtına uyarısı"
+      ],
+      "en": [
+        "tornado",
+        "tornedo",
+        "severe wind",
+        "storm warning"
+      ]
+    },
+    "source_id": "NWS05",
+    "source_url": "https://www.weather.gov/safety/tornado-during",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "severe_weather_weather_lightning_01",
+    "category": "severe_weather",
+    "scenario_key": "weather_lightning",
+    "stage": "now",
+    "title": {
+      "tr": "Yıldırım ve gök gürültüsü sırasında güvenlik",
+      "en": "Lightning and thunderstorm safety"
+    },
+    "summary": {
+      "tr": "Gök gürültüsü duyulduğunda dış ortamda yıldırım tehlikesi bulunabilir. Uygun kapalı güvenli alana geçin.",
+      "en": "Thunder may indicate a lightning hazard outdoors. Seek suitable safe enclosed shelter."
+    },
+    "steps": {
+      "tr": [
+        "Gök gürültüsü duyduğunuzda güvenli kapalı bir alana yönelin.",
+        "Su alanlarından ve açık havadaki tehlikelerden uzaklaşın.",
+        "Yerel hava açıklamalarını takip edin."
+      ],
+      "en": [
+        "When thunder is heard, move towards appropriate enclosed shelter.",
+        "Move away from water and outdoor hazards.",
+        "Monitor relevant local weather directions."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Tek başına duran bir ağacın altını güvenli sığınak saymayın.",
+        "Fırtına sürerken gereksiz dışarı çıkmayın."
+      ],
+      "en": [
+        "Do not treat an isolated tree as safe shelter.",
+        "Avoid unnecessary outdoor trips while the storm continues."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Bir kişi yıldırım nedeniyle yaralanmışsa {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "Call {EMERGENCY_NUMBER} if someone is injured in a lightning incident."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "yıldırım",
+        "yildirim",
+        "gök gürültüsü",
+        "şimşek"
+      ],
+      "en": [
+        "lightning",
+        "lightening",
+        "thunder",
+        "thunderstorm"
+      ]
+    },
+    "source_id": "NWS04",
+    "source_url": "https://www.weather.gov/safety/lightning-tips",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "severe_weather_weather_heat_01",
+    "category": "severe_weather",
+    "scenario_key": "weather_heat",
+    "stage": "now",
+    "title": {
+      "tr": "Aşırı sıcak ve sağlık güvenliği",
+      "en": "Extreme heat and healthcare safety"
+    },
+    "summary": {
+      "tr": "Aşırı sıcak herkes için sağlık riski oluşturabilir. Serin alana erişim, güvenli su ve kişiye uygun sağlık desteği önemlidir.",
+      "en": "Extreme heat can create healthcare risks for anyone. Access to cooling, safe water and appropriate individual assistance matters."
+    },
+    "steps": {
+      "tr": [
+        "Güvenli serin ortamı ve suya erişimi değerlendirin.",
+        "Zorlu dış etkinlikleri uygun daha serin koşullara erteleyin.",
+        "Özel sağlık gereksiniminde uzmanla görüşün."
+      ],
+      "en": [
+        "Consider access to a suitably cool environment and safe water.",
+        "Postpone strenuous outdoor activities until conditions are more suitable.",
+        "Discuss specialised healthcare needs with a professional."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Ciddi belirtileri normal yorgunluk saymayın.",
+        "Kişiye özel sıvı veya ilaç dozunu uygulamadan belirlemeyin."
+      ],
+      "en": [
+        "Do not dismiss serious symptoms as ordinary tiredness.",
+        "Do not use an application to determine individual fluid or medication doses."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Bilinç değişikliği, ciddi solunum sorunu veya hayati tehlikede {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "Call {EMERGENCY_NUMBER} for serious changes in consciousness, severe breathing problems or danger to life."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "sıcak hava",
+        "sicak dalgasi",
+        "aşırı sıcak",
+        "heat"
+      ],
+      "en": [
+        "extreme heat",
+        "heat wave",
+        "hot weather",
+        "heat safety"
+      ]
+    },
+    "source_id": "CDC22",
+    "source_url": "https://www.cdc.gov/heat-health/about/index.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "rejected"
+  },
+  {
+    "card_id": "severe_weather_weather_winter_01",
+    "category": "severe_weather",
+    "scenario_key": "weather_winter",
+    "stage": "prep",
+    "title": {
+      "tr": "Kar fırtınası ve aşırı soğuk hazırlığı",
+      "en": "Winter storm and severe cold preparedness"
+    },
+    "summary": {
+      "tr": "Kar ve buz koşulları ulaşım, ısınma ve iletişim hizmetlerini etkileyebilir. Yerel uyarılar ve güvenli hane hazırlığı önemlidir.",
+      "en": "Snow and ice may disrupt transport, heating and communications. Local warnings and practical household preparedness matter."
+    },
+    "steps": {
+      "tr": [
+        "Yerel hava ve yol uyarılarını kontrol edin.",
+        "Gereksiz yolculuğu ertelemeyi değerlendirin.",
+        "Uygun giysi, temel malzeme ve iletişim planı hazırlayın."
+      ],
+      "en": [
+        "Check applicable weather and road notices.",
+        "Consider postponing unnecessary journeys.",
+        "Prepare suitable clothing, essentials and a contact plan."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Jeneratör, mangal veya yakıtlı ısıtıcıyı kapalı alanda kullanmayın.",
+        "Kötü hava uyarısını görmezden gelmeyin."
+      ],
+      "en": [
+        "Do not use fuel-burning equipment indoors for heating.",
+        "Do not ignore a severe weather warning."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Güvenli barınmaya erişemiyorsanız yerel yardım isteyin; hayati tehlikede {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "Seek local assistance if safe shelter is unavailable; call {EMERGENCY_NUMBER} in danger to life."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "kar fırtınası",
+        "kar firtinasi",
+        "don",
+        "buzlu yol"
+      ],
+      "en": [
+        "winter storm",
+        "snow storm",
+        "ice",
+        "cold weather"
+      ]
+    },
+    "source_id": "NWS06",
+    "source_url": "https://www.weather.gov/safety/winter",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "home_emergency_home_gas_01",
+    "category": "home_emergency",
+    "scenario_key": "home_gas",
+    "stage": "now",
+    "title": {
+      "tr": "Gaz kaçağı şüphesinde güvenli yardım",
+      "en": "Safe assistance for a suspected gas leak"
+    },
+    "summary": {
+      "tr": "Gaz kokusu veya kaçak şüphesi ciddi tehlike olabilir. Güvenli şekilde ortamdan uzaklaşın ve yetkili yardım isteyin.",
+      "en": "An odour of gas or suspected leak may indicate serious danger. Leave the location safely and request appropriate assistance."
+    },
+    "steps": {
+      "tr": [
+        "Güvenli biçimde ortamdan çıkın.",
+        "Güvenli yerden yerel gaz hizmetine veya acil ekiplere haber verin.",
+        "Yetkililer güvenli olduğunu söyleyene kadar geri dönmeyin."
+      ],
+      "en": [
+        "Leave the affected environment safely.",
+        "From a safe location, notify the local gas service or emergency responders.",
+        "Do not return until officials say it is safe."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Ortam içinde elektrik düğmesi veya kıvılcım oluşturabilecek cihaz kullanmayın.",
+        "Kendi başınıza kaçak tespiti veya tamir yapmayın."
+      ],
+      "en": [
+        "Do not operate electrical switches or equipment that could cause a spark in the affected area.",
+        "Do not attempt to locate or repair a leak yourself."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Yakın tehlikede {EMERGENCY_NUMBER} üzerinden yardım çağırın."
+      ],
+      "en": [
+        "For imminent danger, call {EMERGENCY_NUMBER}."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "gaz kokusu",
+        "gaz kacagi",
+        "doğalgaz",
+        "evde gaz"
+      ],
+      "en": [
+        "gas leak",
+        "gas smell",
+        "natural gas",
+        "gas leak at home"
+      ]
+    },
+    "source_id": "CDC21",
+    "source_url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "home_emergency_home_co_01",
+    "category": "home_emergency",
+    "scenario_key": "home_co",
+    "stage": "now",
+    "title": {
+      "tr": "Karbonmonoksit endişesi ve acil yardım",
+      "en": "Carbon monoxide concern and emergency assistance"
+    },
+    "summary": {
+      "tr": "Karbonmonoksit renksiz ve kokusuz olabilen ciddi bir tehlikedir. Şüpheli maruziyet veya ciddi sağlık belirtisinde yardım geciktirilmemelidir.",
+      "en": "Carbon monoxide may be colourless and odourless and presents a serious danger. Do not delay medical or emergency assistance in suspected exposure or serious illness."
+    },
+    "steps": {
+      "tr": [
+        "Ortamdan güvenli biçimde uzaklaşın.",
+        "Ciddi tehlikede {EMERGENCY_NUMBER} üzerinden yardım isteyin.",
+        "Sağlık ve afet görevlilerinin talimatına uyun."
+      ],
+      "en": [
+        "Leave the affected environment safely.",
+        "Request emergency help at {EMERGENCY_NUMBER} in serious danger.",
+        "Follow directions from healthcare and emergency responders."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Kokunun olmamasını güvenlik kanıtı saymayın.",
+        "Jeneratör, mangal veya yakıtlı ısıtıcıyı kapalı alanda kullanmayın."
+      ],
+      "en": [
+        "Do not treat absence of odour as proof of safety.",
+        "Do not operate fuel-burning equipment in enclosed areas."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Bilinç değişikliği, nefes alma sorunu veya olası ciddi maruziyette acil yardım."
+      ],
+      "en": [
+        "Seek emergency assistance for serious changes in consciousness, breathing problems or suspected serious exposure."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "karbonmonoksit",
+        "karbon monoksit",
+        "co alarmı",
+        "zehirlenme"
+      ],
+      "en": [
+        "carbon monoxide",
+        "carbon monoxid",
+        "CO alarm",
+        "poisoning"
+      ]
+    },
+    "source_id": "CDC15",
+    "source_url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "home_emergency_home_electrical_01",
+    "category": "home_emergency",
+    "scenario_key": "home_electrical",
+    "stage": "now",
+    "title": {
+      "tr": "Evde elektrik tehlikesi",
+      "en": "Electrical hazards in a household"
+    },
+    "summary": {
+      "tr": "Hasarlı elektrik hattı, ıslak cihaz veya suyla temas eden elektrik sistemi ciddi tehlike oluşturabilir. Güvenli mesafede kalın ve yetkili yardım isteyin.",
+      "en": "Damaged electrical lines, wet equipment or electrical systems in contact with water may create serious danger. Keep away and request competent assistance."
+    },
+    "steps": {
+      "tr": [
+        "Hasarlı hatlardan ve ıslak elektrikli ortamlardan uzaklaşın.",
+        "Güvenli yerden yetkili elektrik hizmetine veya acil ekibe haber verin.",
+        "Ciddi yaralanmada {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "Keep away from damaged lines and wet electrical environments.",
+        "Notify the appropriate utility or emergency service from safety.",
+        "Call {EMERGENCY_NUMBER} for serious injury."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Suda dururken elektrikli bir cihaza veya düğmeye dokunmayın.",
+        "Hasarlı sistemi kendiniz onarmayın."
+      ],
+      "en": [
+        "Do not touch electrical equipment or switches while standing in water.",
+        "Do not attempt to repair damaged systems yourself."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Elektrik tehlikesi, ciddi yaralanma veya mahsur kalmada acil yardım."
+      ],
+      "en": [
+        "Seek emergency assistance for electrical danger, serious injury or entrapment."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "elektrik çarpması",
+        "elektrik carpmasi",
+        "enerji hattı",
+        "ıslak priz"
+      ],
+      "en": [
+        "electric shock",
+        "electrical hazard",
+        "fallen power line",
+        "wet outlet"
+      ]
+    },
+    "source_id": "CDC21",
+    "source_url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "home_emergency_home_prevention_01",
+    "category": "home_emergency",
+    "scenario_key": "home_prevention",
+    "stage": "prep",
+    "title": {
+      "tr": "Ev içinde güvenlik hazırlığı",
+      "en": "Household safety preparedness"
+    },
+    "summary": {
+      "tr": "Ev kazalarına hazırlık, uygun uyarı cihazları, güvenli çıkış ve çevredeki tehlikelerin fark edilmesini içerir.",
+      "en": "Preparing for household incidents includes appropriate warning devices, accessible exits and identifying potential hazards."
+    },
+    "steps": {
+      "tr": [
+        "Uygun duman ve karbonmonoksit alarmlarını yerel kurallara göre kontrol edin.",
+        "Çıkış yollarını erişilebilir tutun.",
+        "Aileyle acil yardım düzenini konuşun.",
+        "Ev cihazlarının güvenliğini profesyonelle değerlendirin."
+      ],
+      "en": [
+        "Check suitable smoke and carbon monoxide alarms according to local requirements.",
+        "Keep exits accessible.",
+        "Discuss emergency contact arrangements with the household.",
+        "Seek appropriate professional equipment safety assessment."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Arızalı uyarı cihazını görmezden gelmeyin.",
+        "Güvenli olmayan ısınma yöntemleri kullanmayın."
+      ],
+      "en": [
+        "Do not ignore a defective warning device.",
+        "Do not use unsafe heating methods."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Tesisat, alarm veya yapı sorunu için yetkili uzmanla görüşün."
+      ],
+      "en": [
+        "Seek competent professional advice for equipment, alarm or structural concerns."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "ev güvenliği",
+        "ev kazası",
+        "co alarm",
+        "duman alarmı"
+      ],
+      "en": [
+        "home safety",
+        "household hazards",
+        "CO alarm",
+        "smoke detector"
+      ]
+    },
+    "source_id": "USFA02",
+    "source_url": "https://www.usfa.fema.gov/downloads/fief/up_in_smoke_home_checklist.pdf#page=1",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "transport_emergency_transport_winter_prep_01",
+    "category": "transport_emergency",
+    "scenario_key": "transport_winter_prep",
+    "stage": "prep",
+    "title": {
+      "tr": "Kış yolculuğuna uygun araç ve aile hazırlığı",
+      "en": "Vehicle and household preparation for winter travel"
+    },
+    "summary": {
+      "tr": "Kış koşulları yolculuk güvenliğini ve araç performansını etkileyebilir. Hazırlık, yerel hava ve trafik bilgisiyle başlar.",
+      "en": "Winter conditions can affect travel safety and vehicle performance. Preparation begins with current local weather and traffic information."
+    },
+    "steps": {
+      "tr": [
+        "Yolculuk öncesi hava ve trafik uyarılarını kontrol edin.",
+        "Aracın bakımını uygun uzmanla değerlendirin.",
+        "Güvenli temel ihtiyaç ve iletişim hazırlığı yapın."
+      ],
+      "en": [
+        "Check weather and road notices before travel.",
+        "Arrange suitable vehicle maintenance with a competent professional.",
+        "Prepare accessible essentials and communication options."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Gereksiz yolculuk için ciddi yol uyarılarını yok saymayın.",
+        "Aracın durumunu yalnız önceki performansına dayanarak güvenli saymayın."
+      ],
+      "en": [
+        "Do not ignore serious road warnings for non-essential travel.",
+        "Do not assume a vehicle is safe merely from its previous performance."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Araç güvenliği konusunda yetkili bakım hizmetinden yardım alın."
+      ],
+      "en": [
+        "Ask an appropriate vehicle maintenance service about safety concerns."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "kış yolculuğu",
+        "kıs yolculuk",
+        "araç çantası",
+        "kar yol"
+      ],
+      "en": [
+        "winter driving",
+        "winter trip",
+        "vehicle emergency kit",
+        "snow road"
+      ]
+    },
+    "source_id": "NHTSA01",
+    "source_url": "https://www.nhtsa.gov/winter-driving-tips",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "transport_emergency_transport_stranded_01",
+    "category": "transport_emergency",
+    "scenario_key": "transport_stranded",
+    "stage": "now",
+    "title": {
+      "tr": "Araçta mahsur kalma ve yardım",
+      "en": "Stranded in a vehicle and requesting assistance"
+    },
+    "summary": {
+      "tr": "Kış koşullarında aracın durması veya mahsur kalma ciddi risk oluşturabilir. Bulunduğunuz koşula uygun güvenli yardım seçeneğini değerlendirin.",
+      "en": "A vehicle stopping or becoming stranded in winter weather may create serious danger. Consider safe access to help appropriate to the actual conditions."
+    },
+    "steps": {
+      "tr": [
+        "Ciddi tehlikede {EMERGENCY_NUMBER} üzerinden yardım isteyin.",
+        "Bilinen konum ve araç durumunu bildirin.",
+        "Güvenli olduğu sürece araç yakınında kalıp görevlilerin talimatlarını izleyin."
+      ],
+      "en": [
+        "In serious danger, call {EMERGENCY_NUMBER}.",
+        "Report your known location and vehicle situation.",
+        "Remain with the vehicle when safe and follow responders' directions."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Kendinizi aşırı zorlamayın veya bilinmeyen tehlikeli koşullara yürümeyin.",
+        "Kapalı alanda aracı ısınma için çalıştırmayın."
+      ],
+      "en": [
+        "Do not overexert yourself or walk into unfamiliar hazardous conditions.",
+        "Do not operate a vehicle for warmth in an enclosed environment."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Mahsur kalma, ciddi soğuk veya sağlık tehlikesinde yardım isteyin."
+      ],
+      "en": [
+        "Seek assistance for entrapment, serious cold exposure or danger to health."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "araçta mahsur",
+        "arabada kaldım",
+        "kar mahsur",
+        "yolda kaldim"
+      ],
+      "en": [
+        "stranded car",
+        "stuck vehicle",
+        "strandded",
+        "snow breakdown"
+      ]
+    },
+    "source_id": "NHTSA01",
+    "source_url": "https://www.nhtsa.gov/winter-driving-tips",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "transport_emergency_transport_collision_01",
+    "category": "transport_emergency",
+    "scenario_key": "transport_collision",
+    "stage": "now",
+    "title": {
+      "tr": "Trafik kazasında acil yardım",
+      "en": "Emergency assistance after a road collision"
+    },
+    "summary": {
+      "tr": "Trafik kazasında önce ciddi tehlike ve yaralanma açısından yardım erişimi önemlidir. Olayın gerçek koşullarını profesyonel ekibe bildirin.",
+      "en": "Following a road collision, access to help for serious danger or injury is a priority. Report actual conditions to professional responders."
+    },
+    "steps": {
+      "tr": [
+        "Kendinizi yeni bir trafik tehlikesine sokmadan {EMERGENCY_NUMBER} üzerinden yardım çağırın.",
+        "Konumu ve görülen yaralanmaları aktarın.",
+        "Görevlinin talimatlarına uyun."
+      ],
+      "en": [
+        "Call {EMERGENCY_NUMBER} without introducing another traffic hazard to yourself.",
+        "Give the known location and observed injuries.",
+        "Follow the dispatcher's directions."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Kendi güvenliğinizi tehlikeye atacak müdahalede bulunmayın.",
+        "Uygulama üzerinden kesin tıbbi tanı beklemeyin."
+      ],
+      "en": [
+        "Do not attempt an intervention that puts your own safety at risk.",
+        "Do not wait for an application to make a definitive medical diagnosis."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Ciddi yaralanma, tepkisizlik veya hayati tehlikede hemen yardım çağırın."
+      ],
+      "en": [
+        "Seek immediate help for serious injury, unresponsiveness or danger to life."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "trafik kazası",
+        "trafik kazasi",
+        "araba çarpışma",
+        "yaralı"
+      ],
+      "en": [
+        "traffic crash",
+        "car accident",
+        "collision",
+        "road injury"
+      ]
+    },
+    "source_id": "NLM01",
+    "source_url": "https://medlineplus.gov/firstaid.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "rejected"
+  },
+  {
+    "card_id": "transport_emergency_transport_road_hazards_01",
+    "category": "transport_emergency",
+    "scenario_key": "transport_road_hazards",
+    "stage": "now",
+    "title": {
+      "tr": "Su, buz ve kapanan yol karşısında güvenli karar",
+      "en": "Safe decisions about flooded, icy or closed roads"
+    },
+    "summary": {
+      "tr": "Yol koşulları hızla değişebilir. Su basmış, buzlu veya resmî olarak kapalı bir yolu güvenli kabul etmeyin.",
+      "en": "Road conditions can change rapidly. Do not consider a flooded, icy or officially closed road safe by default."
+    },
+    "steps": {
+      "tr": [
+        "Güncel yol ve hava uyarılarını izleyin.",
+        "Su basmış yola girmeyin.",
+        "Güvenli alternatif veya seyahati erteleme seçeneğini değerlendirin."
+      ],
+      "en": [
+        "Monitor current road and weather notices.",
+        "Do not enter flooded roadways.",
+        "Consider a suitable alternative or postponement."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Bariyeri aşmaya çalışmayın.",
+        "Sırf navigasyon önerdiği için tehlikeli yola girmeyin."
+      ],
+      "en": [
+        "Do not attempt to bypass a barricade.",
+        "Do not enter a hazardous route merely because navigation software suggests it."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Yakın tehlike veya mahsur kalmada {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "Call {EMERGENCY_NUMBER} for imminent danger or entrapment."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "yol kapali",
+        "buzlu yol",
+        "sel yol",
+        "araç güvenliği"
+      ],
+      "en": [
+        "road closed",
+        "icy road",
+        "flooded road",
+        "vehicle safety"
+      ]
+    },
+    "source_id": "NWS02",
+    "source_url": "https://www.weather.gov/safety/flood-during",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "special_care_care_plan_01",
+    "category": "special_care",
+    "scenario_key": "care_plan",
+    "stage": "prep",
+    "title": {
+      "tr": "Özel bakım gereksinimi için destek ağı oluşturmak",
+      "en": "Establish an assistance network for individual care needs"
+    },
+    "summary": {
+      "tr": "Afette kişinin günlük bakım ve hareket gereksinimleri kesintiye uğrayabilir. Uygun profesyonel ve aile desteği önceden planlanmalıdır.",
+      "en": "Disaster disruption may affect everyday care and mobility needs. Plan suitable professional and household support in advance."
+    },
+    "steps": {
+      "tr": [
+        "Gerçek bakım ihtiyaçlarını ve erişilebilirliği belirleyin.",
+        "Güvenilir destek kişilerini seçin.",
+        "Sağlık ve yerel afet hizmetleriyle planı görüşün."
+      ],
+      "en": [
+        "Identify actual care and accessibility requirements.",
+        "Identify reliable support contacts.",
+        "Discuss the arrangements with healthcare and local emergency services."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Herkesin aynı ihtiyaçlara sahip olduğunu varsaymayın.",
+        "Kişisel sağlık bilgilerini gereksiz paylaşmayın."
+      ],
+      "en": [
+        "Do not assume everybody has identical requirements.",
+        "Do not disclose unnecessary private medical details."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Gerekli destek sağlanamıyorsa uygun yerel sağlık ve afet hizmetine başvurun."
+      ],
+      "en": [
+        "Contact appropriate local health and emergency services if essential assistance is not available."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "özel bakım",
+        "engelli afet",
+        "yasli destek",
+        "bakım planı"
+      ],
+      "en": [
+        "special care",
+        "disability preparedness",
+        "older adult support",
+        "care plan"
+      ]
+    },
+    "source_id": "CDC14",
+    "source_url": "https://www.cdc.gov/prepare-your-health/take-action/personal-needs.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "special_care_care_equipment_01",
+    "category": "special_care",
+    "scenario_key": "care_equipment",
+    "stage": "prep",
+    "title": {
+      "tr": "Tıbbi cihaz ve kişisel sağlık malzemesi hazırlığı",
+      "en": "Preparing for medical equipment and personal healthcare supplies"
+    },
+    "summary": {
+      "tr": "Elektrik ve hizmet kesintileri, bazı tıbbi cihazları ve günlük bakım ihtiyaçlarını etkileyebilir. Kişiye özel süreklilik planı sağlık uzmanıyla yapılmalıdır.",
+      "en": "Electricity or service interruptions may affect some medical equipment and everyday care needs. An individual continuity plan should be arranged with a healthcare professional."
+    },
+    "steps": {
+      "tr": [
+        "Kullanılan cihaz ve malzemelerin ihtiyaçlarını profesyonelle görüşün.",
+        "Erişilebilir yedek destek ve yardım düzeni oluşturun.",
+        "İlgili iletişim ve sağlık bilgilerini güncel tutun."
+      ],
+      "en": [
+        "Discuss equipment and supply needs with an appropriate professional.",
+        "Plan accessible backup assistance and support.",
+        "Keep relevant contacts and healthcare information current."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Cihazın kullanım biçimini veya ilaçları kendi başınıza değiştirmeyin.",
+        "Doğaçlama tıbbi çözüm üretmeyin."
+      ],
+      "en": [
+        "Do not alter equipment use or medication independently.",
+        "Do not invent improvised medical solutions."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Hayati cihaz arızası veya ciddi sağlık tehlikesinde {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "Call {EMERGENCY_NUMBER} if critical equipment fails or serious danger to health exists."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "tıbbi cihaz",
+        "tibbi cihaz",
+        "ilaç hazırlık",
+        "elektrik kesintisi bakım"
+      ],
+      "en": [
+        "medical equipment",
+        "medical supplies",
+        "medication preparedness",
+        "power failure care"
+      ]
+    },
+    "source_id": "CDC14",
+    "source_url": "https://www.cdc.gov/prepare-your-health/take-action/personal-needs.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "rejected"
+  },
+  {
+    "card_id": "special_care_care_evacuation_01",
+    "category": "special_care",
+    "scenario_key": "care_evacuation",
+    "stage": "prep",
+    "title": {
+      "tr": "Erişilebilir tahliye ve geçici barınma planı",
+      "en": "Accessible evacuation and temporary shelter arrangements"
+    },
+    "summary": {
+      "tr": "Her kişi aynı ulaşım veya barınma seçeneğini kullanamayabilir. Özel bakım ve hareket ihtiyaçlarını yerel hizmetlerle önceden görüşün.",
+      "en": "Different people may not be able to use identical transport or shelter options. Discuss individual care and mobility needs with relevant local services in advance."
+    },
+    "steps": {
+      "tr": [
+        "Uygun ulaşım ve barınma seçeneklerini öğrenin.",
+        "Gerekli bakım malzemelerini planlayın.",
+        "İlgili yerel görevlilerle destek gereksinimini konuşun."
+      ],
+      "en": [
+        "Learn about appropriate transport and shelter options.",
+        "Plan required everyday care supplies.",
+        "Discuss support requirements with suitable local officials."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Bir barınma yerinin özel ihtiyaçları karşılayacağını doğrulamadan varsaymayın.",
+        "Olay sırasında riskli fiziksel müdahaleyi doğaçlamayın."
+      ],
+      "en": [
+        "Do not assume a shelter can meet individual requirements without confirmation.",
+        "Do not improvise hazardous physical intervention during an incident."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Güvenli tahliye veya bakım yardımı gerektiğinde uygun yerel hizmete başvurun."
+      ],
+      "en": [
+        "Contact appropriate local services if safe evacuation or care assistance is needed."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "erişilebilir tahliye",
+        "erisebilir",
+        "bakım barınak",
+        "engelli tahliye"
+      ],
+      "en": [
+        "accessible evacuation",
+        "disability shelter",
+        "care support",
+        "evacuation assistance"
+      ]
+    },
+    "source_id": "CDC29",
+    "source_url": "https://www.cdc.gov/children-and-school-preparedness/special-healthcare-needs/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "special_care_care_children_01",
+    "category": "special_care",
+    "scenario_key": "care_children",
+    "stage": "prep",
+    "title": {
+      "tr": "Özel sağlık ihtiyacı olan çocuklar için afet planı",
+      "en": "Disaster planning for children with specialised healthcare needs"
+    },
+    "summary": {
+      "tr": "Özel sağlık ihtiyacı olan çocukların afet planı bakım verenler ve sağlık profesyonelleriyle hazırlanmalıdır.",
+      "en": "Emergency arrangements for children with specialised healthcare requirements should be prepared with caregivers and healthcare professionals."
+    },
+    "steps": {
+      "tr": [
+        "Çocuğun sağlık uzmanıyla acil bakım planı yapın.",
+        "Uygun malzeme ve iletişim seçeneklerini belirleyin.",
+        "Planı çocuğun yaşına uygun biçimde anlatın."
+      ],
+      "en": [
+        "Arrange an emergency care plan with the child's healthcare provider.",
+        "Identify appropriate supplies and contact options.",
+        "Explain the plan in an age-appropriate way."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Çocuğun yetişkinle aynı bakım ihtiyaçlarına sahip olduğunu varsaymayın.",
+        "Tedavi veya ilaç dozunu uygulamadan belirlemeyin."
+      ],
+      "en": [
+        "Do not assume a child's care requirements are identical to those of an adult.",
+        "Do not determine treatment or medication doses from an application."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Ciddi sağlık tehlikesi varsa {EMERGENCY_NUMBER}; diğer ihtiyaçlar için çocuk sağlık uzmanı."
+      ],
+      "en": [
+        "For serious danger to health, call {EMERGENCY_NUMBER}; for other needs consult the child's healthcare provider."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "çocuk özel sağlık",
+        "cocuk bakım",
+        "engelli çocuk",
+        "afet çocuk planı"
+      ],
+      "en": [
+        "children special healthcare needs",
+        "child disaster care",
+        "disability child",
+        "child care plan"
+      ]
+    },
+    "source_id": "CDC29",
+    "source_url": "https://www.cdc.gov/children-and-school-preparedness/special-healthcare-needs/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "rejected"
+  },
+  {
+    "card_id": "mental_resilience_mental_stress_01",
+    "category": "mental_resilience",
+    "scenario_key": "mental_stress",
+    "stage": "after",
+    "title": {
+      "tr": "Afet sonrası stres ve günlük düzen",
+      "en": "Disaster-related stress and everyday routines"
+    },
+    "summary": {
+      "tr": "Afet sonrasında farklı ve yoğun duygular yaşanabilir. Güvenli günlük düzen ve uygun sosyal destek toparlanmayı destekleyebilir.",
+      "en": "People may experience different and intense emotions after a disaster. Safe everyday routines and suitable social support can assist recovery."
+    },
+    "steps": {
+      "tr": [
+        "Güvenli koşullarda düzenli öğün, uyku ve günlük alışkanlıkları sürdürmeye çalışın.",
+        "Güvendiğiniz biriyle konuşun.",
+        "Bunaltıcı haber tüketiminize ara verin."
+      ],
+      "en": [
+        "Where conditions are safe, try to maintain regular meals, sleep and ordinary routines.",
+        "Talk to someone you trust.",
+        "Take breaks from distressing news coverage."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Duygularınızı bir başarısızlık olarak görmeyin.",
+        "Alkol veya uyuşturucuya dayanarak stresle baş etmeye çalışmayın."
+      ],
+      "en": [
+        "Do not treat your feelings as a personal failure.",
+        "Do not rely on alcohol or illicit drugs to manage stress."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Sıkıntı yönetilmesi zor hale gelirse uygun ruh sağlığı uzmanına başvurun."
+      ],
+      "en": [
+        "Seek an appropriate mental-health professional if distress becomes difficult to manage."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "afet stresi",
+        "stres",
+        "panik",
+        "afet psikoloji"
+      ],
+      "en": [
+        "disaster stress",
+        "stress",
+        "panic",
+        "disaster mental health"
+      ]
+    },
+    "source_id": "SAMHSA01",
+    "source_url": "https://www.samhsa.gov/mental-health/disaster-preparedness/coping-tips",
+    "source_checked_date": "2026-12-12",
+    "review_state": "rejected"
+  },
+  {
+    "card_id": "mental_resilience_mental_support_01",
+    "category": "mental_resilience",
+    "scenario_key": "mental_support",
+    "stage": "after",
+    "title": {
+      "tr": "Sosyal destek ve yardım isteme",
+      "en": "Social support and asking for assistance"
+    },
+    "summary": {
+      "tr": "Afet sonrası insanlarla güvenli iletişim kurmak ve ihtiyaçları paylaşmak destek sağlayabilir. Profesyonel yardım bir seçenek olarak görülmelidir.",
+      "en": "Safe communication with others and sharing practical needs may support recovery after a disaster. Professional assistance should remain an available option."
+    },
+    "steps": {
+      "tr": [
+        "Güvendiğiniz kişilerle ihtiyaçlarınızı konuşun.",
+        "Uygun destek ve sağlık hizmetlerini araştırın.",
+        "Günlük kararları gerçek koşullara göre değerlendirin."
+      ],
+      "en": [
+        "Discuss your needs with people you trust.",
+        "Explore appropriate support and healthcare services.",
+        "Consider everyday decisions in light of actual circumstances."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Her sorunu tek başınıza çözmeniz gerektiğini varsaymayın.",
+        "Kendinizi gerçekleştiremeyeceğiniz toparlanma hedeflerine zorlamayın."
+      ],
+      "en": [
+        "Do not assume you must resolve every problem alone.",
+        "Do not force yourself to meet unrealistic recovery expectations."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Uzayan, kötüleşen veya günlük yaşamı etkileyen sıkıntıda uzman desteği alın."
+      ],
+      "en": [
+        "Seek professional support when distress persists, worsens or significantly affects everyday life."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "psikolojik destek",
+        "destek",
+        "afet sonrası kaygı",
+        "stres yardım"
+      ],
+      "en": [
+        "emotional support",
+        "disaster anxiety",
+        "peer support",
+        "stress help"
+      ]
+    },
+    "source_id": "SAMHSA01",
+    "source_url": "https://www.samhsa.gov/mental-health/disaster-preparedness/coping-tips",
+    "source_checked_date": "2026-12-12",
+    "review_state": "rejected"
+  },
+  {
+    "card_id": "mental_resilience_mental_children_01",
+    "category": "mental_resilience",
+    "scenario_key": "mental_children",
+    "stage": "after",
+    "title": {
+      "tr": "Çocuklara afet sonrasında yaşlarına uygun destek",
+      "en": "Age-appropriate support for children following a disaster"
+    },
+    "summary": {
+      "tr": "Çocukların afet sonrasındaki davranış ve duyguları farklılık gösterebilir. Sakin iletişim ve güvenli günlük düzen önemlidir.",
+      "en": "Children's feelings and behaviour following an emergency can vary. Calm communication and safe familiar routines are important."
+    },
+    "steps": {
+      "tr": [
+        "Çocuğun sorularını dinleyin ve yaşına uygun dürüst açıklamalar yapın.",
+        "Güvenli günlük alışkanlıkları sürdürmeye çalışın.",
+        "Zorlayıcı haber görüntülerine maruz kalmayı sınırlayın."
+      ],
+      "en": [
+        "Listen to children's questions and provide honest age-appropriate explanations.",
+        "Try to maintain safe ordinary routines.",
+        "Limit exposure to distressing news coverage."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Çocuğun duygularını küçümsemeyin.",
+        "Güvenli olmayan bir durumu güvenli diye açıklamayın."
+      ],
+      "en": [
+        "Do not dismiss children's emotions.",
+        "Do not describe an unsafe situation as safe."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Belirtiler kötüleşiyor veya günlük yaşamı uzun süre etkiliyorsa çocuk sağlık ya da ruh sağlığı uzmanına başvurun."
+      ],
+      "en": [
+        "Consult an appropriate child healthcare or mental-health professional if concerns worsen or affect daily life for a prolonged period."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "çocuk afet stresi",
+        "cocuk kaygı",
+        "çocuk psikoloji",
+        "afet sonrası çocuk"
+      ],
+      "en": [
+        "child disaster stress",
+        "child anxiety",
+        "children coping",
+        "disaster support"
+      ]
+    },
+    "source_id": "CDC24",
+    "source_url": "https://www.cdc.gov/children-and-school-preparedness/before-during-after/helping-children-cope.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "rejected"
+  },
+  {
+    "card_id": "mental_resilience_mental_crisis_01",
+    "category": "mental_resilience",
+    "scenario_key": "mental_crisis",
+    "stage": "now",
+    "title": {
+      "tr": "Yoğun duygusal sıkıntıda güvenli profesyonel yardım",
+      "en": "Safe professional assistance for intense emotional distress"
+    },
+    "summary": {
+      "tr": "Çok yoğun duygusal sıkıntı veya kişinin güvenliğine ilişkin ciddi endişe profesyonel destek gerektirebilir. Yakın tehlikede acil yardım önceliklidir.",
+      "en": "Intense emotional distress or serious concerns about a person's safety may require professional support. Access to emergency assistance takes priority in imminent danger."
+    },
+    "steps": {
+      "tr": [
+        "Yakın hayati tehlike varsa {EMERGENCY_NUMBER} üzerinden yardım isteyin.",
+        "Uygun yerel ruh sağlığı veya kriz yardım hizmetine başvurun.",
+        "Güvendiğiniz destek kişisiyle iletişim kurmayı değerlendirin."
+      ],
+      "en": [
+        "Call {EMERGENCY_NUMBER} if there is imminent danger to life.",
+        "Contact an appropriate local mental-health or crisis assistance service.",
+        "Consider reaching a trusted support person."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Uzun bir sohbeti acil profesyonel yardımın yerine koymayın.",
+        "Kişinin durumuna uygulama üzerinden kesin tanı koymayın."
+      ],
+      "en": [
+        "Do not substitute an extended chat for urgent professional assistance.",
+        "Do not use an application to diagnose the person's condition."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Kişinin güvenliği tehlikedeyse veya sıkıntı baş edilemez hale geldiyse hemen uygun yardım isteyin."
+      ],
+      "en": [
+        "Seek appropriate help promptly when personal safety is threatened or distress becomes unmanageable."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "duygusal kriz",
+        "kriz desteği",
+        "çok kötü hissediyorum",
+        "acil psikolojik yardım"
+      ],
+      "en": [
+        "emotional crisis",
+        "crisis support",
+        "overwhelmed",
+        "urgent emotional help"
+      ]
+    },
+    "source_id": "SAMHSA01",
+    "source_url": "https://www.samhsa.gov/mental-health/disaster-preparedness/coping-tips",
+    "source_checked_date": "2026-12-12",
+    "review_state": "rejected"
+  },
+  {
+    "card_id": "disaster_logistics_logistics_kit_01",
+    "category": "disaster_logistics",
+    "scenario_key": "logistics_kit",
+    "stage": "prep",
+    "title": {
+      "tr": "Tahliye çantası ve erişilebilir temel malzemeler",
+      "en": "Evacuation bag and accessible essential supplies"
+    },
+    "summary": {
+      "tr": "Acil malzeme çantası yerel afet koşulları ve hane ihtiyaçlarına göre hazırlanmalıdır. Malzemenin erişilebilir ve kullanılabilir olması önemlidir.",
+      "en": "An emergency bag should reflect local disaster conditions and actual household needs. Supplies must be accessible and usable."
+    },
+    "steps": {
+      "tr": [
+        "Güvenli su, dayanıklı gıda, ışık, pil ve temel ilk yardım malzemelerini planlayın.",
+        "Özel bakım, hijyen ve iletişim ihtiyaçlarını ekleyin.",
+        "Malzemeleri düzenli kontrol edin."
+      ],
+      "en": [
+        "Plan reliable water, shelf-stable food, lighting, batteries and basic first-aid supplies.",
+        "Include individual care, hygiene and communication requirements.",
+        "Review supplies periodically."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Tek standart listenin bütün aileleri kapsadığını varsaymayın.",
+        "Kullanılabilirliği bilinmeyen malzemeyi hazır saymayın."
+      ],
+      "en": [
+        "Do not assume one standard list suits every household.",
+        "Do not count unchecked supplies as ready for use."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Temel ihtiyaçlara erişimde yerel afet hazırlık veya yardım kuruluşuna başvurun."
+      ],
+      "en": [
+        "Contact local preparedness or relief services if essential supplies cannot be obtained."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "tahliye çantası",
+        "tahliye cantasi",
+        "afet malzeme",
+        "acil çanta"
+      ],
+      "en": [
+        "evacuation bag",
+        "emergency bag",
+        "disaster supplies",
+        "emergency kit"
+      ]
+    },
+    "source_id": "FEMA06",
+    "source_url": "https://www.ready.gov/sites/default/files/2024-05/ready_supply-kit-checklist.pdf#page=2",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "disaster_logistics_logistics_evacuation_01",
+    "category": "disaster_logistics",
+    "scenario_key": "logistics_evacuation",
+    "stage": "prep",
+    "title": {
+      "tr": "Tahliye sırasında aile ve ulaşım planı",
+      "en": "Household and transport arrangements for evacuation"
+    },
+    "summary": {
+      "tr": "Tahliye hazırlığı ulaşım, buluşma, temel ihtiyaçlar ve güvenli iletişimi birlikte kapsar. Olay anında resmî talimat önceliklidir.",
+      "en": "Evacuation preparation brings together transport, reunification, essentials and safe communication. Current official directions take priority during an incident."
+    },
+    "steps": {
+      "tr": [
+        "Ailenin özel ulaşım ihtiyaçlarını belirleyin.",
+        "Güvenli ve erişilebilir buluşma düzeni hazırlayın.",
+        "Yerel tahliye yardım seçeneklerini öğrenin."
+      ],
+      "en": [
+        "Identify individual household transport requirements.",
+        "Create accessible, suitable reunification arrangements.",
+        "Learn about local evacuation assistance options."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Bir eski harita veya ev planını güncel güvenli rota yerine koymayın.",
+        "Tehlike sürerken eşya almak için geri dönmeyin."
+      ],
+      "en": [
+        "Do not substitute an old map or household plan for a current safe route.",
+        "Do not re-enter danger to retrieve belongings."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Tahliye desteği gerekiyorsa yetkili yerel hizmete başvurun."
+      ],
+      "en": [
+        "Contact the appropriate local service if evacuation assistance is required."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "tahliye planı",
+        "tahliye plani",
+        "ulaşım yardım",
+        "buluşma noktası"
+      ],
+      "en": [
+        "evacuation plan",
+        "transport assistance",
+        "meeting point",
+        "family evacuation"
+      ]
+    },
+    "source_id": "FEMA01",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "disaster_logistics_logistics_shelter_01",
+    "category": "disaster_logistics",
+    "scenario_key": "logistics_shelter",
+    "stage": "now",
+    "title": {
+      "tr": "Geçici barınma ve temel ihtiyaç desteği",
+      "en": "Temporary shelter and assistance with essential needs"
+    },
+    "summary": {
+      "tr": "Güvenli geçici barınma ihtiyacı olan kişiler yerel afet hizmetlerinden bilgi almalıdır. Erişilebilirlik ve özel bakım gereksinimleri farklı olabilir.",
+      "en": "People needing safe temporary shelter should obtain information from local emergency services. Accessibility and individual care requirements may differ."
+    },
+    "steps": {
+      "tr": [
+        "Yerel resmî barınma ve yardım açıklamalarını kontrol edin.",
+        "Hane ihtiyaçlarını uygun görevlilere bildirin.",
+        "Güvenli iletişim düzenini sürdürün."
+      ],
+      "en": [
+        "Check current official shelter and assistance information.",
+        "Explain household needs to the appropriate staff.",
+        "Maintain suitable safe communication arrangements."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Bir barınağın mevcut kapasitesini veya uygunluğunu doğrulamadan varsaymayın.",
+        "Yetkili açıklama olmadan tehlikeli alana dönmeyin."
+      ],
+      "en": [
+        "Do not assume a shelter's current availability or suitability without confirmation.",
+        "Do not return to a hazardous area without applicable official clearance."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Uygun barınma veya temel sağlık desteği bulunamıyorsa yerel yardım isteyin."
+      ],
+      "en": [
+        "Seek local assistance if suitable shelter or essential healthcare support is unavailable."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "geçici barınma",
+        "barinak",
+        "afet merkezi",
+        "yardım"
+      ],
+      "en": [
+        "temporary shelter",
+        "disaster shelter",
+        "relief centre",
+        "assistance"
+      ]
+    },
+    "source_id": "FEMA01",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "disaster_logistics_logistics_supply_01",
+    "category": "disaster_logistics",
+    "scenario_key": "logistics_supply",
+    "stage": "after",
+    "title": {
+      "tr": "Temel malzeme stoku ve yeniden temin",
+      "en": "Essential supply inventory and replenishment"
+    },
+    "summary": {
+      "tr": "Afet sırasında ihtiyaçlar ve hizmet erişimi değişebilir. Kullanılan malzemeleri ve güvenli yeniden temin seçeneklerini değerlendirin.",
+      "en": "Requirements and access to services may change during a disaster. Review consumed supplies and appropriate reliable replenishment options."
+    },
+    "steps": {
+      "tr": [
+        "Güncel temel ihtiyaçları ayrı listeleyin.",
+        "Güvenli su ve gıda kaynaklarını doğrulayın.",
+        "Uygun yerel dağıtım veya yardım noktasından bilgi alın."
+      ],
+      "en": [
+        "Identify current household essentials separately.",
+        "Confirm reliable food and water sources.",
+        "Seek information from an appropriate local distribution or relief service."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Kaynağı bilinmeyen ürünleri güvenli varsaymayın.",
+        "Gereksiz birikim yapmayın."
+      ],
+      "en": [
+        "Do not assume products of unknown origin are safe.",
+        "Do not accumulate unnecessary supplies."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Güvenli su, yiyecek veya gerekli bakım malzemesi bulunmuyorsa uygun yardım isteyin."
+      ],
+      "en": [
+        "Contact suitable assistance when safe water, food or essential care materials are unavailable."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "afet malzeme yönetimi",
+        "stok",
+        "yardım dağıtım",
+        "yeniden temin"
+      ],
+      "en": [
+        "disaster inventory",
+        "supplies replenishment",
+        "relief distribution",
+        "emergency stock"
+      ]
+    },
+    "source_id": "FEMA06",
+    "source_url": "https://www.ready.gov/sites/default/files/2024-05/ready_supply-kit-checklist.pdf#page=2",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "pet_safety_pet_prep_01",
+    "category": "pet_safety",
+    "scenario_key": "pet_prep",
+    "stage": "prep",
+    "title": {
+      "tr": "Evcil hayvan için afet hazırlığı",
+      "en": "Emergency preparedness for household pets"
+    },
+    "summary": {
+      "tr": "Evcil hayvanlar da aile afet planına dahil edilmelidir. Güvenli taşıma, iletişim ve bakım gereksinimleri önceden belirlenmelidir.",
+      "en": "Pets should be included in the household disaster plan. Consider safe transport, contact arrangements and individual care requirements beforehand."
+    },
+    "steps": {
+      "tr": [
+        "Güncel hayvan kimliği ve irtibat bilgilerini kontrol edin.",
+        "Uygun taşıma ve bakım malzemesi hazırlayın.",
+        "Veteriner iletişim bilgilerini kaydedin."
+      ],
+      "en": [
+        "Check current identification and contact information.",
+        "Prepare suitable transport and care supplies.",
+        "Record relevant veterinary contact details."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Bütün barınakların evcil hayvan kabul edeceğini varsaymayın.",
+        "Bakım ihtiyaçlarını genel insan afet çantasıyla eşdeğer görmeyin."
+      ],
+      "en": [
+        "Do not assume every shelter accepts pets.",
+        "Do not treat animal care requirements as identical to a generic human emergency kit."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Hayvan sağlığı veya özel bakım ihtiyacında veterinere danışın."
+      ],
+      "en": [
+        "Consult a veterinarian concerning health or specialised care requirements."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "evcil hayvan afet",
+        "evcil hayvan cantasi",
+        "kedi köpek hazırlık",
+        "pet"
+      ],
+      "en": [
+        "pet preparedness",
+        "pet emergency kit",
+        "cat dog disaster",
+        "pet care"
+      ]
+    },
+    "source_id": "CDC25",
+    "source_url": "https://www.cdc.gov/healthy-pets/emergency-preparedness/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "pet_safety_pet_evacuation_01",
+    "category": "pet_safety",
+    "scenario_key": "pet_evacuation",
+    "stage": "now",
+    "title": {
+      "tr": "Evcil hayvanla tahliye ve uygun barınma",
+      "en": "Evacuating with a pet and finding suitable shelter"
+    },
+    "summary": {
+      "tr": "Tahliye planında evcil hayvanın güvenli ulaşımı ve uygun barınma seçeneği düşünülmelidir. Yerel görevlilerin can güvenliği talimatı önceliklidir.",
+      "en": "Evacuation arrangements should consider safe transport and suitable shelter for pets. Applicable official directions to protect life take priority."
+    },
+    "steps": {
+      "tr": [
+        "Yetkililerin tahliye yönlendirmesine uyun.",
+        "Güvenli ise uygun taşıma ekipmanı kullanın.",
+        "Evcil hayvan kabul eden yerel yardım seçeneklerini öğrenin."
+      ],
+      "en": [
+        "Observe current evacuation instructions.",
+        "Use appropriate transport equipment when safe to do so.",
+        "Seek information about local assistance options that accommodate animals."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Hayvanı almak için tehlikeli alana geri dönmeyin.",
+        "Bir barınağın hayvan kabulünü doğrulamadan varsaymayın."
+      ],
+      "en": [
+        "Do not re-enter a dangerous area to retrieve a pet.",
+        "Do not assume a shelter accepts animals without confirmation."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Uygun barınma veya hayvan desteği gerekiyorsa yerel görevlilere veya veteriner hizmetine başvurun."
+      ],
+      "en": [
+        "Contact appropriate local responders or veterinary services if animal assistance or shelter is needed."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "evcil hayvan tahliye",
+        "kedi tahliye",
+        "köpek barınak",
+        "pet evacuation"
+      ],
+      "en": [
+        "pet evacuation",
+        "cat evacuation",
+        "dog shelter",
+        "animal transport"
+      ]
+    },
+    "source_id": "CDC25",
+    "source_url": "https://www.cdc.gov/healthy-pets/emergency-preparedness/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "pet_safety_pet_lost_01",
+    "category": "pet_safety",
+    "scenario_key": "pet_lost",
+    "stage": "after",
+    "title": {
+      "tr": "Afet sonrası kayıp evcil hayvan için yardım",
+      "en": "Assistance for a pet missing after a disaster"
+    },
+    "summary": {
+      "tr": "Afet sonrasında çevre ve alışılmış işaretler değişebileceğinden evcil hayvanlar kaybolabilir. Güvenli ve yetkili yardım kanallarına başvurun.",
+      "en": "Familiar surroundings may change after a disaster, and pets may become lost. Use safe and appropriate authorised assistance channels."
+    },
+    "steps": {
+      "tr": [
+        "Güncel kimlik ve son bilinen konumu uygun yerel hayvan hizmetine bildirin.",
+        "Veteriner ve yerel barınaklarla güvenli şekilde iletişim kurun.",
+        "Güvenilir irtibat bilgilerini paylaşın."
+      ],
+      "en": [
+        "Give current identification and last known location to relevant local animal services.",
+        "Contact appropriate veterinary and shelter services safely.",
+        "Share reliable contact information."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Hasarlı veya kapalı bölgeye kendi başınıza girmeyin.",
+        "Hayvan hakkında doğrulanmamış kesin bilgi yaymayın."
+      ],
+      "en": [
+        "Do not independently enter damaged or closed areas.",
+        "Do not spread unverified claims about an animal's condition."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Hayvan hasarlı bir ortamda veya ciddi tehlikede ise uygun yerel kurtarma ve hayvan hizmetine başvurun."
+      ],
+      "en": [
+        "If an animal may be in a damaged location or serious danger, contact appropriate local rescue or animal services."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "kayıp kedi",
+        "kayip kopek",
+        "evcil hayvan kayıp",
+        "pet lost"
+      ],
+      "en": [
+        "missing cat",
+        "missing dog",
+        "lost pet",
+        "animal missing"
+      ]
+    },
+    "source_id": "CDC25",
+    "source_url": "https://www.cdc.gov/healthy-pets/emergency-preparedness/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "pet_safety_pet_health_01",
+    "category": "pet_safety",
+    "scenario_key": "pet_health",
+    "stage": "after",
+    "title": {
+      "tr": "Afet sonrasında evcil hayvanın bakım ve sağlık ihtiyaçları",
+      "en": "Pet care and healthcare needs after a disaster"
+    },
+    "summary": {
+      "tr": "Evcil hayvanın güvenliği ve olağan bakım düzeni afet sonrasında etkilenebilir. Sağlık endişesinde uygun veteriner değerlendirmesi gerekir.",
+      "en": "A pet's safety and usual care arrangements may be affected after a disaster. Healthcare concerns require an appropriate veterinary assessment."
+    },
+    "steps": {
+      "tr": [
+        "Hayvanı güvenli ortamda tutmaya çalışın.",
+        "Güvenli su, uygun gıda ve bakım ihtiyacını gözden geçirin.",
+        "Veteriner hizmetiyle iletişim kurun."
+      ],
+      "en": [
+        "Try to keep the animal in a suitable safe environment.",
+        "Review safe water, appropriate food and ordinary care requirements.",
+        "Contact a veterinary service when needed."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "İnsanlar için verilen ilaç veya tedavi önerisini hayvana uygulamayın.",
+        "Hasarlı veya kirli alanı güvenli varsaymayın."
+      ],
+      "en": [
+        "Do not apply human medication or treatment recommendations to an animal.",
+        "Do not assume a damaged or contaminated area is safe."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Yaralanma, ciddi sağlık endişesi veya ihtiyaç halinde veteriner yardımına başvurun."
+      ],
+      "en": [
+        "Seek veterinary assistance for injury, serious healthcare concerns or unmet care needs."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "evcil hayvan sağlık",
+        "hayvan yaralı",
+        "afet sonrası pet",
+        "veteriner"
+      ],
+      "en": [
+        "pet health",
+        "injured animal",
+        "post disaster pet care",
+        "veterinarian"
+      ]
+    },
+    "source_id": "CDC25",
+    "source_url": "https://www.cdc.gov/healthy-pets/emergency-preparedness/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "financial_documents_docs_prep_01",
+    "category": "financial_documents",
+    "scenario_key": "docs_prep",
+    "stage": "prep",
+    "title": {
+      "tr": "Afet öncesinde önemli belgeleri düzenlemek",
+      "en": "Organise important records before a disaster"
+    },
+    "summary": {
+      "tr": "Afet sonrası destek ve günlük işlemler için kimlik, sigorta ve önemli iletişim kayıtları gerekebilir. Bunları güvenli ve erişilebilir şekilde hazırlayın.",
+      "en": "Identity, insurance and essential contact records may be needed for assistance and everyday transactions after a disaster. Prepare safe accessible copies."
+    },
+    "steps": {
+      "tr": [
+        "Gerekli belgelerin ve kurum iletişim bilgilerinin listesini oluşturun.",
+        "Uygun güvenli kopyalar hazırlayın.",
+        "Belge ve iletişim bilgilerinin güncelliğini kontrol edin."
+      ],
+      "en": [
+        "Identify essential records and official contact details.",
+        "Prepare appropriate secure copies.",
+        "Check that records and contact information are current."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Hassas kimlik veya finansal bilgileri ortak ve korumasız ortama koymayın.",
+        "Bir afet asistanına şifre veya gereksiz hesap bilgisi vermeyin."
+      ],
+      "en": [
+        "Do not keep sensitive identification or financial information in an unprotected shared location.",
+        "Do not provide passwords or unnecessary account information to an emergency assistant."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Belge veya kişisel finans konusunda yetkili kurum ya da uygun uzmanla görüşün."
+      ],
+      "en": [
+        "Ask the appropriate authority or professional about documentation or individual financial questions."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "afet belgesi",
+        "kimlik belgeleri",
+        "sigorta evrakı",
+        "önemli doküman"
+      ],
+      "en": [
+        "disaster documents",
+        "identity records",
+        "insurance papers",
+        "important documents"
+      ]
+    },
+    "source_id": "CFPB01",
+    "source_url": "https://www.consumerfinance.gov/consumer-tools/disasters-and-emergencies/get-prepared-before-disaster-emergency-strikes/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "financial_documents_docs_secure_01",
+    "category": "financial_documents",
+    "scenario_key": "docs_secure",
+    "stage": "prep",
+    "title": {
+      "tr": "Belge kopyalarının güvenli saklanması",
+      "en": "Safe storage of document copies"
+    },
+    "summary": {
+      "tr": "Önemli belgelerin farklı güvenli yerlerde bulunan kopyaları afet sonrası erişimi kolaylaştırabilir. Kişisel bilgilerin korunması gerekir.",
+      "en": "Copies of important records kept in different secure locations may support access following a disaster. Personal information must remain protected."
+    },
+    "steps": {
+      "tr": [
+        "Uygun korumalı fiziksel ve dijital kopyalar hazırlayın.",
+        "Kopyalara yalnız yetkili kişilerin erişmesini sağlayın.",
+        "Güncellik ve erişilebilirliği düzenli kontrol edin."
+      ],
+      "en": [
+        "Prepare appropriately protected physical and digital copies.",
+        "Limit access to authorised people.",
+        "Check currency and accessibility periodically."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Belgeleri ilgisiz kişilerle paylaşmayın.",
+        "Şifre, hesap numarası veya kimlik ayrıntısını genel sohbet alanında tutmayın."
+      ],
+      "en": [
+        "Do not share records with unrelated people.",
+        "Do not store passwords, account numbers or sensitive identity details in a general chat."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Güvenli erişim ve belge işlemleri için ilgili kurumdan bilgi alın."
+      ],
+      "en": [
+        "Ask the relevant institution about safe access and document processes."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "belge yedek",
+        "belge güvenliği",
+        "offline kopya",
+        "kimlik koruma"
+      ],
+      "en": [
+        "document backup",
+        "document safety",
+        "offline copy",
+        "identity protection"
+      ]
+    },
+    "source_id": "FEMA07",
+    "source_url": "https://www.fema.gov/print/pdf/node/659622#page=1",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "financial_documents_docs_insurance_01",
+    "category": "financial_documents",
+    "scenario_key": "docs_insurance",
+    "stage": "after",
+    "title": {
+      "tr": "Sigorta ve afet sonrası belge düzeni",
+      "en": "Insurance and documentation after a disaster"
+    },
+    "summary": {
+      "tr": "Afet sonrası sigorta veya destek başvuruları için güncel kayıtlar gerekebilir. Güvenliği önceliklendirip ilgili kurumun koşullarını öğrenin.",
+      "en": "Updated records may be needed for insurance or disaster assistance. Prioritise safety and check the relevant institution's actual requirements."
+    },
+    "steps": {
+      "tr": [
+        "Güvenli koşullarda gerekli kayıtları düzenleyin.",
+        "Sigorta ve ilgili kurumun resmî açıklamasını kontrol edin.",
+        "Başvurunun gerçek gereksinimlerini doğrulayın."
+      ],
+      "en": [
+        "Organise essential records under safe conditions.",
+        "Check official information from the insurer or relevant institution.",
+        "Confirm the actual requirements for an application."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Belge veya hasar kaydı için tehlikeli yapıya girmeyin.",
+        "Bir genel rehberi kişisel sigorta kapsamı garantisi saymayın."
+      ],
+      "en": [
+        "Do not enter an unsafe structure to collect documents or record damage.",
+        "Do not treat a generic guide as a guarantee of individual insurance coverage."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Sigorta kapsamı veya hukuki yükümlülükte ilgili kurum ya da uygun uzmana danışın."
+      ],
+      "en": [
+        "Consult the relevant institution or appropriate professional about insurance coverage or legal obligations."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "sigorta afet",
+        "hasar kaydı",
+        "afet başvuru",
+        "insurance"
+      ],
+      "en": [
+        "disaster insurance",
+        "damage records",
+        "disaster claim",
+        "insurance documents"
+      ]
+    },
+    "source_id": "CFPB01",
+    "source_url": "https://www.consumerfinance.gov/consumer-tools/disasters-and-emergencies/get-prepared-before-disaster-emergency-strikes/",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "financial_documents_docs_scam_01",
+    "category": "financial_documents",
+    "scenario_key": "docs_scam",
+    "stage": "after",
+    "title": {
+      "tr": "Afet yardımı adı altında dolandırıcılığa karşı dikkat",
+      "en": "Watch for fraud presented as disaster assistance"
+    },
+    "summary": {
+      "tr": "Afet sonrasında yetkili kurum gibi davranan kişiler kişisel bilgi veya para isteyebilir. İddianın doğruluğunu bağımsız resmî kanaldan kontrol edin.",
+      "en": "Following a disaster, people impersonating authorities may request money or private information. Verify a claim through an independent official channel."
+    },
+    "steps": {
+      "tr": [
+        "Beklenmedik ödeme ve kişisel veri taleplerine karşı dikkatli olun.",
+        "Kurumun gerçek resmî iletişim kanalından doğrulayın.",
+        "Şüpheli talebi uygun kuruma bildirin."
+      ],
+      "en": [
+        "Be cautious about unexpected requests for payment or personal data.",
+        "Verify using the institution's genuine official contact channel.",
+        "Report suspicious requests to the appropriate authority."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Yalnız logo, kıyafet, mesaj veya kimlik görüntüsüne dayanarak güvenmeyin.",
+        "Doğrulanmamış kişiye ödeme veya hassas bilgi vermeyin."
+      ],
+      "en": [
+        "Do not trust somebody solely because of a logo, clothing, message or image of identification.",
+        "Do not provide payment or sensitive information to an unverified person."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Şüpheli bir talep veya maddi kayıp varsa ilgili yetkili tüketici veya finans kurumuna başvurun."
+      ],
+      "en": [
+        "Contact the relevant consumer-protection or financial institution concerning suspected fraud or financial loss."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "afet dolandırıcılığı",
+        "sahte fema",
+        "dolandiricilik",
+        "yardım dolandırıcı"
+      ],
+      "en": [
+        "disaster scams",
+        "FEMA impersonator",
+        "fraud",
+        "fake relief payment"
+      ]
+    },
+    "source_id": "FTC01",
+    "source_url": "https://consumer.ftc.gov/consumer-alerts/2025/07/spot-avoid-fema-impersonators",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "recovery_recovery_return_01",
+    "category": "recovery",
+    "scenario_key": "recovery_return",
+    "stage": "after",
+    "title": {
+      "tr": "Afet sonrasında güvenli dönüş kararı",
+      "en": "Safe return decisions after a disaster"
+    },
+    "summary": {
+      "tr": "Afet açıklamasının sona ermesi bir yapının güvenli olduğunu otomatik olarak göstermez. Yetkili dönüş izni ve uygun inceleme gereklidir.",
+      "en": "The end of a disaster warning does not automatically establish that an individual building is safe. Applicable official clearance and appropriate assessment are needed."
+    },
+    "steps": {
+      "tr": [
+        "Yerel yönetimin dönüş talimatını bekleyin.",
+        "Görünür hasar varsa uygun profesyonel inceleme isteyin.",
+        "Güvenli barınma alternatiflerini değerlendirin."
+      ],
+      "en": [
+        "Await the local authority's directions about return.",
+        "Seek appropriate professional inspection where damage is apparent.",
+        "Consider suitable alternative shelter."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Hasarlı binaya eşya almak için girmeyin.",
+        "Eski bir çevrimdışı rehberi güncel izin olarak kullanmayın."
+      ],
+      "en": [
+        "Do not enter a damaged structure to collect belongings.",
+        "Do not use an offline guide as current official clearance."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Yapı, elektrik veya başka yakın tehlikede uygun yetkili yardım; hayatî tehlikede {EMERGENCY_NUMBER}."
+      ],
+      "en": [
+        "Seek competent help for structural, electrical or other imminent danger; call {EMERGENCY_NUMBER} for danger to life."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "eve dönüş",
+        "afet sonrası ev",
+        "hasarlı yapı",
+        "güvenli dönüş"
+      ],
+      "en": [
+        "return home",
+        "post disaster house",
+        "damaged building",
+        "safe return"
+      ]
+    },
+    "source_id": "CDC28",
+    "source_url": "https://www.cdc.gov/natural-disasters/safety/returning-home-after-natural-disaster.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "recovery_recovery_utilities_01",
+    "category": "recovery",
+    "scenario_key": "recovery_utilities",
+    "stage": "after",
+    "title": {
+      "tr": "Elektrik, su ve gıda hizmetleri yeniden başlarken",
+      "en": "When electricity, water and food services resume"
+    },
+    "summary": {
+      "tr": "Bir hizmetin yeniden başlaması diğer hizmetlerin veya gıdaların güvenli olduğunu göstermez. Her güvenlik ihtiyacını ayrı doğrulayın.",
+      "en": "Restoring one service does not establish the safety of other services or food. Confirm each safety concern separately."
+    },
+    "steps": {
+      "tr": [
+        "Elektrik ve su için yetkili kurum açıklamasını takip edin.",
+        "Şüpheli soğutulmuş gıdayı ayrı gıda güvenliği rehberiyle değerlendirin.",
+        "Hasarlı sistem için profesyonel yardım isteyin."
+      ],
+      "en": [
+        "Follow the relevant utility directions for electricity and water.",
+        "Assess questionable refrigerated food using the separate food safety guide.",
+        "Seek professional assistance for damaged systems."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Islak elektrikli cihazı çalıştırmayın.",
+        "Şüpheli yiyecek veya suyu görünüşüne göre güvenli saymayın."
+      ],
+      "en": [
+        "Do not operate wet electrical equipment.",
+        "Do not consider questionable food or water safe based on its appearance."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Güvenli temel hizmetler bulunmuyorsa yerel yardım isteyin."
+      ],
+      "en": [
+        "Contact local assistance when safe essential services are unavailable."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "elektrik geri geldi",
+        "su geri geldi",
+        "afet hizmet",
+        "gıda güvenlik"
+      ],
+      "en": [
+        "power restored",
+        "water restored",
+        "disaster utility service",
+        "food safety"
+      ]
+    },
+    "source_id": "CDC28",
+    "source_url": "https://www.cdc.gov/natural-disasters/safety/returning-home-after-natural-disaster.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "recovery_recovery_support_01",
+    "category": "recovery",
+    "scenario_key": "recovery_support",
+    "stage": "after",
+    "title": {
+      "tr": "Afet yardımı ve hizmetlere erişimi düzenlemek",
+      "en": "Organising access to disaster assistance and services"
+    },
+    "summary": {
+      "tr": "Afetten sonra barınma, sağlık, temel malzemeler ve diğer hizmetler için farklı destek türleri gerekebilir. İhtiyaçları belirleyip yetkili yardım yollarını öğrenin.",
+      "en": "Different forms of assistance may be needed after a disaster, including shelter, healthcare, essentials and other services. Identify actual needs and appropriate official assistance channels."
+    },
+    "steps": {
+      "tr": [
+        "Güncel ihtiyaçları ve güvenli erişim seçeneklerini listeleyin.",
+        "Yerel resmî yardım ve hizmet açıklamalarını kontrol edin.",
+        "Gereken uygun belgeleri güvenli koşullarda hazırlayın."
+      ],
+      "en": [
+        "List current needs and safe access options.",
+        "Check official local relief and service announcements.",
+        "Prepare suitable required records under safe conditions."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Bir desteğin mevcut veya herkes için erişilebilir olduğunu doğrulamadan varsaymayın.",
+        "Doğrulanmamış kişilere hassas bilgi vermeyin."
+      ],
+      "en": [
+        "Do not assume an assistance service is available or accessible to everybody without confirmation.",
+        "Do not provide sensitive information to unverified people."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Temel barınma, sağlık veya gıda ihtiyacı karşılanmıyorsa uygun yerel yardım isteyin."
+      ],
+      "en": [
+        "Request appropriate local assistance if essential shelter, healthcare or food needs cannot be met."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "afet sonrası yardım",
+        "yardım kuruluşu",
+        "toparlanma",
+        "hizmet desteği"
+      ],
+      "en": [
+        "post disaster relief",
+        "relief organisation",
+        "recovery support",
+        "disaster services"
+      ]
+    },
+    "source_id": "CDC28",
+    "source_url": "https://www.cdc.gov/natural-disasters/safety/returning-home-after-natural-disaster.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "recovery_recovery_rebuild_01",
+    "category": "recovery",
+    "scenario_key": "recovery_rebuild",
+    "stage": "after",
+    "title": {
+      "tr": "Afet sonrası değerlendirme ve yeniden hazırlık",
+      "en": "Post-disaster review and renewed preparedness"
+    },
+    "summary": {
+      "tr": "Toparlanma bir süreçtir ve ev halkının ihtiyaçları zamanla değişebilir. Güvenli adımlarla yeniden hazırlık yapın.",
+      "en": "Recovery is a process and household needs may change over time. Renew preparedness through safe and practical steps."
+    },
+    "steps": {
+      "tr": [
+        "Kalan sağlık, barınma ve temel ihtiyaçları gözden geçirin.",
+        "Kullanılan malzemeleri uygun şekilde yenileyin.",
+        "Destek ve aile iletişim planını güncelleyin."
+      ],
+      "en": [
+        "Review remaining healthcare, shelter and essential needs.",
+        "Replace consumed supplies appropriately.",
+        "Update household support and communication arrangements."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Bir olayın sona erdiğini bütün tehlikelerin bittiği şeklinde yorumlamayın.",
+        "Kendinizi gerçekçi olmayan toparlanma hedeflerine zorlamayın."
+      ],
+      "en": [
+        "Do not interpret the end of one event phase as the end of every hazard.",
+        "Do not put pressure on yourself to meet unrealistic recovery expectations."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Devam eden sağlık veya duygusal endişede uygun profesyonel destek alın."
+      ],
+      "en": [
+        "Seek suitable professional advice for ongoing healthcare or emotional concerns."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "afet sonrası toparlanma",
+        "yeniden hazırlık",
+        "iyileşme",
+        "recovery"
+      ],
+      "en": [
+        "disaster recovery",
+        "rebuild readiness",
+        "post disaster",
+        "recovery planning"
+      ]
+    },
+    "source_id": "CDC28",
+    "source_url": "https://www.cdc.gov/natural-disasters/safety/returning-home-after-natural-disaster.html",
+    "source_checked_date": "2026-12-12",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   }
 ]

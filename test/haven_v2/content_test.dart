@@ -84,8 +84,8 @@ void main() {
       expect(jsonDecode(read('assets/haven/cards.json')), docs);
     });
 
-    test('QUESTION_TREES şema geçerli, 10 kategori, TR/EN', () {
-      expect(trees.categories.length, 10);
+    test('QUESTION_TREES şema geçerli, 22 kategori (v5), TR/EN', () {
+      expect(trees.categories.length, 22);
       expect(trees.requiresModel, isFalse);
       for (final c in trees.categories) {
         expect(c.label.tr, isNotEmpty);
@@ -95,7 +95,7 @@ void main() {
 
     test('ağaçtaki bütün source_ids SOURCES.csv kaydında', () {
       final src = SourceRecord.fromCsv(read('assets/haven/sources.csv'));
-      expect(src.length, 25);
+      expect(src.length, 59);
       expect(trees.missingSources(src.map((s) => s.sourceId)), isEmpty);
       expect(src.firstWhere((s) => s.sourceId == 'IFRC01').reuseStatus,
           'reference_only');
@@ -111,12 +111,12 @@ void main() {
       expect(errs, contains('requires_model must be false'));
     });
 
-    test('GPT kartları: 32 kart (sağlık hariç), hepsi senaryoya eşli',
+    test('GPT kartları: 76 kart (v3 32 + v5 44), hepsi senaryoya eşli',
         () {
       final s = loadStore(ContentGate.review);
       expect(s.rejected, isEmpty, reason: s.rejected.join('\n'));
       final gpt = s.allCards.where((c) => !c.legacy).toList();
-      expect(gpt.length, 32);
+      expect(gpt.length, 76);
       expect(gpt.where((c) => HealthPolicy.categories.contains(c.category)),
           isEmpty);
       for (final c in gpt) {
@@ -128,11 +128,21 @@ void main() {
   });
 
   group('sahip onayı (2026-12-12)', () {
-    const rejected = {'fallout_health_01', 'chemical_exposure_01'};
-    test('paketteki 30 kart onaylı, 2 kart reddedildi', () {
+    // v3: 2 sağlık kartı (sahip). v5 (Claude ön incelemesi, sahip
+    // yetkisiyle): duman, sıcak, çarpışma, tıbbi cihaz, çocuk bakımı.
+    const rejected = {
+      'fallout_health_01',
+      'chemical_exposure_01',
+      'fire_wildfire_smoke_01',
+      'severe_weather_weather_heat_01',
+      'transport_emergency_transport_collision_01',
+      'special_care_care_equipment_01',
+      'special_care_care_children_01',
+    };
+    test('69 kart onaylı (v3 30 + v5 39), 7 kart reddedildi', () {
       final s = loadStore(ContentGate.production, real: true);
       final approved = s.allCards.where(s.isApproved).map((c) => c.cardId);
-      expect(approved.length, 30);
+      expect(approved.length, 69);
       expect(approved.toSet().intersection(rejected), isEmpty);
       for (final id in rejected) {
         expect(s.byId(id)!.reviewState, ReviewState.rejected);
@@ -148,6 +158,18 @@ void main() {
           contains('outdoor_lost_01'));
       expect(s.search('yolumu kaybettim').map((h) => h.card.cardId),
           contains('outdoor_lost_01'));
+    });
+
+    test('v5: deprem/yangın/sel acil kartları yalnız acil ekranda', () {
+      final s = loadStore(ContentGate.production, real: true);
+      for (final k in ['quake_shaking', 'fire_escape', 'flood_water']) {
+        final u = s.urgentCards(scenarioKey: k);
+        expect(u, isNotEmpty, reason: k);
+        expect(s.search(u.first.title.tr).map((h) => h.card.cardId),
+            isNot(contains(u.first.cardId)),
+            reason: k);
+      }
+      expect(s.forScenario('quake_after').where(s.isApproved), isNotEmpty);
     });
   });
 
@@ -453,7 +475,7 @@ void main() {
           .options
           .map((o) => o.answerKey)
           .toList();
-      expect(keys.length, 8);
+      expect(keys.length, 19);
       expect(keys, isNot(contains('v2:cat:first_aid')));
       expect(keys, isNot(contains('v2:cat:pandemic')));
     });

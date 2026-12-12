@@ -91,12 +91,12 @@ void main() {
               .replaceFirst('﻿', ''));
     });
 
-    test('100 bölüm (sağlık hariç) yüklenir, hiçbiri reddedilmez, şema tutarlı',
+    test('314 bölüm (v3 + v5, sağlık hariç) yüklenir, hiçbiri reddedilmez, şema tutarlı',
         () {
       final s = loadStore(ContentGate.review);
       expect(s.rejected, isEmpty, reason: s.rejected.join('\n'));
       final chunks = s.allChunks;
-      expect(chunks.length, 100);
+      expect(chunks.length, 314);
       expect(chunks.where((c) => HealthPolicy.categories.contains(c.category)),
           isEmpty);
       final cardIds = s.allCards.map((c) => c.cardId).toSet();
@@ -124,7 +124,10 @@ void main() {
     test('her kart en az bir bölüme bağlı, iki dil eşit', () {
       final s = loadStore(ContentGate.review);
       final mapped = s.allChunks.expand((c) => c.cardIds).toSet();
-      for (final c in s.allCards.where((c) => !c.legacy)) {
+      // v5 acil (urgent_static) kartları yalnız statik acil ekrandadır;
+      // bölümü yoktur.
+      for (final c in s.allCards.where((c) =>
+          !c.legacy && !ContentStore.urgentScenarios.contains(c.scenarioKey))) {
         expect(mapped, contains(c.cardId));
       }
       expect(s.allChunks.where((c) => c.locale == 'tr').length,
@@ -133,24 +136,41 @@ void main() {
   });
 
   group('incelenmiş paket (2026-12-12)', () {
+    // v3: sağlık / acil / olgu bölümleri reddedildi. v5 (22 konu): aynı
+    // metnin kopyaları v3 kararını aldı; duman, sıcak, tıbbi cihaz ve
+    // çocuk bakımı bölümleri sağlık kapsamı nedeniyle reddedildi.
     const rejected = {
       'urgent',
       'facts',
+      'health',
       'fallout_health_01',
-      'chemical_exposure_01'
+      'chemical_exposure_01',
+      'v5',
     };
-    test('92 kayıt (TR+EN) onaylı ve indekste, 8 kayıt reddedildi', () {
+    const v5Rejected = {
+      'wildfire_smoke',
+      'weather_heat',
+      'care_equipment',
+      'care_children',
+    };
+    test('250 kayıt (TR+EN) onaylı ve indekste, 64 kayıt reddedildi', () {
       final s = loadStore(ContentGate.production, real: true);
       final approved = s.allChunks.where(s.isChunkApproved).toList();
-      expect(approved.length, 92);
-      expect(s.allChunks.length - approved.length, 8);
+      expect(approved.length, 250);
+      expect(s.allChunks.length - approved.length, 64);
       for (final c in s.allChunks.where((c) => !s.isChunkApproved(c))) {
-        expect(rejected, contains(c.canonicalId.split('.').first),
-            reason: c.chunkId);
+        final parts = c.canonicalId.split('.');
+        expect(rejected, contains(parts.first), reason: c.chunkId);
+        if (parts.first == 'v5') {
+          expect(v5Rejected, contains(parts[1]), reason: c.chunkId);
+        }
       }
       expect(s.indexedChunkCount, greaterThan(0));
       expect(s.searchChunks('dondurucu elektrik kesintisi', lang: 'tr'),
           isNotEmpty);
+      // v5 konuları arama ile bulunur.
+      expect(s.searchChunks('evcil hayvan tahliye', lang: 'tr'), isNotEmpty);
+      expect(s.searchChunks('sel sonrası eve dönüş', lang: 'tr'), isNotEmpty);
     });
 
     test('onaylı bölümlerde uygulamaya hitap eden cümle kalmadı', () {
@@ -268,8 +288,22 @@ void main() {
     final docs = (jsonDecode(read('docs/haven_v2/knowledge_v3/rag_chunks.json'))
             as List)
         .cast<Map<String, dynamic>>();
-    expect(docs.length, r['chunk_count']);
-    expect(docs.map((c) => c['content_sha256']).toSet().length,
+    // Rapor v3 paketine aittir; v5 kayıtları (2026-12-12) sonradan eklendi.
+    const v3Cats = {
+      'outdoor',
+      'first_aid',
+      'food_hygiene',
+      'water_safety',
+      'disaster',
+      'communications',
+      'pandemic',
+      'nuclear',
+      'fallout',
+      'chemical',
+    };
+    final v3 = docs.where((c) => v3Cats.contains(c['category'])).toList();
+    expect(v3.length, r['chunk_count']);
+    expect(v3.map((c) => c['content_sha256']).toSet().length,
         r['unique_content_chunks']);
     final s = loadStore(ContentGate.review);
     final kept = docs
