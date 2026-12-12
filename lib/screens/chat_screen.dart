@@ -9,6 +9,7 @@ import '../models/survey_tree.dart';
 import '../models/content_card.dart';
 import '../models/guide_chunk.dart';
 import '../services/ai_service.dart';
+import '../services/content_safety.dart';
 import '../services/content_store.dart';
 import '../services/guided_flow.dart';
 import '../services/haven_content.dart';
@@ -306,7 +307,15 @@ class _ChatScreenState extends State<ChatScreen> {
         _showHealthRedirect();
         break;
       case FlowOutcomeKind.unavailable:
-        _showUnavailable();
+        // Karma mod: akışın sonunda onaylı içerik yoksa ve kullanıcı bir
+        // soru yazmışsa model yanıtlar (kaynak yoksa etiketli).
+        final q = _pendingQuestion;
+        if (q != null && _isModelLoaded && !ContentSafety.isUnsafe(q)) {
+          _pendingQuestion = null;
+          await _answerWithModel(q);
+        } else {
+          _showUnavailable();
+        }
         break;
       case FlowOutcomeKind.legacyTree:
         final pick = SurveyTrees.pickById(o.legacyTreeId!);
@@ -537,6 +546,26 @@ class _ChatScreenState extends State<ChatScreen> {
     final text = _messageController.text.trim();
     if (text.isEmpty || !_isModelLoaded || _isLoading) return;
 
+    // İçerik güvenliği (1. katman: giriş): küfür, cinsellik, suç modele
+    // hiç gitmez.
+    final safety = ContentSafety.check(text);
+    // Silah / patlayıcı yapımını mevcut yönlendirici kendi sivil korunma
+    // metniyle karşılar; onu ezmeyelim.
+    final routerHandles = safety == SafetyCategory.crime &&
+        IntentRouter.route(text).kind == RouteKind.safeRedirect;
+    if (safety != null && !routerHandles) {
+      _messageController.clear();
+      _closeOpenSurvey();
+      setState(() => _selectedPickId = null);
+      _addMessage(ChatMessage.user(text));
+      if (safety == SafetyCategory.selfHarm) {
+        _showSelfHarmSupport();
+      } else {
+        _showRefusal();
+      }
+      return;
+    }
+
     // Selam / hal hatır / teşekkür: acil değil, model kısa sohbet eder.
     // Günlük soru hakkından düşmez.
     if (SmallTalk.isSmallTalk(text)) {
@@ -619,6 +648,17 @@ class _ChatScreenState extends State<ChatScreen> {
       return;
     }
 
+    _messageController.clear();
+    _closeOpenSurvey();
+    setState(() => _selectedPickId = null);
+    _addMessage(ChatMessage.user(text));
+    await _answerWithModel(text);
+  }
+
+  /// Karma mod: skill eşleşirse onunla (kaynaklı), eşleşmezse modelin genel
+  /// bilgisiyle yanıt; ikincisi "KAYNAK DOĞRULAMASI YOK" etiketi taşır.
+  /// Sağlık ve güvenlik kapıları bu noktadan önce çalışmış olur.
+  Future<void> _answerWithModel(String text) async {
     if (!await _usage.canAskQuestion()) {
       _addMessage(ChatMessage.ai(
         S.format(S.current.dailyLimitReached,
@@ -627,15 +667,11 @@ class _ChatScreenState extends State<ChatScreen> {
       ));
       return;
     }
-
-    _messageController.clear();
-    _closeOpenSurvey();
-    setState(() => _selectedPickId = null);
-    _addMessage(ChatMessage.user(text));
+    final skill = _skillRouter.match(text);
+    final unverified = skill == null;
     setState(() => _isLoading = true);
 
     if (_mockMode) {
-      final skill = _skillRouter.match(text);
       final mockResponse =
           skill != null ? skill.body : S.current.mockResponseNoSkill;
       await _mockPause();
@@ -643,12 +679,12 @@ class _ChatScreenState extends State<ChatScreen> {
       await _syncUsage();
       if (!mounted) return;
       setState(() => _isLoading = false);
-      _addMessage(ChatMessage.ai(mockResponse, typingDone: true));
+      _addMessage(ChatMessage.ai(mockResponse,
+          typingDone: true, unverified: unverified));
       return;
     }
 
     try {
-      final skill = _skillRouter.match(text);
       final formattedPrompt = PromptBuilder.build(
         userMessage: text,
         skill: skill,
@@ -662,12 +698,29 @@ class _ChatScreenState extends State<ChatScreen> {
       await _syncUsage();
       if (!mounted) return;
       setState(() => _isLoading = false);
-      _addMessage(ChatMessage.ai(response));
+      // 3. katman: model çıktısı da filtreden geçer.
+      if (ContentSafety.isUnsafe(response)) {
+        _showRefusal();
+        return;
+      }
+      _addMessage(ChatMessage.ai(response, unverified: unverified));
     } catch (e) {
       if (!mounted) return;
       setState(() => _isLoading = false);
       _showError(S.format(S.current.genericError, {'error': e.toString()}));
     }
+  }
+
+  /// İntihar / kendine zarar: model yok; şefkatli kısa mesaj ve acil ekranı.
+  void _showSelfHarmSupport() {
+    _addMessage(ChatMessage.ai(S.current.selfHarmSupport,
+        typingDone: true, casual: true));
+    _openUrgentScreen();
+  }
+
+  void _showRefusal() {
+    _addMessage(
+        ChatMessage.ai(S.current.safetyRefusal, typingDone: true, casual: true));
   }
 
   Future<void> _answerSmallTalk(String text) async {
@@ -688,6 +741,10 @@ class _ChatScreenState extends State<ChatScreen> {
       if (!mounted) return;
       setState(() => _isLoading = false);
       final clean = response.trim();
+      if (ContentSafety.isUnsafe(clean)) {
+        _showRefusal();
+        return;
+      }
       _addMessage(ChatMessage.ai(
           clean.isEmpty ? S.current.smallTalkFallback : clean,
           casual: true));
@@ -706,7 +763,8 @@ class _ChatScreenState extends State<ChatScreen> {
     // production: searchChunks yalnız onaylı indeksi sorgular.
     final chunks = _content.store.searchChunks(text, lang: _lang);
     if (hits.isEmpty && chunks.isEmpty) {
-      _showUnavailable();
+      // Karma mod: onaylı içerik yok, skill ya da genel bilgiyle yanıt.
+      await _answerWithModel(text);
       return;
     }
     if (hits.isEmpty) {
@@ -743,6 +801,10 @@ class _ChatScreenState extends State<ChatScreen> {
       await _usage.recordQuestion();
       if (!mounted) return;
       setState(() => _isLoading = false);
+      if (ContentSafety.isUnsafe(response)) {
+        _showRefusal();
+        return;
+      }
       _addMessage(ChatMessage.ai(
           '$response\n\n${_content.store.sourceLine(cards.first, _lang)}'));
     } catch (_) {
@@ -1189,13 +1251,15 @@ class _ChatScreenState extends State<ChatScreen> {
           theme: t,
           text: message.text,
           timestamp: ts,
-          casual: message.casual);
+          casual: message.casual,
+          unverified: message.unverified);
     }
     return GuideCard(
       theme: t,
       text: message.text,
       timestamp: ts,
       casual: message.casual,
+      unverified: message.unverified,
       typingChild: TypingText(
         key: ValueKey('typing_${message.timestamp.microsecondsSinceEpoch}'),
         text: message.text,
@@ -1664,6 +1728,9 @@ class ChatMessage {
   /// Sohbet yanıtı: acil kart süsü olmadan gösterilir.
   final bool casual;
 
+  /// Kaynaksız model yanıtı: "kaynak doğrulaması yok" etiketi.
+  final bool unverified;
+
   ChatMessage({
     required this.text,
     required this.kind,
@@ -1672,17 +1739,20 @@ class ChatMessage {
     DateTime? timestamp,
     this.typingDone = false,
     this.casual = false,
+    this.unverified = false,
   }) : timestamp = timestamp ?? DateTime.now();
 
   ChatMessage.user(String text)
       : this(text: text, kind: MessageKind.user, typingDone: true);
 
-  ChatMessage.ai(String text, {bool typingDone = false, bool casual = false})
+  ChatMessage.ai(String text,
+      {bool typingDone = false, bool casual = false, bool unverified = false})
       : this(
             text: text,
             kind: MessageKind.ai,
             typingDone: typingDone,
-            casual: casual);
+            casual: casual,
+            unverified: unverified);
 
   ChatMessage.survey(SurveyNode node, int step)
       : this(
