@@ -11,7 +11,8 @@ Ayrıntı: `docs/haven_v2/INTEGRATION.md`.
 - Onay kapısı: release'te yalnız onaylı kart; debug'da taslaklar damgalı. Taslaklar indekse girmez.
 - Ayarlar ekranındaki `Container` renk + dekorasyon hatası düzeltildi (debug'da kırmızı ekran veriyordu).
 - Yükleme ekranı küçük ekran + büyük yazıda kaydırılabilir.
-- 111 test (önceki 14 dahil) geçiyor.
+- Knowledge v3: 124 uzun rehber bölümü taslak olarak ayrı indekse bağlandı; kart sonrası "Ayrıntılı rehberi göster". Kaynak kaydı 25 kaynağa genişledi.
+- 123 test (önceki 14 dahil) geçiyor.
 
 ## 2026-12-11: Fold 7 tasarım turu (kâğıt kılavuz + fosfor terminal)
 

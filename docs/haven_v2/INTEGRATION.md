@@ -32,6 +32,24 @@ Varlıklar: `assets/haven/question_trees.json` (docs ile birebir), `sources.csv`
 - `{EMERGENCY_NUMBER}` doğrulanmış numara yoksa "yerel acil numarası" olur; yer tutucu asla ham gösterilmez.
 - Senaryo başına tek aşama var. Aşama uyuşmazsa ilgisiz kart gösterilmez; kullanıcıya diğer aşamanın kartı sorulur.
 
+## Uzun rehber bölümleri (knowledge v3)
+
+- Paket: `docs/haven_v2/knowledge_v3/` (README, SOURCE_AUDIT, VALIDATION_REPORT, `guides/*.md`, `guides.json`, `rag_chunks.json`, `SOURCES_EXPANDED.csv`). `cards.json` v3 paketindekiyle bayt bayt aynı.
+- Uygulamaya `assets/haven/rag_chunks.json` (124 tek dilli bölüm, 150-259 kelime) ve genişletilmiş kaynak kaydı (`assets/haven/sources.csv` = `SOURCES_EXPANDED.csv`, 25 kaynak) girer. Yeniden bölümleme gerekmedi.
+- Model: `lib/models/guide_chunk.dart`. Depo: `ContentStore.loadChunksJson`, `searchChunks`, `chunksForScenario`.
+- İki ayrı indeks: production indeksi yalnız onaylı bölümler (`review_state approved`, `publication_allowed true`, rights/editor/safety, sağlıkta clinical, bütün `sources[]` kayıtta ve hiçbiri `reference_only` değil). Review önizleme indeksi taslakları da içerir ve yalnız debug kapısında sorgulanır. Model bağlamına yalnız onaylı içerik girer.
+- Kullanım: kart gösterildikten sonra "Ayrıntılı rehberi göster" seçeneği (aynı senaryo, aynı dil, aynı aşama, en çok 2 bölüm) ve eşleşmeyen serbest metinde takip araması. Kısa kart hızlı cevap, uzun bölüm takip içindir; acil ekran bölümlere hiç bağlı değil.
+- Aynı içerik `content_sha256` ile tekilleştirilir. Yalnız acil senaryolara bağlı bölümler takip aramasında çıkmaz.
+- Zayıf eşleşmede sonuç yok: en az iki farklı sorgu terimi (tek terimli sorguda o terim) eşleşmeli.
+
+### İnceleme notları (v3)
+
+- Kaynak: bütün bölümlerin kaynakları kayıtta; IFRC01 (reference_only) ve FEMA05 (erişilemedi) hiçbir bölümde yok.
+- Güvenlik: talimat enjeksiyonu yok, operasyonel/teknik zararlı içerik yok. İki bölümdeki ("Bu rehber silahlar ... hakkında ayrıntı sağlamaz") feragat cümlesi ilk denemede filtreye takıldı; filtre düzeltildi, cümle zararsız.
+- Sayısal değerler: `food_hygiene.food_freezer`, `food_assessment`, `food_aftercare` bölümlerinde 48/24 saat, 4°C ve 2 saat değerleri var. SOURCE_POLICY'ye göre (FSG01: "sıcaklık ve süre değerleri yalnız uzman onaylı kartlarda") bu bölümler yayından önce özellikle uzman onayı istemeli.
+- Kartlarla çelişki: GPT kartlarıyla çelişki görmedim; bölümler kartlardan daha temkinli. Çelişki eski 28 hazır cevapta: turnike, çamaşır suyu damla dozu, CPR adımları gibi uygulamalı talimatlar içeriyorlar, v3 bölümleri bunları bilinçli olarak vermiyor. Eski cevaplar taslak kalmalı, klinik inceleme olmadan onaylanmamalı.
+- GPT raporundaki kelime sayıları ve 124/120 bölüm sayısı testle doğrulandı.
+
 ## Kart şeması (`cards.json`)
 
 Liste veya `{"cards": [...]}`. Zorunlu: `card_id`, `category`, `scenario_key`, `title`, `steps`. Çok dilli alanlar `{"tr": .., "en": ..}` veya `title_tr`/`title_en`. Diğer alanlar: `stage` (now/prep/after), `summary`, `do_not`, `seek_help_if`, `keywords`, `source_id`, `source_url`, `source_checked_date`, `review_state` (`approved`, `draft*`, `review_required`, `rejected`, `retired`), `reviews` (`{"rights":true,"editor":true,"safety":true,"clinical":true}`), `reviewer`, `effective_date`, `expires_at`, `country_applicability`, `version`. Talimat benzeri metin veya operasyonel zararlı içerik taşıyan kart yüklenmez.
