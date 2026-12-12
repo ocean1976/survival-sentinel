@@ -156,8 +156,12 @@ void main() {
         expect(
             find.textContaining('Acil numara tahmin edilmez'), findsOneWidget);
         expect(find.textContaining('112'), findsNothing);
-        // Taslak acil kart damgalı; yer tutucu ham değil.
-        expect(find.textContaining('TASLAK · İNCELENMEDİ'), findsWidgets);
+        // Acil kart sahip onaylı (2026-12-12): damgasız; yer tutucu ham değil.
+        expect(
+            find.byKey(
+                const ValueKey('urgent-card-water_safety_emergency_01')),
+            findsOneWidget);
+        expect(find.textContaining('TASLAK · İNCELENMEDİ'), findsNothing);
         expect(find.textContaining('{EMERGENCY_NUMBER}'), findsNothing);
       });
     }

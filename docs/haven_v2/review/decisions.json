@@ -1,0 +1,111 @@
+{
+ "reviewer": "owner (Murattt)",
+ "decided_at": "2026-12-12",
+ "source": "Haven içerik onayı review page",
+ "items": {
+  "card:chemical_readiness_01": {
+   "d": "approve"
+  },
+  "card:chemical_safety_01": {
+   "d": "approve"
+  },
+  "card:chemical_warning_01": {
+   "d": "approve"
+  },
+  "card:communications_contact_01": {
+   "d": "approve"
+  },
+  "card:communications_network_01": {
+   "d": "approve"
+  },
+  "card:communications_plan_01": {
+   "d": "approve"
+  },
+  "card:communications_updates_01": {
+   "d": "approve"
+  },
+  "card:disaster_evacuation_01": {
+   "d": "approve"
+  },
+  "card:disaster_family_01": {
+   "d": "approve"
+  },
+  "card:disaster_supplies_01": {
+   "d": "approve"
+  },
+  "card:fallout_preparation_01": {
+   "d": "approve"
+  },
+  "card:fallout_safety_01": {
+   "d": "approve"
+  },
+  "card:fallout_warning_01": {
+   "d": "approve"
+  },
+  "card:food_hygiene_refrigerator_01": {
+   "d": "approve"
+  },
+  "card:food_hygiene_uncertain_01": {
+   "d": "approve"
+  },
+  "card:food_hygiene_water_01": {
+   "d": "approve"
+  },
+  "card:nuclear_family_01": {
+   "d": "approve"
+  },
+  "card:nuclear_preparation_01": {
+   "d": "approve"
+  },
+  "card:nuclear_safety_01": {
+   "d": "approve"
+  },
+  "card:nuclear_warning_01": {
+   "d": "approve"
+  },
+  "card:outdoor_lost_01": {
+   "d": "approve"
+  },
+  "card:outdoor_shelter_01": {
+   "d": "approve"
+  },
+  "card:outdoor_supplies_01": {
+   "d": "approve"
+  },
+  "card:water_safety_child_01": {
+   "d": "approve"
+  },
+  "card:water_safety_coast_01": {
+   "d": "approve"
+  },
+  "card:water_safety_lifejacket_01": {
+   "d": "approve"
+  },
+  "card:disaster_power_01": {
+   "d": "fix",
+   "useFix": true,
+   "note": ""
+  },
+  "card:food_hygiene_hands_01": {
+   "d": "fix",
+   "useFix": true,
+   "note": ""
+  },
+  "card:outdoor_rescue_01": {
+   "d": "fix",
+   "useFix": true,
+   "note": ""
+  },
+  "card:water_safety_emergency_01": {
+   "d": "fix",
+   "useFix": true,
+   "note": ""
+  },
+  "card:chemical_exposure_01": {
+   "d": "reject"
+  },
+  "card:fallout_health_01": {
+   "d": "reject"
+  }
+ }
+}

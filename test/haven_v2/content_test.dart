@@ -13,10 +13,20 @@ import 'package:survival_sentinel/services/intent_router.dart';
 
 String read(String p) => File(p).readAsStringSync();
 
-ContentStore loadStore(ContentGate gate, {DateTime? now}) {
+/// Kartları taslağa çevirir: onay kapısı mekanizması testleri paketin
+/// güncel onay durumundan bağımsız kalsın diye.
+String asDrafts(String raw) => jsonEncode([
+      for (final c in jsonDecode(raw) as List)
+        {...(c as Map<String, dynamic>), 'review_state': 'draft_needs_review'}
+          ..remove('reviews')
+    ]);
+
+/// [real] true ise paketteki gerçek onaylar kullanılır.
+ContentStore loadStore(ContentGate gate, {DateTime? now, bool real = false}) {
   final s = ContentStore(gate: gate, now: now == null ? null : () => now);
   s.loadSources(read('assets/haven/sources.csv'));
-  s.loadCardsJson(read('assets/haven/cards.json'));
+  final cards = read('assets/haven/cards.json');
+  s.loadCardsJson(real ? cards : asDrafts(cards));
   s.addLegacyAnswers();
   s.rebuildIndex();
   return s;
@@ -114,6 +124,30 @@ void main() {
         expect(s.source(c.sourceId), isNotNull, reason: c.cardId);
       }
       expect(s.allCards.where((c) => c.legacy).length, 20);
+    });
+  });
+
+  group('sahip onayı (2026-12-12)', () {
+    const rejected = {'fallout_health_01', 'chemical_exposure_01'};
+    test('paketteki 30 kart onaylı, 2 kart reddedildi', () {
+      final s = loadStore(ContentGate.production, real: true);
+      final approved = s.allCards.where(s.isApproved).map((c) => c.cardId);
+      expect(approved.length, 30);
+      expect(approved.toSet().intersection(rejected), isEmpty);
+      for (final id in rejected) {
+        expect(s.byId(id)!.reviewState, ReviewState.rejected);
+        expect(s.isVisible(s.byId(id)!), isFalse);
+      }
+      expect(s.allCards.where((c) => c.legacy).where(s.isApproved), isEmpty);
+    });
+
+    test('production: onaylı kart arama ve senaryoda görünür', () {
+      final s = loadStore(ContentGate.production, real: true);
+      expect(s.indexedCount, greaterThan(0));
+      expect(s.forScenario('outdoor_lost', stage: 'now').map((c) => c.cardId),
+          contains('outdoor_lost_01'));
+      expect(s.search('yolumu kaybettim').map((h) => h.card.cardId),
+          contains('outdoor_lost_01'));
     });
   });
 

@@ -323,7 +323,14 @@
     "source_id": "FSG01",
     "source_url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "food_hygiene_water_01",
@@ -391,7 +398,14 @@
     "source_id": "CDC01",
     "source_url": "https://www.cdc.gov/water-emergency/about/index.html",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "food_hygiene_hands_01",
@@ -422,11 +436,11 @@
     },
     "do_not": {
       "tr": [
-        "El antiseptiğini kirli ellere yönelik her türlü temizliğin yerine koymayın.",
+        "Eller gözle görülür derecede kirli veya yağlıysa antiseptik yeterli olmaz; mümkünse sabun ve güvenli suyla yıkayın.",
         "Kirli suyla yıkanmayın."
       ],
       "en": [
-        "Do not treat sanitizer as a substitute for every kind of cleaning on dirty hands.",
+        "Sanitizer does not work well on visibly dirty or greasy hands; wash with soap and safe water when possible.",
         "Do not bathe in contaminated water."
       ]
     },
@@ -457,7 +471,14 @@
     "source_id": "CDC02",
     "source_url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "food_hygiene_uncertain_01",
@@ -520,7 +541,14 @@
     "source_id": "FSG01",
     "source_url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "disaster_supplies_01",
@@ -586,7 +614,14 @@
     "source_id": "FEMA02",
     "source_url": "https://www.ready.gov/sites/default/files/2021-02/ready_checklist.pdf",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "disaster_power_01",
@@ -603,7 +638,7 @@
     },
     "steps": {
       "tr": [
-        "Hayati tehlike veya tıbbi cihaz sorunu varsa {EMERGENCY_NUMBER} üzerinden yardım çağır.",
+        "Hayati tehlike veya tıbbi cihaz sorunu varsa {EMERGENCY_NUMBER} üzerinden yardım çağırın.",
         "Pilli ışık kullanın.",
         "Kesinti ve güvenli barınma ile ilgili resmî duyuruları izleyin.",
         "Elektriğe bağlı tıbbi cihazlar veya ilaç saklama için sağlık uzmanına danışın."
@@ -652,7 +687,14 @@
     "source_id": "FEMA03",
     "source_url": "https://www.ready.gov/sites/default/files/2024-08/ready.gov_power-outage_info-sheet.pdf",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "disaster_family_01",
@@ -716,7 +758,14 @@
     "source_id": "FEMA02",
     "source_url": "https://www.ready.gov/sites/default/files/2021-02/ready_checklist.pdf",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "disaster_evacuation_01",
@@ -784,7 +833,14 @@
     "source_id": "FEMA01",
     "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "communications_contact_01",
@@ -847,7 +903,14 @@
     "source_id": "CDC08",
     "source_url": "https://www.cdc.gov/prepare-your-health/plan-ahead/stay-connected.html",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "communications_network_01",
@@ -911,7 +974,14 @@
     "source_id": "CDC08",
     "source_url": "https://www.cdc.gov/prepare-your-health/plan-ahead/stay-connected.html",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "communications_updates_01",
@@ -975,7 +1045,14 @@
     "source_id": "FEMA01",
     "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "communications_plan_01",
@@ -1038,7 +1115,14 @@
     "source_id": "CDC08",
     "source_url": "https://www.cdc.gov/prepare-your-health/plan-ahead/stay-connected.html",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "water_safety_emergency_01",
@@ -1077,10 +1161,10 @@
     },
     "seek_help_if": {
       "tr": [
-        "Bir kişi suda tepkisiz, kayıp veya ciddi tehlikedeyse hemen."
+        "Bir kişi suda tepkisiz, kayıp veya ciddi tehlikedeyse hemen yardım çağırın."
       ],
       "en": [
-        "Immediately if someone in the water is unresponsive, missing or in serious danger."
+        "Call for help immediately if someone in the water is unresponsive, missing or in serious danger."
       ]
     },
     "keywords": {
@@ -1102,7 +1186,14 @@
     "source_id": "CDC03",
     "source_url": "https://www.cdc.gov/drowning/prevention/summer-swim-safety.html",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "water_safety_coast_01",
@@ -1164,7 +1255,14 @@
     "source_id": "NWS01",
     "source_url": "https://www.weather.gov/safety/ripcurrent",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "water_safety_lifejacket_01",
@@ -1230,7 +1328,14 @@
     "source_id": "USCG01",
     "source_url": "https://uscgboating.org/recreational-boaters/life-jacket-wear-wearing-your-life-jacket.php",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "water_safety_child_01",
@@ -1296,7 +1401,14 @@
     "source_id": "CDC03",
     "source_url": "https://www.cdc.gov/drowning/prevention/summer-swim-safety.html",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "outdoor_lost_01",
@@ -1357,7 +1469,14 @@
     "source_id": "NPS02",
     "source_url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "outdoor_shelter_01",
@@ -1419,7 +1538,14 @@
     "source_id": "NPS01",
     "source_url": "https://www.nps.gov/articles/10essentials.htm",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "outdoor_supplies_01",
@@ -1483,7 +1609,14 @@
     "source_id": "NPS01",
     "source_url": "https://www.nps.gov/articles/10essentials.htm",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "outdoor_rescue_01",
@@ -1516,7 +1649,7 @@
     },
     "do_not": {
       "tr": [
-        "Kurtarma ekiplerine konum bildirip gereksiz yere yer değiştirmeyin.",
+        "Konumunuzu bildirdikten sonra gereksiz yere yer değiştirmeyin.",
         "Riskli bir yerde beklemeyin."
       ],
       "en": [
@@ -1551,7 +1684,14 @@
     "source_id": "NPS02",
     "source_url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "pandemic_prevention_01",
@@ -1863,7 +2003,14 @@
     "source_id": "CDC06",
     "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "nuclear_safety_01",
@@ -1923,7 +2070,14 @@
     "source_id": "CDC06",
     "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "nuclear_family_01",
@@ -1981,7 +2135,14 @@
     "source_id": "CDC06",
     "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "nuclear_preparation_01",
@@ -2041,7 +2202,14 @@
     "source_id": "CDC06",
     "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "fallout_warning_01",
@@ -2099,7 +2267,14 @@
     "source_id": "CDC06",
     "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "fallout_safety_01",
@@ -2157,7 +2332,14 @@
     "source_id": "CDC06",
     "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "fallout_health_01",
@@ -2217,7 +2399,7 @@
     "source_id": "CDC06",
     "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "rejected"
   },
   {
     "card_id": "fallout_preparation_01",
@@ -2276,7 +2458,14 @@
     "source_id": "CDC06",
     "source_url": "https://www.cdc.gov/radiation-emergencies/safety/",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "chemical_warning_01",
@@ -2335,7 +2524,14 @@
     "source_id": "CDC07",
     "source_url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "chemical_exposure_01",
@@ -2395,7 +2591,7 @@
     "source_id": "CDC07",
     "source_url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "rejected"
   },
   {
     "card_id": "chemical_safety_01",
@@ -2455,7 +2651,14 @@
     "source_id": "CDC07",
     "source_url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "card_id": "chemical_readiness_01",
@@ -2515,6 +2718,13 @@
     "source_id": "CDC07",
     "source_url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
     "source_checked_date": "2026-12-12",
-    "review_state": "draft_needs_review"
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "owner (Murattt)",
+    "reviewed_at": "2026-12-12"
   }
 ]
