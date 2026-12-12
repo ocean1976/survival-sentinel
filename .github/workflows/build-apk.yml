@@ -6,6 +6,11 @@ on:
     paths-ignore:
       - '**.md'
       - 'docs/**'
+  pull_request:
+    branches: [ master ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   workflow_dispatch:
 
 jobs:
@@ -33,13 +38,21 @@ jobs:
     - name: Install dependencies
       run: flutter pub get
       
+    # master: mağaza davranışı (yalnız onaylı içerik).
+    # PR / elle çalıştırma: cihaz testi için taslak modu (TASLAK damgalı
+    # kartlar görünür, model indirmeden test düğmesi var).
     - name: Build APK
-      run: flutter build apk --release
-      
+      run: |
+        if [ "${{ github.event_name }}" = "push" ]; then
+          flutter build apk --release
+        else
+          flutter build apk --release --dart-define=HAVEN_CONTENT_GATE=review
+        fi
+
     - name: Upload APK artifact
       uses: actions/upload-artifact@v4
       with:
-        name: survival-sentinel-release
+        name: ${{ github.event_name == 'push' && 'survival-sentinel-release' || 'haven-test-taslak-modu' }}
         path: build/app/outputs/flutter-apk/app-release.apk
         retention-days: 30
         

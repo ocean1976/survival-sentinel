@@ -1,6 +1,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import '../widgets/emergency_button.dart';
+import '../services/content_store.dart';
 import '../services/model_downloader.dart';
 import '../services/usage_service.dart';
 import '../utils/strings.dart';
@@ -610,6 +611,40 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _setupActions() {
+    final main = _downloadActions();
+    // Test derlemesi (review kapısı): model indirmeden karar ağaçları,
+    // ACİL ekranı ve taslak kartlar denenebilsin. Production'da görünmez.
+    if (defaultContentGate() != ContentGate.review ||
+        _phase == _DownloadPhase.done) {
+      return main;
+    }
+    final en = S.language.value == 'en';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        main,
+        const SizedBox(height: 8),
+        TextButton(
+          key: const ValueKey('onb-skip-test'),
+          onPressed: widget.onComplete,
+          child: Text(
+            en
+                ? 'TEST WITHOUT MODEL (DRAFT MODE)'
+                : 'MODELSİZ TEST ET (TASLAK MODU)',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: _theme.textMuted,
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1.5,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _downloadActions() {
     final s = S.current;
     switch (_phase) {
       case _DownloadPhase.idle:
