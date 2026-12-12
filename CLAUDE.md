@@ -3,7 +3,7 @@
 **Proje:** Survival Sentinel: Offline AI Survival Assistant  
 **App İsmi:** Haven Protocol: Survival AI (Subtitle: Offline Emergency Guide)  
 **Platform:** Android & iOS (Flutter/Dart)  
-**AI Model:** Google Gemma 2 2B IT Q4_K_M (current MVP) — Gemma 4 E2B planned for v1.1
+**AI Model:** Google Gemma 4 E2B IT (`.litertlm`, ~2.6 GB, Apache 2.0)
 **Repo:** https://github.com/ocean1976/survival-sentinel  
 **Son Güncelleme:** Nisan 2026
 
@@ -26,8 +26,10 @@ Survival Sentinel, internet bağlantısı olmadan çalışan, afet ve acil durum
 ### 2.1 Tech Stack
 ```
 Framework:      Flutter (Dart)
-AI Model:** Google Gemma 2 2B IT Q4_K_M (current MVP) — Gemma 4 E2B planned for v1.1
-AI Runtime:     llama_cpp_dart (v0.0.9+)
+AI Model:       Google Gemma 4 E2B IT (.litertlm, ~2.6 GB)
+AI Runtime:     flutter_edge_ai + flutter_edge_ai_litertlm (LiteRT-LM)
+Flutter:        3.50.3 (flutter_edge_ai Flutter >=3.44 ister)
+Android:        minSdk 30, yalnız arm64-v8a, AGP 9.3 / Gradle 9.5 / Kotlin 2.4
 State Mgmt:     setState (basit) veya Riverpod (ilerisi için)
 Local Storage:  shared_preferences + path_provider
 Platform:       Android (öncelik), iOS (sonra)
@@ -406,6 +408,6 @@ flutter test
 - **WHO** — Pandemic planning guidance
 
 ### Teknik Referanslar
-- llama_cpp_dart: https://pub.dev/packages/llama_cpp_dart
+- flutter_edge_ai: https://pub.dev/packages/flutter_edge_ai
 - Gemma model: https://ai.google.dev/gemma
 - Flutter offline: https://docs.flutter.dev

@@ -1,5 +1,14 @@
 # Değişiklik Günlüğü
 
+## 2026-12-12: Gerçek model Gemma 4 E2B (LiteRT-LM)
+
+- `llama_cpp_dart` + Gemma 2 2B kaldırıldı (cihazda kütüphane hiç yüklenmiyordu). Yerine `flutter_edge_ai` 2.8 + `flutter_edge_ai_litertlm` ile Gemma 4 E2B IT (`.litertlm`, 2.6 GB, Apache 2.0).
+- İndirme: sabit Hugging Face sürümü, SHA-256 doğrulama, kaldığı yerden devam. Eski Gemma 2 dosyası indirme başında silinir.
+- Önce GPU, açılmazsa CPU. Sohbet şablonunu motor uygular; `PromptBuilder` düz metin üretir, Gemma 4 rol belirteçlerini de temizler.
+- Sağlık kapısı değişmedi: sağlık sorusu modele hiç gitmez.
+- Flutter 3.50.3, AGP 9.3.1, Gradle 9.5.0, Kotlin 2.4.20, Java 17; Android minSdk 30, yalnız arm64-v8a. `material.dart` yerine `material_ui` (3.47 sonrası uyarısız analiz).
+- Lisans ekranına Gemma 4 / Apache 2.0 metni eklendi.
+
 ## 2026-12-12: Haven v2 karar ağaçları, çevrimdışı yönlendirme, onaylı içerik
 
 Ayrıntı: `docs/haven_v2/INTEGRATION.md`.
