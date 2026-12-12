@@ -26,7 +26,7 @@ class EmergencyButton extends StatelessWidget {
       button: true,
       label: s.emergencyTitle,
       child: Material(
-        color: theme.hSurface,
+        color: const Color(0xFFB3261E),
         child: InkWell(
           key: const ValueKey('haven-emergency-button'),
           onTap: () => open(context, theme),
@@ -34,7 +34,7 @@ class EmergencyButton extends StatelessWidget {
             constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
             padding: EdgeInsets.symmetric(horizontal: compact ? 6 : 10),
             decoration: BoxDecoration(
-              border: Border.all(color: const Color(0xFFB3261E), width: 2),
+              border: Border.all(color: const Color(0xFF7A1A14), width: 2),
             ),
             // Faktörlü Align: gevşek kısıtta (ör. floatingActionButton)
             // bütün ekranı kaplamasın, yalnız yazı kadar yer tutsun.
@@ -48,7 +48,7 @@ class EmergencyButton extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: HavenFonts.stencil,
                   fontFamilyFallback: HavenFonts.fallback,
-                  color: const Color(0xFFB3261E),
+                  color: Colors.white,
                   fontSize: compact ? 11 : 13,
                   height: 1.05,
                   letterSpacing: 1.2,

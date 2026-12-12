@@ -751,7 +751,7 @@ class FieldStrings {
     protocolTitle: 'PROTOKOL',
     noteLabel: 'NOT',
     disclaimer:
-        'Bu bilgi profesyonel yardımın yerini almaz. İmkân bulduğunda 112\'yi ara.',
+        'Bu bilgi profesyonel yardımın yerini almaz. İmkân bulduğunda yerel acil numarasını ara.',
     inputPrompt: 'OPR>',
     inputHint: 'buraya yaz...',
     statusLeft: 'SİNYAL: YOK · VERİ: CİHAZDA',

@@ -132,10 +132,13 @@ class GuideCard extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    width: 30,
+                  // Sabit genişlik yok: "01." asla alt satıra kaymasın
+                  // (Fold 7'de nokta ayrı satırda madde gibi görünüyordu).
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
                     child: Text(
                       '${(i + 1).toString().padLeft(2, '0')}.',
+                      softWrap: false,
                       style: _paper(15, weight: FontWeight.bold),
                     ),
                   ),

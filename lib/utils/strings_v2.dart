@@ -62,7 +62,7 @@ class V2Strings {
 
   static const tr = V2Strings(
     topicsCode: 'KNU-06',
-    topicsLabel: 'Konular: hazırlık, iletişim, su, nükleer...',
+    topicsLabel: 'Diğer konular',
     pickCategory: 'Hangi konu?',
     clarifyPrompt: 'Tam olarak hangisi? Bir seçenek işaretle.',
     emergencyButton: 'ACİL YARDIM',
@@ -102,7 +102,7 @@ class V2Strings {
 
   static const en = V2Strings(
     topicsCode: 'TPC-06',
-    topicsLabel: 'Topics: preparedness, comms, water, nuclear...',
+    topicsLabel: 'More topics',
     pickCategory: 'Which topic?',
     clarifyPrompt: 'Which one exactly? Mark one option.',
     emergencyButton: 'HELP',

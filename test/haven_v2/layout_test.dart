@@ -117,7 +117,7 @@ void main() {
         if (listH < 300) return;
 
         // KONULAR -> İletişim -> risk hayır -> aşama -> konu kartı.
-        await tap(tester, find.textContaining('Konular:'));
+        await tap(tester, find.text('Diğer konular'));
         expect(find.text('> Hangi konu?'), findsOneWidget);
         await tap(tester, find.textContaining('İletişim kesintileri'));
         expect(

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, kReleaseMode;
 import 'package:flutter/material.dart';
 
 import '../models/survey_tree.dart';
@@ -1284,10 +1284,11 @@ class _ChatScreenState extends State<ChatScreen> {
       color: t.roBg,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       child: Text(
-        _lastAIError == null
+        // Teknik hata ayrıntısı yalnız geliştirme derlemesinde.
+        _lastAIError == null || kReleaseMode
             ? S.current.mockBanner
             : '${S.current.mockBanner}\n${f.reasonLabel}: $_lastAIError',
-        maxLines: 4,
+        maxLines: kReleaseMode ? 2 : 4,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
           fontFamily: HavenFonts.mono,

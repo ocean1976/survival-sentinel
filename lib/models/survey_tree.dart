@@ -441,7 +441,7 @@ class SurveyTrees {
   // TODO(en): 28 cevap şimdilik yalnızca TR; EN dilde de TR metin gösterilir.
   static const Map<String, SurveyAnswer> answers = {
     'fire_exit': SurveyAnswer(
-      urgent: 'Eşya toplama. Eğilerek hemen çık, 112\'yi dışarıdan ara.',
+      urgent: 'Eşya toplama. Eğilerek hemen çık, acil numarayı dışarıdan ara.',
       steps: [
         'Yere yakın kal; duman yukarıdadır.',
         'Kapıyı açmadan elinin tersiyle yokla; sıcaksa açma, başka çıkış bul.',
@@ -452,7 +452,7 @@ class SurveyTrees {
     ),
     'fire_trapped': SurveyAnswer(
       urgent:
-          '112\'yi ara, kat ve oda numaranı söyle. Kapıyı kapat, altını ıslak bezle tıka.',
+          'Acil numarayı ara, kat ve oda numaranı söyle. Kapıyı kapat, altını ıslak bezle tıka.',
       steps: [
         'Pencereye git, açık renk bir bez salla.',
         'Yere yakın dur, ağzını ıslak bezle kapat.',
@@ -468,7 +468,7 @@ class SurveyTrees {
         'Yanmış, kül olmuş alan daha güvenlidir.',
         'Ağzını bezle kapat, yere yakın hava daha temiz.',
         'Dere, göl, kaya gibi yanmayan bir yere ulaş.',
-        '112\'yi ara, konumunu bildir.'
+        'Acil numarayı ara, konumunu bildir.'
       ],
       important: 'Yokuş yukarı kaçma; ateş yukarı doğru hızlanır.',
     ),
@@ -478,7 +478,7 @@ class SurveyTrees {
       steps: [
         'Kaputu açma; oksijen alevi büyütür.',
         'Yolcuları çıkar, trafiğe karşı güvende kal.',
-        '112\'yi ara.',
+        'Acil numarayı ara.',
         'Patlama riski var, geri dönme.'
       ],
       important: 'Söndürücün varsa sadece küçük alevde ve mesafeden kullan.',
@@ -490,7 +490,7 @@ class SurveyTrees {
         'Alev kapaktan sonra sönmezse mutfağı terk et.',
         'Söndürücü varsa alevin dibine sık.',
         'Pencere açma; oksijen alevi besler.',
-        'Kontrol edemiyorsan çık ve 112\'yi ara.'
+        'Kontrol edemiyorsan çık ve acil numarayı ara.'
       ],
       important: 'Yanan tavayı taşıma; dökülür ve yayılır.',
     ),
@@ -587,7 +587,7 @@ class SurveyTrees {
       urgent: 'DUR. Olduğun yerde kal, panikle yürüme.',
       steps: [
         'Son emin olduğun noktayı hatırla; görüyorsan ona dön.',
-        'Telefonda konum paylaş, 112\'yi ara.',
+        'Telefonda konum paylaş, acil numarayı ara.',
         'Üçlü işaret: 3 düdük, 3 bağırış.',
         'Patikadan ayrılma.'
       ],
@@ -595,7 +595,7 @@ class SurveyTrees {
     ),
     'lost_long_phone': SurveyAnswer(
       urgent:
-          '112\'yi ara, konumunu paylaş; sonra telefonu uçak moduna al, pili koru.',
+          'Acil numarayı ara, konumunu paylaş; sonra telefonu uçak moduna al, pili koru.',
       steps: [
         'Açık ve görünür bir alana geç.',
         'Yerinde kal; hareketli hedef zor bulunur.',
