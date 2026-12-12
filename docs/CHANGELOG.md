@@ -1,5 +1,18 @@
 # Değişiklik Günlüğü
 
+## 2026-12-12: Haven v2 karar ağaçları, çevrimdışı yönlendirme, onaylı içerik
+
+Ayrıntı: `docs/haven_v2/INTEGRATION.md`.
+
+- `docs/haven_v2/` paketi, GPT'nin 40 taslak kartı (`cards.json`) ve `SOURCE_AUDIT.md` eklendi.
+- 10 v2 kategorisi mevcut 7 senaryoyla birleşti (`KNU-08 Konular` satırı). Risk, aşama, konu akışı modelsiz.
+- Yazım hatası toleranslı çevrimdışı yönlendirici (`nfs almyo`, `tel ckmiyo`, `kayboldm ormnda`).
+- Her ekranda ACİL YARDIM; statik acil ekranı, ülke seçimine bağlı numara, çevrimdışı uyarısı.
+- Onay kapısı: release'te yalnız onaylı kart; debug'da taslaklar damgalı. Taslaklar indekse girmez.
+- Ayarlar ekranındaki `Container` renk + dekorasyon hatası düzeltildi (debug'da kırmızı ekran veriyordu).
+- Yükleme ekranı küçük ekran + büyük yazıda kaydırılabilir.
+- 111 test (önceki 14 dahil) geçiyor.
+
 ## 2026-12-11: Fold 7 tasarım turu (kâğıt kılavuz + fosfor terminal)
 
 Kaynak: `CLAUDE_CODE_HANDOFF.md`, `docs/design/DESIGN_SPEC.md`, `docs/design/theme_tokens.json`, `docs/design/survey_tree.json`, maketler (`docs/mockups/`, `Haven_Mobil.html`).
