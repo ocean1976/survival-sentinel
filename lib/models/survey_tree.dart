@@ -52,16 +52,21 @@ class SurveyNode {
   final String questionEn;
   final List<SurveyOption> options;
 
+  /// "Bilmiyorum" için açık hedef. Verilmezse ilk seçenek kullanılır.
+  final String? skipAnswerKey;
+
   const SurveyNode({
     required this.questionTr,
     required this.questionEn,
     required this.options,
+    this.skipAnswerKey,
   });
 
   String question(String lang) => lang == 'en' ? questionEn : questionTr;
 
   /// "Bilmiyorum" için en güvenli varsayılan dal: her seviyede ilk seçenek.
   String defaultAnswerKey() {
+    if (skipAnswerKey != null) return skipAnswerKey!;
     final first = options.first;
     if (first.answerKey != null) return first.answerKey!;
     return first.next!.defaultAnswerKey();
@@ -192,6 +197,16 @@ class SurveyTrees {
   static QuickPick? pickById(String id) {
     for (final p in picks) {
       if (p.id == id) return p;
+    }
+    return null;
+  }
+
+  /// Cevap anahtarının ait olduğu ağaç (ör. 'fire_exit' -> 'fire').
+  static String? treeIdForAnswer(String answerKey) {
+    bool walk(SurveyNode n) => n.options.any(
+        (o) => o.answerKey == answerKey || (o.next != null && walk(o.next!)));
+    for (final e in trees.entries) {
+      if (walk(e.value)) return e.key;
     }
     return null;
   }

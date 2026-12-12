@@ -1,0 +1,128 @@
+/// Haven v2 (karar ağaçları, acil ekran, onaylı içerik) UI metinleri.
+class V2Strings {
+  final String topicsCode;
+  final String topicsLabel;
+  final String pickCategory;
+  final String clarifyPrompt;
+  final String emergencyButton;
+  final String emergencyButtonShort;
+  final String emergencyTitle;
+  final String emergencyLead;
+  final String emergencyCallVerified; // {number}
+  final String emergencyNoCountry;
+  final String emergencyUnverified;
+  final String emergencyPickCountry;
+  final String emergencyCountryLabel;
+  final String emergencyCountryNone;
+  final String emergencyStatic;
+  final String offlineLimit;
+  final String unavailable;
+  final String safeRedirect;
+  final String draftStamp;
+  final String urgentInline;
+  final String openEmergency;
+  final String back;
+  final String noModelNeeded;
+  final String stageAltPrompt;
+
+  const V2Strings({
+    required this.topicsCode,
+    required this.topicsLabel,
+    required this.pickCategory,
+    required this.clarifyPrompt,
+    required this.emergencyButton,
+    required this.emergencyButtonShort,
+    required this.emergencyTitle,
+    required this.emergencyLead,
+    required this.emergencyCallVerified,
+    required this.emergencyNoCountry,
+    required this.emergencyUnverified,
+    required this.emergencyPickCountry,
+    required this.emergencyCountryLabel,
+    required this.emergencyCountryNone,
+    required this.emergencyStatic,
+    required this.offlineLimit,
+    required this.unavailable,
+    required this.safeRedirect,
+    required this.draftStamp,
+    required this.urgentInline,
+    required this.openEmergency,
+    required this.back,
+    required this.noModelNeeded,
+    required this.stageAltPrompt,
+  });
+
+  static V2Strings of(String lang) => lang == 'en' ? en : tr;
+
+  static const tr = V2Strings(
+    topicsCode: 'KNU-08',
+    topicsLabel: 'Konular: hazırlık, salgın, iletişim...',
+    pickCategory: 'Hangi konu?',
+    clarifyPrompt: 'Tam olarak hangisi? Bir seçenek işaretle.',
+    emergencyButton: 'ACİL YARDIM',
+    emergencyButtonShort: 'ACİL\nYARDIM',
+    emergencyTitle: 'ACİL YARDIM',
+    emergencyLead:
+        'Siz veya bir başkası ciddi ya da yakın tehlikedeyse önce yerel acil servisi arayın.',
+    emergencyCallVerified: 'Acil numara: {number}',
+    emergencyNoCountry:
+        'Ülke seçilmedi. Acil numara tahmin edilmez; bulunduğunuz ülkenin acil numarasını arayın.',
+    emergencyUnverified:
+        'Bu ülke için doğrulanmış numara yok. Bulunduğunuz ülkenin acil numarasını arayın.',
+    emergencyPickCountry: 'Ülke seç',
+    emergencyCountryLabel: 'Ülke',
+    emergencyCountryNone: 'Seçilmedi',
+    emergencyStatic:
+        'Güvenli bir yere geçin. Arama sırasında görevlinin talimatlarını izleyin. Yalnızsanız yüksek sesle yardım isteyin.',
+    offlineLimit:
+        'Çevrimdışı: güncel resmî uyarılar doğrulanamaz. Resmî yerel duyurular her zaman önceliklidir.',
+    unavailable:
+        'Bu konu için henüz onaylanmış içerik yok. Resmî yerel kaynakları izleyin; tehlike varsa ACİL düğmesini kullanın.',
+    safeRedirect:
+        'Bu konuda teknik veya operasyonel bilgi veremem. Korunma, yardım isteme ve resmî uyarılar için bir konu seçebilir ya da ACİL düğmesini kullanabilirsiniz.',
+    draftStamp: 'TASLAK · İNCELENMEDİ',
+    urgentInline:
+        '▲ ACİL: Önce yerel acil servisi arayın. Numara için ACİL düğmesine basın.',
+    openEmergency: 'ACİL EKRANINI AÇ',
+    back: 'GERİ',
+    noModelNeeded: 'Model ve internet gerekmez.',
+    stageAltPrompt:
+        'Seçtiğiniz aşama için kart yok. Bu konuda şu aşamanın kartı var:',
+  );
+
+  static const en = V2Strings(
+    topicsCode: 'TPC-08',
+    topicsLabel: 'Topics: preparedness, outbreaks, comms...',
+    pickCategory: 'Which topic?',
+    clarifyPrompt: 'Which one exactly? Mark one option.',
+    emergencyButton: 'HELP',
+    emergencyButtonShort: 'HELP',
+    emergencyTitle: 'EMERGENCY HELP',
+    emergencyLead:
+        'If you or someone else is in serious or immediate danger, call local emergency services first.',
+    emergencyCallVerified: 'Emergency number: {number}',
+    emergencyNoCountry:
+        'No country selected. The number is never guessed; call the emergency number of the country you are in.',
+    emergencyUnverified:
+        'No verified number for this country. Call the emergency number of the country you are in.',
+    emergencyPickCountry: 'Pick country',
+    emergencyCountryLabel: 'Country',
+    emergencyCountryNone: 'Not selected',
+    emergencyStatic:
+        'Move to a safe place. Follow the dispatcher\'s instructions during the call. If you are alone, shout for help.',
+    offlineLimit:
+        'Offline: current official alerts cannot be verified. Local official instructions always come first.',
+    unavailable:
+        'There is no approved content for this topic yet. Follow local official sources; if there is danger, use the HELP button.',
+    safeRedirect:
+        'I can\'t give technical or operational details on this. You can pick a topic on protection, getting help and official alerts, or use the HELP button.',
+    draftStamp: 'DRAFT · NOT REVIEWED',
+    urgentInline:
+        '▲ IMMEDIATE: Call local emergency services first. Press HELP for the number.',
+    openEmergency: 'OPEN EMERGENCY SCREEN',
+    back: 'BACK',
+    noModelNeeded: 'No model or internet needed.',
+    stageAltPrompt:
+        'No card for the stage you picked. This topic has a card for:',
+  );
+}

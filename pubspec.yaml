@@ -68,6 +68,7 @@ flutter:
   assets:
     - assets/skills/tr/
     - assets/skills/en/
+    - assets/haven/
 
   fonts:
     - family: SpaceMono

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/emergency_button.dart';
 import '../services/usage_service.dart';
 import '../utils/strings.dart';
 import '../utils/theme.dart';
@@ -59,6 +60,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
           icon: Icon(Icons.arrow_back, color: t.primary),
           onPressed: () => Navigator.of(context).pop(),
         ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Center(child: EmergencyButton(theme: t, compact: true)),
+          ),
+        ],
         title: Text(
           s.settingsTitle,
           style: TextStyle(
@@ -208,7 +215,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }) {
     final t = widget.theme;
     return Container(
-      color: t.surface,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
         color: t.surface,
@@ -303,8 +309,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(S.current.closeButton,
-                style: TextStyle(color: t.primary)),
+            child:
+                Text(S.current.closeButton, style: TextStyle(color: t.primary)),
           ),
         ],
       ),
@@ -358,8 +364,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(S.current.cancel,
-                style: TextStyle(color: t.textMuted)),
+            child: Text(S.current.cancel, style: TextStyle(color: t.textMuted)),
           ),
           TextButton(
             onPressed: () {
@@ -367,8 +372,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Navigator.of(ctx).pop();
               Navigator.of(context).pop();
             },
-            child: Text(S.current.deleteButton,
-                style: TextStyle(color: t.urgent)),
+            child:
+                Text(S.current.deleteButton, style: TextStyle(color: t.urgent)),
           ),
         ],
       ),

@@ -1,5 +1,6 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
+import '../widgets/emergency_button.dart';
 import '../services/model_downloader.dart';
 import '../services/usage_service.dart';
 import '../utils/strings.dart';
@@ -181,6 +182,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: _theme.background,
+      floatingActionButtonLocation: FloatingActionButtonLocation.endTop,
+      floatingActionButton: const EmergencyButton(theme: _theme),
       body: SafeArea(
         child: Center(
           child: Container(

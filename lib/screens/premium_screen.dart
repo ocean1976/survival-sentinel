@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/emergency_button.dart';
 import '../utils/strings.dart';
 import '../utils/theme.dart';
 
@@ -20,6 +21,12 @@ class PremiumScreen extends StatelessWidget {
           icon: Icon(Icons.arrow_back, color: t.primary),
           onPressed: () => Navigator.of(context).pop(),
         ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Center(child: EmergencyButton(theme: t, compact: true)),
+          ),
+        ],
         title: Text(
           s.premiumBadge,
           style: TextStyle(
@@ -120,7 +127,9 @@ class PremiumScreen extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
         children: [
-          Text('✓ ', style: TextStyle(color: t.primary, fontSize: 14, fontWeight: FontWeight.bold)),
+          Text('✓ ',
+              style: TextStyle(
+                  color: t.primary, fontSize: 14, fontWeight: FontWeight.bold)),
           Expanded(
             child: Text(
               text,

@@ -4,15 +4,21 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
-import '../models/skill.dart';
 import '../models/survey_tree.dart';
+import '../models/content_card.dart';
 import '../services/ai_service.dart';
+import '../services/content_store.dart';
+import '../services/guided_flow.dart';
+import '../services/haven_content.dart';
+import '../services/intent_router.dart';
 import '../services/skill_router.dart';
 import '../services/usage_service.dart';
 import '../utils/prompt_builder.dart';
 import '../utils/strings.dart';
+import '../utils/strings_v2.dart';
 import '../utils/theme.dart';
 import '../widgets/crt_overlay.dart';
+import '../widgets/emergency_button.dart';
 import '../widgets/field_widgets.dart';
 import '../widgets/guide_card.dart';
 import '../widgets/quick_picks.dart';
@@ -64,9 +70,13 @@ class _ChatScreenState extends State<ChatScreen> {
 
   // Anket durumu
   String? _selectedPickId;
-  Skill? _pendingSkill;
   String? _pendingQuestion;
   final List<String> _surveyPath = [];
+
+  // v2 karar ağacı akışı (risk, aşama, konu) ve onaylı içerik.
+  GuidedFlow? _flow;
+  HavenContent get _content => HavenContent.instance;
+  V2Strings get _v2 => V2Strings.of(_lang);
 
   bool get _isBunker => _theme.mode == HavenMode.bunker;
   bool get _sosActive => _sosRemaining > Duration.zero;
@@ -102,6 +112,8 @@ class _ChatScreenState extends State<ChatScreen> {
     });
 
     await _skillRouter.load();
+    await _content.load();
+    _flow = _content.newFlow();
     await _syncUsage();
     if (await _usage.isSOSActive()) {
       if (mounted) setState(() => _theme = HavenTheme.bunker);
@@ -212,10 +224,96 @@ class _ChatScreenState extends State<ChatScreen> {
   void _onQuickPick(QuickPick pick) {
     if (_isLoading || !_isModelLoaded) return;
     _messageController.clear();
+    _flow?.reset();
     _startSurvey(
       pick: pick,
       question: pick.question(_lang),
     );
+  }
+
+  /// KONULAR satırı: 10 v2 kategorisi (risk, aşama, konu).
+  Future<void> _onTopics() async {
+    final flow = _flow;
+    if (_isLoading || !_isModelLoaded || flow == null) return;
+    _messageController.clear();
+    _closeOpenSurvey();
+    flow.reset();
+    setState(() => _selectedPickId = 'topics');
+    _addMessage(ChatMessage.user(_v2.topicsLabel));
+    _addMessage(ChatMessage.survey(flow.categoryPicker(_lang), 1));
+  }
+
+  /// v2 akış sonucunu ekrana yansıtır. Model kullanılmaz.
+  Future<void> _applyFlow(FlowOutcome o) async {
+    switch (o.kind) {
+      case FlowOutcomeKind.ask:
+        _addMessage(ChatMessage.survey(o.node!, (_flow?.picks ?? 0) + 1));
+        break;
+      case FlowOutcomeKind.urgent:
+        _showUrgent(o.scenarioKey);
+        break;
+      case FlowOutcomeKind.safeRedirect:
+        _addMessage(ChatMessage.ai(_v2.safeRedirect, typingDone: true));
+        break;
+      case FlowOutcomeKind.unavailable:
+        _showUnavailable();
+        break;
+      case FlowOutcomeKind.legacyTree:
+        final pick = SurveyTrees.pickById(o.legacyTreeId!);
+        final node = SurveyTrees.trees[o.legacyTreeId!];
+        if (pick == null || node == null) {
+          _showUnavailable();
+          break;
+        }
+        _pendingQuestion ??= pick.question(_lang);
+        setState(() => _selectedPickId = pick.id);
+        _addMessage(ChatMessage.survey(node, (_flow?.picks ?? 0) + 1));
+        break;
+      case FlowOutcomeKind.cards:
+        if (!await _usage.canAskQuestion()) {
+          _addMessage(ChatMessage.ai(
+            S.format(S.current.dailyLimitReached,
+                {'limit': UsageService.dailyLimit.toString()}),
+            typingDone: true,
+          ));
+          return;
+        }
+        await _usage.recordQuestion();
+        for (final c in o.cards) {
+          _addMessage(ChatMessage.ai(_cardText(c), typingDone: true));
+        }
+        break;
+    }
+  }
+
+  /// Onaylı (veya review kapısında damgalı taslak) kart metni + kaynak.
+  String _cardText(ContentCard c) {
+    final store = _content.store;
+    return c.toSkillText(
+      _lang,
+      sourceLine: store.sourceLine(c, _lang),
+      stamp: store.isApproved(c) ? null : _v2.draftStamp,
+      emergencyNumber: _emergencyNumber,
+    );
+  }
+
+  String? get _emergencyNumber =>
+      _content.contacts.numberFor(_content.country)?.number;
+
+  void _openUrgentScreen([String? scenario]) {
+    EmergencyButton.open(context, _theme, scenarioKey: scenario);
+  }
+
+  void _showUrgent([String? scenario]) {
+    _closeOpenSurvey();
+    _flow?.reset();
+    _addMessage(ChatMessage.ai(_v2.urgentInline, typingDone: true));
+    _openUrgentScreen(scenario);
+  }
+
+  void _showUnavailable() {
+    _addMessage(ChatMessage.ai('${_v2.unavailable}\n\n${_v2.offlineLimit}',
+        typingDone: true));
   }
 
   void _onManualPick() {
@@ -230,11 +328,15 @@ class _ChatScreenState extends State<ChatScreen> {
     final node = SurveyTrees.trees[pick.id];
     if (node == null) return;
     _closeOpenSurvey();
-    _pendingSkill = _skillRouter.byId(pick.skillId, _lang);
     _pendingQuestion = question;
     _surveyPath.clear();
     setState(() => _selectedPickId = pick.id);
     _addMessage(ChatMessage.user(question));
+    if (pick.urgent) {
+      // Acil senaryo: önce statik acil ekran (soru zinciri beklemez).
+      _addMessage(ChatMessage.ai(_v2.urgentInline, typingDone: true));
+      _openUrgentScreen('firstaid_emergency');
+    }
     setState(() => _isLoading = true);
     await _mockPause();
     if (!mounted) return;
@@ -261,6 +363,11 @@ class _ChatScreenState extends State<ChatScreen> {
     _closeOpenSurvey();
     _surveyPath.add(opt.label(_lang));
     _addMessage(ChatMessage.user('► ${opt.label(_lang)}'));
+    final key = opt.answerKey;
+    if (key != null && GuidedFlow.isFlowKey(key) && _flow != null) {
+      await _applyFlow(_flow!.answer(key));
+      return;
+    }
     if (opt.next != null) {
       setState(() => _isLoading = true);
       await _mockPause();
@@ -279,6 +386,10 @@ class _ChatScreenState extends State<ChatScreen> {
     final skipped = _lang == 'en' ? 'not sure' : 'bilmiyorum';
     _surveyPath.add(skipped);
     _addMessage(ChatMessage.user('► $skipped'));
+    if (GuidedFlow.isFlowKey(key) && _flow != null) {
+      await _applyFlow(_flow!.answer(key));
+      return;
+    }
     await _finishSurvey(key);
   }
 
@@ -291,47 +402,22 @@ class _ChatScreenState extends State<ChatScreen> {
       ));
       return;
     }
+    // v2: anket sonucu modelden bağımsız, statik karttır. Kart bu kapıda
+    // görünmüyorsa (production'da onaysız) "onaylı içerik yok".
+    // TODO(en): eski 28 cevap şimdilik yalnızca TR.
+    final card = _content.store.visibleById('legacy.$answerKey');
     setState(() => _isLoading = true);
-    final situation = _surveyPath.join(', ');
-
-    if (_mockMode) {
-      // TODO(en): cevaplar şimdilik yalnızca TR.
-      final ans = SurveyTrees.answers[answerKey];
-      final text = ans != null
-          ? ans.toSkillText()
-          : (_pendingSkill?.body ?? S.current.mockResponseNoSkill);
-      await _mockPause();
-      await _usage.recordQuestion();
-      await _syncUsage();
-      if (!mounted) return;
-      setState(() => _isLoading = false);
-      _addMessage(ChatMessage.ai(text, typingDone: true));
+    await _mockPause();
+    if (!mounted) return;
+    setState(() => _isLoading = false);
+    if (card == null) {
+      _showUnavailable();
       return;
     }
-
-    try {
-      final userMessage = _lang == 'en'
-          ? '${_pendingQuestion ?? ''} Situation: $situation.'
-          : '${_pendingQuestion ?? ''} Durum: $situation.';
-      final formattedPrompt = PromptBuilder.build(
-        userMessage: userMessage,
-        skill: _pendingSkill,
-        language: _lang,
-      );
-      final sw = Stopwatch()..start();
-      final response = await _aiService.generateResponse(formattedPrompt);
-      sw.stop();
-      _lastResponseMs = sw.elapsedMilliseconds;
-      await _usage.recordQuestion();
-      await _syncUsage();
-      if (!mounted) return;
-      setState(() => _isLoading = false);
-      _addMessage(ChatMessage.ai(response));
-    } catch (e) {
-      if (!mounted) return;
-      setState(() => _isLoading = false);
-      _showError(S.format(S.current.genericError, {'error': e.toString()}));
-    }
+    await _usage.recordQuestion();
+    await _syncUsage();
+    if (!mounted) return;
+    _addMessage(ChatMessage.ai(_cardText(card), typingDone: true));
   }
 
   // ---------------------------------------------------------------------
@@ -342,12 +428,44 @@ class _ChatScreenState extends State<ChatScreen> {
     final text = _messageController.text.trim();
     if (text.isEmpty || !_isModelLoaded || _isLoading) return;
 
-    // Metin bir senaryoya bağlanıyorsa aynı anket akışı.
-    final treeId = SurveyTrees.routeText(text);
-    final pick = treeId == null ? null : SurveyTrees.pickById(treeId);
-    if (pick != null) {
+    // v2 yönlendirici: model olmadan, yazım hatası toleranslı.
+    final route = IntentRouter.route(text);
+    final flow = _flow;
+    switch (route.kind) {
+      case RouteKind.legacyTree:
+        final pick = SurveyTrees.pickById(route.legacyTreeId!);
+        if (pick != null) {
+          _messageController.clear();
+          flow?.reset();
+          await _startSurvey(pick: pick, question: text);
+          return;
+        }
+        break;
+      case RouteKind.urgent:
+      case RouteKind.safeRedirect:
+      case RouteKind.category:
+      case RouteKind.clarifyOnce:
+      case RouteKind.clarifyOrUrgent:
+        if (flow != null) {
+          _messageController.clear();
+          _closeOpenSurvey();
+          setState(() => _selectedPickId = null);
+          _addMessage(ChatMessage.user(text));
+          _pendingQuestion = text;
+          await _applyFlow(flow.fromRoute(route));
+          return;
+        }
+        break;
+      case RouteKind.none:
+        break;
+    }
+
+    // Production: serbest sohbet yalnız onaylı kartlar üzerinden.
+    if (_content.store.gate == ContentGate.production) {
       _messageController.clear();
-      await _startSurvey(pick: pick, question: text);
+      _closeOpenSurvey();
+      _addMessage(ChatMessage.user(text));
+      await _answerFromApproved(text);
       return;
     }
 
@@ -399,6 +517,52 @@ class _ChatScreenState extends State<ChatScreen> {
       if (!mounted) return;
       setState(() => _isLoading = false);
       _showError(S.format(S.current.genericError, {'error': e.toString()}));
+    }
+  }
+
+  /// Onaylı kart araması (BM25). Model hazırsa yalnız onaylı kartları
+  /// özetler; değilse kartı aynen gösterir. Eşleşme yoksa uydurma yok.
+  Future<void> _answerFromApproved(String text) async {
+    final hits = _content.store.search(text, country: _content.country);
+    if (hits.isEmpty) {
+      _showUnavailable();
+      return;
+    }
+    if (!await _usage.canAskQuestion()) {
+      _addMessage(ChatMessage.ai(
+        S.format(S.current.dailyLimitReached,
+            {'limit': UsageService.dailyLimit.toString()}),
+        typingDone: true,
+      ));
+      return;
+    }
+    final cards = hits.map((h) => h.card).toList();
+    if (_mockMode) {
+      await _usage.recordQuestion();
+      for (final c in cards.take(1)) {
+        _addMessage(ChatMessage.ai(_cardText(c), typingDone: true));
+      }
+      return;
+    }
+    setState(() => _isLoading = true);
+    try {
+      final prompt = PromptBuilder.buildApproved(
+        userMessage: text,
+        approvedContext: _content.store
+            .approvedContext(cards, _lang, emergencyNumber: _emergencyNumber),
+        language: _lang,
+      );
+      final response = await _aiService.generateResponse(prompt);
+      await _usage.recordQuestion();
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      _addMessage(ChatMessage.ai(
+          '$response\n\n${_content.store.sourceLine(cards.first, _lang)}'));
+    } catch (_) {
+      // Model hatası / zaman aşımı: deterministik karta dön.
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      _addMessage(ChatMessage.ai(_cardText(cards.first), typingDone: true));
     }
   }
 
@@ -501,7 +665,6 @@ class _ChatScreenState extends State<ChatScreen> {
       _messages.clear();
       _selectedPickId = null;
       _surveyPath.clear();
-      _pendingSkill = null;
       _pendingQuestion = null;
     });
   }
@@ -551,6 +714,9 @@ class _ChatScreenState extends State<ChatScreen> {
                   children: [
                     _buildHeader(),
                     HazardStripe(colorA: t.hazardA, colorB: t.hazardB),
+                    // Dar ekranda ACİL YARDIM tam genişlik şerit (başlıkta
+                    // yer yok); geniş ekranda başlıkta düğme.
+                    if (!wide) EmergencyBar(theme: t),
                     if (_mockMode) _buildMockBanner(),
                     if (!_mockMode && _isModelLoaded) _buildAIActiveBanner(),
                     Expanded(
@@ -564,6 +730,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         lang: _lang,
                         selectedId: _selectedPickId,
                         onPick: _onQuickPick,
+                        onTopics: _flow == null ? null : _onTopics,
                       ),
                     if (_isModelLoaded) _buildInputArea(wide),
                   ],
@@ -605,6 +772,8 @@ class _ChatScreenState extends State<ChatScreen> {
                       selectedId: _selectedPickId,
                       onPick: _onQuickPick,
                       onOther: _onManualPick,
+                      onTopics: _flow == null ? null : _onTopics,
+                      topicsSelected: _selectedPickId == 'topics',
                     ),
                   ),
                 );
@@ -654,6 +823,8 @@ class _ChatScreenState extends State<ChatScreen> {
           selectedId: _selectedPickId,
           onPick: _onQuickPick,
           onOther: _onManualPick,
+          onTopics: _flow == null ? null : _onTopics,
+          topicsSelected: _selectedPickId == 'topics',
         ),
       if (showEmpty) _buildEmptyState(),
     ];
@@ -957,6 +1128,10 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ),
           ),
+          if (MediaQuery.sizeOf(context).width >= _wideBreakpoint) ...[
+            const SizedBox(width: 8),
+            EmergencyButton(theme: t),
+          ],
           const SizedBox(width: 8),
           _buildSOSButton(),
         ],
@@ -1051,7 +1226,8 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget _buildLoadingScreen() {
     if (_initError != null) return _buildErrorScreen();
     final t = _theme;
-    return Padding(
+    // Küçük ekran + büyük yazıda taşmasın diye kaydırılabilir.
+    return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(24, 12, 12, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
