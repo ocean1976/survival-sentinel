@@ -33,21 +33,26 @@ class EmergencyButton extends StatelessWidget {
           child: Container(
             constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
             padding: EdgeInsets.symmetric(horizontal: compact ? 6 : 10),
-            alignment: Alignment.center,
             decoration: BoxDecoration(
               border: Border.all(color: const Color(0xFFB3261E), width: 2),
             ),
-            child: Text(
-              compact ? s.emergencyButtonShort : s.emergencyButton,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              style: TextStyle(
-                fontFamily: HavenFonts.stencil,
-                fontFamilyFallback: HavenFonts.fallback,
-                color: const Color(0xFFB3261E),
-                fontSize: compact ? 11 : 13,
-                height: 1.05,
-                letterSpacing: 1.2,
+            // Faktörlü Align: gevşek kısıtta (ör. floatingActionButton)
+            // bütün ekranı kaplamasın, yalnız yazı kadar yer tutsun.
+            child: Align(
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Text(
+                compact ? s.emergencyButtonShort : s.emergencyButton,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style: TextStyle(
+                  fontFamily: HavenFonts.stencil,
+                  fontFamilyFallback: HavenFonts.fallback,
+                  color: const Color(0xFFB3261E),
+                  fontSize: compact ? 11 : 13,
+                  height: 1.05,
+                  letterSpacing: 1.2,
+                ),
               ),
             ),
           ),
