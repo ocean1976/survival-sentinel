@@ -450,6 +450,25 @@ class SurveyTrees {
     'water_none',
   };
 
+  /// Hızlı seçim cevabı -> onaylı v2 senaryosu (RAG v5, 2026-12-12).
+  /// Eşleşen cevaplar eski metin yerine onaylı kaynaklı kartı gösterir;
+  /// acil senaryolar statik acil ekranda o senaryonun kartını açar.
+  static const Map<String, String> v2Scenario = {
+    'fire_exit': 'fire_escape',
+    'fire_trapped': 'fire_escape',
+    'fire_car': 'fire_escape',
+    'fire_kitchen': 'fire_escape',
+    'fire_wild': 'wildfire_alert',
+    'quake_shaking': 'quake_shaking',
+    'quake_outside': 'quake_shaking',
+    'quake_car': 'quake_shaking',
+    'quake_after': 'quake_after',
+    'quake_trapped': 'quake_trapped',
+    'flood_home': 'flood_warning',
+    'flood_car': 'flood_water',
+    'flood_foot': 'flood_water',
+  };
+
   // TODO(en): eski cevaplar şimdilik yalnızca TR; EN dilde de TR metin gösterilir.
   static const Map<String, SurveyAnswer> answers = {
     'fire_exit': SurveyAnswer(

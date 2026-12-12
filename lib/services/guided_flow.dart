@@ -162,6 +162,12 @@ class GuidedFlow {
     }
   }
 
+  /// Doğrudan bir v2 senaryosunu çözer (ör. eski hızlı seçim cevabı).
+  FlowOutcome forScenario(String scenario) {
+    categoryId = trees.findScenario(scenario)?.$1.id;
+    return _resolve(scenario);
+  }
+
   /// Bir v2 seçenek anahtarını işler.
   FlowOutcome answer(String key) {
     final body = key.substring(prefix.length);

@@ -503,6 +503,16 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   Future<void> _finishSurvey(String answerKey) async {
+    // Yangın / deprem / sel hızlı seçimleri onaylı v2 kartlarına gider.
+    final v2 = SurveyTrees.v2Scenario[answerKey];
+    final flow = _flow;
+    if (v2 != null && flow != null) {
+      final o = flow.forScenario(v2);
+      if (o.kind != FlowOutcomeKind.unavailable) {
+        await _applyFlow(o);
+        return;
+      }
+    }
     if (!await _usage.canAskQuestion()) {
       _addMessage(ChatMessage.ai(
         S.format(S.current.dailyLimitReached,

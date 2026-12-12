@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:survival_sentinel/models/content_card.dart';
 import 'package:survival_sentinel/models/question_tree.dart';
+import 'package:survival_sentinel/models/survey_tree.dart';
 import 'package:survival_sentinel/services/content_store.dart';
 import 'package:survival_sentinel/services/emergency_contacts.dart';
 import 'package:survival_sentinel/services/guided_flow.dart';
@@ -170,6 +171,23 @@ void main() {
             reason: k);
       }
       expect(s.forScenario('quake_after').where(s.isApproved), isNotEmpty);
+    });
+
+    test('hızlı seçim cevapları onaylı v2 senaryolarına gider', () {
+      final s = loadStore(ContentGate.production, real: true);
+      final flow = GuidedFlow(trees: trees, store: s);
+      for (final e in SurveyTrees.v2Scenario.entries) {
+        expect(trees.findScenario(e.value), isNotNull, reason: e.key);
+        final o = flow.forScenario(e.value);
+        if (ContentStore.urgentScenarios.contains(e.value)) {
+          expect(o.kind, FlowOutcomeKind.urgent, reason: e.key);
+          expect(s.urgentCards(scenarioKey: e.value), isNotEmpty,
+              reason: e.key);
+        } else {
+          expect(o.kind, FlowOutcomeKind.cards, reason: e.key);
+          expect(o.cards.every(s.isApproved), isTrue, reason: e.key);
+        }
+      }
     });
   });
 

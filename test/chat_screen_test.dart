@@ -74,8 +74,11 @@ void main() {
 
         await tapText(tester, find.text('[2] Mahsur kaldım'));
         await settle(tester);
-        expect(find.text('ACİL'), findsOneWidget);
-        expect(find.textContaining('Sıcak kapıyı açma'), findsOneWidget);
+        // RAG v5: yangın hızlı seçimi onaylı kaynaklı karta (fire_escape)
+        // gider; acil senaryo olduğu için statik acil ekranda açılır.
+        expect(find.byKey(const ValueKey('urgent-card-fire_fire_escape_01')),
+            findsOneWidget);
+        expect(find.textContaining('Sıcak kapıyı açma'), findsNothing);
       });
     }
   }
