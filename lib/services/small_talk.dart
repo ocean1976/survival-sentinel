@@ -1,0 +1,90 @@
+/// Selamlaşma ve günlük sohbet tespiti (model gerektirmez).
+///
+/// Bu mesajlar acil durum değildir: model kısa ve doğal bir sohbet yanıtı
+/// verir, ACİL / PROTOKOL kartı çıkmaz. Tehlike, sağlık ve konu
+/// yönlendirmesi her zaman önce çalışır; buraya yalnız onlardan geçen
+/// mesajlar gelir.
+library;
+
+import 'intent_router.dart';
+
+class SmallTalk {
+  SmallTalk._();
+
+  /// Normalize edilmiş (aksansız, küçük harf) sohbet kelimeleri.
+  static const Set<String> _words = {
+    // selam
+    'merhaba', 'merhabalar', 'selam', 'selamlar', 'slm', 'mrb', 'meraba',
+    'sa', 'selamunaleykum', 'selamun', 'aleykum', 'aleykumselam',
+    'gunaydin', 'iyiaksamlar', 'iyigeceler', 'tunaydin', 'hey', 'alo',
+    'hello', 'hi', 'yo', 'morning', 'evening',
+    // hal hatır
+    'nasilsin', 'nasilsiniz', 'naber', 'nbr', 'napiyorsun', 'naptin',
+    'iyiyim', 'iyimisin', 'how', 'are', 'you', 'whats', 'up', 'sup',
+    // teşekkür / veda
+    'tesekkur', 'tesekkurler', 'tesekkurederim', 'sagol', 'sagolun',
+    'eyvallah', 'tsk', 'tskler', 'thanks', 'thank', 'thx', 'ty',
+    'gorusuruz', 'hosca', 'kal', 'bye', 'goodbye', 'bb', 'iyi', 'geceler',
+    'aksamlar', 'gunler', 'bay',
+    // onay / tepki
+    'tamam', 'tmm', 'ok', 'okey', 'peki', 'anladim', 'evet', 'hayir',
+    'super', 'harika', 'guzel', 'cool', 'nice', 'great', 'haha', 'hehe',
+    // kimlik
+    'kimsin', 'sen', 'nesin', 'adin', 'ne', 'who', 'what', 'name', 'your',
+    'yapabilirsin', 'neler', 'can', 'do',
+    'bir', 'de', 'da', 'mi', 'misin', 'abi', 'kanka', 'dostum', 'hocam',
+  };
+
+  /// Yazım hatası toleransı için asıl selam kelimeleri (en az 4 harf).
+  static const List<String> _anchors = [
+    'merhaba', 'selam', 'gunaydin', 'nasilsin', 'tesekkur', 'tesekkurler',
+    'sagol', 'gorusuruz', 'hello', 'thanks', 'kimsin', 'naber',
+  ];
+
+  /// Mesaj yalnız selam / hal hatır / teşekkür / kimlik sorusu mu?
+  /// En fazla 6 kelime; her kelime sohbet kelimesi ya da birine bir harf
+  /// uzaklıkta olmalı ("mdrhaba", "slam", "tşkler").
+  static bool isSmallTalk(String text) {
+    final norm = IntentRouter.normalize(text);
+    if (norm.isEmpty) return false;
+    final tokens = norm.split(' ');
+    if (tokens.length > 6) return false;
+    var anchored = false;
+    for (final t in tokens) {
+      if (_words.contains(t)) {
+        anchored = anchored || _isAnchorish(t);
+        continue;
+      }
+      if (t.length >= 4 && _nearAnchor(t)) {
+        anchored = true;
+        continue;
+      }
+      return false;
+    }
+    return anchored;
+  }
+
+  static const Set<String> _anchorish = {
+    'merhaba', 'merhabalar', 'selam', 'selamlar', 'slm', 'mrb', 'meraba',
+    'sa', 'selamunaleykum', 'aleykumselam', 'gunaydin', 'tunaydin', 'hey',
+    'alo', 'hello', 'hi', 'yo', 'nasilsin', 'nasilsiniz', 'naber', 'nbr',
+    'napiyorsun', 'naptin', 'iyimisin', 'tesekkur', 'tesekkurler',
+    'tesekkurederim', 'sagol', 'sagolun', 'eyvallah', 'tsk', 'tskler',
+    'thanks', 'thank', 'thx', 'ty', 'gorusuruz', 'bye', 'goodbye', 'bay',
+    'kimsin', 'nesin', 'yapabilirsin', 'tamam', 'tmm', 'ok', 'okey',
+    'peki', 'anladim', 'super', 'harika', 'haha', 'hehe', 'morning',
+    'evening', 'sup', 'geceler', 'aksamlar',
+  };
+
+  static bool _isAnchorish(String t) => _anchorish.contains(t);
+
+  static bool _nearAnchor(String t) {
+    for (final a in _anchors) {
+      if ((a.length - t.length).abs() <= 1 &&
+          IntentRouter.editDistance(t, a) <= 1) {
+        return true;
+      }
+    }
+    return false;
+  }
+}

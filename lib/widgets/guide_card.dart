@@ -17,12 +17,16 @@ class GuideCard extends StatelessWidget {
   /// Yazım animasyonu sırasında ham metin bu widget ile çizilir.
   final Widget? typingChild;
 
+  /// Sohbet yanıtı (selam, teşekkür): ACİL damgası ve uyarı satırı yok.
+  final bool casual;
+
   const GuideCard({
     super.key,
     required this.theme,
     required this.text,
     required this.timestamp,
     this.typingChild,
+    this.casual = false,
   });
 
   TextStyle _paper(double size, {Color? color, FontWeight? weight}) =>
@@ -49,7 +53,7 @@ class GuideCard extends StatelessWidget {
     final children = <Widget>[
       Row(
         children: [
-          if (hasUrgent && typingChild == null) ...[
+          if (hasUrgent && typingChild == null && !casual) ...[
             Stamp(
               text: f.urgentStamp,
               color: t.stamp,
@@ -85,10 +89,12 @@ class GuideCard extends StatelessWidget {
         if (i > 0) children.add(const SizedBox(height: 10));
         children.add(_block(b, f));
       }
-      children.addAll([
-        const SizedBox(height: 12),
-        Text(f.disclaimer, style: _paper(10, color: t.paperMuted)),
-      ]);
+      if (!casual) {
+        children.addAll([
+          const SizedBox(height: 12),
+          Text(f.disclaimer, style: _paper(10, color: t.paperMuted)),
+        ]);
+      }
     }
 
     return BracketCard(

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb, kReleaseMode;
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:material_ui/material_ui.dart';
 
 import '../models/survey_tree.dart';
@@ -14,6 +15,7 @@ import '../services/haven_content.dart';
 import '../services/health_policy.dart';
 import '../services/intent_router.dart';
 import '../services/skill_router.dart';
+import '../services/small_talk.dart';
 import '../services/usage_service.dart';
 import '../utils/prompt_builder.dart';
 import '../utils/strings.dart';
@@ -47,6 +49,8 @@ class _ChatScreenState extends State<ChatScreen> {
 
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+  ChatMessage? _latestAi;
+  GlobalKey? _latestAiKey;
   final FocusNode _inputFocus = FocusNode();
   final AIService _aiService = AIService();
   late final SkillRouter _skillRouter = SkillRouter(language: S.language.value);
@@ -199,8 +203,49 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _addMessage(ChatMessage message) {
-    setState(() => _messages.add(message));
-    _scrollToBottom();
+    setState(() {
+      _messages.add(message);
+      if (message.kind == MessageKind.ai) {
+        _latestAi = message;
+        _latestAiKey = GlobalKey();
+      }
+    });
+    if (message.kind == MessageKind.ai) {
+      _followLatestAi();
+    } else {
+      _scrollToBottom();
+    }
+  }
+
+  /// Son AI yanıtını izler: metin uzadıkça aşağı kayar, ama yanıtın başı
+  /// ekranın üstüne gelince durur. Kullanıcı cevabı baştan okur, yukarı
+  /// kaydırmak zorunda kalmaz.
+  void _followLatestAi() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_scrollController.hasClients) return;
+      final pos = _scrollController.position;
+      final ctx = _latestAiKey?.currentContext;
+      final box = ctx?.findRenderObject();
+      if (box == null || !box.attached) {
+        // Henüz çizilmedi (liste tembel kurulur): önce sona git, sonra tekrar.
+        _scrollController.jumpTo(pos.maxScrollExtent);
+        if (_latestAiKey?.currentContext == null) return;
+        _followLatestAi();
+        return;
+      }
+      final viewport = RenderAbstractViewport.maybeOf(box);
+      if (viewport == null) return;
+      // Yanıtın üst kenarını ekranın üstüne getiren kaydırma (küçük pay).
+      final top = viewport.getOffsetToReveal(box, 0.0).offset - 8;
+      final target = math.min(pos.maxScrollExtent, math.max(0.0, top));
+      if (target > pos.pixels + 1) {
+        _scrollController.animateTo(
+          target,
+          duration: const Duration(milliseconds: 120),
+          curve: Curves.easeOut,
+        );
+      }
+    });
   }
 
   void _scrollToBottom() {
@@ -492,6 +537,17 @@ class _ChatScreenState extends State<ChatScreen> {
     final text = _messageController.text.trim();
     if (text.isEmpty || !_isModelLoaded || _isLoading) return;
 
+    // Selam / hal hatır / teşekkür: acil değil, model kısa sohbet eder.
+    // Günlük soru hakkından düşmez.
+    if (SmallTalk.isSmallTalk(text)) {
+      _messageController.clear();
+      _closeOpenSurvey();
+      setState(() => _selectedPickId = null);
+      _addMessage(ChatMessage.user(text));
+      await _answerSmallTalk(text);
+      return;
+    }
+
     // v2 yönlendirici: model olmadan, yazım hatası toleranslı.
     final route = IntentRouter.route(text);
     final flow = _flow;
@@ -611,6 +667,35 @@ class _ChatScreenState extends State<ChatScreen> {
       if (!mounted) return;
       setState(() => _isLoading = false);
       _showError(S.format(S.current.genericError, {'error': e.toString()}));
+    }
+  }
+
+  Future<void> _answerSmallTalk(String text) async {
+    if (_mockMode) {
+      await _mockPause();
+      if (!mounted) return;
+      _addMessage(ChatMessage.ai(S.current.smallTalkFallback,
+          typingDone: true, casual: true));
+      return;
+    }
+    setState(() => _isLoading = true);
+    try {
+      final sw = Stopwatch()..start();
+      final response = await _aiService.generateResponse(
+          PromptBuilder.buildChat(userMessage: text, language: _lang));
+      sw.stop();
+      _lastResponseMs = sw.elapsedMilliseconds;
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      final clean = response.trim();
+      _addMessage(ChatMessage.ai(
+          clean.isEmpty ? S.current.smallTalkFallback : clean,
+          casual: true));
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      _addMessage(ChatMessage.ai(S.current.smallTalkFallback,
+          typingDone: true, casual: true));
     }
   }
 
@@ -941,9 +1026,12 @@ class _ChatScreenState extends State<ChatScreen> {
           child = head[index];
         } else if (index - head.length < _messages.length) {
           final i = index - head.length;
+          final m = _messages[i];
           child = KeyedSubtree(
-            key: ObjectKey(_messages[i]),
-            child: _buildMessage(_messages[i]),
+            key: ObjectKey(m),
+            child: identical(m, _latestAi)
+                ? KeyedSubtree(key: _latestAiKey, child: _buildMessage(m))
+                : _buildMessage(m),
           );
         } else {
           child = _buildProcessing();
@@ -1097,12 +1185,17 @@ class _ChatScreenState extends State<ChatScreen> {
     final t = _theme;
     final ts = _formatTime(message.timestamp);
     if (message.typingDone) {
-      return GuideCard(theme: t, text: message.text, timestamp: ts);
+      return GuideCard(
+          theme: t,
+          text: message.text,
+          timestamp: ts,
+          casual: message.casual);
     }
     return GuideCard(
       theme: t,
       text: message.text,
       timestamp: ts,
+      casual: message.casual,
       typingChild: TypingText(
         key: ValueKey('typing_${message.timestamp.microsecondsSinceEpoch}'),
         text: message.text,
@@ -1114,7 +1207,7 @@ class _ChatScreenState extends State<ChatScreen> {
           height: 1.5,
         ),
         cursorColor: t.ink,
-        onProgress: _scrollToBottom,
+        onProgress: _followLatestAi,
         onComplete: () {
           if (!mounted) return;
           setState(() => message.typingDone = true);
@@ -1568,6 +1661,9 @@ class ChatMessage {
   final DateTime timestamp;
   bool typingDone;
 
+  /// Sohbet yanıtı: acil kart süsü olmadan gösterilir.
+  final bool casual;
+
   ChatMessage({
     required this.text,
     required this.kind,
@@ -1575,13 +1671,18 @@ class ChatMessage {
     this.step = 1,
     DateTime? timestamp,
     this.typingDone = false,
+    this.casual = false,
   }) : timestamp = timestamp ?? DateTime.now();
 
   ChatMessage.user(String text)
       : this(text: text, kind: MessageKind.user, typingDone: true);
 
-  ChatMessage.ai(String text, {bool typingDone = false})
-      : this(text: text, kind: MessageKind.ai, typingDone: typingDone);
+  ChatMessage.ai(String text, {bool typingDone = false, bool casual = false})
+      : this(
+            text: text,
+            kind: MessageKind.ai,
+            typingDone: typingDone,
+            casual: casual);
 
   ChatMessage.survey(SurveyNode node, int step)
       : this(

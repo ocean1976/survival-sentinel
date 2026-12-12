@@ -35,6 +35,7 @@ class AppStrings {
   final String demoModeButton;
   final String mockBanner;
   final String mockResponseNoSkill;
+  final String smallTalkFallback;
   final String realAiRow;
   final String realAiEnabled;
   final String realAiDisabled;
@@ -191,6 +192,7 @@ class AppStrings {
     required this.demoModeButton,
     required this.mockBanner,
     required this.mockResponseNoSkill,
+    required this.smallTalkFallback,
     required this.realAiRow,
     required this.realAiEnabled,
     required this.realAiDisabled,
@@ -335,6 +337,8 @@ class AppStrings {
     demoModeButton: 'DEMO MODUNDA DEVAM ET',
     mockBanner:
         '⚠ DEMO MODU - Model yüklenemedi, yanıtlar önceden hazırlanmış protokollerden gelir.',
+    smallTalkFallback:
+        'Merhaba, buradayım. Deprem, yangın, sel, kaybolma, su veya barınak gibi bir konuda yardım istersen yazman yeterli.',
     mockResponseNoSkill:
         'Demo modundasın - bu konuda hazır bir protokol yok.\nŞunları deneyebilirsin: deprem, yangın, su, barınak, sel, tornado, orman yangını, tsunami, nükleer, kimyasal.\n\n⚕️ Bu bilgi profesyonel yardımın yerini almaz.',
     realAiRow: 'Gerçek AI (deneysel)',
@@ -496,6 +500,8 @@ class AppStrings {
     demoModeButton: 'CONTINUE IN DEMO MODE',
     mockBanner:
         '⚠ DEMO MODE - Model unavailable, answers come from pre-built protocols.',
+    smallTalkFallback:
+        'Hi, I am here. If you need help with an earthquake, fire, flood, getting lost, water or shelter, just tell me.',
     mockResponseNoSkill:
         'You\'re in demo mode - no pre-built protocol for this topic.\nTry: earthquake, fire, water, shelter, flood, tornado, wildfire, tsunami, nuclear, chemical.\n\n⚕️ This information does not replace professional help.',
     realAiRow: 'Real AI (experimental)',

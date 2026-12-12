@@ -81,7 +81,7 @@ class V2Strings {
     emergencyStatic:
         'Güvenli bir yere geçin. Arama sırasında görevlinin talimatlarını izleyin. Yalnızsanız yüksek sesle yardım isteyin.',
     offlineLimit:
-        'Çevrimdışı: güncel resmî uyarılar doğrulanamaz. Resmî yerel duyurular her zaman önceliklidir.',
+        'Yetkililerin talimatları her zaman önce gelir.',
     unavailable:
         'Bu konu için henüz onaylanmış içerik yok. Resmî yerel kaynakları izleyin; tehlike varsa ACİL düğmesini kullanın.',
     safeRedirect:
@@ -121,7 +121,7 @@ class V2Strings {
     emergencyStatic:
         'Move to a safe place. Follow the dispatcher\'s instructions during the call. If you are alone, shout for help.',
     offlineLimit:
-        'Offline: current official alerts cannot be verified. Local official instructions always come first.',
+        'Instructions from local authorities always come first.',
     unavailable:
         'There is no approved content for this topic yet. Follow local official sources; if there is danger, use the HELP button.',
     safeRedirect:

@@ -228,25 +228,11 @@ class _UrgentScreenState extends State<UrgentScreen> {
                       ),
                     ],
                     const SizedBox(height: 16),
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      color: t.roBg,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(Icons.wifi_off, size: 16, color: t.roWarn),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(s.offlineLimit,
-                                key: const ValueKey('urgent-offline-limit'),
-                                style: body(13).copyWith(color: t.roText)),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(s.noModelNeeded,
-                        style: body(11).copyWith(color: t.dialogBtnText)),
+                    // Uygulama zaten çevrimdışı; burada yalnız kısa,
+                    // işe yarar hatırlatma kalır.
+                    Text(s.offlineLimit,
+                        key: const ValueKey('urgent-offline-limit'),
+                        style: body(14).copyWith(fontWeight: FontWeight.bold)),
                   ],
                 ),
               ),
