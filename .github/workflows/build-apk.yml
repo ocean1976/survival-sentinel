@@ -33,9 +33,9 @@ jobs:
       uses: subosito/flutter-action@v2
       with:
         channel: 'stable'
-        # Sabit sürüm: proje Gradle 8.7 / AGP 8.3 ile uyumlu.
-        # En yeni stable Gradle 8.14+ istiyor ve build'i kırıyor.
-        flutter-version: '3.38.4'
+        # Sabit sürüm: flutter_edge_ai (Gemma 4 / LiteRT-LM) Flutter 3.44+ ister.
+        # Android tarafı AGP 9.3 / Gradle 9.5 / Kotlin 2.4 ile eşleşir.
+        flutter-version: '3.50.3'
     
     - name: Install dependencies
       run: flutter pub get
@@ -46,9 +46,9 @@ jobs:
     - name: Build APK
       run: |
         if [ "${{ github.event_name }}" = "push" ]; then
-          flutter build apk --release
+          flutter build apk --release --target-platform android-arm64
         else
-          flutter build apk --release --dart-define=HAVEN_CONTENT_GATE=review
+          flutter build apk --release --target-platform android-arm64 --dart-define=HAVEN_CONTENT_GATE=review
         fi
 
     - name: Upload APK artifact

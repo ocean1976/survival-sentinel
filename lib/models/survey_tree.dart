@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Hızlı seçim butonları ve anket ağacı.
 /// Kaynak: docs/design/survey_tree.json. Akış: senaryo -> 1-2 soru -> özel cevap.
