@@ -80,7 +80,7 @@ void main() {
 
     test('ağaçtaki bütün source_ids SOURCES.csv kaydında', () {
       final src = SourceRecord.fromCsv(read('assets/haven/sources.csv'));
-      expect(src.length, 20);
+      expect(src.length, 25);
       expect(trees.missingSources(src.map((s) => s.sourceId)), isEmpty);
       expect(src.firstWhere((s) => s.sourceId == 'IFRC01').reuseStatus,
           'reference_only');

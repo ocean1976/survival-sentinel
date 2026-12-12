@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../models/survey_tree.dart';
 import '../models/content_card.dart';
+import '../models/guide_chunk.dart';
 import '../services/ai_service.dart';
 import '../services/content_store.dart';
 import '../services/guided_flow.dart';
@@ -282,8 +283,57 @@ class _ChatScreenState extends State<ChatScreen> {
         for (final c in o.cards) {
           _addMessage(ChatMessage.ai(_cardText(c), typingDone: true));
         }
+        // Takip: uzun rehber bölümleri (kart hızlı cevap, rehber ayrıntı).
+        final scen = o.scenarioKey;
+        if (scen != null &&
+            _content.store
+                .chunksForScenario(scen,
+                    lang: _lang, stage: _flow?.stage ?? 'unknown')
+                .isNotEmpty) {
+          _addMessage(ChatMessage.survey(
+            SurveyNode(
+              questionTr: V2Strings.tr.morePrompt,
+              questionEn: V2Strings.en.morePrompt,
+              options: [
+                SurveyOption(
+                    labelTr: V2Strings.tr.moreOption,
+                    labelEn: V2Strings.en.moreOption,
+                    answerKey: '${GuidedFlow.prefix}more:$scen'),
+              ],
+              skipAnswerKey: '${GuidedFlow.prefix}done',
+            ),
+            (_flow?.picks ?? 0) + 1,
+          ));
+        }
         break;
     }
+  }
+
+  /// Ekranın kendi anahtarları: ayrıntılı rehber ve "geç".
+  bool _handleLocalKey(String key) {
+    const more = '${GuidedFlow.prefix}more:';
+    if (key == '${GuidedFlow.prefix}done') return true;
+    if (!key.startsWith(more)) return false;
+    final chunks = _content.store.chunksForScenario(key.substring(more.length),
+        lang: _lang, stage: _flow?.stage ?? 'unknown');
+    if (chunks.isEmpty) {
+      _showUnavailable();
+    } else {
+      for (final c in chunks) {
+        _addMessage(ChatMessage.ai(_chunkText(c), typingDone: true));
+      }
+    }
+    return true;
+  }
+
+  String _chunkText(GuideChunk c) {
+    final store = _content.store;
+    return c.display(
+      _lang,
+      sourceLine: store.chunkSourceLine(c, _lang),
+      stamp: store.isChunkApproved(c) ? null : _v2.draftStamp,
+      emergencyNumber: _emergencyNumber,
+    );
   }
 
   /// Onaylı (veya review kapısında damgalı taslak) kart metni + kaynak.
@@ -364,6 +414,7 @@ class _ChatScreenState extends State<ChatScreen> {
     _surveyPath.add(opt.label(_lang));
     _addMessage(ChatMessage.user('► ${opt.label(_lang)}'));
     final key = opt.answerKey;
+    if (key != null && _handleLocalKey(key)) return;
     if (key != null && GuidedFlow.isFlowKey(key) && _flow != null) {
       await _applyFlow(_flow!.answer(key));
       return;
@@ -386,6 +437,7 @@ class _ChatScreenState extends State<ChatScreen> {
     final skipped = _lang == 'en' ? 'not sure' : 'bilmiyorum';
     _surveyPath.add(skipped);
     _addMessage(ChatMessage.user('► $skipped'));
+    if (_handleLocalKey(key)) return;
     if (GuidedFlow.isFlowKey(key) && _flow != null) {
       await _applyFlow(_flow!.answer(key));
       return;
@@ -460,6 +512,20 @@ class _ChatScreenState extends State<ChatScreen> {
         break;
     }
 
+    // Takip sorusu: uzun rehber bölümleri (production'da yalnız onaylı,
+    // review'da damgalı taslak). Model beklemez.
+    final chunks = _content.store.searchChunks(text, lang: _lang);
+    if (chunks.isNotEmpty &&
+        (_content.store.gate == ContentGate.review || _mockMode)) {
+      _messageController.clear();
+      _closeOpenSurvey();
+      _addMessage(ChatMessage.user(text));
+      for (final c in chunks) {
+        _addMessage(ChatMessage.ai(_chunkText(c), typingDone: true));
+      }
+      return;
+    }
+
     // Production: serbest sohbet yalnız onaylı kartlar üzerinden.
     if (_content.store.gate == ContentGate.production) {
       _messageController.clear();
@@ -524,8 +590,16 @@ class _ChatScreenState extends State<ChatScreen> {
   /// özetler; değilse kartı aynen gösterir. Eşleşme yoksa uydurma yok.
   Future<void> _answerFromApproved(String text) async {
     final hits = _content.store.search(text, country: _content.country);
-    if (hits.isEmpty) {
+    // production: searchChunks yalnız onaylı indeksi sorgular.
+    final chunks = _content.store.searchChunks(text, lang: _lang);
+    if (hits.isEmpty && chunks.isEmpty) {
       _showUnavailable();
+      return;
+    }
+    if (hits.isEmpty) {
+      for (final c in chunks) {
+        _addMessage(ChatMessage.ai(_chunkText(c), typingDone: true));
+      }
       return;
     }
     if (!await _usage.canAskQuestion()) {

@@ -24,6 +24,8 @@ class V2Strings {
   final String back;
   final String noModelNeeded;
   final String stageAltPrompt;
+  final String morePrompt;
+  final String moreOption;
 
   const V2Strings({
     required this.topicsCode,
@@ -50,6 +52,8 @@ class V2Strings {
     required this.back,
     required this.noModelNeeded,
     required this.stageAltPrompt,
+    required this.morePrompt,
+    required this.moreOption,
   });
 
   static V2Strings of(String lang) => lang == 'en' ? en : tr;
@@ -88,6 +92,8 @@ class V2Strings {
     noModelNeeded: 'Model ve internet gerekmez.',
     stageAltPrompt:
         'Seçtiğiniz aşama için kart yok. Bu konuda şu aşamanın kartı var:',
+    morePrompt: 'Daha fazla ayrıntı ister misin?',
+    moreOption: 'Ayrıntılı rehberi göster',
   );
 
   static const en = V2Strings(
@@ -124,5 +130,7 @@ class V2Strings {
     noModelNeeded: 'No model or internet needed.',
     stageAltPrompt:
         'No card for the stage you picked. This topic has a card for:',
+    morePrompt: 'Want more detail?',
+    moreOption: 'Show the detailed guide',
   );
 }

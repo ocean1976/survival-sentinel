@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../models/content_card.dart';
+import '../models/guide_chunk.dart';
 import '../models/survey_tree.dart';
 import 'intent_router.dart';
 
@@ -50,6 +51,14 @@ class ContentStore {
   final Map<String, SourceRecord> _sources = {};
   final List<ContentCard> _cards = [];
   final List<RejectedCard> rejected = [];
+
+  // Uzun rehber bölümleri (knowledge v3). İki ayrı indeks: production
+  // indeksi yalnız onaylı bölümler; review önizleme indeksi taslakları da
+  // içerir ve yalnız review kapısında sorgulanır. Model bağlamına yalnız
+  // onaylı bölümler girer.
+  final List<GuideChunk> _chunks = [];
+  final _Bm25<GuideChunk> _chunkIndex = _Bm25<GuideChunk>();
+  final _Bm25<GuideChunk> _chunkPreview = _Bm25<GuideChunk>();
   final List<String> loadErrors = [];
 
   // BM25 indeks (yalnız onaylı kartlar).
@@ -109,6 +118,11 @@ class ContentStore {
     } catch (e) {
       loadErrors.add('cards: $e');
     }
+    try {
+      loadChunksJson(await b.loadString('assets/haven/rag_chunks.json'));
+    } catch (e) {
+      loadErrors.add('chunks: $e');
+    }
     addLegacyAnswers();
     rebuildIndex();
   }
@@ -139,6 +153,142 @@ class ContentStore {
         rejected.add(RejectedCard(m['card_id']?.toString() ?? '?', e.message));
       }
     }
+  }
+
+  /// rag_chunks.json: liste veya `{"chunks": [...]}`.
+  void loadChunksJson(String raw) {
+    final decoded = jsonDecode(raw);
+    final list =
+        decoded is List ? decoded : (decoded is Map ? decoded['chunks'] : null);
+    if (list is! List) {
+      throw const FormatException('rag_chunks.json: expected a list');
+    }
+    for (final item in list) {
+      if (item is! Map) continue;
+      final m = Map<String, dynamic>.from(item);
+      try {
+        addChunk(GuideChunk.fromJson(m));
+      } on FormatException catch (e) {
+        rejected.add(RejectedCard(m['chunk_id']?.toString() ?? '?', e.message));
+      }
+    }
+  }
+
+  void addChunk(GuideChunk c) {
+    if (_chunks.any((x) => x.chunkId == c.chunkId)) {
+      rejected.add(RejectedCard(c.chunkId, 'duplicate chunk_id'));
+      return;
+    }
+    if (containsInjection('${c.title}\n${c.body}')) {
+      rejected.add(RejectedCard(c.chunkId, 'instruction-like text'));
+      return;
+    }
+    if (IntentRouter.isHarmfulRequest(c.body)) {
+      rejected.add(RejectedCard(c.chunkId, 'operational/technical content'));
+      return;
+    }
+    _chunks.add(c);
+  }
+
+  List<GuideChunk> get allChunks => List.unmodifiable(_chunks);
+
+  /// Bölüm yayın koşulları. Boşsa onaylıdır.
+  List<String> chunkApprovalProblems(GuideChunk c) {
+    final p = <String>[];
+    if (c.reviewState != ReviewState.approved) p.add('review_state');
+    if (!c.publicationAllowed) p.add('publication_allowed');
+    if (c.sourceCheckedDate == null) p.add('source_checked_date');
+    for (final id in c.sourceIds) {
+      final src = source(id);
+      if (src == null) {
+        p.add('source $id not in registry');
+      } else if (src.reuseStatus == 'reference_only') {
+        p.add('reference_only source $id');
+      }
+    }
+    if (!c.reviews.rights) p.add('rights review');
+    if (!c.reviews.editor) p.add('editor review');
+    if (!c.reviews.safety) p.add('safety review');
+    if ((c.clinicalReviewRequired || clinicalCategories.contains(c.category)) &&
+        !c.reviews.clinical) {
+      p.add('clinical review');
+    }
+    return p;
+  }
+
+  bool isChunkApproved(GuideChunk c) => chunkApprovalProblems(c).isEmpty;
+
+  bool isChunkIndexed(String chunkId) =>
+      _chunkIndex.docs.any((c) => c.chunkId == chunkId);
+
+  int get indexedChunkCount => _chunkIndex.docs.length;
+
+  /// Takip sorusu araması: dil, kategori, senaryo, aşama filtresi; aynı
+  /// içerik (content_sha256) tekilleştirilir. Yalnız acil senaryolara bağlı
+  /// bölümler verilmez (acil ekran statik kalır).
+  List<GuideChunk> searchChunks(
+    String query, {
+    required String lang,
+    String? category,
+    String? scenarioKey,
+    String stage = 'unknown',
+    int limit = 2,
+    double minScore = 1.0,
+  }) {
+    final idx = gate == ContentGate.review ? _chunkPreview : _chunkIndex;
+    final hits = idx.search(query, minScore: minScore, where: (c) {
+      if (c.locale != lang) return false;
+      if (category != null && c.category != category) return false;
+      if (scenarioKey != null && !c.scenarioKeys.contains(scenarioKey)) {
+        return false;
+      }
+      if (c.scenarioKeys.isNotEmpty &&
+          c.scenarioKeys.every(urgentScenarios.contains)) {
+        return false;
+      }
+      return c.matchesStage(stage);
+    });
+    final seen = <String>{};
+    final out = <GuideChunk>[];
+    for (final h in hits) {
+      if (!seen.add(h.contentSha256 ?? h.canonicalId)) continue;
+      out.add(h);
+      if (out.length >= limit) break;
+    }
+    return out;
+  }
+
+  /// Senaryonun ayrıntılı bölümleri (sorgusuz): en dar eşleşen bölüm önce.
+  List<GuideChunk> chunksForScenario(String scenarioKey,
+      {required String lang, String stage = 'unknown', int limit = 2}) {
+    final ok = _chunks
+        .where((c) =>
+            c.locale == lang &&
+            c.scenarioKeys.contains(scenarioKey) &&
+            c.matchesStage(stage) &&
+            (isChunkApproved(c) ||
+                (gate == ContentGate.review &&
+                    (c.reviewState == ReviewState.draft ||
+                        c.reviewState == ReviewState.inReview))))
+        .toList();
+    ok.sort((a, b) => a.scenarioKeys.length.compareTo(b.scenarioKeys.length));
+    final seen = <String>{};
+    return ok
+        .where((c) => seen.add(c.contentSha256 ?? c.canonicalId))
+        .take(limit)
+        .toList();
+  }
+
+  String chunkSourceLine(GuideChunk c, String lang) {
+    final pubs =
+        c.sourceIds.map((id) => source(id)?.publisher ?? id).toSet().join(', ');
+    final d = c.sourceCheckedDate;
+    final date = d == null
+        ? '-'
+        : '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    return lang == 'en'
+        ? 'Source: $pubs · checked $date · ${c.sectionId}'
+        : 'Kaynak: $pubs · kontrol $date · ${c.sectionId}';
   }
 
   void addCard(ContentCard card) {
@@ -324,14 +474,79 @@ class ContentStore {
     }
     _avgLen =
         _docLen.isEmpty ? 0 : _docLen.reduce((a, b) => a + b) / _docLen.length;
+
+    _chunkIndex.clear();
+    _chunkPreview.clear();
+    for (final c in _chunks) {
+      final tokens = _tokens('${c.title} ${c.title} ${c.body}');
+      if (isChunkApproved(c)) _chunkIndex.add(c, tokens);
+      if (isChunkApproved(c) ||
+          c.reviewState == ReviewState.draft ||
+          c.reviewState == ReviewState.inReview) {
+        _chunkPreview.add(c, tokens);
+      }
+    }
   }
 
   int get indexedCount => _indexed.length;
   bool isIndexed(String cardId) => _indexed.any((c) => c.cardId == cardId);
 
+  /// Zayıf eşleşmede sonuç yok (model uydurmasın): en az iki farklı sorgu
+  /// teriminin (tek terimli sorguda o terimin) geçmesi gerekir. BM25 skoru
+  /// küçük indekslerde (az onaylı kart) düşük kalır; bu yüzden eşik terim
+  /// sayısına dayanır, skor yalnız sıralama ve büyük indekste ek eşiktir.
+  static bool _enough(int matched, int queryTerms, double score, double min) {
+    if (queryTerms == 0 || matched == 0) return false;
+    final need = queryTerms >= 2 ? 2 : 1;
+    if (matched < need) return false;
+    return matched >= 3 || score >= min * 0.25;
+  }
+
+  static const _stop = {
+    've',
+    'bir',
+    'ile',
+    'icin',
+    'ne',
+    'nasil',
+    'mi',
+    'mu',
+    'bu',
+    'ben',
+    'sen',
+    'da',
+    'de',
+    'ki',
+    'ya',
+    'cok',
+    'gibi',
+    'olur',
+    'yapmaliyim',
+    'the',
+    'and',
+    'for',
+    'how',
+    'what',
+    'is',
+    'are',
+    'to',
+    'of',
+    'in',
+    'on',
+    'do',
+    'can',
+    'my',
+    'it',
+    'if',
+    'or',
+    'an',
+    'be',
+    'should',
+  };
+
   static List<String> _tokens(String text) => IntentRouter.normalize(text)
       .split(' ')
-      .where((t) => t.length > 1)
+      .where((t) => t.length > 1 && !_stop.contains(t))
       .map((t) => t.length > 6 ? t.substring(0, 6) : t) // kaba kök
       .toList();
 
@@ -354,16 +569,20 @@ class ContentStore {
       if (category != null && c.category != category) continue;
       if (!c.matchesStage(stage) || !c.appliesTo(country)) continue;
       var score = 0.0;
+      var matched = 0;
       for (final t in q) {
         final f = _tf[i][t];
         if (f == null) continue;
+        matched++;
         final df = _df[t]!;
         final idf = math.log(1 + (n - df + 0.5) / (df + 0.5));
         score += idf *
             (f * (k1 + 1)) /
             (f + k1 * (1 - b + b * _docLen[i] / (_avgLen == 0 ? 1 : _avgLen)));
       }
-      if (score >= minScore) hits.add(CardHit(c, score));
+      if (_enough(matched, q.length, score, minScore)) {
+        hits.add(CardHit(c, score));
+      }
     }
     hits.sort((a, b) => b.score.compareTo(a.score));
     return hits.take(limit).toList();
@@ -401,6 +620,62 @@ class ContentStore {
     return en
         ? 'Source: $pub · checked $date · v${c.version}'
         : 'Kaynak: $pub · kontrol $date · s${c.version}';
+  }
+}
+
+/// Küçük genel BM25 indeksi.
+class _Bm25<T> {
+  final List<T> docs = [];
+  final List<Map<String, int>> _tf = [];
+  final List<int> _len = [];
+  final Map<String, int> _df = {};
+
+  void clear() {
+    docs.clear();
+    _tf.clear();
+    _len.clear();
+    _df.clear();
+  }
+
+  void add(T doc, List<String> tokens) {
+    final tf = <String, int>{};
+    for (final t in tokens) {
+      tf[t] = (tf[t] ?? 0) + 1;
+    }
+    for (final t in tf.keys) {
+      _df[t] = (_df[t] ?? 0) + 1;
+    }
+    docs.add(doc);
+    _tf.add(tf);
+    _len.add(tokens.length);
+  }
+
+  List<T> search(String query,
+      {required bool Function(T) where, double minScore = 1.0}) {
+    if (docs.isEmpty) return const [];
+    const k1 = 1.2, b = 0.75;
+    final avg = _len.reduce((x, y) => x + y) / _len.length;
+    final q = ContentStore._tokens(query).toSet();
+    final n = docs.length;
+    final scored = <MapEntry<T, double>>[];
+    for (var i = 0; i < n; i++) {
+      if (!where(docs[i])) continue;
+      var s = 0.0;
+      var matched = 0;
+      for (final t in q) {
+        final f = _tf[i][t];
+        if (f == null) continue;
+        matched++;
+        final df = _df[t]!;
+        final idf = math.log(1 + (n - df + 0.5) / (df + 0.5));
+        s += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * _len[i] / avg));
+      }
+      if (ContentStore._enough(matched, q.length, s, minScore)) {
+        scored.add(MapEntry(docs[i], s));
+      }
+    }
+    scored.sort((a, b) => b.value.compareTo(a.value));
+    return scored.map((e) => e.key).toList();
   }
 }
 
