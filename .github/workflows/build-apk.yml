@@ -6,8 +6,8 @@ on:
     paths-ignore:
       - '**.md'
       - 'docs/**'
+  # Her hedef dala açılan PR derlenir (üst üste PR'lar dahil).
   pull_request:
-    branches: [ master ]
     paths-ignore:
       - '**.md'
       - 'docs/**'
@@ -70,7 +70,8 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
         SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        TAG: ${{ inputs.release_tag || 'haven-test' }}
+        # master'a açılan PR: haven-test. Başka dala açılan PR: haven-test-prN.
+        TAG: ${{ inputs.release_tag || ((github.event_name != 'pull_request' || github.base_ref == 'master') && 'haven-test' || format('haven-test-pr{0}', github.event.pull_request.number)) }}
       run: |
         cp build/app/outputs/flutter-apk/app-release.apk haven-test.apk
         NOTES="Cihaz testi için taslak modu derlemesi (mağaza sürümü değil). Commit: ${SHA}. Derleme: ${{ github.run_id }}"
