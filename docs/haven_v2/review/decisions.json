@@ -106,6 +106,419 @@
   },
   "card:fallout_health_01": {
    "d": "reject"
+  },
+  "chunk:food_timeline:food_hygiene": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:food_freezer:food_hygiene": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:food_assessment:food_hygiene": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:food_aftercare:food_hygiene": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:water_advisory:food_hygiene": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:water_uses:food_hygiene": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:hand_hygiene:food_hygiene": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:hygiene_water:food_hygiene": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:category_disaster:disaster": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:disaster_supplies_01:disaster": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:disaster_power_01:disaster": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:disaster_family_01:disaster": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:disaster_evacuation_01:disaster": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:access:disaster": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:category_comms:communications": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:communications_contact_01:communications": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:communications_network_01:communications": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:communications_updates_01:communications": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:communications_plan_01:communications": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:authority:communications": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:category_water:water_safety": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:water_safety_emergency_01:water_safety": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:water_safety_coast_01:water_safety": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:water_safety_lifejacket_01:water_safety": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:water_safety_child_01:water_safety": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:urgent:water_safety": {
+   "d": "reject",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:category_outdoor:outdoor": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:outdoor_lost_01:outdoor": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:outdoor_shelter_01:outdoor": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:outdoor_supplies_01:outdoor": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:outdoor_rescue_01:outdoor": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:facts:outdoor": {
+   "d": "reject",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:category_radiation:nuclear": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:nuclear_warning_01:nuclear": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:nuclear_safety_01:nuclear": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:nuclear_family_01:nuclear": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:nuclear_preparation_01:nuclear": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:communications:nuclear": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:fallout_warning_01:fallout": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:fallout_safety_01:fallout": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:fallout_health_01:fallout": {
+   "d": "reject",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:fallout_preparation_01:fallout": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:recovery:fallout": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:category_chemical:chemical": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:chemical_warning_01:chemical": {
+   "d": "fix",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:chemical_exposure_01:chemical": {
+   "d": "reject",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:chemical_safety_01:chemical": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "chunk:chemical_readiness_01:chemical": {
+   "d": "approve",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:fire_exit": {
+   "d": "keep",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:fire_trapped": {
+   "d": "keep",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:fire_wild": {
+   "d": "reject",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:fire_car": {
+   "d": "keep",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:fire_kitchen": {
+   "d": "keep",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:quake_shaking": {
+   "d": "keep",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:quake_after": {
+   "d": "reject",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:quake_outside": {
+   "d": "keep",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:quake_trapped": {
+   "d": "keep",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:quake_car": {
+   "d": "keep",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:flood_home": {
+   "d": "keep",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:flood_car": {
+   "d": "keep",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:flood_foot": {
+   "d": "keep",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:lost_fresh": {
+   "d": "keep",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:lost_long_phone": {
+   "d": "reject",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:lost_long_nophone": {
+   "d": "reject",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:lost_night": {
+   "d": "keep",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:water_boil": {
+   "d": "keep",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:water_bleach": {
+   "d": "reject",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
+  },
+  "legacy:water_none": {
+   "d": "reject",
+   "useFix": true,
+   "note": "",
+   "by": "delegated"
   }
+ },
+ "delegated": {
+  "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+  "decided_at": "2026-12-12",
+  "basis": "Sahip 2026-12-12 tarihinde rehber bölümleri ve eski cevaplar için Claude önerilerini kendi kararı olarak kabul etti (düzelt/onayla/reddet)."
  }
 }

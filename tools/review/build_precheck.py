@@ -114,6 +114,11 @@ EXTRA_TR = ['kullanıcıdan varmış gibi', 'etiketleri, kullanıcıyı', 'Kulla
             'Haven bu eksikliği', 'Kullanıcının sözcük seçimi', 'Uygulamanın bir konuyu tanıması',
             'Bir kullanıcının koku']
 
+EXTRA_EN = ['labels route users', 'A word used by the person asking', 'Do not infer a user',
+            'Haven explicitly describes', 'A word used by the user', "The assistant's task",
+            'Responses should distinguish', 'the uncertainty must be shown', "A person's report of an odour",
+            'record that the measurement is missing rather than pretending']
+
 def strip_meta(text, meta, pres, extra=()):
     removed, paras = [], []
     for sents in split_sent(text):
@@ -163,7 +168,7 @@ for gk, g in groups.items():
     r_lvl, r_notes = rights_for(ids)
     s_lvl, s_note = CHUNK.get(canon, ('ok', 'Genel sivil bilgi; talimat niteliğinde riskli adım yok.'))
     fixed_tr, removed_tr = strip_meta(tr['body'], META_TR, PRESCRIPT_TR, EXTRA_TR)
-    fixed_en, removed_en = strip_meta(en['body'], META_EN, PRESCRIPT_EN)
+    fixed_en, removed_en = strip_meta(en['body'], META_EN, PRESCRIPT_EN, EXTRA_EN)
     editor = []
     if removed_tr:
         editor.append(f'{len(removed_tr)} cümle kullanıcıya değil uygulamaya hitap ediyor (geliştirici notu gibi). Önerilen düzeltme bunları çıkarır.')

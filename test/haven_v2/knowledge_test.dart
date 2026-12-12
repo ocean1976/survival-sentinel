@@ -11,11 +11,25 @@ import 'package:survival_sentinel/services/health_policy.dart';
 /// tekilleştirme ve acil senaryo ayrımı.
 String read(String p) => File(p).readAsStringSync();
 
-ContentStore loadStore(ContentGate gate) {
+/// Kart ve bölümleri taslağa çevirir: onay kapısı mekanizması testleri
+/// paketin güncel onay durumundan bağımsız kalsın diye.
+String asDrafts(String raw) => jsonEncode([
+      for (final c in jsonDecode(raw) as List)
+        {
+          ...(c as Map<String, dynamic>),
+          'review_state': 'draft_needs_review',
+          if (c.containsKey('publication_allowed')) 'publication_allowed': false,
+        }..remove('reviews')
+    ]);
+
+/// [real] true ise paketteki gerçek onaylar kullanılır.
+ContentStore loadStore(ContentGate gate, {bool real = false}) {
   final s = ContentStore(gate: gate);
   s.loadSources(read('assets/haven/sources.csv'));
-  s.loadCardsJson(read('assets/haven/cards.json'));
-  s.loadChunksJson(read('assets/haven/rag_chunks.json'));
+  final cards = read('assets/haven/cards.json');
+  final chunks = read('assets/haven/rag_chunks.json');
+  s.loadCardsJson(real ? cards : asDrafts(cards));
+  s.loadChunksJson(real ? chunks : asDrafts(chunks));
   s.addLegacyAnswers();
   s.rebuildIndex();
   return s;
@@ -88,7 +102,8 @@ void main() {
       final cardIds = s.allCards.map((c) => c.cardId).toSet();
       for (final c in chunks) {
         final words = c.body.trim().split(RegExp(r'\s+')).length;
-        expect(words, inInclusiveRange(140, 320), reason: c.chunkId);
+        // İncelemede uygulamaya hitap eden cümleler çıkarıldı; alt sınır 100.
+        expect(words, inInclusiveRange(100, 320), reason: c.chunkId);
         expect(trees.category(c.category), isNotNull, reason: c.chunkId);
         for (final k in c.scenarioKeys) {
           expect(trees.findScenario(k), isNotNull, reason: '${c.chunkId} $k');
@@ -114,6 +129,38 @@ void main() {
       }
       expect(s.allChunks.where((c) => c.locale == 'tr').length,
           s.allChunks.where((c) => c.locale == 'en').length);
+    });
+  });
+
+  group('incelenmiş paket (2026-12-12)', () {
+    const rejected = {
+      'urgent',
+      'facts',
+      'fallout_health_01',
+      'chemical_exposure_01'
+    };
+    test('92 kayıt (TR+EN) onaylı ve indekste, 8 kayıt reddedildi', () {
+      final s = loadStore(ContentGate.production, real: true);
+      final approved = s.allChunks.where(s.isChunkApproved).toList();
+      expect(approved.length, 92);
+      expect(s.allChunks.length - approved.length, 8);
+      for (final c in s.allChunks.where((c) => !s.isChunkApproved(c))) {
+        expect(rejected, contains(c.canonicalId.split('.').first),
+            reason: c.chunkId);
+      }
+      expect(s.indexedChunkCount, greaterThan(0));
+      expect(s.searchChunks('dondurucu elektrik kesintisi', lang: 'tr'),
+          isNotEmpty);
+    });
+
+    test('onaylı bölümlerde uygulamaya hitap eden cümle kalmadı', () {
+      final s = loadStore(ContentGate.production, real: true);
+      final meta = RegExp(
+          r'(uygulama|kullanıcı|asistan|haven)[^.]*(malıdır|melidir|mamalı|memeli)',
+          caseSensitive: false);
+      for (final c in s.allChunks.where(s.isChunkApproved)) {
+        expect(meta.hasMatch(c.body), isFalse, reason: c.chunkId);
+      }
     });
   });
 

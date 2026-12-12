@@ -123,7 +123,7 @@ void main() {
         expect(trees.findScenario(c.scenarioKey), isNotNull, reason: c.cardId);
         expect(s.source(c.sourceId), isNotNull, reason: c.cardId);
       }
-      expect(s.allCards.where((c) => c.legacy).length, 20);
+      expect(s.allCards.where((c) => c.legacy).length, 14);
     });
   });
 

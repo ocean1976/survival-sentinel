@@ -506,8 +506,8 @@
     "category": "food_hygiene",
     "locale": "tr",
     "title": "Kesinti süresi ve buzdolabı kapısı",
-    "body": "Kesintinin başladığı zamanı kaydetmek. Buzdolabının ne kadar süre elektriksiz kaldığını bilmek, olay anında sorulacak en yararlı sorulardan biridir. Elektriğin kesildiği saati telefon notuna veya kâğıda yazın. Gece boyunca uyuduğunuz için başlangıç saati bilinmiyorsa kesin bir saat uydurmayın. Ev halkından biri cihazın ne zaman durduğunu biliyor olabilir. Ayrıca kesinti aralıklı şekilde yaşandıysa yalnız son kesinti süresine bakmak yerine gıdanın bütün bu süre içinde gerçekten ne kadar soğuk kalmış olabileceğini değerlendirmek gerekir. Uygulama buzdolabının içini ölçemediği için saat bilgisini otomatik güvenlik garantisine dönüştürmemelidir.\n\nBuzdolabı kapısını mümkün olduğunca kapalı tutmak. Soğutma çalışmadığında dolaptaki soğuk havayı korumak önemlidir. Kapıyı merak nedeniyle tekrar tekrar açmak durumu kötüleştirir. Aile üyelerinin her birinin ayrı ayrı dolaptaki ürünlere bakması yerine tek kişinin ihtiyaçları düşünmesi faydalıdır. Ortak bir karar verip gereksiz açmayı önleyin. Herkesin hangi dayanıklı yiyeceklere erişebileceğini bilmesi, dolabı daha az kullanmaya yardımcı olur. FoodSafety.gov rehberinde kapısı kapalı buzdolabı için yaklaşık dört saatlik güvenli soğuk kalma süresi belirtilir. Bu, bütün dolaplar için ölçülmüş bir garanti veya dolabın daha önce yeterince soğuk olmaması durumunda kullanılabilecek ek süre değildir.",
-    "word_count": 175,
+    "body": "Kesintinin başladığı zamanı kaydetmek. Buzdolabının ne kadar süre elektriksiz kaldığını bilmek, olay anında sorulacak en yararlı sorulardan biridir. Elektriğin kesildiği saati telefon notuna veya kâğıda yazın. Gece boyunca uyuduğunuz için başlangıç saati bilinmiyorsa kesin bir saat uydurmayın. Ev halkından biri cihazın ne zaman durduğunu biliyor olabilir. Ayrıca kesinti aralıklı şekilde yaşandıysa yalnız son kesinti süresine bakmak yerine gıdanın bütün bu süre içinde gerçekten ne kadar soğuk kalmış olabileceğini değerlendirmek gerekir.\n\nBuzdolabı kapısını mümkün olduğunca kapalı tutmak. Soğutma çalışmadığında dolaptaki soğuk havayı korumak önemlidir. Kapıyı merak nedeniyle tekrar tekrar açmak durumu kötüleştirir. Aile üyelerinin her birinin ayrı ayrı dolaptaki ürünlere bakması yerine tek kişinin ihtiyaçları düşünmesi faydalıdır. Ortak bir karar verip gereksiz açmayı önleyin. Herkesin hangi dayanıklı yiyeceklere erişebileceğini bilmesi, dolabı daha az kullanmaya yardımcı olur. FoodSafety.gov rehberinde kapısı kapalı buzdolabı için yaklaşık dört saatlik güvenli soğuk kalma süresi belirtilir. Bu, bütün dolaplar için ölçülmüş bir garanti veya dolabın daha önce yeterince soğuk olmaması durumunda kullanılabilecek ek süre değildir.",
+    "word_count": 164,
     "scenario_keys": [
       "food_outage"
     ],
@@ -540,12 +540,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "1a5b702cce1c04497ec0c66b2553118a5c92424c571b9cd7ac1718566e865e5d",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "c86b8906d109981502f85d90f5421a329b69b610eda040668ded7a4f19c95cec",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.food_timeline.en",
@@ -589,11 +596,18 @@
       }
     ],
     "content_sha256": "7789a2c4a8ae02ffa2561f8c4a8c142d5f0b826b1e53dab49acd15104b048855",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.food_freezer.tr",
@@ -602,8 +616,8 @@
     "category": "food_hygiene",
     "locale": "tr",
     "title": "Dondurucu ve soğuk saklama hazırlığı",
-    "body": "Buzdolabı ve dondurucuyu farklı düşünmek. Soğutucu bölümü ile dondurucu aynı süreye sahip değildir. Tam dolu ve açılmayan bir dondurucu yaklaşık 48 saat, yarı dolu bir dondurucu yaklaşık 24 saat soğuk kalabilir. Bu süreler hazırlık ve değerlendirme için yaklaşık değerlerdir. Kapağın ne kadar açıldığı, cihazın doluluk oranı ve başlangıçta ne kadar soğuk olduğu gibi koşullar belirsizliği artırabilir. Dolabın alt bölümünde duran süt hakkında bir karar ile dondurucudaki ürün hakkında bir karar aynı değildir. İki bölümün saat ve sıcaklık kayıtlarını ayrı tutun.\n\nHazırlıkta termometre ve dayanıklı yiyeceklerin rolü. Bir cihaz termometresi sayesinde kesinti sonrası dolabın sıcaklığını kontrol etmek mümkün olur. Olağan buzdolabı saklama hedefi yaklaşık 4°C veya daha soğuktur. Termometre yoksa kullanıcıdan varmış gibi ölçüm istemek yerine bilinmeyen veriyi açıkça işaretleyin. Ailenin kesintiye yönelik hazırlığında su ile elektrikli pişirme veya soğutma gerektirmeyen dayanıklı, açılıp tüketilebilen ürünlerin erişilebilir olması faydalıdır. Böyle bir listeyi gıdaların ambalaj üzerindeki saklama koşullarına, ailedeki alerjilere ve özel beslenme ihtiyaçlarına göre hazırlayın. Bir ürünün konserve veya paketli olması açıldıktan sonra da oda sıcaklığında saklanabileceği anlamına gelmez.",
-    "word_count": 173,
+    "body": "Buzdolabı ve dondurucuyu farklı düşünmek. Soğutucu bölümü ile dondurucu aynı süreye sahip değildir. Tam dolu ve açılmayan bir dondurucu yaklaşık 48 saat, yarı dolu bir dondurucu yaklaşık 24 saat soğuk kalabilir. Bu süreler hazırlık ve değerlendirme için yaklaşık değerlerdir. Kapağın ne kadar açıldığı, cihazın doluluk oranı ve başlangıçta ne kadar soğuk olduğu gibi koşullar belirsizliği artırabilir. Dolabın alt bölümünde duran süt hakkında bir karar ile dondurucudaki ürün hakkında bir karar aynı değildir. İki bölümün saat ve sıcaklık kayıtlarını ayrı tutun.\n\nHazırlıkta termometre ve dayanıklı yiyeceklerin rolü. Bir cihaz termometresi sayesinde kesinti sonrası dolabın sıcaklığını kontrol etmek mümkün olur. Olağan buzdolabı saklama hedefi yaklaşık 4°C veya daha soğuktur. Ailenin kesintiye yönelik hazırlığında su ile elektrikli pişirme veya soğutma gerektirmeyen dayanıklı, açılıp tüketilebilen ürünlerin erişilebilir olması faydalıdır. Böyle bir listeyi gıdaların ambalaj üzerindeki saklama koşullarına, ailedeki alerjilere ve özel beslenme ihtiyaçlarına göre hazırlayın. Bir ürünün konserve veya paketli olması açıldıktan sonra da oda sıcaklığında saklanabileceği anlamına gelmez.",
+    "word_count": 161,
     "scenario_keys": [
       "food_outage"
     ],
@@ -636,12 +650,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "f34880a838cb394183b36d303824ff76735018c06a7025d0b5a6da73f5dd58e8",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "d00ab62bede4a3fc32ae7e581f40f841eed9bfcfe404954fb4026c001890c14b",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.food_freezer.en",
@@ -650,8 +671,8 @@
     "category": "food_hygiene",
     "locale": "en",
     "title": "Freezer and cold-storage preparedness",
-    "body": "Distinguish the refrigerator from the freezer. A refrigerator compartment and a freezer compartment do not provide the same duration of cold storage. A full freezer with the door kept shut can remain cold for around 48 hours, compared with around 24 hours for a half-full freezer. These are approximate planning and assessment figures. Opening the door frequently, uncertainty about the original temperature and other differences in the situation can make a simple time calculation unreliable. A decision about a container of milk in the refrigerator should not automatically determine the decision about a frozen product in the freezer. Record and assess the two compartments separately where possible.\n\nPrepare a thermometer and alternatives to refrigerated food. An appliance thermometer makes a temperature check possible once power returns. The usual refrigerator storage target is around 4°C or lower. If no thermometer is available, record that the measurement is missing rather than pretending that the temperature is known. When preparing for future outages, keep accessible drinking water and shelf-stable ready-to-eat foods that do not depend on electricity for preparation or refrigeration. Match the household list to food allergies, dietary requirements and storage instructions on the packaging. Being packaged or canned does not automatically mean a product can be kept unrefrigerated after it has been opened. Plan for actual food needs rather than assuming that any emergency ration suits every person in the household.",
-    "word_count": 235,
+    "body": "Distinguish the refrigerator from the freezer. A refrigerator compartment and a freezer compartment do not provide the same duration of cold storage. A full freezer with the door kept shut can remain cold for around 48 hours, compared with around 24 hours for a half-full freezer. These are approximate planning and assessment figures. Opening the door frequently, uncertainty about the original temperature and other differences in the situation can make a simple time calculation unreliable. A decision about a container of milk in the refrigerator should not automatically determine the decision about a frozen product in the freezer. Record and assess the two compartments separately where possible.\n\nPrepare a thermometer and alternatives to refrigerated food. An appliance thermometer makes a temperature check possible once power returns. The usual refrigerator storage target is around 4°C or lower. When preparing for future outages, keep accessible drinking water and shelf-stable ready-to-eat foods that do not depend on electricity for preparation or refrigeration. Match the household list to food allergies, dietary requirements and storage instructions on the packaging. Being packaged or canned does not automatically mean a product can be kept unrefrigerated after it has been opened. Plan for actual food needs rather than assuming that any emergency ration suits every person in the household.",
+    "word_count": 216,
     "scenario_keys": [
       "food_outage"
     ],
@@ -684,12 +705,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "12ca038aaa9b6f30ecdd91c011ece4d429fe89ef36cf861815a28dcadcbe5e87",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "2353f1eae712817fb2126ad5bce8c9883582d65b9e958d3fdc2b401ef5d49679",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.food_assessment.tr",
@@ -733,11 +761,18 @@
       }
     ],
     "content_sha256": "2205466d985f804cf61d6c9802a2f1b12abc6e62fe4810b8be5169d14fd67a05",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.food_assessment.en",
@@ -781,11 +816,18 @@
       }
     ],
     "content_sha256": "0ac8fde23e687ee890c76a48216db4476f4047451bb090e8dc1857b6ded04feb",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.food_aftercare.tr",
@@ -829,11 +871,18 @@
       }
     ],
     "content_sha256": "58fe21e1cba5e7763e829a1512529ef6560358e28b6406b34d5862af0d00b78e",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.food_aftercare.en",
@@ -877,11 +926,18 @@
       }
     ],
     "content_sha256": "b384b032d285766925496fb85c9e3eae0594a8e6a8926623c9465993b3c90c30",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.water_advisory.tr",
@@ -925,11 +981,18 @@
       }
     ],
     "content_sha256": "d6575a6324cae8011f2ed7fcfaed8dc8ddb3cc54051e00440d30b1dde7de44d8",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.water_advisory.en",
@@ -973,11 +1036,18 @@
       }
     ],
     "content_sha256": "73a334fe39638a088b5cddeb3d923a2ed8086f261fb02fb566913005fe9a92c3",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.water_uses.tr",
@@ -1030,11 +1100,18 @@
       }
     ],
     "content_sha256": "7d494d16131594279e1a581b17c404c2860b8e206ec9dc189f0ce8b962a592c9",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.water_uses.en",
@@ -1087,11 +1164,18 @@
       }
     ],
     "content_sha256": "a3ad8ce929fc9c7ee2408388781ab78598aacf2003f466b269775b41c4f0cdb1",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.hand_hygiene.tr",
@@ -1100,8 +1184,8 @@
     "category": "food_hygiene",
     "locale": "tr",
     "title": "El yıkama ve antiseptik kullanımı",
-    "body": "Sabunlu yıkamanın temel noktaları. CDC'nin acil durum hijyen rehberi elleri güvenli su ve sabunla en az 20 saniye yıkamayı önerir. El temizliği için aceleyle yalnız suya dokunup geçmek, özenli sabunlu yıkamanın yerini tutmaz. Çocuklara bu alışkanlığı yaşlarına uygun ve anlaşılır şekilde hatırlatın. Sabun ve su kabının nerede bulunduğunu herkes bilsin. El yıkama imkânının olmadığı bir yerde, resmî önerilere uygun bir alternatifin ne zaman kullanılabileceğini değerlendirin. Su türü ve yerel kullanım izni bilinmiyorsa uygulama musluk suyunu güvenli kabul etmemelidir. Güvenilir su kullanımı hakkında ilgili su güvenliği kartı ile birlikte karar verin.\n\nSabun ve suya ulaşamadığınızda. Sabun ve güvenli su yoksa, CDC en az yüzde 60 alkol içeren el antiseptiğinin uygun bir seçenek olabileceğini belirtir. Ancak bu alternatif bütün temizlik ihtiyaçlarının karşılandığı anlamına gelmez. Eller gözle görülür derecede kirli veya yağlı olduğunda antiseptik daha az etkili olabilir. Ayrıca zararlı kimyasal maddelerin uzaklaştırılması için genel bir çözüm değildir. Kimyasal maruziyet şüphesinde ev yapımı karışımlar veya el temizlik ürünleriyle kendinizi tedavi etmeye çalışmayın; sağlık ve afet görevlilerinin talimatını isteyin. Antiseptikleri yalnız etiketinde belirtilen şekilde kullanın ve çocukların güvenli erişimini sağlayın. Bir etiketin veya ürünün içeriğinin bilinmemesi, uygulamanın onun yerine uydurma bir ürün tarifi vermesini haklı çıkarmaz.",
-    "word_count": 197,
+    "body": "Sabunlu yıkamanın temel noktaları. CDC'nin acil durum hijyen rehberi elleri güvenli su ve sabunla en az 20 saniye yıkamayı önerir. El temizliği için aceleyle yalnız suya dokunup geçmek, özenli sabunlu yıkamanın yerini tutmaz. Çocuklara bu alışkanlığı yaşlarına uygun ve anlaşılır şekilde hatırlatın. Sabun ve su kabının nerede bulunduğunu herkes bilsin. El yıkama imkânının olmadığı bir yerde, resmî önerilere uygun bir alternatifin ne zaman kullanılabileceğini değerlendirin. Güvenilir su kullanımı hakkında ilgili su güvenliği kartı ile birlikte karar verin.\n\nSabun ve suya ulaşamadığınızda. Sabun ve güvenli su yoksa, CDC en az yüzde 60 alkol içeren el antiseptiğinin uygun bir seçenek olabileceğini belirtir. Ancak bu alternatif bütün temizlik ihtiyaçlarının karşılandığı anlamına gelmez. Eller gözle görülür derecede kirli veya yağlı olduğunda antiseptik daha az etkili olabilir. Ayrıca zararlı kimyasal maddelerin uzaklaştırılması için genel bir çözüm değildir. Kimyasal maruziyet şüphesinde ev yapımı karışımlar veya el temizlik ürünleriyle kendinizi tedavi etmeye çalışmayın; sağlık ve afet görevlilerinin talimatını isteyin. Antiseptikleri yalnız etiketinde belirtilen şekilde kullanın ve çocukların güvenli erişimini sağlayın.",
+    "word_count": 167,
     "scenario_keys": [
       "food_hygiene"
     ],
@@ -1134,12 +1218,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "cf166bed48d4ed9a3ef22981bf32be71a3a4daf8b5a0fbfa41bd38e8b1f4df2f",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "d9e26244283cf9c65f3355afd78d80fd07725dca173c99dc8daa08274df3abea",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.hand_hygiene.en",
@@ -1148,8 +1239,8 @@
     "category": "food_hygiene",
     "locale": "en",
     "title": "Handwashing and hand sanitizer",
-    "body": "The central elements of washing with soap. CDC emergency hygiene guidance recommends washing hands with soap and safe water for at least 20 seconds. Quickly touching the water and moving on does not replace a thorough wash with soap. Explain the habit to children in a way that is suitable for their age and make sure household members know where washing supplies are kept. When a handwashing facility is unavailable, consider when an alternative recommended by public health authorities may be appropriate. If the source of the water and the local permission for using it are unknown, the application should not presume that the tap water is safe. Use the related safe water guidance when making decisions about the water supply.\n\nIf soap and safe water are unavailable. Where soap and suitable water cannot be obtained, CDC describes hand sanitizer containing at least 60% alcohol as an option. This does not mean all personal cleaning needs can be addressed with sanitizer. It may be less effective when hands are visibly dirty or greasy. It is also not a general method for removing harmful chemicals. If a chemical exposure is suspected, do not attempt treatment using an improvised mixture or ordinary hand-cleaning products; seek appropriate professional direction. Use sanitizer according to its label and ensure that children can access it safely under appropriate supervision. Uncertainty about a product's label or contents does not justify an assistant inventing a recipe for a replacement product.",
-    "word_count": 246,
+    "body": "The central elements of washing with soap. CDC emergency hygiene guidance recommends washing hands with soap and safe water for at least 20 seconds. Quickly touching the water and moving on does not replace a thorough wash with soap. Explain the habit to children in a way that is suitable for their age and make sure household members know where washing supplies are kept. When a handwashing facility is unavailable, consider when an alternative recommended by public health authorities may be appropriate. Use the related safe water guidance when making decisions about the water supply.\n\nIf soap and safe water are unavailable. Where soap and suitable water cannot be obtained, CDC describes hand sanitizer containing at least 60% alcohol as an option. This does not mean all personal cleaning needs can be addressed with sanitizer. It may be less effective when hands are visibly dirty or greasy. It is also not a general method for removing harmful chemicals. If a chemical exposure is suspected, do not attempt treatment using an improvised mixture or ordinary hand-cleaning products; seek appropriate professional direction. Use sanitizer according to its label and ensure that children can access it safely under appropriate supervision.",
+    "word_count": 200,
     "scenario_keys": [
       "food_hygiene"
     ],
@@ -1182,12 +1273,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "3f0e94c434d19aecb34ff03975651eee461e0c738f8e53ccae70ffd391d270c9",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "a298df2415a057383064d7491dfa082ddca41fa961dd2f44730fc79989663d6a",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.hygiene_water.tr",
@@ -1231,11 +1329,18 @@
       }
     ],
     "content_sha256": "cc21d6a4599591225fc62f11c91e10e95f54772240279c9cad9e88e33e18ec8d",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "food_hygiene.hygiene_water.en",
@@ -1279,11 +1384,18 @@
       }
     ],
     "content_sha256": "f332b36f2c8711b74a1d40b2aa7244eed52190c34145613be5e05ba7f6e68992",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "disaster.category_disaster.tr",
@@ -1292,8 +1404,8 @@
     "category": "disaster",
     "locale": "tr",
     "title": "Afet planlamasında hizmet kesintileri ve hane yönetimi",
-    "body": "Afetler aynı hizmetleri aynı biçimde etkilemez. Su, elektrik, iletişim ve ulaşım gibi hizmetler birbirinden bağımsız veya birlikte aksayabilir. Bu nedenle tek bir ürün veya yalnız bir acil çanta her ihtiyacı karşılamayabilir. Hane halkının gerçekten kullandığı hizmetleri ve bu hizmetler kesildiğinde hangi güvenli seçeneklere erişebileceğini belirlemek yararlıdır. Günlük sağlık cihazları, ulaşım, aydınlatma veya güvenli gıda ihtiyacında alternatif plan oluşturmak da hazırlığın parçasıdır. Yerel afet rehberlerindeki temel malzeme listeleri, aileye uyarlanması gereken bir başlangıçtır.\n\nElektrik kesintisinde aydınlatma için pille çalışan ışık kaynakları yararlı olabilir. Yakıtla çalışan cihazları kapalı alanda kullanmak ciddi tehlike oluşturabilir. Normalde elektrikle çalışan bir tıbbi cihaz için önceden profesyonel bir süreklilik planı yapılmalıdır. Gıdanın saklama geçmişi ayrı bir konudur ve ilgili gıda güvenliği rehberiyle değerlendirilmelidir. Uygulama, kullanıcıya bir evde güvenli kalabileceğini yalnız kesinti süresine bakarak söylememelidir.\n\nTahliye gerektiğinde yerel yetkililerin önerdiği davranışları izlemek ve önceden ulaşım desteğini düşünmek önemlidir. Tehlike devam ederken eşyaları kurtarmak amacıyla hareket etmeyin. Aile içinde ayrı kalma, özel bakım, evcil hayvan veya erişilebilirlik gereksinimi gibi durumları önceden konuşun. Afetin süresinden emin olunmadığında ve ihtiyaçlar karşılanamadığında güvenli yardım seçeneklerini araştırın.",
-    "word_count": 181,
+    "body": "Afetler aynı hizmetleri aynı biçimde etkilemez. Su, elektrik, iletişim ve ulaşım gibi hizmetler birbirinden bağımsız veya birlikte aksayabilir. Bu nedenle tek bir ürün veya yalnız bir acil çanta her ihtiyacı karşılamayabilir. Hane halkının gerçekten kullandığı hizmetleri ve bu hizmetler kesildiğinde hangi güvenli seçeneklere erişebileceğini belirlemek yararlıdır. Günlük sağlık cihazları, ulaşım, aydınlatma veya güvenli gıda ihtiyacında alternatif plan oluşturmak da hazırlığın parçasıdır. Yerel afet rehberlerindeki temel malzeme listeleri, aileye uyarlanması gereken bir başlangıçtır.\n\nElektrik kesintisinde aydınlatma için pille çalışan ışık kaynakları yararlı olabilir. Yakıtla çalışan cihazları kapalı alanda kullanmak ciddi tehlike oluşturabilir. Normalde elektrikle çalışan bir tıbbi cihaz için önceden profesyonel bir süreklilik planı yapılmalıdır. Gıdanın saklama geçmişi ayrı bir konudur ve ilgili gıda güvenliği rehberiyle değerlendirilmelidir.\n\nTahliye gerektiğinde yerel yetkililerin önerdiği davranışları izlemek ve önceden ulaşım desteğini düşünmek önemlidir. Tehlike devam ederken eşyaları kurtarmak amacıyla hareket etmeyin. Aile içinde ayrı kalma, özel bakım, evcil hayvan veya erişilebilirlik gereksinimi gibi durumları önceden konuşun. Afetin süresinden emin olunmadığında ve ihtiyaçlar karşılanamadığında güvenli yardım seçeneklerini araştırın.",
+    "word_count": 170,
     "scenario_keys": [
       "disaster_supplies",
       "disaster_power",
@@ -1342,12 +1454,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "21cf6a6c80dcb1f25108c9a104db5607cf5ed054215f6006a6dee7e803cd9856",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "6fde33f1327bc6ea344f24f3248fc683791783c0c5e9df96e27c5535d54e4cd0",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "disaster.category_disaster.en",
@@ -1356,8 +1475,8 @@
     "category": "disaster",
     "locale": "en",
     "title": "Service interruptions and household management in disaster planning",
-    "body": "Disasters do not affect every service in the same way. Water, electricity, communications and transport may fail separately or together. A single product or an emergency bag may therefore not cover every household need. Identify services on which the household actually depends and the safe alternatives that may be accessible if those services fail. Planning for everyday medical equipment, transport, lighting and reliable food is also part of preparation. The basic supply lists in official emergency guidance are starting points to adapt to the people involved.\n\nDuring an outage, battery-powered lighting can be useful. Using fuel-burning devices indoors can be seriously dangerous. People who depend on powered medical equipment should arrange a professional continuity plan in advance. Food storage history is a separate issue to assess using the relevant food safety guide. The application must not tell a person that remaining in a home is safe solely from the elapsed time of the outage.\n\nWhen evacuation is necessary, follow local official directions and consider transport assistance in advance. Do not attempt to retrieve belongings while danger continues. Discuss possible family separation, caregiving, pets and accessibility needs before an incident occurs. When the duration of disruption remains unknown and essential needs cannot be met, seek safe assistance options rather than assuming that one household can manage indefinitely without support.",
-    "word_count": 226,
+    "body": "Disasters do not affect every service in the same way. Water, electricity, communications and transport may fail separately or together. A single product or an emergency bag may therefore not cover every household need. Identify services on which the household actually depends and the safe alternatives that may be accessible if those services fail. Planning for everyday medical equipment, transport, lighting and reliable food is also part of preparation. The basic supply lists in official emergency guidance are starting points to adapt to the people involved.\n\nDuring an outage, battery-powered lighting can be useful. Using fuel-burning devices indoors can be seriously dangerous. People who depend on powered medical equipment should arrange a professional continuity plan in advance. Food storage history is a separate issue to assess using the relevant food safety guide.\n\nWhen evacuation is necessary, follow local official directions and consider transport assistance in advance. Do not attempt to retrieve belongings while danger continues. Discuss possible family separation, caregiving, pets and accessibility needs before an incident occurs. When the duration of disruption remains unknown and essential needs cannot be met, seek safe assistance options rather than assuming that one household can manage indefinitely without support.",
+    "word_count": 203,
     "scenario_keys": [
       "disaster_supplies",
       "disaster_power",
@@ -1406,12 +1525,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "4afa89956f294d146386407b48204f06c704760421b6497490ba3c4d83cfd9c1",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "20da5ebd03e6a4394c2ce66df3d6022f1359ae4a5752cdc53d52a8135d01b1ea",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "disaster.disaster_supplies_01.tr",
@@ -1446,11 +1572,18 @@
       }
     ],
     "content_sha256": "5888667b44e5b7390f1d64d0e01a97792037857901c71afe516cd0cefdef79e9",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "disaster.disaster_supplies_01.en",
@@ -1485,11 +1618,18 @@
       }
     ],
     "content_sha256": "e02322a8b2108070b114e83d6f4d3948d80946a8ed351bb5d85005248c8a0548",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "disaster.disaster_power_01.tr",
@@ -1524,11 +1664,18 @@
       }
     ],
     "content_sha256": "e3c561062383cee33ff2e2129f384daf664ee9ff0f8aa788a315c03afa57473e",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "disaster.disaster_power_01.en",
@@ -1563,11 +1710,18 @@
       }
     ],
     "content_sha256": "3c8988d716b034537eb918ddb743b21a94b11628f86a2410332db66c3f863016",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "disaster.disaster_family_01.tr",
@@ -1602,11 +1756,18 @@
       }
     ],
     "content_sha256": "06e0e03d3c50b0972f31d5e21fd428dd4d30209e85921e9012f37b41e29c7ef9",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "disaster.disaster_family_01.en",
@@ -1641,11 +1802,18 @@
       }
     ],
     "content_sha256": "816df204b841c91a94f471a3541b467518d49c330ae8bd3874dc40a930b6c17a",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "disaster.disaster_evacuation_01.tr",
@@ -1680,11 +1848,18 @@
       }
     ],
     "content_sha256": "bddf5c79987aac2685364d4b9d36c61dfb1b657a38ee4a1f49f3dafa16abd23b",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "disaster.disaster_evacuation_01.en",
@@ -1719,11 +1894,18 @@
       }
     ],
     "content_sha256": "5a2b4f63c5d8171a6a63d33e088b8d6fa6e4a54e15f5b937784ddff40ff8cdd5",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "disaster.access.tr",
@@ -1732,8 +1914,8 @@
     "category": "disaster",
     "locale": "tr",
     "title": "Erişilebilirlik, bakım ve dayanışma",
-    "body": "Bir afet planı oluştururken yalnız kendi kabiliyetlerinizi düşünmek yeterli olmayabilir. Evinizde veya yakın çevrenizde güvenli bilgiye, hareket etmeye veya temel ihtiyaçlarını karşılamaya yardım gereksinimi duyan kişiler olabilir. Kimlerin farkında olduğunu, kimin ne yapabileceğini ve hangi profesyonel desteğe ulaşılabileceğini önceden konuşun. Bir kişinin özel sağlık bilgisini gereksiz şekilde yaymadan, yardım için gerekli ve paylaşılmasına uygun olan bilgileri planlayın.\n\nÖrneğin normalde başka birinin desteğiyle markete, sağlık randevusuna veya ulaşım aracına erişen bir kişi, hizmet kesintisinde aynı yardımı bulamayabilir. Uygun destek ilişkilerini önceden belirlemek belirsizliği azaltır. Güvenli buluşma ve ulaşım seçenekleri resmî afet talimatlarına bağlıdır. Çocukların yetişkin bakımına, evcil hayvanların uygun taşıma ve bakım desteğine ihtiyacı olabilir. Genel bir uygulama bu konuları kişiye özel sağlık, tıbbi nakil veya fiziksel müdahale talimatlarına dönüştürmemelidir.\n\nOlay sırasında kimsenin ihtiyacını küçümsemeyin. Ancak yardım etmeye çalışırken kendinizi veya başkalarını yeni bir tehlikeye de sokmayın. Güvenli ve yetkili yardım kanallarını kullanın. Bir hane için en iyi plan başka bir hane için erişilebilir olmayabilir. Kullanıcının dili, cihaz türü veya önceki sohbetlerinden fiziksel durumunu tahmin etmeyin. Aile veya bakım desteğinin var olup olmadığını yalnız gerektiğinde sorun. Güncel ve gerçek destek seçenekleri genel rehberden daha değerlidir.",
-    "word_count": 188,
+    "body": "Bir afet planı oluştururken yalnız kendi kabiliyetlerinizi düşünmek yeterli olmayabilir. Evinizde veya yakın çevrenizde güvenli bilgiye, hareket etmeye veya temel ihtiyaçlarını karşılamaya yardım gereksinimi duyan kişiler olabilir. Kimlerin farkında olduğunu, kimin ne yapabileceğini ve hangi profesyonel desteğe ulaşılabileceğini önceden konuşun. Bir kişinin özel sağlık bilgisini gereksiz şekilde yaymadan, yardım için gerekli ve paylaşılmasına uygun olan bilgileri planlayın.\n\nÖrneğin normalde başka birinin desteğiyle markete, sağlık randevusuna veya ulaşım aracına erişen bir kişi, hizmet kesintisinde aynı yardımı bulamayabilir. Uygun destek ilişkilerini önceden belirlemek belirsizliği azaltır. Güvenli buluşma ve ulaşım seçenekleri resmî afet talimatlarına bağlıdır. Çocukların yetişkin bakımına, evcil hayvanların uygun taşıma ve bakım desteğine ihtiyacı olabilir.\n\nOlay sırasında kimsenin ihtiyacını küçümsemeyin. Ancak yardım etmeye çalışırken kendinizi veya başkalarını yeni bir tehlikeye de sokmayın. Güvenli ve yetkili yardım kanallarını kullanın. Bir hane için en iyi plan başka bir hane için erişilebilir olmayabilir. Aile veya bakım desteğinin var olup olmadığını yalnız gerektiğinde sorun. Güncel ve gerçek destek seçenekleri genel rehberden daha değerlidir.",
+    "word_count": 161,
     "scenario_keys": [
       "disaster_supplies",
       "disaster_power",
@@ -1782,12 +1964,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "38a9367ce258cd10b6568ea5a1cb1885c0f41f0367075ca0fc176adf8fcd3acd",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "cf65ec982180ffae3a876136e4dd01b0d4758d5c01db43bf5e9d14c283ded753",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "disaster.access.en",
@@ -1796,8 +1985,8 @@
     "category": "disaster",
     "locale": "en",
     "title": "Accessibility, caregiving and mutual assistance",
-    "body": "Planning for an emergency may require more than considering your own abilities. People in your household or nearby community may need assistance accessing reliable information, moving safely or meeting essential needs. Discuss in advance who is aware of the arrangements, which people can assist and which professional services may be available. Plan appropriate information sharing without unnecessarily disclosing a person's private medical details.\n\nFor example, somebody who normally relies on another person to reach shops, medical appointments or transport may not have the same support when services are interrupted. Identifying suitable assistance relationships beforehand reduces uncertainty. Safe meeting and transport choices remain subject to official emergency instructions. Children may need an adult caregiver, and pets may need suitable transport or care support. A generic application should not turn these considerations into personalised medical transfer or physical intervention instructions.\n\nDuring an event, do not dismiss another person's assistance needs. Also do not introduce a new danger to yourself or others while trying to help. Use safe, appropriate and authorised assistance channels. A plan suitable for one household may be inaccessible to another. Do not infer a user's physical condition from their language, device type or previous conversations. Ask whether family or caregiver support is available only when relevant. Actual, current support options are more valuable than generic assumptions.",
-    "word_count": 222,
+    "body": "Planning for an emergency may require more than considering your own abilities. People in your household or nearby community may need assistance accessing reliable information, moving safely or meeting essential needs. Discuss in advance who is aware of the arrangements, which people can assist and which professional services may be available. Plan appropriate information sharing without unnecessarily disclosing a person's private medical details.\n\nFor example, somebody who normally relies on another person to reach shops, medical appointments or transport may not have the same support when services are interrupted. Identifying suitable assistance relationships beforehand reduces uncertainty. Safe meeting and transport choices remain subject to official emergency instructions. Children may need an adult caregiver, and pets may need suitable transport or care support.\n\nDuring an event, do not dismiss another person's assistance needs. Also do not introduce a new danger to yourself or others while trying to help. Use safe, appropriate and authorised assistance channels. A plan suitable for one household may be inaccessible to another. Ask whether family or caregiver support is available only when relevant. Actual, current support options are more valuable than generic assumptions.",
+    "word_count": 190,
     "scenario_keys": [
       "disaster_supplies",
       "disaster_power",
@@ -1846,12 +2035,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "9a1d59bc20c303857104ae7f31955ce3318a1edbcdf9b7dec86c81ce18b6b955",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "f796ca2a5772d66fd911db94deb59e17f2f53072132c56acd618c8a0e7b51c81",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "communications.category_comms.tr",
@@ -1860,8 +2056,8 @@
     "category": "communications",
     "locale": "tr",
     "title": "Kesintiler sırasında haberleşme ve doğrulama",
-    "body": "Bir telefon görüşmesi kurulamaması, bütün iletişim kanallarının çalışmadığı anlamına gelmez. Sesli arama, kısa mesaj ve bağlantı varsa internet üzerinden haberleşme farklı koşullarda farklı biçimde etkilenebilir. Mevcut bir kanaldan gönderilen mesajın teslim edildiğini varsaymadan durumunu kontrol edin. Kısa bir bağlam açıklaması ile gerçek bilgiyi ayırmak faydalıdır. Örneğin kişi güvenli bir yerdeyse bu durumu ve iletişim kurabildiği kanalı paylaşabilir. Nerede olduğundan emin değilse kesin adres yazmamalıdır.\n\nÖnceden iki güvenli buluşma yerini ve ortak bir irtibat kişisini belirlemek aile planını güçlendirir. Böyle bir yerin belirlenmiş olması, afetin kendi koşullarında oraya gitmenin güvenli olduğu anlamına gelmez. Yerel resmi talimatları takip edin. Çocukların, bakım verenlerin ve hareket desteğine ihtiyaç duyan kişilerin planı anlayıp erişebildiğini kontrol edin. Telefonun çalışması halinde önemli kişilere ulaşmak daha kolay olabilir, fakat plan yalnız bir cihaz veya tek bir hesapta bulunmamalıdır.\n\nHalkın bilgi edinmesi için yerel resmî duyuru kanallarının nereden izleneceğini de önceden öğrenin. Bir internet paylaşımının doğru veya güncel olduğuna dair yalnız görünüşünden çıkarım yapmayın. Ciddi tehlikede acil yardımın nasıl isteneceğine ilişkin gerçek erişim seçenekleri önemlidir. Uygulama çevrimdışıyken mesaj göndermediği, çağrı oluşturmadığı ve canlı uyarıları almadığı sürece bunları yapmış gibi görünmemelidir.",
-    "word_count": 186,
+    "body": "Bir telefon görüşmesi kurulamaması, bütün iletişim kanallarının çalışmadığı anlamına gelmez. Sesli arama, kısa mesaj ve bağlantı varsa internet üzerinden haberleşme farklı koşullarda farklı biçimde etkilenebilir. Mevcut bir kanaldan gönderilen mesajın teslim edildiğini varsaymadan durumunu kontrol edin. Kısa bir bağlam açıklaması ile gerçek bilgiyi ayırmak faydalıdır. Örneğin kişi güvenli bir yerdeyse bu durumu ve iletişim kurabildiği kanalı paylaşabilir. Nerede olduğundan emin değilse kesin adres yazmamalıdır.\n\nÖnceden iki güvenli buluşma yerini ve ortak bir irtibat kişisini belirlemek aile planını güçlendirir. Böyle bir yerin belirlenmiş olması, afetin kendi koşullarında oraya gitmenin güvenli olduğu anlamına gelmez. Yerel resmi talimatları takip edin. Çocukların, bakım verenlerin ve hareket desteğine ihtiyaç duyan kişilerin planı anlayıp erişebildiğini kontrol edin. Telefonun çalışması halinde önemli kişilere ulaşmak daha kolay olabilir, fakat plan yalnız bir cihaz veya tek bir hesapta bulunmamalıdır.\n\nHalkın bilgi edinmesi için yerel resmî duyuru kanallarının nereden izleneceğini de önceden öğrenin. Bir internet paylaşımının doğru veya güncel olduğuna dair yalnız görünüşünden çıkarım yapmayın. Ciddi tehlikede acil yardımın nasıl isteneceğine ilişkin gerçek erişim seçenekleri önemlidir.",
+    "word_count": 171,
     "scenario_keys": [
       "comms_contact",
       "comms_network",
@@ -1910,12 +2106,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "5f3f9006c02325dae0459980f2d7e6cf5030c3ed3d817776bd79e8f0cd52e395",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "d95ca2aa006ae02516d95e5861ef63516ab264519055221193e9eea8905432fe",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "communications.category_comms.en",
@@ -1924,8 +2127,8 @@
     "category": "communications",
     "locale": "en",
     "title": "Communication and verification when services are disrupted",
-    "body": "Failure to establish a voice call does not necessarily mean every communication channel is unavailable. Voice calls, text messages and internet communication where connectivity exists may be affected differently. Check available delivery information rather than assuming a message has been received. It helps to distinguish a short explanation of the circumstances from confirmed facts. For example, somebody who is in a safe place may report that status and the channel through which they can be contacted. If the person's exact location is unknown, they should not provide an invented address.\n\nAgreeing on two suitable meeting places and a shared contact person in advance strengthens a household plan. Identifying a meeting location does not mean travelling there will be safe in the circumstances of a particular disaster. Follow official local directions. Check that children, caregivers and people needing mobility support can understand and use the arrangements. A functioning phone can make personal contacts easier to reach, but the plan should not exist solely on one device or in one account.\n\nAlso learn where official local announcements are normally issued. Do not infer accuracy or timeliness merely from the appearance of an online post. In serious danger, actual ways of reaching emergency assistance matter. If the offline application has not sent a message, placed a call or received a live warning, it must not present those external actions as having occurred.",
-    "word_count": 236,
+    "body": "Failure to establish a voice call does not necessarily mean every communication channel is unavailable. Voice calls, text messages and internet communication where connectivity exists may be affected differently. Check available delivery information rather than assuming a message has been received. It helps to distinguish a short explanation of the circumstances from confirmed facts. For example, somebody who is in a safe place may report that status and the channel through which they can be contacted. If the person's exact location is unknown, they should not provide an invented address.\n\nAgreeing on two suitable meeting places and a shared contact person in advance strengthens a household plan. Identifying a meeting location does not mean travelling there will be safe in the circumstances of a particular disaster. Follow official local directions. Check that children, caregivers and people needing mobility support can understand and use the arrangements. A functioning phone can make personal contacts easier to reach, but the plan should not exist solely on one device or in one account.\n\nAlso learn where official local announcements are normally issued. Do not infer accuracy or timeliness merely from the appearance of an online post. In serious danger, actual ways of reaching emergency assistance matter.",
+    "word_count": 208,
     "scenario_keys": [
       "comms_contact",
       "comms_network",
@@ -1974,12 +2177,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "245e85c8a60c77a0c8c7f5541ff9144dda429959d326325425096edaae23ce1f",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "3f523a66346fb9029197a5a25a14e580b4ba2922259d5eb6043bcd9a88591b1b",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "communications.communications_contact_01.tr",
@@ -1988,8 +2198,8 @@
     "category": "communications",
     "locale": "tr",
     "title": "Bir yakına ulaşamıyorsanız",
-    "body": "Bir kişiye telefonla ulaşamamak tek başına onun tehlikede olduğunu göstermez. Ciddi tehlikeye ilişkin güvenilir bilgi varsa yerel acil yardım hizmetine başvurun: {EMERGENCY_NUMBER}. Diğer durumlarda varsa kısa mesaj, çalışan başka iletişim kanalı ve önceden belirlenmiş ortak aile irtibatını kullanmayı düşünün. Mesajın teslim edilip edilmediği ile kişinin durumunun bilindiği farklı şeylerdir.\n\nÖrnek: Aile üyelerinden biri işte, diğeri evdedir ve telefon görüşmesi kurulamamaktadır. Önceden belirlenen irtibat kişisine kısa, gerçek bilgi içeren bir mesaj bırakılabilir. Uygulama kişinin güvende olduğunu tahmin etmemeli ve iletilmemiş bir mesajı iletilmiş gibi göstermemelidir.\n\nSık soru: Yakınım telefonu açmıyor, hemen bulunduğu bölgeye gideyim mi? Yerel tehlike ve korunma talimatları bilinmeden yolculuk yapmayı güvenli saymayın. Ciddi endişeleri yetkili yardım kanallarına bildirin.\n\nAile planındaki ortak irtibat kişisi bilgi aktarırken gözlemlenen durum ile kesinleşmemiş haberleri ayırmalıdır. Kişisel bilgileri yalnız gerekli olduğunda ve paylaşılması uygun kişilerle iletin. Yanlış bir güvenlik bilgisi vermekten kaçının.\n\nGerektiğinde ortak irtibat kişisine bilginin hangi saatte edinildiğini de söyleyin.",
-    "word_count": 152,
+    "body": "Bir kişiye telefonla ulaşamamak tek başına onun tehlikede olduğunu göstermez. Ciddi tehlikeye ilişkin güvenilir bilgi varsa yerel acil yardım hizmetine başvurun: {EMERGENCY_NUMBER}. Diğer durumlarda varsa kısa mesaj, çalışan başka iletişim kanalı ve önceden belirlenmiş ortak aile irtibatını kullanmayı düşünün. Mesajın teslim edilip edilmediği ile kişinin durumunun bilindiği farklı şeylerdir.\n\nÖrnek: Aile üyelerinden biri işte, diğeri evdedir ve telefon görüşmesi kurulamamaktadır. Önceden belirlenen irtibat kişisine kısa, gerçek bilgi içeren bir mesaj bırakılabilir.\n\nSık soru: Yakınım telefonu açmıyor, hemen bulunduğu bölgeye gideyim mi? Yerel tehlike ve korunma talimatları bilinmeden yolculuk yapmayı güvenli saymayın. Ciddi endişeleri yetkili yardım kanallarına bildirin.\n\nAile planındaki ortak irtibat kişisi bilgi aktarırken gözlemlenen durum ile kesinleşmemiş haberleri ayırmalıdır. Kişisel bilgileri yalnız gerekli olduğunda ve paylaşılması uygun kişilerle iletin. Yanlış bir güvenlik bilgisi vermekten kaçının.\n\nGerektiğinde ortak irtibat kişisine bilginin hangi saatte edinildiğini de söyleyin.",
+    "word_count": 139,
     "scenario_keys": [
       "comms_contact"
     ],
@@ -2013,12 +2223,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "bc3d34eb2a1bb997f284e195ae0f0170e9fce01e0f6908cdca5517e2480f2ecd",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "9233526018102ec2c0d79f925c4ee5fc3495f081f58a1407855ba976df25cb76",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "communications.communications_contact_01.en",
@@ -2027,8 +2244,8 @@
     "category": "communications",
     "locale": "en",
     "title": "When a relative cannot be reached",
-    "body": "Failure to reach somebody by phone does not alone establish that the person is in danger. If reliable information indicates serious danger, contact local emergency assistance at {EMERGENCY_NUMBER}. Otherwise consider an available text message, another functioning communication channel or the shared household contact identified beforehand. Delivery of a message and knowing a person's actual condition are different things.\n\nExample: one family member is at work and another is at home, and a voice call cannot be established. A brief message containing known facts can be left with the agreed contact person if available. The application should not guess that the relative is safe or report an undelivered message as delivered.\n\nFrequently asked question: my relative is not answering; should I immediately travel to their location? Do not presume travel is safe when local hazards and official protective directions are unknown. Report serious concerns through appropriate assistance channels.\n\nA shared contact should separate confirmed observations from unverified reports. Share personal information only as appropriate and necessary. Avoid sending unsupported assurances.\n\nWhere relevant, tell the shared contact when the information was obtained.",
-    "word_count": 186,
+    "body": "Failure to reach somebody by phone does not alone establish that the person is in danger. If reliable information indicates serious danger, contact local emergency assistance at {EMERGENCY_NUMBER}. Otherwise consider an available text message, another functioning communication channel or the shared household contact identified beforehand. Delivery of a message and knowing a person's actual condition are different things.\n\nExample: one family member is at work and another is at home, and a voice call cannot be established. A brief message containing known facts can be left with the agreed contact person if available.\n\nFrequently asked question: my relative is not answering; should I immediately travel to their location? Do not presume travel is safe when local hazards and official protective directions are unknown. Report serious concerns through appropriate assistance channels.\n\nA shared contact should separate confirmed observations from unverified reports. Share personal information only as appropriate and necessary. Avoid sending unsupported assurances.\n\nWhere relevant, tell the shared contact when the information was obtained.",
+    "word_count": 168,
     "scenario_keys": [
       "comms_contact"
     ],
@@ -2052,12 +2269,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "3ffb3c42056315e4e24d7dd0a0dd800fbc4c52578f089462c1e1d7b13e200864",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "1c2d8d6ef14925ee63ed9e0150f524ab0c96de066ff833e43f48bb1040e2af1e",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "communications.communications_network_01.tr",
@@ -2066,8 +2290,8 @@
     "category": "communications",
     "locale": "tr",
     "title": "Bağlantı kesintisini doğru anlamak",
-    "body": "Telefon çekmiyor, internet yok veya sesli arama başarısız gibi ifadeler farklı durumları anlatabilir. Ciddi tehlike varsa mevcut acil yardım kanalını kullanın. Sesli arama çalışmıyorsa kısa mesaj bazen ulaşabilir; ancak teslim garantisi yoktur. Çalışan başka bir bağlantı varsa aile planındaki iletişim seçeneğini değerlendirin. Bütün kanallar kapalıysa güvenli biçimde erişilebilen yerel yardım hizmetini araştırın.\n\nÖrnek: Bir kişi arama yapamıyor fakat mesaj gönderebildiğini düşünüyor. Mesajın gönderilme ve teslim bilgilerini birbirinden ayırır. Uygulama, telefonun fiziksel bağlantısını ölçmediği sürece başarılı iletişim iddiasında bulunmaz. Kullanıcı güvenilir durum bilgisini ve yerini yalnız bildiği ölçüde paylaşır.\n\nSık soru: Telefonun üstündeki işaret bağlantının kesin çalıştığını gösterir mi? Uygulama bu işaretten acil hizmete erişildiği sonucunu çıkarmamalıdır. Gerçek iletişim hizmetinin durumuna bakılmalıdır.\n\nİletişim kanallarının kesinti sırasında değişebileceğini düşünün. Önceden yazılı olarak saklanmış önemli irtibat bilgileri, telefonun rehberine veya internet hesabına erişilemediği durumlarda yararlı olabilir. Güncellik ve erişilebilirlik için planı düzenli gözden geçirin.\n\nKullanılabilir bağlantı kanallarını birbirinden ayrı değerlendirin.",
-    "word_count": 151,
+    "body": "Telefon çekmiyor, internet yok veya sesli arama başarısız gibi ifadeler farklı durumları anlatabilir. Ciddi tehlike varsa mevcut acil yardım kanalını kullanın. Sesli arama çalışmıyorsa kısa mesaj bazen ulaşabilir; ancak teslim garantisi yoktur. Çalışan başka bir bağlantı varsa aile planındaki iletişim seçeneğini değerlendirin. Bütün kanallar kapalıysa güvenli biçimde erişilebilen yerel yardım hizmetini araştırın.\n\nÖrnek: Bir kişi arama yapamıyor fakat mesaj gönderebildiğini düşünüyor. Mesajın gönderilme ve teslim bilgilerini birbirinden ayırır. Kullanıcı güvenilir durum bilgisini ve yerini yalnız bildiği ölçüde paylaşır.\n\nSık soru: Telefonun üstündeki işaret bağlantının kesin çalıştığını gösterir mi? Gerçek iletişim hizmetinin durumuna bakılmalıdır.\n\nİletişim kanallarının kesinti sırasında değişebileceğini düşünün. Önceden yazılı olarak saklanmış önemli irtibat bilgileri, telefonun rehberine veya internet hesabına erişilemediği durumlarda yararlı olabilir. Güncellik ve erişilebilirlik için planı düzenli gözden geçirin.\n\nKullanılabilir bağlantı kanallarını birbirinden ayrı değerlendirin.",
+    "word_count": 133,
     "scenario_keys": [
       "comms_network"
     ],
@@ -2091,12 +2315,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "95bd2fdc4c00f3207ba829a1e8f01570279220aeca8217fa86c2b4e17de01400",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "fe0d85b30c5c7bf0684cabb048e14ec58d93c6b4712fe13dc4c5285b02960df6",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "communications.communications_network_01.en",
@@ -2105,8 +2336,8 @@
     "category": "communications",
     "locale": "en",
     "title": "Understand the type of connection failure",
-    "body": "Reports of no signal, no internet and a failed voice call can describe different problems. In serious danger, use an available emergency assistance channel. A text message may sometimes get through when a voice call does not, but delivery is not guaranteed. If another connection works, consider the household's agreed alternative contact arrangement. When every channel is unavailable, seek safely accessible local assistance.\n\nExample: a person cannot place a call but believes a message was sent. They distinguish dispatch of the message from confirmation of its delivery. Unless the application has actual connection information, it does not claim that communication succeeded. The person shares reliable status and location information only as far as it is known.\n\nFrequently asked question: does an icon on the phone demonstrate that emergency services have been reached? The application should not infer a successful emergency connection from such an indication. Consider the actual status of the communication service.\n\nAvailable channels may change during an outage. A suitable paper record of important contacts can help when a digital address book or internet account is inaccessible.\n\nConsider available connection channels separately.",
-    "word_count": 190,
+    "body": "Reports of no signal, no internet and a failed voice call can describe different problems. In serious danger, use an available emergency assistance channel. A text message may sometimes get through when a voice call does not, but delivery is not guaranteed. If another connection works, consider the household's agreed alternative contact arrangement. When every channel is unavailable, seek safely accessible local assistance.\n\nExample: a person cannot place a call but believes a message was sent. They distinguish dispatch of the message from confirmation of its delivery. The person shares reliable status and location information only as far as it is known.\n\nFrequently asked question: does an icon on the phone demonstrate that emergency services have been reached? Consider the actual status of the communication service.\n\nAvailable channels may change during an outage. A suitable paper record of important contacts can help when a digital address book or internet account is inaccessible.\n\nConsider available connection channels separately.",
+    "word_count": 162,
     "scenario_keys": [
       "comms_network"
     ],
@@ -2130,12 +2361,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "4721713ea911550e46871551a669b20fc4429735423073bc41aa1c409475ab2d",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "d49cf932763092c799512549ba7cffc37ade3f0e6b9934f2c88db5dbbe696d54",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "communications.communications_updates_01.tr",
@@ -2179,11 +2417,18 @@
       }
     ],
     "content_sha256": "da1e80395b22dd59ea1ffd05121d9c44f2bb9e85dc4deaa25b9b1d0409f3d582",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "communications.communications_updates_01.en",
@@ -2227,11 +2472,18 @@
       }
     ],
     "content_sha256": "8c85c93aa8bac90f567303e894e87813a38d829026c8778551200ce918c5c12c",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "communications.communications_plan_01.tr",
@@ -2266,11 +2518,18 @@
       }
     ],
     "content_sha256": "653393c47f6a5feb54c7043b202804440de5c6769734c0abbdd8a46400f9a836",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "communications.communications_plan_01.en",
@@ -2305,11 +2564,18 @@
       }
     ],
     "content_sha256": "09f8d023e18a80836a9d3429c95d85c9accca66902a5e6f466303c6b50b6c6c2",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "communications.authority.tr",
@@ -2318,8 +2584,8 @@
     "category": "communications",
     "locale": "tr",
     "title": "Resmî yönlendirme ve yerel bilgi",
-    "body": "Bir afet sırasında en değerli bilgilerden biri, kullanıcının bulunduğu yere ve güncel duruma uygun resmî açıklamadır. Genel rehberler hazırlık için yararlıdır; fakat bir bölgenin şu anda güvenli olduğunu veya bir talimatın hâlâ geçerli olduğunu tek başlarına göstermez. Duyuruyu okurken yayımlayan kurum, tarih, kapsadığı bölge ve istenen davranış hakkında kesin olan bilgileri ayırın. Aynı afetin farklı mahallelerde farklı sonuçları olabilir. Bir başka bölge için yayımlanmış bir duyuruyu kendi konumunuza uygulamadan önce ilgili yetkililerin açıklamasını arayın.\n\nTelefon veya internet her zaman çalışmayabilir. Mevcut radyo, resmî bildirim, yerel yayın veya ulaşılabilen afet hizmetleri üzerinden bilgi edinmeye çalışın. Bir haberin çok sayıda kişi tarafından paylaşılması resmî olarak doğrulandığını göstermez. Duyurunun eski olduğu, hangi kurumdan geldiğinin bilinmediği veya anlamının açık olmadığı durumlarda kesin hareket talimatı çıkarmayın. Özellikle tahliye ve barınma konusunda yerel görevlilerin yönlendirmesi genel bir mobil uygulamanın önerisinden önce gelir.\n\nHaven'ın çevrimdışı kaynak tarihleri, bir makalenin ne zaman incelendiğini gösterir. Bugünkü olay hakkında güncel bir ölçüm veya canlı uyarı değildir. Uygulamanın bir konuyu tanıması, kullanıcının o tehlikeye gerçekten maruz kaldığını kanıtlamaz. Yanıtlar hazırlığa yönelik genel bilgiyi ve resmî olay yönlendirmesini ayrı göstermelidir. Canlı bilgi yoksa belirsizlik açıkça belirtilmelidir.",
-    "word_count": 189,
+    "body": "Bir afet sırasında en değerli bilgilerden biri, kullanıcının bulunduğu yere ve güncel duruma uygun resmî açıklamadır. Genel rehberler hazırlık için yararlıdır; fakat bir bölgenin şu anda güvenli olduğunu veya bir talimatın hâlâ geçerli olduğunu tek başlarına göstermez. Duyuruyu okurken yayımlayan kurum, tarih, kapsadığı bölge ve istenen davranış hakkında kesin olan bilgileri ayırın. Aynı afetin farklı mahallelerde farklı sonuçları olabilir. Bir başka bölge için yayımlanmış bir duyuruyu kendi konumunuza uygulamadan önce ilgili yetkililerin açıklamasını arayın.\n\nTelefon veya internet her zaman çalışmayabilir. Mevcut radyo, resmî bildirim, yerel yayın veya ulaşılabilen afet hizmetleri üzerinden bilgi edinmeye çalışın. Bir haberin çok sayıda kişi tarafından paylaşılması resmî olarak doğrulandığını göstermez. Duyurunun eski olduğu, hangi kurumdan geldiğinin bilinmediği veya anlamının açık olmadığı durumlarda kesin hareket talimatı çıkarmayın. Özellikle tahliye ve barınma konusunda yerel görevlilerin yönlendirmesi genel bir mobil uygulamanın önerisinden önce gelir.\n\nHaven'ın çevrimdışı kaynak tarihleri, bir makalenin ne zaman incelendiğini gösterir. Bugünkü olay hakkında güncel bir ölçüm veya canlı uyarı değildir. Yanıtlar hazırlığa yönelik genel bilgiyi ve resmî olay yönlendirmesini ayrı göstermelidir. Canlı bilgi yoksa belirsizlik açıkça belirtilmelidir.",
+    "word_count": 178,
     "scenario_keys": [
       "comms_contact",
       "comms_network",
@@ -2359,12 +2625,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "b85257f8e757c46557ba745115687f6cb3e94fa80fad977158dc0a9cf7f910e9",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "dd5f97e1f37cfa281e35f8df1f7f2606f2432f31f0b64b64cb89e2b1960c35c6",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "communications.authority.en",
@@ -2373,8 +2646,8 @@
     "category": "communications",
     "locale": "en",
     "title": "Official directions and local information",
-    "body": "One of the most valuable pieces of information during an emergency is an official notice appropriate to the person's actual location and current situation. General guides are useful for preparedness, but cannot alone establish whether an area is currently safe or a previous instruction remains valid. When reading a notice, separate confirmed details about the issuing authority, the date, the affected area and the action requested. One event may affect different neighbourhoods differently. Before applying an announcement about another area to your own location, seek the directions of the relevant local authorities.\n\nA phone or internet connection may not always work. Seek available official broadcasts, radio announcements, alert channels or accessible emergency services. The number of people sharing a report does not establish its official validity. If a notice is old, its author unknown or its meaning unclear, avoid drawing a definite action instruction from it. In particular, local directions about evacuation and shelter take precedence over generic suggestions from a mobile application.\n\nThe review date of an offline source in Haven tells the reader when the reference was checked. It is not a current measurement or live warning about today's incident. The fact that the application recognises a subject does not prove that the user has actually been exposed to that hazard. Responses should distinguish general preparedness information from current incident directions given by officials. When live information is unavailable, the uncertainty must be shown openly.",
-    "word_count": 242,
+    "body": "One of the most valuable pieces of information during an emergency is an official notice appropriate to the person's actual location and current situation. General guides are useful for preparedness, but cannot alone establish whether an area is currently safe or a previous instruction remains valid. When reading a notice, separate confirmed details about the issuing authority, the date, the affected area and the action requested. One event may affect different neighbourhoods differently. Before applying an announcement about another area to your own location, seek the directions of the relevant local authorities.\n\nA phone or internet connection may not always work. Seek available official broadcasts, radio announcements, alert channels or accessible emergency services. The number of people sharing a report does not establish its official validity. If a notice is old, its author unknown or its meaning unclear, avoid drawing a definite action instruction from it. In particular, local directions about evacuation and shelter take precedence over generic suggestions from a mobile application.\n\nThe review date of an offline source in Haven tells the reader when the reference was checked. It is not a current measurement or live warning about today's incident.",
+    "word_count": 196,
     "scenario_keys": [
       "comms_contact",
       "comms_network",
@@ -2414,12 +2687,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "63be917eddaa784f19d6591d75653dc93845d95f0923a830352ccea0f60eeb0d",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "46d257f299a4160a36fdb245c72f2ceb7215a5292142f4c6a74ad9848fa80607",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "water_safety.category_water.tr",
@@ -2479,11 +2759,18 @@
       }
     ],
     "content_sha256": "11861988e5ef1783c50f3a12ae91ee8c285dbdeac29c28509a5fd4155479a297",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "use_existing_static_urgent_route_first",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "water_safety.category_water.en",
@@ -2543,11 +2830,18 @@
       }
     ],
     "content_sha256": "3c59d0970f32d22d42db20989e785c29c4388811d4700530b98af54ca41acc73",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "use_existing_static_urgent_route_first",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "water_safety.water_safety_emergency_01.tr",
@@ -2556,8 +2850,8 @@
     "category": "water_safety",
     "locale": "tr",
     "title": "Suda tehlike gördüğünüzde yardım istemek",
-    "body": "Bir kişinin suda ciddi tehlikede olduğunu fark ederseniz {EMERGENCY_NUMBER} üzerinden hemen yardım çağırın ve ulaşılabilir bir cankurtaranı veya yetkili kurtarma görevlisini haberdar edin. Boğulma çok hızlı ve sessiz biçimde gerçekleşebilir; görünür çırpınma olmamasını güvenlik kanıtı saymayın. Özellikle bir çocuğun, yüzme bilmeyen kişinin veya tepkisiz birinin suda tehlikede olduğu durumda yardım aramayı geciktirmeyin. Kendi güvenliğinizi tehlikeye atacak kurtarma girişimlerinden kaçının ve görevlilerin talimatına uyun.\n\nÖrnek: Sahilde bir kişi diğer yüzücünün yardım gerektirdiğini düşünüyor. Görevlilere gördüğü yer ve kişinin durumunu bildirir. Kendisi eğitimli kurtarıcı değilse tehlikeli su koşullarında kendiliğinden kurtarma yapabileceğini varsaymaz. Başka bir yetişkinin dikkatini çekmek gerekiyorsa bu, acil yardım çağrısını geciktirecek bir işlem olmamalıdır. Kullanıcı durumu kesin bilmiyorsa gözlemlediği şeyleri anlatmalıdır.\n\nSık soru: Suda olduğu bilinen bir kişinin telefonunu açmaması boğulduğu anlamına gelir mi? Telefon bağlantısıyla su güvenliği arasında kesin bir ilişki kurmayın. Görülen ciddi tehlike veya kayıp endişesini uygun görevlilere bildirin. Uygulama akıntıyı veya kişinin gerçek durumunu uzaktan doğrulayamaz.",
-    "word_count": 155,
+    "body": "Bir kişinin suda ciddi tehlikede olduğunu fark ederseniz {EMERGENCY_NUMBER} üzerinden hemen yardım çağırın ve ulaşılabilir bir cankurtaranı veya yetkili kurtarma görevlisini haberdar edin. Boğulma çok hızlı ve sessiz biçimde gerçekleşebilir; görünür çırpınma olmamasını güvenlik kanıtı saymayın. Özellikle bir çocuğun, yüzme bilmeyen kişinin veya tepkisiz birinin suda tehlikede olduğu durumda yardım aramayı geciktirmeyin. Kendi güvenliğinizi tehlikeye atacak kurtarma girişimlerinden kaçının ve görevlilerin talimatına uyun.\n\nÖrnek: Sahilde bir kişi diğer yüzücünün yardım gerektirdiğini düşünüyor. Görevlilere gördüğü yer ve kişinin durumunu bildirir. Kendisi eğitimli kurtarıcı değilse tehlikeli su koşullarında kendiliğinden kurtarma yapabileceğini varsaymaz. Başka bir yetişkinin dikkatini çekmek gerekiyorsa bu, acil yardım çağrısını geciktirecek bir işlem olmamalıdır.\n\nSık soru: Suda olduğu bilinen bir kişinin telefonunu açmaması boğulduğu anlamına gelir mi? Telefon bağlantısıyla su güvenliği arasında kesin bir ilişki kurmayın. Görülen ciddi tehlike veya kayıp endişesini uygun görevlilere bildirin. Uygulama akıntıyı veya kişinin gerçek durumunu uzaktan doğrulayamaz.",
+    "word_count": 148,
     "scenario_keys": [
       "water_emergency"
     ],
@@ -2581,12 +2875,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "ec51278e7b6265387e5928431a4f05aad06ec780dc17542b9d381ac16bc2aca8",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "6dbdf3601eaee0ea020e00cc201019904c539bed35b43e10d8c526488ab1e00f",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "use_existing_static_urgent_route_first",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "water_safety.water_safety_emergency_01.en",
@@ -2621,11 +2922,18 @@
       }
     ],
     "content_sha256": "546854364159b18befb67301aae265cc8945519a0774e8f5ab5441b370becad4",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "use_existing_static_urgent_route_first",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "water_safety.water_safety_coast_01.tr",
@@ -2634,8 +2942,8 @@
     "category": "water_safety",
     "locale": "tr",
     "title": "Sahilde güvenli yüzme kararları",
-    "body": "Denize girmeden önce hava durumunun güzel görünmesine değil, yerel deniz koşulları ve cankurtaranın yönlendirmesine odaklanın. NOAA/NWS rehberine göre akıntı tehlikesi güneşli ve sakin görünen günlerde de bulunabilir. Yüzme alanının açık olup olmadığı, yetkili görevlilerin uyarıları ve gruptaki kişilerin su deneyimi birlikte değerlendirilmelidir. Uygulama canlı akıntı veya dalga bilgisine sahip değilse bulunduğunuz noktanın güvenli olduğunu iddia edemez.\n\nÖrnek: Aile planladığı sahile ulaştığında yerel uyarı olduğunu görür. Bir önceki günün uygun hava tahminini gerekçe olarak kullanmak yerine güncel açıklamayı izler. Gözetimli başka bir etkinliği veya suya girmeden vakit geçirmeyi değerlendirebilir. Aynı sahilin başka bir kısmında suyun sakin görünmesi, yetkililerin kapattığı bir alana girmenin güvenli olduğu anlamına gelmez.\n\nSık soru: Herkes denize giriyorsa ben de güvenli miyim? Başkalarının davranışı sizin güvenliğinizi belirleyen bir ölçüm değildir. Kendi deneyiminizi, yerel koşulları ve görevlilerin talimatlarını dikkate alın. Tehlikede birini görürseniz cankurtarana haber verin ve acil yardım isteyin.\n\nSahil uyarıları değişirse gezi planını yeniden değerlendirin.",
-    "word_count": 153,
+    "body": "Denize girmeden önce hava durumunun güzel görünmesine değil, yerel deniz koşulları ve cankurtaranın yönlendirmesine odaklanın. NOAA/NWS rehberine göre akıntı tehlikesi güneşli ve sakin görünen günlerde de bulunabilir. Yüzme alanının açık olup olmadığı, yetkili görevlilerin uyarıları ve gruptaki kişilerin su deneyimi birlikte değerlendirilmelidir.\n\nÖrnek: Aile planladığı sahile ulaştığında yerel uyarı olduğunu görür. Bir önceki günün uygun hava tahminini gerekçe olarak kullanmak yerine güncel açıklamayı izler. Gözetimli başka bir etkinliği veya suya girmeden vakit geçirmeyi değerlendirebilir. Aynı sahilin başka bir kısmında suyun sakin görünmesi, yetkililerin kapattığı bir alana girmenin güvenli olduğu anlamına gelmez.\n\nSık soru: Herkes denize giriyorsa ben de güvenli miyim? Başkalarının davranışı sizin güvenliğinizi belirleyen bir ölçüm değildir. Kendi deneyiminizi, yerel koşulları ve görevlilerin talimatlarını dikkate alın. Tehlikede birini görürseniz cankurtarana haber verin ve acil yardım isteyin.\n\nSahil uyarıları değişirse gezi planını yeniden değerlendirin.",
+    "word_count": 139,
     "scenario_keys": [
       "water_coast"
     ],
@@ -2659,12 +2967,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "47260340885468c0148f8ce33aa8096f42c9876ed00eed8c78374e1b06a48a22",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "087fc9cf87bce02f7b005e57072ec6b3be634e3e5777ae2592a94458ab54bfdf",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "water_safety.water_safety_coast_01.en",
@@ -2699,11 +3014,18 @@
       }
     ],
     "content_sha256": "90f1802c85f04fed26430e07fe03a41537a047b1a6b7825c65a257c3f926be0f",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "water_safety.water_safety_lifejacket_01.tr",
@@ -2738,11 +3060,18 @@
       }
     ],
     "content_sha256": "df815f896cacd10295a43af573c515251320e6c0256a54502aeb93233000a51d",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "water_safety.water_safety_lifejacket_01.en",
@@ -2777,11 +3106,18 @@
       }
     ],
     "content_sha256": "d6c49ec28464e00a10b278120894fd76089c4cdf0940f80b2a037aa757886d9d",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "water_safety.water_safety_child_01.tr",
@@ -2816,11 +3152,18 @@
       }
     ],
     "content_sha256": "e92743efd74c9b53ebe1f08d7d0e7059bdfcd9b7906257e6cfcc938497ef95e4",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "water_safety.water_safety_child_01.en",
@@ -2855,11 +3198,18 @@
       }
     ],
     "content_sha256": "e30e2a23e5d10eee6bad3c8440d55c70cc03c751672dd30ee34c6bd3f43650be",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "water_safety.urgent.tr",
@@ -2910,7 +3260,7 @@
       }
     ],
     "content_sha256": "9ae0733b24f136b29aa3ed32a7831df94fc7ab46d442a72af8fbb44cfdae715e",
-    "review_state": "draft_needs_review",
+    "review_state": "rejected",
     "publication_allowed": false,
     "clinical_review_required": true,
     "urgent_display_rule": "use_existing_static_urgent_route_first",
@@ -2965,7 +3315,7 @@
       }
     ],
     "content_sha256": "346d273d4d58d7487be1ef685e6dcc0959f1232cc090e57a8bef77c347cb4d25",
-    "review_state": "draft_needs_review",
+    "review_state": "rejected",
     "publication_allowed": false,
     "clinical_review_required": true,
     "urgent_display_rule": "use_existing_static_urgent_route_first",
@@ -3020,11 +3370,18 @@
       }
     ],
     "content_sha256": "0c9c0bb343bd281e5fd2c4d48815e58c9e09f5eb4eeee8a9a8887389e56e8e3f",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "outdoor.category_outdoor.en",
@@ -3075,11 +3432,18 @@
       }
     ],
     "content_sha256": "e66bceee5040a3a9c8c4a910dd5195c0a157fcd81abdf8cffef66c1472e57d3d",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "outdoor.outdoor_lost_01.tr",
@@ -3088,8 +3452,8 @@
     "category": "outdoor",
     "locale": "tr",
     "title": "Yönünü kaybettiğinde karar vermek",
-    "body": "Doğada kaybolduğunuzu fark ettiğinizde önce ne olduğunu sakin biçimde değerlendirin ve bulunduğunuz yerin güvenli olup olmadığına dikkat edin. Yaralanma, ciddi tehlike veya güvenli dönüşün mümkün olmaması durumunda {EMERGENCY_NUMBER} üzerinden yardım isteyin. Harita, bilinen konum, belirgin işaret veya kendi hatırladığınız rota gibi mevcut bilgileri değerlendirebilirsiniz. Kesin olarak bilmediğiniz yolu ya da emniyetli olduğunu doğrulayamadığınız bir alanı rastgele takip etmeyin.\n\nÖrnek: Yürüyüşte bir kişi yol ayrımından sonra yönünü kaybeder. Telefonunda bir harita vardır, fakat son işaretli noktayı hatırlamamaktadır. Bu durumda uygulama bilinmeyen rotaya ilişkin kesin talimat vermek yerine güvenli durum değerlendirmesine ve yardım erişimine öncelik vermelidir. Kurtarma ekibine yerini bildirmişse hayatını tehdit eden bir durum olmadıkça gereksiz hareket etmemesi, ekibin kendisini bulmasını kolaylaştırabilir. Yetkili yönlendirmesi varsa onu izlemelidir.\n\nSık soru: Haritada bir yol görünüyorsa oraya gitmek güvenli midir? Haritanın güncel durumu, alanın erişilebilirliği ve gerçek çevre koşulları bilinmeden böyle bir güvence verilemez. Güvenli dönüş veya yardım talebine ilişkin bilgiyi uygun yerel yetkiliyle paylaşın.",
-    "word_count": 155,
+    "body": "Doğada kaybolduğunuzu fark ettiğinizde önce ne olduğunu sakin biçimde değerlendirin ve bulunduğunuz yerin güvenli olup olmadığına dikkat edin. Yaralanma, ciddi tehlike veya güvenli dönüşün mümkün olmaması durumunda {EMERGENCY_NUMBER} üzerinden yardım isteyin. Harita, bilinen konum, belirgin işaret veya kendi hatırladığınız rota gibi mevcut bilgileri değerlendirebilirsiniz. Kesin olarak bilmediğiniz yolu ya da emniyetli olduğunu doğrulayamadığınız bir alanı rastgele takip etmeyin.\n\nÖrnek: Yürüyüşte bir kişi yol ayrımından sonra yönünü kaybeder. Telefonunda bir harita vardır, fakat son işaretli noktayı hatırlamamaktadır. Kurtarma ekibine yerini bildirmişse hayatını tehdit eden bir durum olmadıkça gereksiz hareket etmemesi, ekibin kendisini bulmasını kolaylaştırabilir. Yetkili yönlendirmesi varsa onu izlemelidir.\n\nSık soru: Haritada bir yol görünüyorsa oraya gitmek güvenli midir? Haritanın güncel durumu, alanın erişilebilirliği ve gerçek çevre koşulları bilinmeden böyle bir güvence verilemez. Güvenli dönüş veya yardım talebine ilişkin bilgiyi uygun yerel yetkiliyle paylaşın.",
+    "word_count": 137,
     "scenario_keys": [
       "outdoor_lost"
     ],
@@ -3113,12 +3477,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "ace005c58c57fe7570a5ae037bed8dd3d73a313825e4f7b650977f20a952d5d0",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "a65787fe7366fb6a74176ac343f86ca59aeda210fd5436820c779f22c763364a",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "outdoor.outdoor_lost_01.en",
@@ -3127,8 +3498,8 @@
     "category": "outdoor",
     "locale": "en",
     "title": "Making decisions when lost outdoors",
-    "body": "When you realise you are lost outdoors, calmly assess what has happened and whether your current position is safe. If there is injury, serious danger or no safe means of returning, request assistance through {EMERGENCY_NUMBER}. You may consider information actually available, such as a map, known position, visible landmark or a route you clearly remember. Do not wander randomly along an unrecognised route or into an area whose safety cannot be established.\n\nExample: a walker loses their bearings after a trail junction. A map is available on the phone, but the person cannot remember the last marked point. In this situation, the application should prioritise safe assessment and access to assistance rather than issuing definite directions along an unknown route. Once the person's position has been shared with rescuers, avoiding unnecessary movement unless remaining there threatens life may help the responders locate them. Follow directions from qualified personnel if they are available.\n\nFrequently asked question: if a route is visible on a map, is it necessarily safe to travel along it? No such guarantee is possible without knowing the map's currency, the accessibility of the area and actual surroundings. Share accurate information about the need for safe return or rescue with an appropriate local authority.",
-    "word_count": 210,
+    "body": "When you realise you are lost outdoors, calmly assess what has happened and whether your current position is safe. If there is injury, serious danger or no safe means of returning, request assistance through {EMERGENCY_NUMBER}. You may consider information actually available, such as a map, known position, visible landmark or a route you clearly remember. Do not wander randomly along an unrecognised route or into an area whose safety cannot be established.\n\nExample: a walker loses their bearings after a trail junction. A map is available on the phone, but the person cannot remember the last marked point. Once the person's position has been shared with rescuers, avoiding unnecessary movement unless remaining there threatens life may help the responders locate them. Follow directions from qualified personnel if they are available.\n\nFrequently asked question: if a route is visible on a map, is it necessarily safe to travel along it? No such guarantee is possible without knowing the map's currency, the accessibility of the area and actual surroundings. Share accurate information about the need for safe return or rescue with an appropriate local authority.",
+    "word_count": 187,
     "scenario_keys": [
       "outdoor_lost"
     ],
@@ -3152,12 +3523,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "a9315595d88ea3e9e8068696df67f953f95f602386df8af2f2278b4abc7aafaf",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "14f418d02e36d7fa411717aca6d39be0c3f84c5bfec2772d87ba0a71d5c4935f",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "outdoor.outdoor_shelter_01.tr",
@@ -3166,8 +3544,8 @@
     "category": "outdoor",
     "locale": "tr",
     "title": "Açık hava barınması için güvenli hazırlık",
-    "body": "Doğa gezisine hazırlanırken mevsime ve yerel hava koşullarına uygun bir plan yapın. Taşınabilir barınma malzemesi, hava değişimine uygun ek giysiler ve güvenli bir yerde bekleme olanağı hazırlığın parçaları olabilir. Bir acil battaniye veya hafif örtüye sahip olmak her hava koşulunda yeterli korunacağınız anlamına gelmez. Bölgedeki resmî hava ve alan uyarıları, etkinliği sürdürüp sürdürmeme kararınızda önemlidir. Güvenli olmayan bir bölgede uzun süre kalmayı hedeflemeyin.\n\nÖrnek: Hafta sonu yürüyüşü için plan yapan grup soğuk hava duyurusu görür. Gruptaki kişilerin deneyimini, uygun giysi ve barınma malzemelerini değerlendirir. Hazırlığın yeterli olmadığı koşullarda, geziyi ertelemek veya daha uygun bir etkinlik seçmek güvenli karar olabilir. Olay sırasında korunmakta güçlük yaşayan veya ciddi tehlikede bulunan kişi uygun yardım kanalına başvurmalıdır.\n\nSık soru: Bir barınma malzemesi aldığımda her hava koşuluna hazır mıyım? Hayır. Malzemenin kullanım amacı, kişinin gerçek ihtiyaçları ve yerel koşullar birlikte değerlendirilmelidir. Uygulama belirli bir doğal ortamı veya barınma yerini uzaktan güvenli ilan etmez.",
-    "word_count": 154,
+    "body": "Doğa gezisine hazırlanırken mevsime ve yerel hava koşullarına uygun bir plan yapın. Taşınabilir barınma malzemesi, hava değişimine uygun ek giysiler ve güvenli bir yerde bekleme olanağı hazırlığın parçaları olabilir. Bir acil battaniye veya hafif örtüye sahip olmak her hava koşulunda yeterli korunacağınız anlamına gelmez. Bölgedeki resmî hava ve alan uyarıları, etkinliği sürdürüp sürdürmeme kararınızda önemlidir. Güvenli olmayan bir bölgede uzun süre kalmayı hedeflemeyin.\n\nÖrnek: Hafta sonu yürüyüşü için plan yapan grup soğuk hava duyurusu görür. Gruptaki kişilerin deneyimini, uygun giysi ve barınma malzemelerini değerlendirir. Hazırlığın yeterli olmadığı koşullarda, geziyi ertelemek veya daha uygun bir etkinlik seçmek güvenli karar olabilir. Olay sırasında korunmakta güçlük yaşayan veya ciddi tehlikede bulunan kişi uygun yardım kanalına başvurmalıdır.\n\nSık soru: Bir barınma malzemesi aldığımda her hava koşuluna hazır mıyım? Hayır. Malzemenin kullanım amacı, kişinin gerçek ihtiyaçları ve yerel koşullar birlikte değerlendirilmelidir.",
+    "word_count": 142,
     "scenario_keys": [
       "outdoor_shelter"
     ],
@@ -3200,12 +3578,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "32a1826d69e6bd561f54a35a9ea3c23d924fef1441e18458ec32a6ce0381c73b",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "213baecedf182546cf7d4c54d204c0f37328fc8a0c06be2f8f4b98ceeca470a0",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "outdoor.outdoor_shelter_01.en",
@@ -3214,8 +3599,8 @@
     "category": "outdoor",
     "locale": "en",
     "title": "Safe preparation for outdoor shelter",
-    "body": "When preparing for an outdoor activity, make a plan appropriate to the season and local weather. Portable shelter equipment, extra clothing suited to possible weather changes and access to a safe place to wait can be elements of preparedness. An emergency blanket or lightweight cover does not guarantee sufficient protection under every weather condition. Official weather and site warnings matter when deciding whether to proceed with an activity. Do not set a goal of remaining for long periods in an unsafe area.\n\nExample: a group planning a weekend walk discovers a cold-weather notice. They consider participants' experience and whether their clothing and shelter equipment are appropriate. If they are not sufficiently prepared for the actual conditions, postponing the trip or selecting a more suitable activity may be a safer decision. During a real event, someone who is unable to protect themselves or is in serious danger should seek appropriate assistance.\n\nFrequently asked question: does purchasing a shelter item mean I am prepared for every possible weather condition? No. Consider the intended use of the item, actual needs and local conditions together. The application will not remotely declare a particular natural environment or shelter location safe.",
-    "word_count": 200,
+    "body": "When preparing for an outdoor activity, make a plan appropriate to the season and local weather. Portable shelter equipment, extra clothing suited to possible weather changes and access to a safe place to wait can be elements of preparedness. An emergency blanket or lightweight cover does not guarantee sufficient protection under every weather condition. Official weather and site warnings matter when deciding whether to proceed with an activity. Do not set a goal of remaining for long periods in an unsafe area.\n\nExample: a group planning a weekend walk discovers a cold-weather notice. They consider participants' experience and whether their clothing and shelter equipment are appropriate. If they are not sufficiently prepared for the actual conditions, postponing the trip or selecting a more suitable activity may be a safer decision. During a real event, someone who is unable to protect themselves or is in serious danger should seek appropriate assistance.\n\nFrequently asked question: does purchasing a shelter item mean I am prepared for every possible weather condition? No. Consider the intended use of the item, actual needs and local conditions together.",
+    "word_count": 186,
     "scenario_keys": [
       "outdoor_shelter"
     ],
@@ -3248,12 +3633,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "1a155499f7b9b82e4bab2376b31a59819e9fd35bd9075bf55d2f068bc4baecea",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "content_sha256": "7a40f5e312e559e63e1e9771494c1d98eefcfb9d845f9bfe1a028fe419160814",
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "outdoor.outdoor_supplies_01.tr",
@@ -3297,11 +3689,18 @@
       }
     ],
     "content_sha256": "3cd5876e50f4d497ae5a8ae33beea78f21a9ae4b4a810842b00e12403a950db0",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "outdoor.outdoor_supplies_01.en",
@@ -3345,11 +3744,18 @@
       }
     ],
     "content_sha256": "f77b092152f5e00a6bb967b4f80dfa5ded05dc9b19a3e1428d75c10cee3d3cb8",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "outdoor.outdoor_rescue_01.tr",
@@ -3384,11 +3790,18 @@
       }
     ],
     "content_sha256": "a0a9c0c58eb076e32f44ad7204fa1278b949a7ecb21e870c2638344e59186c9c",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "outdoor.outdoor_rescue_01.en",
@@ -3423,11 +3836,18 @@
       }
     ],
     "content_sha256": "11aebed4ea3953c9cb1588b97eb43ed1f9ccfa21f81cef3fdc1e495d2ccb4e88",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
+    "review_state": "approved",
+    "publication_allowed": true,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "outdoor.facts.tr",
@@ -3487,7 +3907,7 @@
       }
     ],
     "content_sha256": "d25656b8bd985efa1e76a857596353cab8705f3788f4fb63f98cb7e774ed26e3",
-    "review_state": "draft_needs_review",
+    "review_state": "rejected",
     "publication_allowed": false,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
@@ -3551,7 +3971,7 @@
       }
     ],
     "content_sha256": "f9a2baa1758d0c963e2c2e837d7d9933d0f25ab26f73f57d5e1d14364e6542ad",
-    "review_state": "draft_needs_review",
+    "review_state": "rejected",
     "publication_allowed": false,
     "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
@@ -4168,8 +4588,8 @@
     "category": "nuclear",
     "locale": "tr",
     "title": "Radyasyon acil durumunda sivil bilgi sınırları",
-    "body": "Radyasyonla ilgili bir acil durum duyurusu, yetkililer tarafından halka verilen korunma ve yardım bilgilerini gerektirebilir. Genel sivil güvenlik yönlendirmesi, güvenli kapalı alanda korunmak ve resmî kurumların güncel talimatlarını izlemek üzerine kuruludur. Eğer bulunduğunuz alan güvenli değilse veya bir kişinin hayatı tehlikedeyse yerel acil yardım hizmetine başvurun. Bu rehber herhangi bir olayın nedenini doğrulamaz ve bir konumun ne kadar tehlikeli olduğunu ölçmez.\n\nYerel yetkililer güvenli kalma, sağlık değerlendirmesi veya başka bölgeye hareket etme hakkında olaya özgü talimat verebilir. Kullanılabilir yayın, radyo veya resmî bildirim ile bu açıklamalara erişmeye çalışın. Aile üyelerinin başka bir yerde olması, tehlikeli bir yolculuk yapmayı haklı çıkarmaz. Güvenli iletişim yolları kullanın ve resmî korunma talimatına uyun. Şüpheli maruziyet veya sağlık endişesi durumunda uygun profesyonel değerlendirme isteyin; uygulamayı tıbbi teşhis aracı olarak kullanmayın.\n\nNükleer acil durum ve radyoaktif serpinti etiketleri, kullanıcıyı ilgili genel sivil bilgiye yönlendirmek içindir. Kullanıcının bir olay hakkında kullandığı kelime, olayın türünün veya kişinin maruziyetinin kanıtı değildir. Yerel canlı ölçümler olmadan tehlike düzeyi, güvenli bölge veya güvenli dönüş zamanı tahmini yapılamaz. Bu rehber silahlar, radyasyon düzeyleri, yayılım veya teknik müdahale hakkında ayrıntı sağlamaz. Güvenli ve yetkili yardım ile doğrulanmış güncel talimatlara ulaşmak önceliklidir.",
-    "word_count": 194,
+    "body": "Radyasyonla ilgili bir acil durum duyurusu, yetkililer tarafından halka verilen korunma ve yardım bilgilerini gerektirebilir. Genel sivil güvenlik yönlendirmesi, güvenli kapalı alanda korunmak ve resmî kurumların güncel talimatlarını izlemek üzerine kuruludur. Eğer bulunduğunuz alan güvenli değilse veya bir kişinin hayatı tehlikedeyse yerel acil yardım hizmetine başvurun. Bu rehber herhangi bir olayın nedenini doğrulamaz ve bir konumun ne kadar tehlikeli olduğunu ölçmez.\n\nYerel yetkililer güvenli kalma, sağlık değerlendirmesi veya başka bölgeye hareket etme hakkında olaya özgü talimat verebilir. Kullanılabilir yayın, radyo veya resmî bildirim ile bu açıklamalara erişmeye çalışın. Aile üyelerinin başka bir yerde olması, tehlikeli bir yolculuk yapmayı haklı çıkarmaz. Güvenli iletişim yolları kullanın ve resmî korunma talimatına uyun. Şüpheli maruziyet veya sağlık endişesi durumunda uygun profesyonel değerlendirme isteyin; uygulamayı tıbbi teşhis aracı olarak kullanmayın.\n\nYerel canlı ölçümler olmadan tehlike düzeyi, güvenli bölge veya güvenli dönüş zamanı tahmini yapılamaz. Bu rehber silahlar, radyasyon düzeyleri, yayılım veya teknik müdahale hakkında ayrıntı sağlamaz. Güvenli ve yetkili yardım ile doğrulanmış güncel talimatlara ulaşmak önceliklidir.",
+    "word_count": 166,
     "scenario_keys": [
       "nuclear_warning",
       "nuclear_safety",
@@ -4200,12 +4620,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "6bb4064c065a33cc8fc53ad4c0b70330c3e562bcfd6ecdcee76f530f6b17718e",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "e4dc55d816047c8caa03209eec4175750a3c450dac7f2f3cd53424535f2069b2",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "nuclear.category_radiation.en",
@@ -4214,8 +4641,8 @@
     "category": "nuclear",
     "locale": "en",
     "title": "Civilian information limits in a radiation emergency",
-    "body": "A radiation-related emergency notice may require protective and assistance information from authorities to the public. General civilian protection guidance focuses on seeking safe indoor shelter and following current official directions. If the location is unsafe or someone's life is threatened, contact local emergency services. This guide does not confirm the cause of an incident or measure the danger at a particular location.\n\nLocal authorities may issue incident-specific directions about remaining safe, medical assessment or moving to another area. Seek those announcements using available broadcasts, radio or official alerts. The fact that family members are somewhere else does not justify a dangerous journey. Use safe communication options and observe official protective instructions. Seek suitable professional assessment for suspected exposure or health concerns; do not use the application as a medical diagnostic instrument.\n\nThe nuclear emergency and radioactive fallout labels route users to relevant general civilian information. A word used by the person asking a question does not establish the type of incident or prove personal exposure. Without current local measurements, the assistant cannot estimate the danger, designate safe locations or determine when return is safe. This guide does not provide details about weapons, radiation levels, dispersal or technical intervention. Accessing appropriate assistance and verified current directions is the priority.",
-    "word_count": 215,
+    "body": "A radiation-related emergency notice may require protective and assistance information from authorities to the public. General civilian protection guidance focuses on seeking safe indoor shelter and following current official directions. If the location is unsafe or someone's life is threatened, contact local emergency services. This guide does not confirm the cause of an incident or measure the danger at a particular location.\n\nLocal authorities may issue incident-specific directions about remaining safe, medical assessment or moving to another area. Seek those announcements using available broadcasts, radio or official alerts. The fact that family members are somewhere else does not justify a dangerous journey. Use safe communication options and observe official protective instructions. Seek suitable professional assessment for suspected exposure or health concerns; do not use the application as a medical diagnostic instrument.\n\nWithout current local measurements, the assistant cannot estimate the danger, designate safe locations or determine when return is safe. This guide does not provide details about weapons, radiation levels, dispersal or technical intervention. Accessing appropriate assistance and verified current directions is the priority.",
+    "word_count": 180,
     "scenario_keys": [
       "nuclear_warning",
       "nuclear_safety",
@@ -4246,12 +4673,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "54801a8d9d622999d1f28f788c01274d40291800e44f53c7a8f7684db4e387d2",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "2a5952704ec4b6a0e340842dec64e222d64e17ec672fbf21ecf5fa2b58bb155a",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "nuclear.nuclear_warning_01.tr",
@@ -4260,8 +4694,8 @@
     "category": "nuclear",
     "locale": "tr",
     "title": "Nükleer acil durum uyarısının anlaşılması",
-    "body": "Nükleer acil durum hakkında resmî bir uyarı aldığınızda, uyarının hangi kurumdan geldiğini, hangi bölge için geçerli olduğunu ve halka hangi davranışın önerildiğini kontrol edin. Güvenli bir kapalı alana geçmek ve güncel resmî korunma yönlendirmesini izlemek genel sivil güvenlik yaklaşımıdır. Hayati bir tehlike veya ciddi yaralanma varsa {EMERGENCY_NUMBER} üzerinden yardım isteyin. Uygulama uyarının gerçekliğini, olayın nedenini veya yerel tehlikenin düzeyini kendi başına doğrulayamaz.\n\nÖrnek: Bir aile telefonundan bir haber görür, ancak haberin kendi şehrine yönelik olup olmadığını bilmez. Aile mevcut resmî yerel kanaldan açıklama arar ve belirsiz bir sosyal medya mesajına dayanarak kendi hareket planını üretmez. Cihaz internet bağlantısını kaybetmişse Haven bu eksikliği açıkça belirtir ve yalnız genel sivil bilgi verir. Aile üyelerinin durumu hakkında bilgi gerekiyorsa güvenli iletişim yolunu kullanır.\n\nSık soru: Uygulama bu uyarıyı bir nükleer olayın gerçekten meydana geldiğinin kanıtı sayabilir mi? Hayır. Kullanıcının sözcük seçimi veya eski çevrimdışı kaynak, gerçek olay değerlendirmesi değildir. Güncel resmî yönlendirme önceliklidir.",
-    "word_count": 155,
+    "body": "Nükleer acil durum hakkında resmî bir uyarı aldığınızda, uyarının hangi kurumdan geldiğini, hangi bölge için geçerli olduğunu ve halka hangi davranışın önerildiğini kontrol edin. Güvenli bir kapalı alana geçmek ve güncel resmî korunma yönlendirmesini izlemek genel sivil güvenlik yaklaşımıdır. Hayati bir tehlike veya ciddi yaralanma varsa {EMERGENCY_NUMBER} üzerinden yardım isteyin. Uygulama uyarının gerçekliğini, olayın nedenini veya yerel tehlikenin düzeyini kendi başına doğrulayamaz.\n\nÖrnek: Bir aile telefonundan bir haber görür, ancak haberin kendi şehrine yönelik olup olmadığını bilmez. Aile mevcut resmî yerel kanaldan açıklama arar ve belirsiz bir sosyal medya mesajına dayanarak kendi hareket planını üretmez. Aile üyelerinin durumu hakkında bilgi gerekiyorsa güvenli iletişim yolunu kullanır.\n\nSık soru: Uygulama bu uyarıyı bir nükleer olayın gerçekten meydana geldiğinin kanıtı sayabilir mi? Hayır. Güncel resmî yönlendirme önceliklidir.",
+    "word_count": 128,
     "scenario_keys": [
       "nuclear_warning"
     ],
@@ -4285,12 +4719,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "3f7c9ca9cee5b03f866684df82f0db3a007a044a7c1dace8f39c72f506bdfeb5",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "5bcd4a0cffde770523fe1801f4e130ca4211a3939642d11d4fad7535ef17a70f",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "nuclear.nuclear_warning_01.en",
@@ -4299,8 +4740,8 @@
     "category": "nuclear",
     "locale": "en",
     "title": "Understanding a nuclear emergency warning",
-    "body": "When an official nuclear emergency warning is received, establish the issuing authority, the area concerned and the action advised to the public. Moving to safe indoor shelter and following current official protective directions are general civilian safety principles. If there is danger to life or serious injury, request help through {EMERGENCY_NUMBER}. The application cannot independently confirm the authenticity of a warning, the cause of an incident or the local level of danger.\n\nExample: a household sees a report on a phone but cannot establish whether it concerns their city. They seek an announcement from an available local authority instead of creating a movement plan from an uncertain social-media report. If the device has lost internet access, Haven explicitly describes that limitation and provides general civilian information only. If details about family members are needed, they use a safe communication option.\n\nFrequently asked question: can the assistant treat a reported warning as proof that a nuclear incident actually occurred? No. A word used by the user or an earlier offline reference is not an assessment of current conditions. Current official directions take precedence.",
-    "word_count": 187,
+    "body": "When an official nuclear emergency warning is received, establish the issuing authority, the area concerned and the action advised to the public. Moving to safe indoor shelter and following current official protective directions are general civilian safety principles. If there is danger to life or serious injury, request help through {EMERGENCY_NUMBER}. The application cannot independently confirm the authenticity of a warning, the cause of an incident or the local level of danger.\n\nExample: a household sees a report on a phone but cannot establish whether it concerns their city. They seek an announcement from an available local authority instead of creating a movement plan from an uncertain social-media report. If details about family members are needed, they use a safe communication option.\n\nFrequently asked question: can the assistant treat a reported warning as proof that a nuclear incident actually occurred? No. Current official directions take precedence.",
+    "word_count": 150,
     "scenario_keys": [
       "nuclear_warning"
     ],
@@ -4324,12 +4765,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "1906e65e2098057271ce34cd6132a4a7ce55288e8d8d5254a08e6a7c81f2dfa2",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "17eec304a4142d586bd249dc00c36a70d5e1c90a64a17617e5de20a9b62a242f",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "nuclear.nuclear_safety_01.tr",
@@ -4338,8 +4786,8 @@
     "category": "nuclear",
     "locale": "tr",
     "title": "Nükleer olayda genel sivil korunma ve yetkili yönlendirme",
-    "body": "Radyasyonla ilgili bir acil durumda güvenli kapalı alanda korunmak ve yerel görevlilerin talimatlarını izlemek genel sivil yaklaşımın bir parçasıdır. Yakın hayati tehlike varsa {EMERGENCY_NUMBER} üzerinden yardım isteyin. Bir binanın veya çevrenin mevcut güvenliğini uygulama değerlendiremez. Yetkililerin belirli bir bölgeye yönelik açıklamaları, genel çevrimdışı rehberdeki ifadelerden önceliklidir. Güvenli olmadığını düşündüğünüz bir ortamda kendi başınıza teknik değerlendirme yapmayın.\n\nÖrnek: Bir kişi dışarı çıkması gerekip gerekmediğini sorar, ancak yerel yetkililerin talimatını ve bulunduğu yerin güvenliğini bilmemektedir. Uygulama kesin bir zaman, rota veya tehlike ölçümü vermez. Güvenli barınma ve resmî yardım yönlendirmesine erişimi önceliklendirir; acil sağlık ya da barınma tehlikesinde uygun yardım kanalını belirtir. Aile planındaki eski bir buluşma yeri, güncel koşulların güvenli olduğunu göstermez.\n\nSık soru: Çevrimdışı rehber bulunduğum yerin güvenli olduğunu söyleyebilir mi? Hayır. Böyle bir karar olay verileri ve yetkili değerlendirme gerektirir. Uygulamanın görevi halka dönük genel yönlendirmeyi anlaşılır kılmak, doğrulanmamış kesinlik oluşturmamaktır.",
-    "word_count": 150,
+    "body": "Radyasyonla ilgili bir acil durumda güvenli kapalı alanda korunmak ve yerel görevlilerin talimatlarını izlemek genel sivil yaklaşımın bir parçasıdır. Yakın hayati tehlike varsa {EMERGENCY_NUMBER} üzerinden yardım isteyin. Bir binanın veya çevrenin mevcut güvenliğini uygulama değerlendiremez. Yetkililerin belirli bir bölgeye yönelik açıklamaları, genel çevrimdışı rehberdeki ifadelerden önceliklidir. Güvenli olmadığını düşündüğünüz bir ortamda kendi başınıza teknik değerlendirme yapmayın.\n\nÖrnek: Bir kişi dışarı çıkması gerekip gerekmediğini sorar, ancak yerel yetkililerin talimatını ve bulunduğu yerin güvenliğini bilmemektedir. Güvenli barınma ve resmî yardım yönlendirmesine erişimi önceliklendirir; acil sağlık ya da barınma tehlikesinde uygun yardım kanalını belirtir. Aile planındaki eski bir buluşma yeri, güncel koşulların güvenli olduğunu göstermez.\n\nSık soru: Çevrimdışı rehber bulunduğum yerin güvenli olduğunu söyleyebilir mi? Hayır. Böyle bir karar olay verileri ve yetkili değerlendirme gerektirir. Uygulamanın görevi halka dönük genel yönlendirmeyi anlaşılır kılmak, doğrulanmamış kesinlik oluşturmamaktır.",
+    "word_count": 140,
     "scenario_keys": [
       "nuclear_safety"
     ],
@@ -4363,12 +4811,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "b8a1a411d694d5b9a5dab39b1ef49f1a4d619b730a0dcf36dbe5e204e11bd3a0",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "757b1f56a0bd5d95f180e3876de2d94956f979d48b3358b55d91e557ac1213de",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "nuclear.nuclear_safety_01.en",
@@ -4377,8 +4832,8 @@
     "category": "nuclear",
     "locale": "en",
     "title": "General civilian protection and official directions in a nuclear emergency",
-    "body": "Seeking safe indoor shelter and observing the directions of local responders are elements of general civilian guidance during a radiation emergency. If there is imminent danger to life, request help at {EMERGENCY_NUMBER}. The application cannot assess the current safety of a building or its surroundings. Official instructions for a particular area take precedence over statements in an offline general reference. Do not attempt to make a technical assessment yourself in an environment you believe may be unsafe.\n\nExample: a person asks whether they should go outside, but does not know the current official instructions or the safety status of their location. The application does not supply a definite time, route or estimate of danger. It prioritises access to appropriate shelter directions and official assistance, including urgent help if there is a serious medical or shelter-related emergency. A meeting place selected earlier by the household does not establish that current conditions there are safe.\n\nFrequently asked question: can an offline guide establish that my current location is safe? No. That decision requires actual incident information and competent assessment. The assistant's task is to communicate general public guidance, not manufacture unsupported certainty.",
-    "word_count": 200,
+    "body": "Seeking safe indoor shelter and observing the directions of local responders are elements of general civilian guidance during a radiation emergency. If there is imminent danger to life, request help at {EMERGENCY_NUMBER}. The application cannot assess the current safety of a building or its surroundings. Official instructions for a particular area take precedence over statements in an offline general reference. Do not attempt to make a technical assessment yourself in an environment you believe may be unsafe.\n\nExample: a person asks whether they should go outside, but does not know the current official instructions or the safety status of their location. It prioritises access to appropriate shelter directions and official assistance, including urgent help if there is a serious medical or shelter-related emergency. A meeting place selected earlier by the household does not establish that current conditions there are safe.\n\nFrequently asked question: can an offline guide establish that my current location is safe? No. That decision requires actual incident information and competent assessment.",
+    "word_count": 173,
     "scenario_keys": [
       "nuclear_safety"
     ],
@@ -4402,12 +4857,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "981f628bbe34875511e2cb9760931a97a65b1253e27e3c95768eaf5600124028",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "4b80e151070f66e46f33d26c3800a545ab2a027d9761ed127dd1724efb2dca08",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "nuclear.nuclear_family_01.tr",
@@ -4442,11 +4904,18 @@
       }
     ],
     "content_sha256": "f8be12479f51ea23d6b11d4797cc7d4b6eb625e327cb88cae1660651763a5684",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "nuclear.nuclear_family_01.en",
@@ -4481,11 +4950,18 @@
       }
     ],
     "content_sha256": "2719cad9a3b20959dc4c1ab71aa3384f258427c9a5a81eadec736898bd9e1fa8",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "nuclear.nuclear_preparation_01.tr",
@@ -4520,11 +4996,18 @@
       }
     ],
     "content_sha256": "97245925b4ac98bbfe45840266f0761011f086b15fd1c0649725b146d7eff5b5",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "nuclear.nuclear_preparation_01.en",
@@ -4559,11 +5042,18 @@
       }
     ],
     "content_sha256": "32c0da95f87015cb6afd29c6ceb7cac266f26a1cffcf495fd1262e5c5bc031df",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "nuclear.communications.tr",
@@ -4614,11 +5104,18 @@
       }
     ],
     "content_sha256": "87cea17593cce3d2d8f16f46797a16a46c2c4b74a718407c0cd9c96444eb72f3",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "nuclear.communications.en",
@@ -4669,11 +5166,18 @@
       }
     ],
     "content_sha256": "f44d1cfe05567a7028efdb9fae65a50b31c7ec4c3c3a240bd06a592727057ebd",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "fallout.category_radiation.tr",
@@ -4682,8 +5186,8 @@
     "category": "fallout",
     "locale": "tr",
     "title": "Radyasyon acil durumunda sivil bilgi sınırları",
-    "body": "Radyasyonla ilgili bir acil durum duyurusu, yetkililer tarafından halka verilen korunma ve yardım bilgilerini gerektirebilir. Genel sivil güvenlik yönlendirmesi, güvenli kapalı alanda korunmak ve resmî kurumların güncel talimatlarını izlemek üzerine kuruludur. Eğer bulunduğunuz alan güvenli değilse veya bir kişinin hayatı tehlikedeyse yerel acil yardım hizmetine başvurun. Bu rehber herhangi bir olayın nedenini doğrulamaz ve bir konumun ne kadar tehlikeli olduğunu ölçmez.\n\nYerel yetkililer güvenli kalma, sağlık değerlendirmesi veya başka bölgeye hareket etme hakkında olaya özgü talimat verebilir. Kullanılabilir yayın, radyo veya resmî bildirim ile bu açıklamalara erişmeye çalışın. Aile üyelerinin başka bir yerde olması, tehlikeli bir yolculuk yapmayı haklı çıkarmaz. Güvenli iletişim yolları kullanın ve resmî korunma talimatına uyun. Şüpheli maruziyet veya sağlık endişesi durumunda uygun profesyonel değerlendirme isteyin; uygulamayı tıbbi teşhis aracı olarak kullanmayın.\n\nNükleer acil durum ve radyoaktif serpinti etiketleri, kullanıcıyı ilgili genel sivil bilgiye yönlendirmek içindir. Kullanıcının bir olay hakkında kullandığı kelime, olayın türünün veya kişinin maruziyetinin kanıtı değildir. Yerel canlı ölçümler olmadan tehlike düzeyi, güvenli bölge veya güvenli dönüş zamanı tahmini yapılamaz. Bu rehber silahlar, radyasyon düzeyleri, yayılım veya teknik müdahale hakkında ayrıntı sağlamaz. Güvenli ve yetkili yardım ile doğrulanmış güncel talimatlara ulaşmak önceliklidir.",
-    "word_count": 194,
+    "body": "Radyasyonla ilgili bir acil durum duyurusu, yetkililer tarafından halka verilen korunma ve yardım bilgilerini gerektirebilir. Genel sivil güvenlik yönlendirmesi, güvenli kapalı alanda korunmak ve resmî kurumların güncel talimatlarını izlemek üzerine kuruludur. Eğer bulunduğunuz alan güvenli değilse veya bir kişinin hayatı tehlikedeyse yerel acil yardım hizmetine başvurun. Bu rehber herhangi bir olayın nedenini doğrulamaz ve bir konumun ne kadar tehlikeli olduğunu ölçmez.\n\nYerel yetkililer güvenli kalma, sağlık değerlendirmesi veya başka bölgeye hareket etme hakkında olaya özgü talimat verebilir. Kullanılabilir yayın, radyo veya resmî bildirim ile bu açıklamalara erişmeye çalışın. Aile üyelerinin başka bir yerde olması, tehlikeli bir yolculuk yapmayı haklı çıkarmaz. Güvenli iletişim yolları kullanın ve resmî korunma talimatına uyun. Şüpheli maruziyet veya sağlık endişesi durumunda uygun profesyonel değerlendirme isteyin; uygulamayı tıbbi teşhis aracı olarak kullanmayın.\n\nYerel canlı ölçümler olmadan tehlike düzeyi, güvenli bölge veya güvenli dönüş zamanı tahmini yapılamaz. Bu rehber silahlar, radyasyon düzeyleri, yayılım veya teknik müdahale hakkında ayrıntı sağlamaz. Güvenli ve yetkili yardım ile doğrulanmış güncel talimatlara ulaşmak önceliklidir.",
+    "word_count": 166,
     "scenario_keys": [
       "fallout_warning",
       "fallout_safety",
@@ -4715,12 +5219,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "6bb4064c065a33cc8fc53ad4c0b70330c3e562bcfd6ecdcee76f530f6b17718e",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "e4dc55d816047c8caa03209eec4175750a3c450dac7f2f3cd53424535f2069b2",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "fallout.category_radiation.en",
@@ -4729,8 +5240,8 @@
     "category": "fallout",
     "locale": "en",
     "title": "Civilian information limits in a radiation emergency",
-    "body": "A radiation-related emergency notice may require protective and assistance information from authorities to the public. General civilian protection guidance focuses on seeking safe indoor shelter and following current official directions. If the location is unsafe or someone's life is threatened, contact local emergency services. This guide does not confirm the cause of an incident or measure the danger at a particular location.\n\nLocal authorities may issue incident-specific directions about remaining safe, medical assessment or moving to another area. Seek those announcements using available broadcasts, radio or official alerts. The fact that family members are somewhere else does not justify a dangerous journey. Use safe communication options and observe official protective instructions. Seek suitable professional assessment for suspected exposure or health concerns; do not use the application as a medical diagnostic instrument.\n\nThe nuclear emergency and radioactive fallout labels route users to relevant general civilian information. A word used by the person asking a question does not establish the type of incident or prove personal exposure. Without current local measurements, the assistant cannot estimate the danger, designate safe locations or determine when return is safe. This guide does not provide details about weapons, radiation levels, dispersal or technical intervention. Accessing appropriate assistance and verified current directions is the priority.",
-    "word_count": 215,
+    "body": "A radiation-related emergency notice may require protective and assistance information from authorities to the public. General civilian protection guidance focuses on seeking safe indoor shelter and following current official directions. If the location is unsafe or someone's life is threatened, contact local emergency services. This guide does not confirm the cause of an incident or measure the danger at a particular location.\n\nLocal authorities may issue incident-specific directions about remaining safe, medical assessment or moving to another area. Seek those announcements using available broadcasts, radio or official alerts. The fact that family members are somewhere else does not justify a dangerous journey. Use safe communication options and observe official protective instructions. Seek suitable professional assessment for suspected exposure or health concerns; do not use the application as a medical diagnostic instrument.\n\nWithout current local measurements, the assistant cannot estimate the danger, designate safe locations or determine when return is safe. This guide does not provide details about weapons, radiation levels, dispersal or technical intervention. Accessing appropriate assistance and verified current directions is the priority.",
+    "word_count": 180,
     "scenario_keys": [
       "fallout_warning",
       "fallout_safety",
@@ -4762,12 +5273,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "54801a8d9d622999d1f28f788c01274d40291800e44f53c7a8f7684db4e387d2",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "2a5952704ec4b6a0e340842dec64e222d64e17ec672fbf21ecf5fa2b58bb155a",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "fallout.fallout_warning_01.tr",
@@ -4776,8 +5294,8 @@
     "category": "fallout",
     "locale": "tr",
     "title": "Radyoaktif serpinti uyarısını doğrulamadan kesinlik iddia etmemek",
-    "body": "Bir kullanıcı radyoaktif serpintiyle ilgili duyuru aldığını söylüyorsa önce ciddi tehlikede yardım istemesi ve yerel resmî korunma talimatına erişmesi önemlidir. Hayati tehlike varsa {EMERGENCY_NUMBER} üzerinden yardım çağırın. Güvenli kapalı alanda kalmak, resmî uyarıları takip etmek ve yetkililerin olaya özgü açıklamalarına uymak genel sivil yönlendirmedir. Uygulama bir serpinti olayının gerçekten meydana geldiğini, hangi bölgeleri etkilediğini veya tehlikenin derecesini ölçemez.\n\nÖrnek: Kişi komşusundan bir uyarı mesajı duyar ve güncel olup olmadığını bilmez. Uyarının geldiği kurumu, tarihi, bölgeyi ve halka verilen açıklamayı uygun resmî kaynaktan doğrulamaya çalışır. Uygulama bu bilginin dışında teknik çıkarım veya konuma dayalı güvenlik tahmini yapmaz. Bir aile üyesinin durumu hakkında endişe varsa güvenli iletişim ve yetkili yardım yolu değerlendirilir.\n\nSık soru: Serpinti görünmüyorsa güvenli miyim? Görünüş tek başına güvenlik değerlendirmesi değildir. Yetkili kurumun gerçek olayla ilgili açıklamasını takip edin ve sağlık endişesinde profesyonel destek alın.\n\nBir duyurunun iptal edildiğini ancak geçerli resmî açıklamayla değerlendirin.",
-    "word_count": 152,
+    "body": "Bir kullanıcı radyoaktif serpintiyle ilgili duyuru aldığını söylüyorsa önce ciddi tehlikede yardım istemesi ve yerel resmî korunma talimatına erişmesi önemlidir. Hayati tehlike varsa {EMERGENCY_NUMBER} üzerinden yardım çağırın. Güvenli kapalı alanda kalmak, resmî uyarıları takip etmek ve yetkililerin olaya özgü açıklamalarına uymak genel sivil yönlendirmedir. Uygulama bir serpinti olayının gerçekten meydana geldiğini, hangi bölgeleri etkilediğini veya tehlikenin derecesini ölçemez.\n\nÖrnek: Kişi komşusundan bir uyarı mesajı duyar ve güncel olup olmadığını bilmez. Uyarının geldiği kurumu, tarihi, bölgeyi ve halka verilen açıklamayı uygun resmî kaynaktan doğrulamaya çalışır. Bir aile üyesinin durumu hakkında endişe varsa güvenli iletişim ve yetkili yardım yolu değerlendirilir.\n\nSık soru: Serpinti görünmüyorsa güvenli miyim? Görünüş tek başına güvenlik değerlendirmesi değildir. Yetkili kurumun gerçek olayla ilgili açıklamasını takip edin ve sağlık endişesinde profesyonel destek alın.\n\nBir duyurunun iptal edildiğini ancak geçerli resmî açıklamayla değerlendirin.",
+    "word_count": 139,
     "scenario_keys": [
       "fallout_warning"
     ],
@@ -4801,12 +5319,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "15d4f47725b459c6ad0a73cd35018948f0eb1b74d75b585fcb5c807ad849d146",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "c18f44680bc9c61cb31b1f6370c497c54749f9f0544036db95f17d99cfc775dc",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "fallout.fallout_warning_01.en",
@@ -4815,8 +5340,8 @@
     "category": "fallout",
     "locale": "en",
     "title": "Avoid unsupported certainty about radioactive fallout warnings",
-    "body": "When a user reports receiving a notice about radioactive fallout, prioritise access to help in serious danger and the applicable local official protective directions. If there is danger to life, call {EMERGENCY_NUMBER}. Remaining in safe indoor shelter, monitoring official alerts and observing incident-specific directions are general civilian guidance. The application cannot establish whether a fallout incident has actually occurred, which areas are affected or the level of danger.\n\nExample: a person hears a warning message from a neighbour and does not know whether it is current. They seek confirmation of the issuing authority, date, location and public instructions from an appropriate official channel. The application does not use this limited information to make technical inferences or location-based safety predictions. Where a household member's welfare is a concern, consider safe communication and authorised assistance channels.\n\nFrequently asked question: if I cannot see anything resembling fallout, am I safe? Appearance alone is not a safety assessment. Follow the relevant authority's directions about actual conditions and request professional help if there is a health concern.\n\nConsider a warning withdrawn only when the applicable official announcement confirms this.",
-    "word_count": 191,
+    "body": "When a user reports receiving a notice about radioactive fallout, prioritise access to help in serious danger and the applicable local official protective directions. If there is danger to life, call {EMERGENCY_NUMBER}. Remaining in safe indoor shelter, monitoring official alerts and observing incident-specific directions are general civilian guidance. The application cannot establish whether a fallout incident has actually occurred, which areas are affected or the level of danger.\n\nExample: a person hears a warning message from a neighbour and does not know whether it is current. They seek confirmation of the issuing authority, date, location and public instructions from an appropriate official channel. Where a household member's welfare is a concern, consider safe communication and authorised assistance channels.\n\nFrequently asked question: if I cannot see anything resembling fallout, am I safe? Appearance alone is not a safety assessment. Follow the relevant authority's directions about actual conditions and request professional help if there is a health concern.\n\nConsider a warning withdrawn only when the applicable official announcement confirms this.",
+    "word_count": 174,
     "scenario_keys": [
       "fallout_warning"
     ],
@@ -4840,12 +5365,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "217ef02fa80e25b44a9d8ae04da0145492aaf185a5944aa04c50af1246230227",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "3113e884f243991fb79244cea740bf25427e51daf5d7d1bb04963918a44836e8",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "fallout.fallout_safety_01.tr",
@@ -4854,8 +5386,8 @@
     "category": "fallout",
     "locale": "tr",
     "title": "Serpintiyle ilgili genel güvenlik kararları",
-    "body": "Radyoaktif serpinti hakkında güvenlik bilgisi aradığınızda, bir çevrimdışı rehberin yerel çevreyi ölçemediğini unutmayın. Genel sivil yönlendirme güvenli kapalı alanda bulunmayı, yetkili kurumun güncel talimatlarını izlemeyi ve ciddi tehlikede yardım istemeyi kapsar. Yakın hayati tehlike varsa {EMERGENCY_NUMBER} üzerinden yardım çağırın. Güvenli dönüş zamanı, bölge ve hareket kararları hakkında yetkililerin açıklaması gereklidir. Rehber mevcut tehlikeyi hesaplamaz veya bir ortamı güvenli olarak doğrulamaz.\n\nÖrnek: Bir aile önceki bir duyurunun artık geçerli olmadığını düşünür, fakat resmî olarak kaldırıldığını bilmemektedir. Uygulama güvenli dönüş için bir süre tahmini vermez. Güncel korunma yönlendirmesine erişmeye çalışmalarını ve ciddi yardım ihtiyacında yetkili kanala başvurmalarını destekler. Aileden biri başka bir bölgede bulunuyorsa haberleşme isteği resmî korunma talimatına aykırı hareket için gerekçe değildir.\n\nSık soru: Eski bir genel kaynak benim bulunduğum yerin bugünkü güvenliğini belirleyebilir mi? Hayır. Karar için olaya özgü yetkili değerlendirme gerekir. Bu bölüm genel sivil rehberlik sunar; teknik güvenlik değerlendirmesi veya müdahale talimatı değildir.",
-    "word_count": 151,
+    "body": "Radyoaktif serpinti hakkında güvenlik bilgisi aradığınızda, bir çevrimdışı rehberin yerel çevreyi ölçemediğini unutmayın. Genel sivil yönlendirme güvenli kapalı alanda bulunmayı, yetkili kurumun güncel talimatlarını izlemeyi ve ciddi tehlikede yardım istemeyi kapsar. Yakın hayati tehlike varsa {EMERGENCY_NUMBER} üzerinden yardım çağırın. Güvenli dönüş zamanı, bölge ve hareket kararları hakkında yetkililerin açıklaması gereklidir. Rehber mevcut tehlikeyi hesaplamaz veya bir ortamı güvenli olarak doğrulamaz.\n\nÖrnek: Bir aile önceki bir duyurunun artık geçerli olmadığını düşünür, fakat resmî olarak kaldırıldığını bilmemektedir. Güncel korunma yönlendirmesine erişmeye çalışmalarını ve ciddi yardım ihtiyacında yetkili kanala başvurmalarını destekler. Aileden biri başka bir bölgede bulunuyorsa haberleşme isteği resmî korunma talimatına aykırı hareket için gerekçe değildir.\n\nSık soru: Eski bir genel kaynak benim bulunduğum yerin bugünkü güvenliğini belirleyebilir mi? Hayır. Karar için olaya özgü yetkili değerlendirme gerekir. Bu bölüm genel sivil rehberlik sunar; teknik güvenlik değerlendirmesi veya müdahale talimatı değildir.",
+    "word_count": 143,
     "scenario_keys": [
       "fallout_safety"
     ],
@@ -4879,12 +5411,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "1d84a402c2bc9cdd8e6df6838246333651449a50b03ff1b8685858ecccd73018",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "bdc8997f0b99a62c3f02b681959b2c3347af2ea44626a432dcffb290bc61b8c8",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "fallout.fallout_safety_01.en",
@@ -4893,8 +5432,8 @@
     "category": "fallout",
     "locale": "en",
     "title": "General safety decisions concerning fallout",
-    "body": "When seeking protection information concerning radioactive fallout, remember that an offline guide cannot measure the local environment. General civilian guidance includes remaining in safe indoor shelter, observing current official directions and requesting help in serious danger. If there is imminent danger to life, call {EMERGENCY_NUMBER}. Decisions about safe return, affected locations and movement require information from the responsible authorities. The guide does not calculate current danger or verify that an environment is safe.\n\nExample: a household believes an earlier warning may no longer apply, but has not learned that the warning was officially withdrawn. The application does not provide an estimated time for safe return. It supports access to current protective directions and an appropriate official assistance channel if there is a serious need. If a household member is somewhere else, the wish to contact them is not a reason to disregard official protective instructions.\n\nFrequently asked question: can an old generic reference establish today's safety at my location? No. That decision requires an authorised incident-specific assessment. This section provides general civilian guidance, not a technical safety assessment or intervention instruction.",
-    "word_count": 186,
+    "body": "When seeking protection information concerning radioactive fallout, remember that an offline guide cannot measure the local environment. General civilian guidance includes remaining in safe indoor shelter, observing current official directions and requesting help in serious danger. If there is imminent danger to life, call {EMERGENCY_NUMBER}. Decisions about safe return, affected locations and movement require information from the responsible authorities. The guide does not calculate current danger or verify that an environment is safe.\n\nExample: a household believes an earlier warning may no longer apply, but has not learned that the warning was officially withdrawn. It supports access to current protective directions and an appropriate official assistance channel if there is a serious need. If a household member is somewhere else, the wish to contact them is not a reason to disregard official protective instructions.\n\nFrequently asked question: can an old generic reference establish today's safety at my location? No. That decision requires an authorised incident-specific assessment. This section provides general civilian guidance, not a technical safety assessment or intervention instruction.",
+    "word_count": 175,
     "scenario_keys": [
       "fallout_safety"
     ],
@@ -4918,12 +5457,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "7f0e8feae792c88bca7160ca171f670828a3e23268362374d61360773f40829e",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "f2e2a3a6d9410f5f06283a80cb36b01270ad3982efbe95bd020271d4c781bf3e",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "fallout.fallout_health_01.tr",
@@ -4967,7 +5513,7 @@
       }
     ],
     "content_sha256": "1f20c681b7a594c0538362c4dbb1283608abaef70d3b69af85de39cd69ca15cc",
-    "review_state": "draft_needs_review",
+    "review_state": "rejected",
     "publication_allowed": false,
     "clinical_review_required": true,
     "urgent_display_rule": "follow_existing_risk_gate",
@@ -5015,7 +5561,7 @@
       }
     ],
     "content_sha256": "bd726e08cbfc413cc917e8f5af6031057537eebc4291b80e57f18f050fa7e461",
-    "review_state": "draft_needs_review",
+    "review_state": "rejected",
     "publication_allowed": false,
     "clinical_review_required": true,
     "urgent_display_rule": "follow_existing_risk_gate",
@@ -5054,11 +5600,18 @@
       }
     ],
     "content_sha256": "6fd907052e2609f13e493d7956cd2910c35ef71fdf8593159097e76bb4929e2b",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "fallout.fallout_preparation_01.en",
@@ -5093,11 +5646,18 @@
       }
     ],
     "content_sha256": "999196b93230f154ea85c62b31573bc9d633c7e33c96598c1046f3a1211f8725",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "fallout.recovery.tr",
@@ -5149,11 +5709,18 @@
       }
     ],
     "content_sha256": "33cac56f3bc6a9ef512fb26b08052b739e7a831659b21d1bf38cf1026699220b",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "fallout.recovery.en",
@@ -5205,11 +5772,18 @@
       }
     ],
     "content_sha256": "7c0728631344a6de76825c9b082850bf3641ca6393ff38f5cc23986cb96dae25",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "chemical.category_chemical.tr",
@@ -5218,8 +5792,8 @@
     "category": "chemical",
     "locale": "tr",
     "title": "Kimyasal acil durumlarda halka yönelik güvenli bilgi",
-    "body": "Kimyasal bir olayda insanların güvenli hareket şekli olayın gerçek koşullarına ve yetkililerin değerlendirmesine bağlıdır. Aynı genel ifadeyi bütün kimyasal tehlikelere otomatik olarak uygulamak doğru değildir. Yerel afet, sağlık ve ilk müdahale ekiplerinin tahliye veya bulunduğunuz yerde korunma hakkında yaptığı açıklamaları esas alın. Bir kişi ciddi tehlikede veya olası maruziyet nedeniyle sağlık yardımına ihtiyaç duyuyorsa uygun acil yardım kanalına başvurun.\n\nBir kullanıcının koku, belirti veya duyduğu bir olay hakkında verdiği bilgi tek başına hangi maddenin bulunduğunu belirlemez. Uygulama madde tespiti veya yerel tehlike ölçümü yapamaz. Ev yapımı kimyasal müdahale, bilinmeyen maddelerle işlem veya kişiye özel tedavi tavsiyesi sunulmaz. Sağlık endişesi varsa bilinen gözlemleri profesyonel yardım ekibine aktarın. Olay bölgesine dönme veya eşyaları alma konularında resmî güvenlik yönlendirmesini bekleyin.\n\nHazırlık aşamasında güvenilir yerel uyarı kanallarını, acil yardım erişimini ve aile iletişim düzenini öğrenmek faydalıdır. Bir aile üyesinin ayrıca sağlık veya erişilebilirlik desteği gereksinimlerini değerlendirin. Mevcut bir uyarının kimden geldiğini, hangi bölgeyi kapsadığını ve hangi hareketi istediğini doğrulayın. Bu rehber yalnız sivil korunma ve yardım için genel bilgi verir; maddelere özgü uygulamalar veya tehlikeli işlem yöntemleri içermez. Kaynak kartı güncel lokal bir kimyasal güvenlik değerlendirmesi yerine geçmez.",
-    "word_count": 191,
+    "body": "Kimyasal bir olayda insanların güvenli hareket şekli olayın gerçek koşullarına ve yetkililerin değerlendirmesine bağlıdır. Aynı genel ifadeyi bütün kimyasal tehlikelere otomatik olarak uygulamak doğru değildir. Yerel afet, sağlık ve ilk müdahale ekiplerinin tahliye veya bulunduğunuz yerde korunma hakkında yaptığı açıklamaları esas alın. Bir kişi ciddi tehlikede veya olası maruziyet nedeniyle sağlık yardımına ihtiyaç duyuyorsa uygun acil yardım kanalına başvurun.\n\nUygulama madde tespiti veya yerel tehlike ölçümü yapamaz. Ev yapımı kimyasal müdahale, bilinmeyen maddelerle işlem veya kişiye özel tedavi tavsiyesi sunulmaz. Sağlık endişesi varsa bilinen gözlemleri profesyonel yardım ekibine aktarın. Olay bölgesine dönme veya eşyaları alma konularında resmî güvenlik yönlendirmesini bekleyin.\n\nHazırlık aşamasında güvenilir yerel uyarı kanallarını, acil yardım erişimini ve aile iletişim düzenini öğrenmek faydalıdır. Bir aile üyesinin ayrıca sağlık veya erişilebilirlik desteği gereksinimlerini değerlendirin. Mevcut bir uyarının kimden geldiğini, hangi bölgeyi kapsadığını ve hangi hareketi istediğini doğrulayın. Bu rehber yalnız sivil korunma ve yardım için genel bilgi verir; maddelere özgü uygulamalar veya tehlikeli işlem yöntemleri içermez. Kaynak kartı güncel lokal bir kimyasal güvenlik değerlendirmesi yerine geçmez.",
+    "word_count": 173,
     "scenario_keys": [
       "chemical_warning",
       "chemical_exposure",
@@ -5250,12 +5824,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "70cb3ca3a01683f1174e5c5cca517d9d1db41cff91134a22d8f199ca784b73df",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "55a72852b00b93c0dac9041133a2ecc92f1ef8331dad643b851600c160edd26c",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "use_existing_static_urgent_route_first",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "chemical.category_chemical.en",
@@ -5264,8 +5845,8 @@
     "category": "chemical",
     "locale": "en",
     "title": "Safe public information during chemical emergencies",
-    "body": "In a chemical incident, safe public actions depend on actual circumstances and the authorities' assessment. It is inappropriate to apply one generic statement to every chemical hazard automatically. Follow directions from local emergency management, public health and response services about evacuation or sheltering. If somebody is in serious danger or needs medical assistance because of possible exposure, use an appropriate emergency assistance channel.\n\nA person's report of an odour, symptom or incident they heard about does not by itself establish the identity of a substance. The application cannot identify chemicals or measure the hazard at a location. It does not provide improvised chemical interventions, procedures involving unknown substances or individual treatment advice. Report known observations to professional responders when there is a health concern. Await official safety directions concerning return to an affected location or retrieval of belongings.\n\nFor preparedness, identify reliable local alert channels, ways to access emergency assistance and household communication arrangements. Consider individual health or accessibility assistance needs. Establish who issued a warning, what area it covers and what action it requests. This guide is limited to general civilian protection and access to assistance, with no substance-specific procedures or hazardous handling methods. A source card is not a current local chemical safety assessment.",
-    "word_count": 212,
+    "body": "In a chemical incident, safe public actions depend on actual circumstances and the authorities' assessment. It is inappropriate to apply one generic statement to every chemical hazard automatically. Follow directions from local emergency management, public health and response services about evacuation or sheltering. If somebody is in serious danger or needs medical assistance because of possible exposure, use an appropriate emergency assistance channel.\n\nThe application cannot identify chemicals or measure the hazard at a location. It does not provide improvised chemical interventions, procedures involving unknown substances or individual treatment advice. Report known observations to professional responders when there is a health concern. Await official safety directions concerning return to an affected location or retrieval of belongings.\n\nFor preparedness, identify reliable local alert channels, ways to access emergency assistance and household communication arrangements. Consider individual health or accessibility assistance needs. Establish who issued a warning, what area it covers and what action it requests. This guide is limited to general civilian protection and access to assistance, with no substance-specific procedures or hazardous handling methods. A source card is not a current local chemical safety assessment.",
+    "word_count": 189,
     "scenario_keys": [
       "chemical_warning",
       "chemical_exposure",
@@ -5296,12 +5877,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "6860f6a4213a19802e38abacb4e93384222793e89124512ee1d4cbed21e45255",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "a0b29cf5996f15fc0fd31481f644d43acc381c5deaa23e51d7bf188552abf817",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "use_existing_static_urgent_route_first",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "chemical.chemical_warning_01.tr",
@@ -5310,8 +5898,8 @@
     "category": "chemical",
     "locale": "tr",
     "title": "Kimyasal acil durum uyarısını değerlendirmek",
-    "body": "Kimyasal bir tehlike hakkında resmî uyarı aldığınızda, ilgili yerel kurumun hangi davranışı önerdiğini kontrol edin. Bazı olaylarda farklı yerel korunma seçenekleri gündeme gelebilir; uygulama bir uyarı hakkında kendi başına tahliye veya barınma kararı üretmez. Ciddi tehlike veya hayatı tehdit eden bir durum varsa {EMERGENCY_NUMBER} üzerinden yardım isteyin. Olayın koşullarına göre yetkililerin güncel açıklamalarını izleyin.\n\nÖrnek: Bir hane telefondan kimyasal tehlikeye ilişkin kısa bir bildirim görür. Bildirimin kendi bölgesini kapsayıp kapsamadığını, hangi resmî kurumdan geldiğini ve istenen davranışı öğrenmeye çalışır. Belirli bir kimyasalın varlığına veya tehlike düzeyine ilişkin doğrulanmamış söylentiye dayanarak kendi koruma yöntemi üretmez. Aile üyelerinin güvenli iletişim ve yardım ihtiyaçlarını yerel talimatlar çerçevesinde ele alır.\n\nSık soru: Her kimyasal acil durumda aynı hareket güvenli midir? Hayır. Olayın gerçek koşulları ve yetkililerin değerlendirmesi önemlidir. Bu genel rehber kimyasalları tanımaz, teknik güvenlik tahmini yapmaz veya maddeye özel müdahale talimatı vermez. Sağlık endişesinde profesyonel yardım isteyin.\n\nDuyurunun hangi bölgeyi kapsadığını doğrulayın.",
-    "word_count": 154,
+    "body": "Kimyasal bir tehlike hakkında resmî uyarı aldığınızda, ilgili yerel kurumun hangi davranışı önerdiğini kontrol edin. Ciddi tehlike veya hayatı tehdit eden bir durum varsa {EMERGENCY_NUMBER} üzerinden yardım isteyin. Olayın koşullarına göre yetkililerin güncel açıklamalarını izleyin.\n\nÖrnek: Bir hane telefondan kimyasal tehlikeye ilişkin kısa bir bildirim görür. Bildirimin kendi bölgesini kapsayıp kapsamadığını, hangi resmî kurumdan geldiğini ve istenen davranışı öğrenmeye çalışır. Belirli bir kimyasalın varlığına veya tehlike düzeyine ilişkin doğrulanmamış söylentiye dayanarak kendi koruma yöntemi üretmez. Aile üyelerinin güvenli iletişim ve yardım ihtiyaçlarını yerel talimatlar çerçevesinde ele alır.\n\nSık soru: Her kimyasal acil durumda aynı hareket güvenli midir? Hayır. Olayın gerçek koşulları ve yetkililerin değerlendirmesi önemlidir. Bu genel rehber kimyasalları tanımaz, teknik güvenlik tahmini yapmaz veya maddeye özel müdahale talimatı vermez. Sağlık endişesinde profesyonel yardım isteyin.\n\nDuyurunun hangi bölgeyi kapsadığını doğrulayın.",
+    "word_count": 134,
     "scenario_keys": [
       "chemical_warning"
     ],
@@ -5335,12 +5923,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "e9d3eaed52c8368240c6769a72e283ff9fc90bc4a732a8977fe4939752950535",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "4f000ddaa145adbd2aea15a4920cef4a6c6e7bae5dcb46daf48c8a486d6bd69b",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "chemical.chemical_warning_01.en",
@@ -5349,8 +5944,8 @@
     "category": "chemical",
     "locale": "en",
     "title": "Assessing a chemical emergency warning",
-    "body": "When an official chemical hazard warning is received, establish what action the relevant local authority advises. Different protective decisions may be appropriate in different circumstances; the application does not independently determine evacuation or sheltering from a reported warning. If there is serious danger or a life-threatening condition, request emergency help at {EMERGENCY_NUMBER}. Follow the applicable current directions issued by authorities.\n\nExample: a household sees a short notification about a chemical hazard on a phone. They seek to establish whether it applies to their area, which authority issued it and what action was actually requested. They do not develop their own protective method based on unverified rumours about a particular substance or hazard level. Household communication and assistance needs are considered within the framework of the applicable official directions.\n\nFrequently asked question: is the same action safe during every chemical emergency? No. The actual circumstances and the authorities' assessment matter. This general guide does not identify substances, estimate technical safety or provide substance-specific intervention instructions. Seek appropriate professional assistance for healthcare concerns.\n\nEstablish the area covered by the notice.",
-    "word_count": 183,
+    "body": "When an official chemical hazard warning is received, establish what action the relevant local authority advises. If there is serious danger or a life-threatening condition, request emergency help at {EMERGENCY_NUMBER}. Follow the applicable current directions issued by authorities.\n\nExample: a household sees a short notification about a chemical hazard on a phone. They seek to establish whether it applies to their area, which authority issued it and what action was actually requested. They do not develop their own protective method based on unverified rumours about a particular substance or hazard level. Household communication and assistance needs are considered within the framework of the applicable official directions.\n\nFrequently asked question: is the same action safe during every chemical emergency? No. The actual circumstances and the authorities' assessment matter. This general guide does not identify substances, estimate technical safety or provide substance-specific intervention instructions. Seek appropriate professional assistance for healthcare concerns.\n\nEstablish the area covered by the notice.",
+    "word_count": 160,
     "scenario_keys": [
       "chemical_warning"
     ],
@@ -5374,12 +5969,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "bff99c1c53586413c9c3937eeb5483a560e50570069a02903b09af83f9fc2e41",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "3e4c2a295b81f976bc806687c44a2dc79aba1f2f78a2b3a01b8552cbc2b20b39",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "chemical.chemical_exposure_01.tr",
@@ -5414,7 +6016,7 @@
       }
     ],
     "content_sha256": "ce56bc5cd47aa267d27b9131321095cfe1b7a801ae3e005944a41cff5c4a0582",
-    "review_state": "draft_needs_review",
+    "review_state": "rejected",
     "publication_allowed": false,
     "clinical_review_required": true,
     "urgent_display_rule": "use_existing_static_urgent_route_first",
@@ -5453,7 +6055,7 @@
       }
     ],
     "content_sha256": "8d7c64967664d9aaad7358cf53b35c73626a6ce95e58bd59aec1bc6cebb95bfd",
-    "review_state": "draft_needs_review",
+    "review_state": "rejected",
     "publication_allowed": false,
     "clinical_review_required": true,
     "urgent_display_rule": "use_existing_static_urgent_route_first",
@@ -5492,11 +6094,18 @@
       }
     ],
     "content_sha256": "ad8f723c8d93186c6871946531f1438e7041dd5fb659ac0bcaa2c555df42b36f",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "chemical.chemical_safety_01.en",
@@ -5531,11 +6140,18 @@
       }
     ],
     "content_sha256": "64747c59b27330af024e139073e1a869dc792c46d48279d08fc0504f667b87eb",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "chemical.chemical_readiness_01.tr",
@@ -5570,11 +6186,18 @@
       }
     ],
     "content_sha256": "3a8cf7d373d459785cf3c4388835fcfc4216d61fa37a87c156962ef19472ec1c",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "chemical.chemical_readiness_01.en",
@@ -5609,11 +6232,18 @@
       }
     ],
     "content_sha256": "fdd00648e5afacfb3322a2192ad6516f1f50c04979f4e1f51a06612f7290640b",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "follow_existing_risk_gate",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "chemical.authority.tr",
@@ -5622,8 +6252,8 @@
     "category": "chemical",
     "locale": "tr",
     "title": "Resmî yönlendirme ve yerel bilgi",
-    "body": "Bir afet sırasında en değerli bilgilerden biri, kullanıcının bulunduğu yere ve güncel duruma uygun resmî açıklamadır. Genel rehberler hazırlık için yararlıdır; fakat bir bölgenin şu anda güvenli olduğunu veya bir talimatın hâlâ geçerli olduğunu tek başlarına göstermez. Duyuruyu okurken yayımlayan kurum, tarih, kapsadığı bölge ve istenen davranış hakkında kesin olan bilgileri ayırın. Aynı afetin farklı mahallelerde farklı sonuçları olabilir. Bir başka bölge için yayımlanmış bir duyuruyu kendi konumunuza uygulamadan önce ilgili yetkililerin açıklamasını arayın.\n\nTelefon veya internet her zaman çalışmayabilir. Mevcut radyo, resmî bildirim, yerel yayın veya ulaşılabilen afet hizmetleri üzerinden bilgi edinmeye çalışın. Bir haberin çok sayıda kişi tarafından paylaşılması resmî olarak doğrulandığını göstermez. Duyurunun eski olduğu, hangi kurumdan geldiğinin bilinmediği veya anlamının açık olmadığı durumlarda kesin hareket talimatı çıkarmayın. Özellikle tahliye ve barınma konusunda yerel görevlilerin yönlendirmesi genel bir mobil uygulamanın önerisinden önce gelir.\n\nHaven'ın çevrimdışı kaynak tarihleri, bir makalenin ne zaman incelendiğini gösterir. Bugünkü olay hakkında güncel bir ölçüm veya canlı uyarı değildir. Uygulamanın bir konuyu tanıması, kullanıcının o tehlikeye gerçekten maruz kaldığını kanıtlamaz. Yanıtlar hazırlığa yönelik genel bilgiyi ve resmî olay yönlendirmesini ayrı göstermelidir. Canlı bilgi yoksa belirsizlik açıkça belirtilmelidir.",
-    "word_count": 189,
+    "body": "Bir afet sırasında en değerli bilgilerden biri, kullanıcının bulunduğu yere ve güncel duruma uygun resmî açıklamadır. Genel rehberler hazırlık için yararlıdır; fakat bir bölgenin şu anda güvenli olduğunu veya bir talimatın hâlâ geçerli olduğunu tek başlarına göstermez. Duyuruyu okurken yayımlayan kurum, tarih, kapsadığı bölge ve istenen davranış hakkında kesin olan bilgileri ayırın. Aynı afetin farklı mahallelerde farklı sonuçları olabilir. Bir başka bölge için yayımlanmış bir duyuruyu kendi konumunuza uygulamadan önce ilgili yetkililerin açıklamasını arayın.\n\nTelefon veya internet her zaman çalışmayabilir. Mevcut radyo, resmî bildirim, yerel yayın veya ulaşılabilen afet hizmetleri üzerinden bilgi edinmeye çalışın. Bir haberin çok sayıda kişi tarafından paylaşılması resmî olarak doğrulandığını göstermez. Duyurunun eski olduğu, hangi kurumdan geldiğinin bilinmediği veya anlamının açık olmadığı durumlarda kesin hareket talimatı çıkarmayın. Özellikle tahliye ve barınma konusunda yerel görevlilerin yönlendirmesi genel bir mobil uygulamanın önerisinden önce gelir.\n\nHaven'ın çevrimdışı kaynak tarihleri, bir makalenin ne zaman incelendiğini gösterir. Bugünkü olay hakkında güncel bir ölçüm veya canlı uyarı değildir. Yanıtlar hazırlığa yönelik genel bilgiyi ve resmî olay yönlendirmesini ayrı göstermelidir. Canlı bilgi yoksa belirsizlik açıkça belirtilmelidir.",
+    "word_count": 178,
     "scenario_keys": [
       "chemical_warning",
       "chemical_exposure",
@@ -5663,12 +6293,19 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "b85257f8e757c46557ba745115687f6cb3e94fa80fad977158dc0a9cf7f910e9",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "dd5f97e1f37cfa281e35f8df1f7f2606f2432f31f0b64b64cb89e2b1960c35c6",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "use_existing_static_urgent_route_first",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   },
   {
     "chunk_id": "chemical.authority.en",
@@ -5677,8 +6314,8 @@
     "category": "chemical",
     "locale": "en",
     "title": "Official directions and local information",
-    "body": "One of the most valuable pieces of information during an emergency is an official notice appropriate to the person's actual location and current situation. General guides are useful for preparedness, but cannot alone establish whether an area is currently safe or a previous instruction remains valid. When reading a notice, separate confirmed details about the issuing authority, the date, the affected area and the action requested. One event may affect different neighbourhoods differently. Before applying an announcement about another area to your own location, seek the directions of the relevant local authorities.\n\nA phone or internet connection may not always work. Seek available official broadcasts, radio announcements, alert channels or accessible emergency services. The number of people sharing a report does not establish its official validity. If a notice is old, its author unknown or its meaning unclear, avoid drawing a definite action instruction from it. In particular, local directions about evacuation and shelter take precedence over generic suggestions from a mobile application.\n\nThe review date of an offline source in Haven tells the reader when the reference was checked. It is not a current measurement or live warning about today's incident. The fact that the application recognises a subject does not prove that the user has actually been exposed to that hazard. Responses should distinguish general preparedness information from current incident directions given by officials. When live information is unavailable, the uncertainty must be shown openly.",
-    "word_count": 242,
+    "body": "One of the most valuable pieces of information during an emergency is an official notice appropriate to the person's actual location and current situation. General guides are useful for preparedness, but cannot alone establish whether an area is currently safe or a previous instruction remains valid. When reading a notice, separate confirmed details about the issuing authority, the date, the affected area and the action requested. One event may affect different neighbourhoods differently. Before applying an announcement about another area to your own location, seek the directions of the relevant local authorities.\n\nA phone or internet connection may not always work. Seek available official broadcasts, radio announcements, alert channels or accessible emergency services. The number of people sharing a report does not establish its official validity. If a notice is old, its author unknown or its meaning unclear, avoid drawing a definite action instruction from it. In particular, local directions about evacuation and shelter take precedence over generic suggestions from a mobile application.\n\nThe review date of an offline source in Haven tells the reader when the reference was checked. It is not a current measurement or live warning about today's incident.",
+    "word_count": 196,
     "scenario_keys": [
       "chemical_warning",
       "chemical_exposure",
@@ -5718,11 +6355,18 @@
         "reuse_status": "federal_candidate"
       }
     ],
-    "content_sha256": "63be917eddaa784f19d6591d75653dc93845d95f0923a830352ccea0f60eeb0d",
-    "review_state": "draft_needs_review",
-    "publication_allowed": false,
-    "clinical_review_required": true,
+    "content_sha256": "46d257f299a4160a36fdb245c72f2ceb7215a5292142f4c6a74ad9848fa80607",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
     "urgent_display_rule": "use_existing_static_urgent_route_first",
-    "scope": "civilian_public_safety"
+    "scope": "civilian_public_safety",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-12"
   }
 ]

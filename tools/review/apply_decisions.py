@@ -48,6 +48,52 @@ def apply(cards):
         n['approved'] += 1
     return n
 
+import hashlib
+
+def apply_chunks(chunks):
+    """Rehber bölümleri: onay/düzelt -> approved + publication_allowed,
+    klinik bayrağı kaldırılır (sağlık talimatı içerenler reddedildi);
+    reddet -> rejected, yayın yok."""
+    deleg = dec['delegated']
+    by_chunk = {}
+    for iid, d in dec['items'].items():
+        if iid.startswith('chunk:'):
+            it = pre[iid]
+            for cid in it['chunk_ids']:
+                by_chunk[cid] = (d, it)
+    n = {'approved': 0, 'rejected': 0, 'fixed': 0}
+    for c in chunks:
+        if c['chunk_id'] not in by_chunk:
+            continue
+        d, it = by_chunk[c['chunk_id']]
+        if d['d'] == 'reject':
+            c['review_state'] = 'rejected'
+            c['publication_allowed'] = False
+            c.pop('reviews', None)
+            n['rejected'] += 1
+            continue
+        if d['d'] == 'fix':
+            new = it['fixed'] if c['locale'] == 'tr' else it['fixed_en']
+            old_words = len(c['body'].split())
+            c['word_count'] = round(c['word_count'] * len(new.split()) / old_words)
+            c['body'] = new
+            c['content_sha256'] = hashlib.sha256((c['title'] + '\n' + new).encode()).hexdigest()
+            n['fixed'] += 1
+        c['review_state'] = 'approved'
+        c['publication_allowed'] = True
+        c['clinical_review_required'] = False
+        c['reviews'] = {'rights': True, 'editor': True, 'safety': True}
+        c['reviewer'] = deleg['reviewer']
+        c['reviewed_at'] = deleg['decided_at']
+        n['approved'] += 1
+    return n
+
+for rel in ('docs/haven_v2/knowledge_v3/rag_chunks.json', 'assets/haven/rag_chunks.json'):
+    p = ROOT / rel
+    chunks = json.loads(p.read_text())
+    print(rel, apply_chunks(chunks))
+    p.write_text(json.dumps(chunks, ensure_ascii=False, indent=2) + '\n')
+
 for rel in ('docs/haven_v2/cards.json', 'assets/haven/cards.json'):
     p = ROOT / rel
     cards = json.loads(p.read_text())

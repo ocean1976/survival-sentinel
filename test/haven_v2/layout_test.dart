@@ -127,10 +127,10 @@ void main() {
         await tap(tester, find.textContaining('Hayır'));
         await tap(tester, find.textContaining('Şu anda oluyor'));
         await tap(tester, find.textContaining('Telefon veya internet kesik'));
-        // Kart sonrası takip: uzun rehber bölümü (taslak, damgalı).
+        // Kart sonrası takip: uzun rehber bölümü (onaylı, damgasız).
         expect(find.textContaining('Daha fazla ayrıntı'), findsOneWidget);
         await tap(tester, find.textContaining('Ayrıntılı rehberi göster'));
-        expect(find.textContaining('TASLAK · İNCELENMEDİ'), findsWidgets);
+        expect(find.textContaining('TASLAK · İNCELENMEDİ'), findsNothing);
         expect(find.textContaining('communications.'), findsWidgets);
         expect(find.textContaining('{EMERGENCY_NUMBER}'), findsNothing);
       });
