@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:survival_sentinel/models/survey_tree.dart';
 import 'package:survival_sentinel/screens/chat_screen.dart';
+import 'package:survival_sentinel/services/haven_content.dart';
 
 /// Mock modda anket akışı ve büyük yazı boyutunda taşma kontrolü.
 /// Taşma (RenderFlex overflow) testte hata olarak yakalanır.
@@ -12,6 +13,7 @@ void main() {
     SharedPreferences.resetStatic();
     rootBundle.clear();
     SharedPreferences.setMockInitialValues({});
+    HavenContent.instance.resetForTest();
   });
 
   Future<void> pumpChat(

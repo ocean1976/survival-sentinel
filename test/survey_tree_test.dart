@@ -3,10 +3,14 @@ import 'package:survival_sentinel/models/survey_tree.dart';
 
 void main() {
   group('SurveyTrees', () {
-    test('7 hızlı seçim, 7 ağaç, 28 cevap', () {
-      expect(SurveyTrees.picks.length, 7);
-      expect(SurveyTrees.trees.length, 7);
-      expect(SurveyTrees.answers.length, 28);
+    test('5 hızlı seçim, 5 ağaç, 20 cevap (sağlık ağaçları v1 dışı)', () {
+      expect(SurveyTrees.picks.length, 5);
+      expect(SurveyTrees.trees.length, 5);
+      expect(SurveyTrees.answers.length, 20);
+      for (final id in ['breath', 'blood']) {
+        expect(SurveyTrees.trees.containsKey(id), isFalse, reason: id);
+      }
+      expect(SurveyTrees.answers.keys.where((k) => k.startsWith('cpr_') || k.startsWith('bleed_')), isEmpty);
       for (final p in SurveyTrees.picks) {
         expect(SurveyTrees.trees.containsKey(p.id), isTrue, reason: p.id);
       }

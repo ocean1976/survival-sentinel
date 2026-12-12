@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/survey_tree.dart';
 import '../utils/strings.dart';
+import '../utils/strings_v2.dart';
 import '../utils/theme.dart';
 import 'field_widgets.dart';
 
@@ -17,6 +18,10 @@ class QuickPicksGrid extends StatelessWidget {
   final void Function(QuickPick pick) onPick;
   final VoidCallback onOther;
 
+  /// v2 konu kategorileri satırı (null ise gösterilmez).
+  final VoidCallback? onTopics;
+  final bool topicsSelected;
+
   const QuickPicksGrid({
     super.key,
     required this.theme,
@@ -24,6 +29,8 @@ class QuickPicksGrid extends StatelessWidget {
     required this.columns,
     required this.onPick,
     required this.onOther,
+    this.onTopics,
+    this.topicsSelected = false,
     this.rowMinHeight = 52,
     this.selectedId,
   });
@@ -43,6 +50,17 @@ class QuickPicksGrid extends StatelessWidget {
           selected: p.id == selectedId,
           minHeight: rowMinHeight,
           onTap: () => onPick(p),
+        ),
+      if (onTopics != null)
+        _PickRow(
+          theme: t,
+          code: V2Strings.of(lang).topicsCode,
+          label: V2Strings.of(lang).topicsLabel,
+          icon: Icons.menu_book_outlined,
+          urgent: false,
+          selected: topicsSelected,
+          minHeight: rowMinHeight,
+          onTap: onTopics!,
         ),
       _PickRow(
         theme: t,
@@ -281,6 +299,7 @@ class QuickPicksRow extends StatelessWidget {
   final String lang;
   final String? selectedId;
   final void Function(QuickPick pick) onPick;
+  final VoidCallback? onTopics;
 
   const QuickPicksRow({
     super.key,
@@ -288,6 +307,7 @@ class QuickPicksRow extends StatelessWidget {
     required this.lang,
     required this.onPick,
     this.selectedId,
+    this.onTopics,
   });
 
   @override
@@ -314,6 +334,14 @@ class QuickPicksRow extends StatelessWidget {
                   selected: p.id == selectedId,
                   onTap: () => onPick(p),
                 ),
+              ),
+            if (onTopics != null)
+              _RowButton(
+                theme: t,
+                label: V2Strings.of(lang).topicsCode,
+                urgent: false,
+                selected: selectedId == 'topics',
+                onTap: onTopics!,
               ),
           ],
         ),

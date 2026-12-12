@@ -52,16 +52,21 @@ class SurveyNode {
   final String questionEn;
   final List<SurveyOption> options;
 
+  /// "Bilmiyorum" için açık hedef. Verilmezse ilk seçenek kullanılır.
+  final String? skipAnswerKey;
+
   const SurveyNode({
     required this.questionTr,
     required this.questionEn,
     required this.options,
+    this.skipAnswerKey,
   });
 
   String question(String lang) => lang == 'en' ? questionEn : questionTr;
 
   /// "Bilmiyorum" için en güvenli varsayılan dal: her seviyede ilk seçenek.
   String defaultAnswerKey() {
+    if (skipAnswerKey != null) return skipAnswerKey!;
     final first = options.first;
     if (first.answerKey != null) return first.answerKey!;
     return first.next!.defaultAnswerKey();
@@ -100,28 +105,8 @@ class SurveyTrees {
 
   static const List<QuickPick> picks = [
     QuickPick(
-        id: 'breath',
-        code: 'TBB-01',
-        labelTr: 'Nefes almıyor / bilinçsiz',
-        labelEn: 'Not breathing / unconscious',
-        questionTr: 'Biri nefes almıyor, ne yapmalıyım?',
-        questionEn: 'Someone is not breathing, what do I do?',
-        urgent: true,
-        skillId: 'first_aid',
-        icon: Icons.air),
-    QuickPick(
-        id: 'blood',
-        code: 'TBB-02',
-        labelTr: 'Ciddi kanama',
-        labelEn: 'Severe bleeding',
-        questionTr: 'Ciddi kanama var, nasıl durdururum?',
-        questionEn: 'Severe bleeding, how do I stop it?',
-        urgent: true,
-        skillId: 'first_aid',
-        icon: Icons.water_drop_outlined),
-    QuickPick(
         id: 'fire',
-        code: 'YNG-03',
+        code: 'YNG-01',
         labelTr: 'Yangın',
         labelEn: 'Fire',
         questionTr: 'Yangın çıktı, ne yapmalıyım?',
@@ -131,7 +116,7 @@ class SurveyTrees {
         icon: Icons.local_fire_department_outlined),
     QuickPick(
         id: 'quake',
-        code: 'DPR-04',
+        code: 'DPR-02',
         labelTr: 'Deprem / enkaz',
         labelEn: 'Earthquake / rubble',
         questionTr: 'Deprem oldu, ne yapmalıyım?',
@@ -141,7 +126,7 @@ class SurveyTrees {
         icon: Icons.vibration),
     QuickPick(
         id: 'flood',
-        code: 'SEL-05',
+        code: 'SEL-03',
         labelTr: 'Sel / su baskını',
         labelEn: 'Flood',
         questionTr: 'Sel geldi, ne yapmalıyım?',
@@ -151,7 +136,7 @@ class SurveyTrees {
         icon: Icons.waves),
     QuickPick(
         id: 'lost',
-        code: 'KYP-06',
+        code: 'KYP-04',
         labelTr: 'Kayboldum',
         labelEn: 'I am lost',
         questionTr: 'Doğada kayboldum, ne yapmalıyım?',
@@ -161,7 +146,7 @@ class SurveyTrees {
         icon: Icons.explore_outlined),
     QuickPick(
         id: 'water',
-        code: 'SU-07',
+        code: 'SU-05',
         labelTr: 'İçme suyu yok',
         labelEn: 'No drinking water',
         questionTr: 'İçme suyu bulamıyorum, ne yapmalıyım?',
@@ -196,7 +181,17 @@ class SurveyTrees {
     return null;
   }
 
-  /// Skill id -> anket ağacı. first_aid metne göre breath/blood'a ayrılır.
+  /// Cevap anahtarının ait olduğu ağaç (ör. 'fire_exit' -> 'fire').
+  static String? treeIdForAnswer(String answerKey) {
+    bool walk(SurveyNode n) => n.options.any(
+        (o) => o.answerKey == answerKey || (o.next != null && walk(o.next!)));
+    for (final e in trees.entries) {
+      if (walk(e.value)) return e.key;
+    }
+    return null;
+  }
+
+  /// Skill id -> anket ağacı. Sağlık ağaçları v1'de yok (HealthPolicy).
   static String? treeIdForSkill(String skillId, String text) {
     switch (skillId) {
       case 'earthquake':
@@ -209,12 +204,6 @@ class SurveyTrees {
         return 'lost';
       case 'water':
         return 'water';
-      case 'first_aid':
-        final t = text.toLowerCase();
-        if (t.contains('kan') || t.contains('blood') || t.contains('bleed')) {
-          return 'blood';
-        }
-        return 'breath';
       default:
         return null;
     }
@@ -225,16 +214,6 @@ class SurveyTrees {
   static String? routeText(String text) {
     final t = ' ${_normalize(text)} ';
     const rules = <String, List<String>>{
-      'breath': [
-        'nefes',
-        'bilinc',
-        'bayil',
-        'kalp',
-        'breath',
-        'unconscious',
-        'pulse'
-      ],
-      'blood': ['kanama', 'kaniyor', ' kan ', 'yarali', 'bleed', 'blood'],
       'fire': [
         'yangin',
         'yangn',
@@ -379,78 +358,6 @@ class SurveyTrees {
         ),
       ],
     ),
-    'breath': SurveyNode(
-      questionTr: 'Kişi kaç yaşında?',
-      questionEn: 'How old is the person?',
-      options: [
-        SurveyOption(
-          labelTr: 'Yetişkin',
-          labelEn: 'Adult',
-          next: SurveyNode(
-            questionTr: 'CPR eğitimin var mı?',
-            questionEn: 'Are you CPR trained?',
-            options: [
-              SurveyOption(
-                labelTr: 'Evet',
-                labelEn: 'Yes',
-                answerKey: 'cpr_full',
-              ),
-              SurveyOption(
-                labelTr: 'Hayır',
-                labelEn: 'No',
-                answerKey: 'cpr_hands',
-              ),
-            ],
-          ),
-        ),
-        SurveyOption(
-          labelTr: 'Çocuk (1-8 yaş)',
-          labelEn: 'Child (1-8)',
-          answerKey: 'cpr_child',
-        ),
-        SurveyOption(
-          labelTr: 'Bebek (0-12 ay)',
-          labelEn: 'Infant (0-12 mo)',
-          answerKey: 'cpr_infant',
-        ),
-      ],
-    ),
-    'blood': SurveyNode(
-      questionTr: 'Kanama nerede?',
-      questionEn: 'Where is the bleeding?',
-      options: [
-        SurveyOption(
-          labelTr: 'Kol veya bacak',
-          labelEn: 'Arm or leg',
-          next: SurveyNode(
-            questionTr: 'Bastırınca duruyor mu?',
-            questionEn: 'Does it stop when you press?',
-            options: [
-              SurveyOption(
-                labelTr: 'Duruyor',
-                labelEn: 'It stops',
-                answerKey: 'bleed_control',
-              ),
-              SurveyOption(
-                labelTr: 'Durmuyor, fışkırıyor',
-                labelEn: 'No, it is spurting',
-                answerKey: 'bleed_severe',
-              ),
-            ],
-          ),
-        ),
-        SurveyOption(
-          labelTr: 'Gövde (karın, göğüs)',
-          labelEn: 'Torso (belly, chest)',
-          answerKey: 'bleed_torso',
-        ),
-        SurveyOption(
-          labelTr: 'Baş veya boyun',
-          labelEn: 'Head or neck',
-          answerKey: 'bleed_head',
-        ),
-      ],
-    ),
     'flood': SurveyNode(
       questionTr: 'Neredesin?',
       questionEn: 'Where are you?',
@@ -534,7 +441,7 @@ class SurveyTrees {
   // TODO(en): 28 cevap şimdilik yalnızca TR; EN dilde de TR metin gösterilir.
   static const Map<String, SurveyAnswer> answers = {
     'fire_exit': SurveyAnswer(
-      urgent: 'Eşya toplama. Eğilerek hemen çık, 112\'yi dışarıdan ara.',
+      urgent: 'Eşya toplama. Eğilerek hemen çık, acil numarayı dışarıdan ara.',
       steps: [
         'Yere yakın kal; duman yukarıdadır.',
         'Kapıyı açmadan elinin tersiyle yokla; sıcaksa açma, başka çıkış bul.',
@@ -545,7 +452,7 @@ class SurveyTrees {
     ),
     'fire_trapped': SurveyAnswer(
       urgent:
-          '112\'yi ara, kat ve oda numaranı söyle. Kapıyı kapat, altını ıslak bezle tıka.',
+          'Acil numarayı ara, kat ve oda numaranı söyle. Kapıyı kapat, altını ıslak bezle tıka.',
       steps: [
         'Pencereye git, açık renk bir bez salla.',
         'Yere yakın dur, ağzını ıslak bezle kapat.',
@@ -561,7 +468,7 @@ class SurveyTrees {
         'Yanmış, kül olmuş alan daha güvenlidir.',
         'Ağzını bezle kapat, yere yakın hava daha temiz.',
         'Dere, göl, kaya gibi yanmayan bir yere ulaş.',
-        '112\'yi ara, konumunu bildir.'
+        'Acil numarayı ara, konumunu bildir.'
       ],
       important: 'Yokuş yukarı kaçma; ateş yukarı doğru hızlanır.',
     ),
@@ -571,7 +478,7 @@ class SurveyTrees {
       steps: [
         'Kaputu açma; oksijen alevi büyütür.',
         'Yolcuları çıkar, trafiğe karşı güvende kal.',
-        '112\'yi ara.',
+        'Acil numarayı ara.',
         'Patlama riski var, geri dönme.'
       ],
       important: 'Söndürücün varsa sadece küçük alevde ve mesafeden kullan.',
@@ -583,7 +490,7 @@ class SurveyTrees {
         'Alev kapaktan sonra sönmezse mutfağı terk et.',
         'Söndürücü varsa alevin dibine sık.',
         'Pencere açma; oksijen alevi besler.',
-        'Kontrol edemiyorsan çık ve 112\'yi ara.'
+        'Kontrol edemiyorsan çık ve acil numarayı ara.'
       ],
       important: 'Yanan tavayı taşıma; dökülür ve yayılır.',
     ),
@@ -643,95 +550,6 @@ class SurveyTrees {
       ],
       important: 'Üst geçit altında durma.',
     ),
-    'cpr_full': SurveyAnswer(
-      urgent: 'Hemen 112\'yi ara, hoparlöre al. Nefes yoksa 30 bası + 2 nefes.',
-      steps: [
-        'Göğsün ortasına iki el, 5-6 cm derinlik, dakikada 100-120.',
-        '30 bası, 2 kurtarıcı nefes; döngüyü sürdür.',
-        'Yorulunca yanındakiyle değiş, ara verme.',
-        'OED varsa aç, sesli komutları izle.'
-      ],
-      important: 'Nefes gelene veya ekip gelene kadar durma.',
-    ),
-    'cpr_hands': SurveyAnswer(
-      urgent:
-          'Hemen 112\'yi ara, hoparlöre al. Sadece göğüs basısı yap, nefes verme.',
-      steps: [
-        'Göğsün ortasına iki elinle sert ve hızlı bas; dakikada 100-120.',
-        'Her basıdan sonra göğüs tam kalksın.',
-        '112 operatörü seni yönlendirecek, telefonu kapatma.',
-        'Yorulunca yanındakiyle değiş.'
-      ],
-      important:
-          'Yanlış yapma korkusuyla durma; hiçbir şey yapmamak daha kötü.',
-    ),
-    'cpr_child': SurveyAnswer(
-      urgent:
-          'Hemen 112\'yi ara. Çocukta uygulama farklıdır; operatörün yönlendirmesini al.',
-      steps: [
-        'Göğsün ortasına tek elle, göğüs derinliğinin üçte biri kadar bas; dakikada 100-120.',
-        'Eğitimin varsa 30 bası + 2 nefes.',
-        'Durumu değişene kadar sürdür.',
-        'Hoparlörü açık tut.'
-      ],
-      important:
-          'Çocuklarda müdahale farklıdır; mutlaka uzman desteği gerekir.',
-    ),
-    'cpr_infant': SurveyAnswer(
-      urgent:
-          'Hemen 112\'yi ara ve hoparlöre al. Bebekte müdahale çok farklıdır; sadece operatörün dediğini yap.',
-      steps: [
-        'Bebeği sert, düz zemine sırtüstü yatır.',
-        'Operatör yönlendirmeden ağzına bir şey verme.',
-        'Sıcak tut, yalnız bırakma.',
-        'Nefes gelirse yan yatır.'
-      ],
-      important:
-          'Bebek CPR\'ı yetişkininkiyle aynı değildir; bu uygulama bebek için protokol öneremez.',
-    ),
-    'bleed_control': SurveyAnswer(
-      urgent: 'Bastırmaya devam et, 10 dakika bırakma. 112\'yi ara.',
-      steps: [
-        'Temiz bez üstüne bez ekle; hiçbirini kaldırma.',
-        'Kişiyi sıcak tut, oturt veya yatır.',
-        'Kanama durunca sıkıca sar.',
-        'Yara içindeki nesneyi çıkarma.'
-      ],
-      important: 'Kontrol için bezi kaldırma; pıhtı bozulur.',
-    ),
-    'bleed_severe': SurveyAnswer(
-      urgent:
-          'Hemen 112. Tüm ağırlığınla bastır. Durmazsa ve turnike varsa yaranın 5-7 cm üstüne, sıkıca.',
-      steps: [
-        'Turnike yoksa kemer veya kumaş şeritle, bir çubukla burarak sık.',
-        'Takma saatini kişinin üstüne yaz.',
-        'Turnikeyi gevşetme; sadece sağlık ekibi açar.',
-        'Kişiyi sıcak tut, konuştur.'
-      ],
-      important: 'Turnike son çaredir ama hayati kanamada tereddüt etme.',
-    ),
-    'bleed_torso': SurveyAnswer(
-      urgent: 'Hemen 112. Yaraya temiz bezle bastır; nesne saplıysa çıkarma.',
-      steps: [
-        'Saplı nesnenin etrafına bez koyup sabitle.',
-        'Kişiyi yarı oturur veya rahat pozisyonda tut.',
-        'Yiyecek, içecek verme.',
-        'Soluk, soğuk ter, hızlı nabız görürsen ayaklarını hafif kaldır.'
-      ],
-      important:
-          'Göğüs yarasında hava emiliyorsa plastikle kapat, bir kenarı açık bırak.',
-    ),
-    'bleed_head': SurveyAnswer(
-      urgent:
-          'Hemen 112. Hafif bastır; kafatası kırığı şüphesi varsa sert bastırma.',
-      steps: [
-        'Boyun yaralanması şüphesinde başı oynatma.',
-        'Bilinç kontrolünü sürdür, konuştur.',
-        'Kusma olursa bütün gövdeyi birlikte yana çevir.',
-        'Kulak veya burundan berrak sıvı geliyorsa tıkama.'
-      ],
-      important: 'Baş yarası çok kanar ama panik yapma; bastır ve bekle.',
-    ),
     'flood_home': SurveyAnswer(
       urgent:
           'En üst kata çık; çatıya çıkmadan tüm seçenekleri dene. Kuru zemindeysen elektriği ana şalterden kes.',
@@ -742,7 +560,7 @@ class SurveyTrees {
         'Radyodan tahliye anonslarını dinle.'
       ],
       important:
-          'Sel suyu kanalizasyon taşır; açık yaraları kapat, elini yıka.',
+          'Sel suyu kanalizasyon taşır; suyla temastan kaçın, sonra elini yıka.',
     ),
     'flood_car': SurveyAnswer(
       urgent: 'Suya giren araçta ilk saniyelerde kemeri çöz, camı aç ve çık.',
@@ -769,7 +587,7 @@ class SurveyTrees {
       urgent: 'DUR. Olduğun yerde kal, panikle yürüme.',
       steps: [
         'Son emin olduğun noktayı hatırla; görüyorsan ona dön.',
-        'Telefonda konum paylaş, 112\'yi ara.',
+        'Telefonda konum paylaş, acil numarayı ara.',
         'Üçlü işaret: 3 düdük, 3 bağırış.',
         'Patikadan ayrılma.'
       ],
@@ -777,7 +595,7 @@ class SurveyTrees {
     ),
     'lost_long_phone': SurveyAnswer(
       urgent:
-          '112\'yi ara, konumunu paylaş; sonra telefonu uçak moduna al, pili koru.',
+          'Acil numarayı ara, konumunu paylaş; sonra telefonu uçak moduna al, pili koru.',
       steps: [
         'Açık ve görünür bir alana geç.',
         'Yerinde kal; hareketli hedef zor bulunur.',

@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import '../models/skill.dart';
+import 'health_policy.dart';
 import '../utils/text_utils.dart';
 
 class SkillRouter {
@@ -12,7 +13,6 @@ class SkillRouter {
   static const _ids = [
     'earthquake',
     'fire',
-    'first_aid',
     'water',
     'shelter',
     'flood',
@@ -20,14 +20,10 @@ class SkillRouter {
     'wildfire',
     'tsunami',
     'blizzard',
-    'heatstroke',
-    'fracture',
-    'drowning',
     'lost_wilderness',
     'signaling',
     'nuclear',
     'chemical_attack',
-    'pandemic',
     'evacuation',
     'blackout',
     'general_survival',
@@ -43,6 +39,7 @@ class SkillRouter {
   Future<void> _loadLanguage(String lang) async {
     final skills = <Skill>[];
     for (final id in _ids) {
+      if (HealthPolicy.skillOff(id)) continue;
       try {
         final raw = await rootBundle.loadString('assets/skills/$lang/$id.md');
         skills.add(Skill.parse(id, raw));

@@ -1,0 +1,157 @@
+{
+  "version": "3.0-draft",
+  "date": "2026-12-12",
+  "guide_count": 10,
+  "section_count": 62,
+  "chunk_count": 124,
+  "unique_content_chunks": 120,
+  "mapped_cards": 40,
+  "total_words": 23189,
+  "tr_words": 10381,
+  "en_words": 12808,
+  "min_chunk_words": 150,
+  "max_chunk_words": 259,
+  "used_source_ids": [
+    "CDC01",
+    "CDC02",
+    "CDC03",
+    "CDC04",
+    "CDC05",
+    "CDC06",
+    "CDC07",
+    "CDC08",
+    "CDC09",
+    "CDC10",
+    "FDA01",
+    "FDA02",
+    "FEMA01",
+    "FEMA02",
+    "FEMA03",
+    "FEMA04",
+    "FSG01",
+    "NLM01",
+    "NLM02",
+    "NPS01",
+    "NPS02",
+    "NWS01",
+    "USCG01"
+  ],
+  "unused_catalogue_ids": [
+    "FEMA05",
+    "IFRC01"
+  ],
+  "source_count": 23,
+  "original_card_sha256": "ee279be2eb4a1fd761559704676d6d438efa23663243e431d6c3adbbd4f5a39a",
+  "guides": [
+    {
+      "category": "first_aid",
+      "word_count": {
+        "tr": 996,
+        "en": 1199,
+        "total": 2195
+      },
+      "sections": 6
+    },
+    {
+      "category": "food_hygiene",
+      "word_count": {
+        "tr": 1456,
+        "en": 1927,
+        "total": 3383
+      },
+      "sections": 8
+    },
+    {
+      "category": "disaster",
+      "word_count": {
+        "tr": 985,
+        "en": 1170,
+        "total": 2155
+      },
+      "sections": 6
+    },
+    {
+      "category": "communications",
+      "word_count": {
+        "tr": 980,
+        "en": 1233,
+        "total": 2213
+      },
+      "sections": 6
+    },
+    {
+      "category": "water_safety",
+      "word_count": {
+        "tr": 985,
+        "en": 1262,
+        "total": 2247
+      },
+      "sections": 6
+    },
+    {
+      "category": "outdoor",
+      "word_count": {
+        "tr": 1011,
+        "en": 1282,
+        "total": 2293
+      },
+      "sections": 6
+    },
+    {
+      "category": "pandemic",
+      "word_count": {
+        "tr": 1002,
+        "en": 1162,
+        "total": 2164
+      },
+      "sections": 6
+    },
+    {
+      "category": "nuclear",
+      "word_count": {
+        "tr": 994,
+        "en": 1207,
+        "total": 2201
+      },
+      "sections": 6
+    },
+    {
+      "category": "fallout",
+      "word_count": {
+        "tr": 984,
+        "en": 1177,
+        "total": 2161
+      },
+      "sections": 6
+    },
+    {
+      "category": "chemical",
+      "word_count": {
+        "tr": 988,
+        "en": 1189,
+        "total": 2177
+      },
+      "sections": 6
+    }
+  ],
+  "validated": [
+    "JSON parse",
+    "10 categories",
+    "all original card_ids have focused section mapping",
+    "source_id/url/date per chunk",
+    "150-300 words per locale chunk",
+    "2000+ bilingual words per topic",
+    "original cards byte-identical",
+    "draft publication gates",
+    "no country-specific emergency number",
+    "unique chunk_id"
+  ],
+  "not_validated": [
+    "clinical or radiation/chemical subject-matter review",
+    "international commercial rights clearance",
+    "on-device retrieval quality or embedding benchmark",
+    "historical source hash comparison",
+    "live local warning data",
+    "professional translation review"
+  ]
+}

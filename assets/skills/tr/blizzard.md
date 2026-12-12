@@ -12,10 +12,9 @@
 05. Egzoz borusunun kardan açık olduğundan emin ol (karbonmonoksit riski).
 06. Aracın anteni veya kapı koluna kırmızı bez bağla — görünür ol.
 07. Elektrik kesintisi olursa tek odada topla; kapıları kapat, ısı kaybını azalt.
-08. Yüz ve parmakları ara ara kontrol et: donma belirtisi beyazlık ve his kaybı.
+08. Biri aşırı üşüyor veya bilinci bulanıklaşıyorsa hemen yerel acil servisi ara.
 
 ◆ KRİTİK:
 — Kapalı garajda veya çadır içinde motor/jeneratör çalıştırma — karbonmonoksit öldürür.
-— Titreme durursa hipotermi ciddileşmiştir, acil ısıtma.
 — Araçtan ayrılırken kendini sağlam bir ipe bağla — karda birkaç metre sonra kayıp olursun.
 — Kar yeme — vücut ısısını düşürür.

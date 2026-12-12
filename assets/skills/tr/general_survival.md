@@ -6,7 +6,7 @@
 
 » PROTOKOL:
 01. D.U.R. — Dur, Düşün, Gözlemle, Planla.
-02. Önce acil tehditleri ele al: yangın, su baskını, yapısal çökme, ciddi kanama.
+02. Önce acil tehditleri ele al: yangın, su baskını, yapısal çökme. Yaralı veya hasta varsa yerel acil servisi ara.
 03. Barınak: kendini hava koşullarından koru — sığınak bul veya yap.
 04. Su: 3 gün içinde suya ihtiyacın var. Yağmur topla, dere bul veya arıt.
 05. Sinyal: kendini görünür kıl — parlak renkler, ayna, duman, üçlü işaret (ateş, düdük, işaret).
@@ -17,5 +17,5 @@
 ◆ KRİTİK:
 — 3'ler Kuralı: 3 dakika havasız, 3 saat barınaksız (aşırı hava), 3 gün susuz, 3 hafta aç.
 — Deniz suyu veya idrar içme — dehidrasyonu hızlandırır.
-— Yaralıysan önce kendine bak — kendine yardım edemezsen başkalarına da edemezsin.
+— Biri yaralı veya hastaysa hemen yerel acil servisi ara; bu uygulama sağlık bilgisi vermez.
 — Uzun krizlerde rutin kur, mental dayanıklılık için düzen önemlidir.
