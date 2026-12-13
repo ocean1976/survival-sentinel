@@ -41,3 +41,10 @@ selde mahsur kalma. Her adım kaynağın metnine dayanır (Ready.gov READY01-03,
 USFA03, NWS02); kaynakta olmayan adım (ör. "elin tersiyle kapıya dokun",
 "yağ yangınına su dökme") eklenmedi. Sağlık bakımı adımı yok.
 Hızlı seçimde `SurveyTrees.leadCard` ilgili ayrıntılı kartı genel karttan önce gösterir.
+
+2. tur (aynı gün, sahip "Onayladım devam et"): hortum, yıldırım, tsunami,
+karbonmonoksit, gaz kaçağı, su basmış evde elektrik, kışın araçta mahsur
+kalma (`tools/review/add_detail_cards_2.py`, kaynak NWS03-05, CDC21, CDC30,
+NHTSA01). Ayrıntılı kartlar artık her senaryoda genel karttan önce sıralanır.
+Orman yangını için okunabilir ayrıntılı kaynak bulunamadı (ready.gov sayfası
+açılmadı, CDC20 yalnız duman/hava önerisi veriyor); genel kart kaldı.

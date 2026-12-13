@@ -66,6 +66,62 @@
       "source_id": "READY03",
       "source_url": "https://www.ready.gov/floods",
       "decision": "approve"
+    },
+    {
+      "card_id": "tornado_where_01",
+      "scenario_key": "weather_tornado",
+      "source_id": "NWS05",
+      "source_url": "https://www.weather.gov/safety/tornado-during",
+      "decision": "approve",
+      "round": 2
+    },
+    {
+      "card_id": "lightning_detail_01",
+      "scenario_key": "weather_lightning",
+      "source_id": "NWS04",
+      "source_url": "https://www.weather.gov/safety/lightning-tips",
+      "decision": "approve",
+      "round": 2
+    },
+    {
+      "card_id": "tsunami_signs_01",
+      "scenario_key": "tsunami_warning",
+      "source_id": "NWS03",
+      "source_url": "https://www.weather.gov/safety/tsunami-during",
+      "decision": "approve",
+      "round": 2
+    },
+    {
+      "card_id": "home_co_prevent_01",
+      "scenario_key": "home_co",
+      "source_id": "CDC30",
+      "source_url": "https://www.cdc.gov/carbon-monoxide/about/",
+      "decision": "approve",
+      "round": 2
+    },
+    {
+      "card_id": "home_gas_leak_01",
+      "scenario_key": "home_gas",
+      "source_id": "CDC21",
+      "source_url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+      "decision": "approve",
+      "round": 2
+    },
+    {
+      "card_id": "home_electrical_water_01",
+      "scenario_key": "home_electrical",
+      "source_id": "CDC21",
+      "source_url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+      "decision": "approve",
+      "round": 2
+    },
+    {
+      "card_id": "transport_stranded_winter_01",
+      "scenario_key": "transport_stranded",
+      "source_id": "NHTSA01",
+      "source_url": "https://www.nhtsa.gov/winter-driving-tips",
+      "decision": "approve",
+      "round": 2
     }
   ],
   "lead_cards": {
@@ -80,5 +136,6 @@
     "flood_home": "flood_trapped_01",
     "flood_car": "flood_trapped_01",
     "flood_foot": "flood_depth_01"
-  }
+  },
+  "ordering": "Ayrıntılı kartlar senaryonun genel kartından önce gelir."
 }
