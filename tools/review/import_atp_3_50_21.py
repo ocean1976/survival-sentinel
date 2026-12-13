@@ -29,9 +29,15 @@ MAX_CHARS = 2600
 # Ana başlık -> (bölüm adı, karar, senaryolar). Karar: keep | trained | drop.
 # Bir ana başlık, sonraki ana başlığa kadar olan her şeyi (alt başlıklar
 # dahil) kapsar.
+WARN_NOTE = ('Hayatta kalma zihniyeti (stres, korku, moral). Psikolojik destek veya tedavi '
+             'yerine geçmez; sağlık sorusu ve kendine zarar ayrı yola gider.')
+WARN_PREFIX = 'UYARI, psikolojik destek yerine geçmez'
+
 MAJORS = [
     ('PERSONNEL RECOVERY', 'Overview', 'drop', 'askerî personel kurtarma (SERE), hayatta kalma tıbbı özeti'),
-    ('PSYCHOLOGY OF SURVIVAL', 'Overview', 'drop', 'ruh sağlığı (v1 sağlık kapsamı dışında, mental_resilience kararı)'),
+    # 2026-12-13 sahip kararı: stres, korku, moral (hayatta kalma zihniyeti) uyarıyla alınır.
+    # Klinik ruh sağlığı değil; intihar satırı çıkarılır (kendine zarar destek ekranına gider).
+    ('PSYCHOLOGY OF SURVIVAL', 'Overview', 'warn', WARN_NOTE),
     ('SURVIVAL PATTERN', 'Overview', 'drop', 'askerî izolasyon planı (ISG/EPA); kısaltma şekli resim'),
     ('SURVIVAL MEDICINE VERSUS TRADITIONAL MEDICINE', 'Survival Medicine', 'drop', 'tıbbi: bölüm 2 tamamı'),
     ('HYDRATION CONSIDERATIONS', 'Water', 'keep', None),
@@ -72,6 +78,8 @@ MAJORS = [
 
 # Tutulan bölümlerden çıkarılan aralıklar (başlangıç, bitiş dahil, neden).
 CUTS = [
+    ('PSYCHOLOGY OF SURVIVAL', 'z Thoughts about death or suicide.', 'z Thoughts about death or suicide.',
+     'intihar: model bağlamına girmez, kendine zarar destek ekranına gider'),
     ('BUTCHERING MAMMALS', 'Poison\n4-163. Poison may also be used', 'Throw the husks into the water.',
      'balık zehirleme bitkileri: zehirli madde, çoğu yerde yasak'),
     ('PREPARING WATER', 'DRINKING WATER HAZARDS', 'Each wound can become infected.',
@@ -82,6 +90,7 @@ CUTS = [
 ]
 
 CHAPTER_SCEN = {
+    'Overview': ['outdoor_lost', 'outdoor_help'],
     'Water': ['outdoor_supplies'],
     'Food': ['outdoor_supplies'],
     'Fire': ['outdoor_shelter'],
@@ -243,6 +252,8 @@ def main(path):
             trained = decision == 'trained'
             if trained:
                 title = f'DİKKAT, eğitimli kişiler için: {title}'
+            elif decision == 'warn':
+                title = f'{WARN_PREFIX}: {title}'
             cid = f'atp.{slug(chapter)}.{slug(major)}' + (f'.{n}' if len(parts) > 1 else '')
             chunks.append({
                 'chunk_id': cid + '.en', 'canonical_chunk_id': cid, 'section_id': cid,
@@ -261,11 +272,13 @@ def main(path):
                 'reviews': {'rights': True, 'editor': True, 'safety': True},
                 'reviewer': REVIEWER, 'reviewed_at': CHECKED,
                 'tier': 'trained' if trained else 'public',
-                'tier_note': (why or TRAINED_NOTE) if trained else '',
+                'tier_note': (why or TRAINED_NOTE) if trained else (why if decision == 'warn' else ''),
                 'urgent_display_rule': 'detail_only' if trained else 'follow_existing_risk_gate',
                 'scope': 'civilian_public_safety', 'section_kind': 'verbatim_federal_text',
                 'index_allowed': True, 'retrieval_mode': 'lexical_index',
             })
+            if decision == 'warn':
+                rec.setdefault('warned', []).append({'chunk_id': cid + '.en', 'note': why})
             if trained:
                 rec['trained'].append({'chunk_id': cid + '.en', 'note': why})
             rec['chunks'].append({'chunk_id': cid + '.en', 'title': title,

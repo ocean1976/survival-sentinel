@@ -92,6 +92,15 @@ class Synonyms {
         'communication'],
     'isaret': ['sinyal vermek', 'dikkat cekmek', 'signal', 'signaling',
         'flare'],
+    // --- zihin (hayatta kalma psikolojisi, klinik değil) ---
+    'stres': ['stress', 'stresli', 'stressor', 'stressors', 'gerginlik',
+        'gergin', 'bunaldim', 'distress'],
+    'korku': ['korkuyorum', 'korktum', 'korkmak', 'kaygi', 'endise',
+        'endiseli', 'fear', 'afraid', 'scared', 'anxiety'],
+    'panik': ['panikledim', 'panikliyorum', 'panic', 'panicked'],
+    'moral': ['morale', 'motivasyon', 'umut', 'umutsuz', 'hope',
+        'yalnizlik', 'loneliness', 'olumlu', 'positive attitude', 'psikoloji',
+        'psychology'],
     // --- malzemeler ---
     'canta': ['afet cantasi', 'deprem cantasi', 'acil durum cantasi', 'kit',
         'go bag', 'emergency kit', 'bug out bag', 'survival kit'],

@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'cert_annexes_test.dart' as cert;
 
 /// ABD Ordusu ATP 3-50.21 Survival (2018): özgün İngilizce metin; tıbbi
-/// bölüm, ruh sağlığı, askerî kurtarma, yenebilir bitki, silah ve kimyasal
+/// bölüm, askerî kurtarma, yenebilir bitki, silah ve kimyasal
 /// doz çıkarılmış. Türkçe kullanıcıya model bağlamı olarak gider.
 void main() {
   final s = cert.load();
@@ -32,7 +32,8 @@ void main() {
         'EDGED WEAPONS',
         'rotenone',
         'Debridement',
-        'PSYCHOLOGY OF SURVIVAL',
+        'suicide',
+        'PERSONNEL RECOVERY',
       ]) {
         expect(c.body.contains(bad), isFalse, reason: '${c.chunkId}: $bad');
       }
@@ -40,7 +41,7 @@ void main() {
     final rec = jsonDecode(
             File('docs/haven_v2/review/atp_3_50_21_2026-12-13.json')
                 .readAsStringSync()) as Map<String, dynamic>;
-    expect((rec['dropped'] as List).length, 7);
+    expect((rec['dropped'] as List).length, 6);
   });
 
   test('Türkçe soru doğru bölümü bulur; riskli bölüm modele gitmez', () {
@@ -58,6 +59,21 @@ void main() {
     }
     for (final c in atp.where((c) => c.trainedOnly)) {
       expect(c.title, startsWith('DİKKAT'));
+    }
+  });
+
+  test('hayatta kalma psikolojisi uyarıyla modele gider', () {
+    final psy = atp.where((c) => c.chunkId.contains('psychology')).toList();
+    expect(psy, isNotEmpty);
+    for (final c in psy) {
+      expect(c.title, startsWith('UYARI, psikolojik destek yerine geçmez'));
+      expect(c.trainedOnly, isFalse);
+      expect(c.body.toLowerCase().contains('suicide'), isFalse);
+    }
+    for (final q in ['stresle nasıl başa çıkarım', 'panik oldum korkuyorum']) {
+      final m = s.searchChunks(q, lang: 'tr', forModel: true, limit: 3);
+      expect(m.map((c) => c.chunkId).join(' '), contains('psychology'),
+          reason: q);
     }
   });
 }

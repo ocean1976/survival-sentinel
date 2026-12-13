@@ -11,12 +11,6 @@
    "chars": 5188
   },
   {
-   "major": "PSYCHOLOGY OF SURVIVAL",
-   "chapter": "Overview",
-   "reason": "ruh sağlığı (v1 sağlık kapsamı dışında, mental_resilience kararı)",
-   "chars": 6358
-  },
-  {
    "major": "SURVIVAL PATTERN",
    "chapter": "Overview",
    "reason": "askerî izolasyon planı (ISG/EPA); kısaltma şekli resim",
@@ -48,6 +42,11 @@
   }
  ],
  "cuts": [
+  {
+   "major": "PSYCHOLOGY OF SURVIVAL",
+   "reason": "intihar: model bağlamına girmez, kendine zarar destek ekranına gider",
+   "removed": "z Thoughts about death or suicide."
+  },
   {
    "major": "PREPARING WATER",
    "reason": "tıbbi: sudan bulaşan hastalıkların belirtileri",
@@ -818,6 +817,21 @@
  ],
  "chunks": [
   {
+   "chunk_id": "atp.overview.psychology_of_survival.1.en",
+   "title": "UYARI, psikolojik destek yerine geçmez: Army Survival Overview: Psychology Of Survival (1/3)",
+   "chars": 3062
+  },
+  {
+   "chunk_id": "atp.overview.psychology_of_survival.2.en",
+   "title": "UYARI, psikolojik destek yerine geçmez: Army Survival Overview: Psychology Of Survival (2/3)",
+   "chars": 2329
+  },
+  {
+   "chunk_id": "atp.overview.psychology_of_survival.3.en",
+   "title": "UYARI, psikolojik destek yerine geçmez: Army Survival Overview: Psychology Of Survival (3/3)",
+   "chars": 1006
+  },
+  {
    "chunk_id": "atp.water.hydration_considerations.en",
    "title": "Army Survival Water: Hydration Considerations",
    "chars": 2150
@@ -1426,6 +1440,20 @@
    "chunk_id": "atp.knots_and_rope.rope_construction.4.en",
    "title": "Army Survival Knots and Rope: Rope Construction (4/4)",
    "chars": 1437
+  }
+ ],
+ "warned": [
+  {
+   "chunk_id": "atp.overview.psychology_of_survival.1.en",
+   "note": "Hayatta kalma zihniyeti (stres, korku, moral). Psikolojik destek veya tedavi yerine geçmez; sağlık sorusu ve kendine zarar ayrı yola gider."
+  },
+  {
+   "chunk_id": "atp.overview.psychology_of_survival.2.en",
+   "note": "Hayatta kalma zihniyeti (stres, korku, moral). Psikolojik destek veya tedavi yerine geçmez; sağlık sorusu ve kendine zarar ayrı yola gider."
+  },
+  {
+   "chunk_id": "atp.overview.psychology_of_survival.3.en",
+   "note": "Hayatta kalma zihniyeti (stres, korku, moral). Psikolojik destek veya tedavi yerine geçmez; sağlık sorusu ve kendine zarar ayrı yola gider."
   }
  ]
 }

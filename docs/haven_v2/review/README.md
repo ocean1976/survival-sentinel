@@ -79,7 +79,11 @@ metnini yükledi. Araç: `python3 -I tools/review/import_atp_3_50_21.py <metin>`
 kayıt `atp_3_50_21_2026-12-13.json`. 122 İngilizce bölüm (`atp.*`, kaynak
 `ATP35021`, kategori outdoor), CERT ile aynı kurallar (cross_locale, DİKKAT).
 
-- Alınmadı: 1. bölüm (askerî kurtarma, ruh sağlığı, askerî izolasyon planı),
+- Psikoloji (2026-12-13, sahip kararı): "Psychology of Survival" (stres,
+  korku, moral) 3 bölüm olarak alındı, başlığı "UYARI, psikolojik destek
+  yerine geçmez". İntihar satırı çıkarıldı; kendine zarar yine destek
+  mesajına ve acil ekranına gider. Toplam 125 bölüm.
+- Alınmadı: 1. bölümün kalanı (askerî kurtarma, askerî izolasyon planı),
   2. bölüm hayatta kalma tıbbı (tamamı), yenebilir bitki tanıma ve deneme,
   doğaçlama silahlar (öldürme araçları dahil), kimyasal su arıtma dozları,
   sudan bulaşan hastalık belirtileri, balık zehirleme bitkileri, şekil yazıları
