@@ -381,8 +381,22 @@ void main() {
       expect(c.numberFor(null), isNull);
     });
     test('production: doğrulanmamış numara gösterilmez', () {
-      final c = EmergencyContacts(gate: ContentGate.production)..loadJson(raw);
+      final c = EmergencyContacts(gate: ContentGate.production)
+        ..loadJson(raw.replaceAll('"approved"', '"draft"'));
       expect(c.numberFor('TR'), isNull);
+    });
+    test('2026-12-13: 29 ülke doğrulandı, Latin Amerika dahil', () {
+      final c = EmergencyContacts(gate: ContentGate.production)..loadJson(raw);
+      expect(c.all.length, 29);
+      expect(c.numberFor('TR')!.display('tr'), '112');
+      expect(c.numberFor('MX')!.display('tr'), '911');
+      expect(c.numberFor('BR')!.display('tr'),
+          '193 (itfaiye) / 192 (ambulans) / 190 (polis)');
+      expect(c.numberFor('AR')!.display('en'),
+          '100 (fire) / 911 (ambulance, police)');
+      for (final e in c.all) {
+        expect(e.reviewState, ReviewState.approved, reason: e.country);
+      }
     });
     test('review: taslak numara gösterilir', () {
       final c = EmergencyContacts(gate: ContentGate.review)..loadJson(raw);

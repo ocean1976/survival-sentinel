@@ -397,7 +397,7 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   String? get _emergencyNumber =>
-      _content.contacts.numberFor(_content.country)?.number;
+      _content.contacts.numberFor(_content.country)?.display(_lang);
 
   void _openUrgentScreen([String? scenario, String? lead]) {
     EmergencyButton.open(context, _theme,

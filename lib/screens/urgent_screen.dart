@@ -44,7 +44,8 @@ class _UrgentScreenState extends State<UrgentScreen> {
   Future<void> _pickCountry() async {
     final lang = S.language.value;
     final s = V2Strings.of(lang);
-    final list = _c.contacts.all;
+    final list = _c.contacts.all
+      ..sort((a, b) => a.name.of(lang).compareTo(b.name.of(lang)));
     final picked = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: widget.theme.paperBg,
@@ -166,7 +167,7 @@ class _UrgentScreenState extends State<UrgentScreen> {
                           if (contact != null) ...[
                             Text(
                               S.format(s.emergencyCallVerified,
-                                  {'number': contact.number}),
+                                  {'number': contact.display(lang)}),
                               style: body(28).copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: const Color(0xFFE5534B)),
@@ -226,7 +227,7 @@ class _UrgentScreenState extends State<UrgentScreen> {
                             sourceLine: _c.store.sourceLine(card, lang),
                             stamp:
                                 _c.store.isApproved(card) ? null : s.draftStamp,
-                            emergencyNumber: contact?.number,
+                            emergencyNumber: contact?.display(lang),
                           ),
                           style: body(14),
                         ),
