@@ -30,3 +30,14 @@ kayıt: `docs/haven_v2/review/precheck_v5.json`.
 - `guides/*.md` ve `STATIC_REVIEW_SECTIONS.json` paket gereği editoryal; indekslenmez.
 - `mental_resilience` HealthPolicy kategorisi oldu; v5 urgent_static senaryoları
   `ContentStore.urgentScenarios` içinde (yalnız acil ekranda).
+
+## Ayrıntılı yangın / deprem / sel kartları, 2026-12-13
+
+Sahip: "Ayrıntı lazım, insanlara gerçekten yardım etsin." 9 kart eklendi
+(`tools/review/add_detail_cards.py`, kayıt `detail_cards_2026-12-13.json`):
+kapı/duman, yangında mahsur oda, giysi tutuşması, tava yangını, depremde
+yere göre davranış, enkaz altında işaret, deprem sonrası, sel derinliği,
+selde mahsur kalma. Her adım kaynağın metnine dayanır (Ready.gov READY01-03,
+USFA03, NWS02); kaynakta olmayan adım (ör. "elin tersiyle kapıya dokun",
+"yağ yangınına su dökme") eklenmedi. Sağlık bakımı adımı yok.
+Hızlı seçimde `SurveyTrees.leadCard` ilgili ayrıntılı kartı genel karttan önce gösterir.

@@ -19,7 +19,11 @@ class UrgentScreen extends StatefulWidget {
   /// İlgili acil senaryo (ör. firstaid_emergency). Kartı görünürse
   /// statik olarak gösterilir; RAG veya model beklenmez.
   final String? scenarioKey;
-  const UrgentScreen({super.key, required this.theme, this.scenarioKey});
+
+  /// Önce gösterilecek kart (ör. hızlı seçimde "mahsur kaldım").
+  final String? leadCardId;
+  const UrgentScreen(
+      {super.key, required this.theme, this.scenarioKey, this.leadCardId});
 
   @override
   State<UrgentScreen> createState() => _UrgentScreenState();
@@ -208,7 +212,8 @@ class _UrgentScreenState extends State<UrgentScreen> {
                         ? const <ContentCard>[]
                         : _c.store.urgentCards(
                             scenarioKey: widget.scenarioKey,
-                            country: country)) ...[
+                            country: country,
+                            lead: widget.leadCardId)) ...[
                       const SizedBox(height: 16),
                       Container(
                         key: ValueKey('urgent-card-${card.cardId}'),

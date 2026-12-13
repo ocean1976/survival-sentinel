@@ -13,9 +13,10 @@ class EmergencyButton extends StatelessWidget {
   const EmergencyButton({super.key, required this.theme, this.compact = false});
 
   static Future<void> open(BuildContext context, HavenTheme theme,
-          {String? scenarioKey}) =>
+          {String? scenarioKey, String? leadCardId}) =>
       Navigator.of(context).push(MaterialPageRoute<void>(
-        builder: (_) => UrgentScreen(theme: theme, scenarioKey: scenarioKey),
+        builder: (_) => UrgentScreen(
+            theme: theme, scenarioKey: scenarioKey, leadCardId: leadCardId),
         fullscreenDialog: true,
       ));
 

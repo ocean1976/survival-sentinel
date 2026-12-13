@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:survival_sentinel/models/guide_chunk.dart';
 import 'package:survival_sentinel/models/question_tree.dart';
+import 'package:survival_sentinel/models/survey_tree.dart';
 import 'package:survival_sentinel/services/content_store.dart';
 import 'package:survival_sentinel/services/health_policy.dart';
 
@@ -126,8 +127,11 @@ void main() {
       final mapped = s.allChunks.expand((c) => c.cardIds).toSet();
       // v5 acil (urgent_static) kartları yalnız statik acil ekrandadır;
       // bölümü yoktur.
+      // 2026-12-13 ayrıntılı kartları (SurveyTrees.leadCard) bölümsüzdür.
       for (final c in s.allCards.where((c) =>
-          !c.legacy && !ContentStore.urgentScenarios.contains(c.scenarioKey))) {
+          !c.legacy &&
+          !ContentStore.urgentScenarios.contains(c.scenarioKey) &&
+          !SurveyTrees.leadCard.containsValue(c.cardId))) {
         expect(mapped, contains(c.cardId));
       }
       expect(s.allChunks.where((c) => c.locale == 'tr').length,

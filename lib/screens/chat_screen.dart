@@ -399,15 +399,16 @@ class _ChatScreenState extends State<ChatScreen> {
   String? get _emergencyNumber =>
       _content.contacts.numberFor(_content.country)?.number;
 
-  void _openUrgentScreen([String? scenario]) {
-    EmergencyButton.open(context, _theme, scenarioKey: scenario);
+  void _openUrgentScreen([String? scenario, String? lead]) {
+    EmergencyButton.open(context, _theme,
+        scenarioKey: scenario, leadCardId: lead);
   }
 
-  void _showUrgent([String? scenario]) {
+  void _showUrgent([String? scenario, String? lead]) {
     _closeOpenSurvey();
     _flow?.reset();
     _addMessage(ChatMessage.ai(_v2.urgentInline, typingDone: true));
-    _openUrgentScreen(scenario);
+    _openUrgentScreen(scenario, lead);
   }
 
   /// v1: sağlık sorusu. Model ve kart yok; statik acil ekran açılır.
@@ -507,7 +508,12 @@ class _ChatScreenState extends State<ChatScreen> {
     final v2 = SurveyTrees.v2Scenario[answerKey];
     final flow = _flow;
     if (v2 != null && flow != null) {
-      final o = flow.forScenario(v2);
+      final lead = SurveyTrees.leadCard[answerKey];
+      final o = flow.forScenario(v2, lead: lead);
+      if (o.kind == FlowOutcomeKind.urgent) {
+        _showUrgent(v2, lead);
+        return;
+      }
       if (o.kind != FlowOutcomeKind.unavailable) {
         await _applyFlow(o);
         return;

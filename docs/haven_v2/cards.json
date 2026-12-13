@@ -5991,5 +5991,666 @@
     },
     "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
     "reviewed_at": "2026-12-12"
+  },
+  {
+    "card_id": "fire_smoke_door_01",
+    "category": "fire",
+    "scenario_key": "fire_escape",
+    "stage": "now",
+    "title": {
+      "tr": "Dumanda ilerleme ve kapıyı açmadan önce",
+      "en": "Moving through smoke and checking doors"
+    },
+    "summary": {
+      "tr": "Duman yukarıda toplanır; yere yakın ilerlemek ve kapıyı açmadan önce kontrol etmek kaçışı daha güvenli yapar.",
+      "en": "Smoke rises; staying low and checking doors before opening them makes escape safer."
+    },
+    "steps": {
+      "tr": [
+        "Yere çökün ve dumanın altından, emekleyerek çıkışa ilerleyin.",
+        "Kapıyı açmadan önce kapı koluna ve kapıya dokunarak sıcaklığını kontrol edin.",
+        "Kol veya kapı sıcaksa ya da kapının çevresinden duman geliyorsa kapıyı kapalı tutun ve ikinci çıkış yolunu kullanın.",
+        "Kapıyı açarsanız yavaşça açın; yoğun duman veya alev görürseniz hemen kapatmaya hazır olun.",
+        "Ulaşamadığınız biri varsa dışarı çıkın, {EMERGENCY_NUMBER} numarasını arayın ve kişinin evde nerede olduğunu söyleyin."
+      ],
+      "en": [
+        "Drop down and crawl low, under any smoke, to your exit.",
+        "Before opening a door, feel the doorknob and the door.",
+        "If either is hot, or smoke is coming around the door, leave it closed and use your second way out.",
+        "If you open a door, open it slowly and be ready to shut it quickly if heavy smoke or fire is present.",
+        "If you cannot reach someone, get out, call {EMERGENCY_NUMBER} and tell the operator where the person is."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Sıcak bir kapıyı açmayın.",
+        "Asansör kullanmayın."
+      ],
+      "en": [
+        "Do not open a hot door.",
+        "Do not use the elevator."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "İçeride kalan kişi veya evcil hayvan varsa itfaiyeye hemen söyleyin."
+      ],
+      "en": [
+        "Tell firefighters right away if a person or pet is still inside."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "duman var",
+        "kapı sıcak",
+        "emekle",
+        "yangından kaçış",
+        "çıkış"
+      ],
+      "en": [
+        "smoke",
+        "hot door",
+        "crawl low",
+        "fire escape",
+        "exit"
+      ]
+    },
+    "source_id": "READY01",
+    "source_url": "https://www.ready.gov/home-fires",
+    "source_checked_date": "2026-12-13",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13"
+  },
+  {
+    "card_id": "fire_trapped_room_01",
+    "category": "fire",
+    "scenario_key": "fire_escape",
+    "stage": "now",
+    "title": {
+      "tr": "Yangında mahsur kaldıysanız: odada korunma ve işaret",
+      "en": "Trapped by fire: protect the room and signal"
+    },
+    "summary": {
+      "tr": "Çıkış yolu kapalıysa dumanı odanın dışında tutmak ve yerinizi bildirmek önceliklidir.",
+      "en": "If your way out is blocked, keep smoke out of the room and make your location known."
+    },
+    "steps": {
+      "tr": [
+        "Bulunduğunuz odanın kapısını kapatın.",
+        "Kapının çevresindeki aralıkları ve havalandırma deliklerini bez veya bantla kapatarak dumanı dışarıda tutun.",
+        "{EMERGENCY_NUMBER} numarasını veya itfaiyeyi arayın.",
+        "Tam olarak nerede olduğunuzu (kat, oda, pencere yönü) söyleyin.",
+        "Pencereden açık renkli bir bez sallayarak veya el feneri tutarak yardım için işaret verin."
+      ],
+      "en": [
+        "Close the door of the room you are in.",
+        "Cover vents and cracks around the door with cloth or tape to keep smoke out.",
+        "Call {EMERGENCY_NUMBER} or your fire department.",
+        "Say exactly where you are (floor, room, which side the window faces).",
+        "Signal for help at the window with a light-colored cloth or a flashlight."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Sıcak kapıyı açıp dumanlı koridora çıkmayın."
+      ],
+      "en": [
+        "Do not open a hot door into a smoke-filled hallway."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Durum değişirse yeniden arayıp görevlilere bildirin."
+      ],
+      "en": [
+        "If things change, call again and update responders."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "mahsur kaldım",
+        "yangında mahsur",
+        "çıkamıyorum",
+        "odada kaldım",
+        "kapı sıcak"
+      ],
+      "en": [
+        "trapped",
+        "trapped by fire",
+        "can't get out",
+        "stuck in room",
+        "hot door"
+      ]
+    },
+    "source_id": "READY01",
+    "source_url": "https://www.ready.gov/home-fires",
+    "source_checked_date": "2026-12-13",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13"
+  },
+  {
+    "card_id": "fire_clothes_01",
+    "category": "fire",
+    "scenario_key": "fire_escape",
+    "stage": "now",
+    "title": {
+      "tr": "Giysi tutuşursa: dur, yere yat, yuvarlan",
+      "en": "If clothes catch fire: stop, drop and roll"
+    },
+    "summary": {
+      "tr": "Koşmak alevi büyütür. Hemen durup yere yatmak ve yuvarlanmak alevi söndürür.",
+      "en": "Running feeds the flames. Stopping, dropping and rolling puts them out."
+    },
+    "steps": {
+      "tr": [
+        "Hemen durun, yere yatın ve yüzünüzü ellerinizle kapatın.",
+        "Alev sönene kadar yerde dönerek veya ileri geri yuvarlanın.",
+        "Kişi duramıyor veya yuvarlanamıyorsa alevi battaniye ya da havluyla örterek boğun.",
+        "Ardından {EMERGENCY_NUMBER} numarasını arayın."
+      ],
+      "en": [
+        "Stop immediately, drop to the ground and cover your face with your hands.",
+        "Roll over and over or back and forth until the fire is out.",
+        "If someone cannot stop, drop and roll, smother the flames with a blanket or towel.",
+        "Then call {EMERGENCY_NUMBER}."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Koşmayın."
+      ],
+      "en": [
+        "Do not run."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Yanık olduysa {EMERGENCY_NUMBER} numarasından hemen yardım isteyin."
+      ],
+      "en": [
+        "If there is a burn, get help right away by calling {EMERGENCY_NUMBER}."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "giysim yanıyor",
+        "üstüm tutuştu",
+        "dur yat yuvarlan",
+        "kıyafet alev"
+      ],
+      "en": [
+        "clothes on fire",
+        "stop drop roll",
+        "clothing caught fire"
+      ]
+    },
+    "source_id": "READY01",
+    "source_url": "https://www.ready.gov/home-fires",
+    "source_checked_date": "2026-12-13",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13"
+  },
+  {
+    "card_id": "fire_kitchen_pan_01",
+    "category": "fire",
+    "scenario_key": "fire_escape",
+    "stage": "now",
+    "title": {
+      "tr": "Tavada küçük yağ yangını",
+      "en": "Small grease fire in a pan"
+    },
+    "summary": {
+      "tr": "Tavadaki küçük yağ yangını, kapakla havası kesilerek söndürülür.",
+      "en": "A small grease fire in a pan is put out by cutting off its air with a lid."
+    },
+    "steps": {
+      "tr": [
+        "Tava kapağını veya fırın tepsisini tavanın üzerine kaydırarak kapatın.",
+        "Ocağı kapatın.",
+        "Tavayı yerinden oynatmayın.",
+        "Yeniden alevlenmemesi için kapağı tava soğuyana kadar açmayın.",
+        "Yangın büyürse hemen dışarı çıkın, kapıyı arkanızdan kapatın ve {EMERGENCY_NUMBER} numarasını arayın."
+      ],
+      "en": [
+        "Slide the pan lid or a baking sheet over the pan.",
+        "Turn off the burner.",
+        "Do not move the pan.",
+        "Leave the lid on until the pan has cooled so the fire does not restart.",
+        "If the fire grows, get out, close the door behind you and call {EMERGENCY_NUMBER}."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Yanan tavayı taşımayın.",
+        "Kapağı tava soğumadan kaldırmayın."
+      ],
+      "en": [
+        "Do not carry a burning pan.",
+        "Do not lift the lid before the pan cools."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Alev tavadan taşarsa söndürmeye çalışmayın; çıkın ve yardım çağırın."
+      ],
+      "en": [
+        "If flames spread beyond the pan, do not fight it; get out and call for help."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "mutfak yangını",
+        "tava yanıyor",
+        "yağ alev aldı",
+        "ocak yangını"
+      ],
+      "en": [
+        "kitchen fire",
+        "pan on fire",
+        "grease fire",
+        "stove fire"
+      ]
+    },
+    "source_id": "USFA03",
+    "source_url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/",
+    "source_checked_date": "2026-12-13",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13"
+  },
+  {
+    "card_id": "quake_where_01",
+    "category": "earthquake",
+    "scenario_key": "quake_shaking",
+    "stage": "now",
+    "title": {
+      "tr": "Sarsıntıda bulunduğunuz yere göre",
+      "en": "During shaking, by where you are"
+    },
+    "summary": {
+      "tr": "Sarsıntı sürerken bulunduğunuz yerde kalıp kendinizi düşen cisimlerden korumak, koşmaktan daha güvenlidir.",
+      "en": "Staying where you are and protecting yourself from falling objects is safer than running."
+    },
+    "steps": {
+      "tr": [
+        "Yataktaysanız yatakta kalın, başınızı ve boynunuzu yastıkla koruyun.",
+        "İçerideyseniz sarsıntı bitene kadar içeride kalın; dışarı koşmayın, kapı eşiğinde durmayın.",
+        "Yüksek binada yangın alarmı ve yağmurlama çalışabilir; asansör kullanmayın.",
+        "Dışarıdaysanız dışarıda kalın; yamaç ve uçurum yakınındaysanız taş düşmesine ve heyelana dikkat edin.",
+        "Araçtaysanız kenara çekip durun; binalardan, ağaçlardan, üst ve alt geçitlerden, elektrik tellerinden uzak açık bir yer seçin.",
+        "Sadece daha iyi bir korunağa daha fazla enkazın içinden geçmeden ulaşabiliyorsanız emekleyerek yer değiştirin."
+      ],
+      "en": [
+        "If in bed, stay there and cover your head and neck with a pillow.",
+        "If inside, stay inside until the shaking stops; do not run outside or stand in a doorway.",
+        "In a high-rise, expect fire alarms and sprinklers; do not use elevators.",
+        "If outdoors, stay outdoors; near slopes or cliffs, watch for falling rocks and landslides.",
+        "If in a vehicle, pull over and stop in a clear area away from buildings, trees, overpasses, underpasses and utility wires.",
+        "Crawl only if you can reach better cover without going through an area with more debris."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Sarsıntı sırasında dışarı koşmayın.",
+        "Asansöre binmeyin."
+      ],
+      "en": [
+        "Do not run outside during shaking.",
+        "Do not use elevators."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Aracın üzerine elektrik teli düşerse görevli gelene kadar araçta kalın."
+      ],
+      "en": [
+        "If a power line falls on the car, stay inside until a trained person removes it."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "deprem yataktayım",
+        "deprem araçtayım",
+        "deprem dışarıdayım",
+        "sarsıntı",
+        "deprem oluyor"
+      ],
+      "en": [
+        "earthquake in bed",
+        "earthquake driving",
+        "earthquake outside",
+        "shaking"
+      ]
+    },
+    "source_id": "READY02",
+    "source_url": "https://www.ready.gov/earthquakes",
+    "source_checked_date": "2026-12-13",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13"
+  },
+  {
+    "card_id": "quake_trapped_signal_01",
+    "category": "earthquake",
+    "scenario_key": "quake_trapped",
+    "stage": "now",
+    "title": {
+      "tr": "Enkaz altında kaldıysanız: yerinizi bildirin",
+      "en": "Trapped under debris: let rescuers find you"
+    },
+    "summary": {
+      "tr": "Kurtarıcıların sizi bulması için ses ve işaret verin, gücünüzü koruyun.",
+      "en": "Make sounds and signals rescuers can locate, and save your strength."
+    },
+    "steps": {
+      "tr": [
+        "Sakin kalmaya çalışın.",
+        "Ağzınızı ve burnunuzu bir bezle kapatarak tozdan korunun.",
+        "Bağırmak yerine kısa mesaj gönderin, boruya veya duvara vurun ya da düdük çalın.",
+        "Yapının sert veya metal kısımlarına aralıklarla vurarak dikkat çekin.",
+        "Telefon çekiyorsa {EMERGENCY_NUMBER} numarasına kısa mesaj veya arama ile konumunuzu bildirin."
+      ],
+      "en": [
+        "Try to stay calm.",
+        "Cover your mouth and nose with cloth to protect against dust.",
+        "Send a text, bang on a pipe or wall, or use a whistle instead of shouting.",
+        "Tap on hard or metal parts of the structure at intervals to get attention.",
+        "If you have signal, text or call {EMERGENCY_NUMBER} with your location."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Sürekli bağırarak gücünüzü tüketmeyin.",
+        "Ağır enkazı tek başınıza kaldırmaya çalışmayın."
+      ],
+      "en": [
+        "Do not exhaust yourself by shouting continuously.",
+        "Do not try to move heavy debris alone."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Kurtarma ekibinin sesini duyduğunuzda vurmaya veya düdük çalmaya devam edin."
+      ],
+      "en": [
+        "When you hear rescuers, keep tapping or whistling."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "enkaz altındayım",
+        "göçük altında",
+        "mahsur kaldım deprem",
+        "düdük",
+        "sıkıştım"
+      ],
+      "en": [
+        "trapped under debris",
+        "trapped earthquake",
+        "buried",
+        "whistle"
+      ]
+    },
+    "source_id": "READY02",
+    "source_url": "https://www.ready.gov/earthquakes",
+    "source_checked_date": "2026-12-13",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13"
+  },
+  {
+    "card_id": "quake_after_actions_01",
+    "category": "earthquake",
+    "scenario_key": "quake_after",
+    "stage": "after",
+    "title": {
+      "tr": "Sarsıntı durduktan sonra ilk adımlar",
+      "en": "First steps after the shaking stops"
+    },
+    "summary": {
+      "tr": "Sarsıntı bittikten sonra hasarlı binalardan uzaklaşmak ve resmî bilgiyi takip etmek önceliklidir.",
+      "en": "After shaking stops, get away from damaged buildings and follow official information."
+    },
+    "steps": {
+      "tr": [
+        "Hasarlı bir binadaysanız dışarı çıkın ve binadan hızla uzaklaşın.",
+        "Tsunami riski olan bir kıyıdaysanız sarsıntı durur durmaz iç kesimlere veya yükseğe çıkın.",
+        "Telefon görüşmelerini acil durumlar için saklayın; kısa mesaj tercih edin.",
+        "Güvendeyken pilli radyo, kısa mesaj uyarıları ve yerel haberlerle durumu takip edin.",
+        "Eğitiminiz varsa çevrenizdekilere yardım edin."
+      ],
+      "en": [
+        "If in a damaged building, go outside and quickly move away from it.",
+        "If you are in a tsunami area, go inland or to higher ground immediately after shaking stops.",
+        "Save phone calls for emergencies; prefer text.",
+        "Once safe, follow updates via battery radio, text alerts and local news.",
+        "Help others if you have training."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Hasarlı binalara girmeyin.",
+        "Ağır enkazı tek başınıza kaldırmaya çalışmayın."
+      ],
+      "en": [
+        "Do not enter damaged buildings.",
+        "Do not try to remove heavy debris by yourself."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Mahsur kalan birini fark ederseniz {EMERGENCY_NUMBER} numarasına konumunu bildirin."
+      ],
+      "en": [
+        "If you know someone is trapped, report their location to {EMERGENCY_NUMBER}."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "deprem sonrası",
+        "artçı",
+        "hasarlı bina",
+        "depremden sonra ne yapmalı"
+      ],
+      "en": [
+        "after earthquake",
+        "aftershock",
+        "damaged building"
+      ]
+    },
+    "source_id": "READY02",
+    "source_url": "https://www.ready.gov/earthquakes",
+    "source_checked_date": "2026-12-13",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13"
+  },
+  {
+    "card_id": "flood_depth_01",
+    "category": "flood_tsunami",
+    "scenario_key": "flood_water",
+    "stage": "now",
+    "title": {
+      "tr": "Sel suyu ne kadar tehlikeli: derinlik ölçüleri",
+      "en": "How dangerous floodwater is: depth guide"
+    },
+    "summary": {
+      "tr": "Akan sel suyu çok sığ görünse bile insanı devirebilir, aracı sürükleyebilir.",
+      "en": "Moving floodwater can knock people down and sweep vehicles away even when it looks shallow."
+    },
+    "steps": {
+      "tr": [
+        "Yaklaşık 15 cm (6 inç) akan su sizi ayaktan düşürebilir.",
+        "Yaklaşık 30 cm (12 inç) su bir otomobili veya küçük SUV'yi yüzdürebilir.",
+        "Yaklaşık 45 cm (18 inç) su büyük araçları sürükleyebilir.",
+        "Su elektrik prizlerini veya kabloları örtmüşse bodruma ya da o odaya girmeyin.",
+        "Kıvılcım görür veya cızırtı, çatırtı sesi duyarsanız hemen oradan çıkın.",
+        "Tahliye talimatı varsa hemen uygulayın ve yükseğe çıkın."
+      ],
+      "en": [
+        "About 6 inches (15 cm) of moving water can knock you off your feet.",
+        "About 12 inches (30 cm) of water can float a car or small SUV.",
+        "About 18 inches (45 cm) of water can carry away large vehicles.",
+        "Do not go into a basement or room where water covers outlets or cords.",
+        "If you see sparks or hear buzzing, crackling or popping, get out.",
+        "If told to evacuate, do so immediately and get to higher ground."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Sel suyunda yürümeyin, yüzmeyin, araç kullanmayın.",
+        "Su basmış yola veya barikatın etrafından dolaşarak girmeyin."
+      ],
+      "en": [
+        "Do not walk, swim or drive through floodwater.",
+        "Do not drive into flooded roads or around a barricade."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Akan suda mahsur kalırsanız en yüksek noktaya çıkın ve mümkünse {EMERGENCY_NUMBER} numarasını arayın."
+      ],
+      "en": [
+        "If trapped by moving water, move to the highest point and call {EMERGENCY_NUMBER} if possible."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "sel suyu",
+        "su yükseliyor",
+        "suya girmek",
+        "su basmış yol",
+        "kaç cm su"
+      ],
+      "en": [
+        "floodwater depth",
+        "water rising",
+        "flooded road",
+        "how deep"
+      ]
+    },
+    "source_id": "NWS02",
+    "source_url": "https://www.weather.gov/safety/flood-during",
+    "source_checked_date": "2026-12-13",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13"
+  },
+  {
+    "card_id": "flood_trapped_01",
+    "category": "flood_tsunami",
+    "scenario_key": "flood_water",
+    "stage": "now",
+    "title": {
+      "tr": "Selde binada veya araçta mahsur kaldıysanız",
+      "en": "Trapped by flood in a building or vehicle"
+    },
+    "summary": {
+      "tr": "Sel suyu yükselirken en yüksek güvenli noktaya çıkmak ve yerinizi bildirmek önceliklidir.",
+      "en": "As water rises, get to the highest safe point and make your location known."
+    },
+    "steps": {
+      "tr": [
+        "Binada mahsur kaldıysanız en üst kata çıkın.",
+        "Çatıya yalnızca gerekirse çıkın; çatıdayken yardım için işaret verin.",
+        "Aracınız hızlı akan suda mahsur kaldıysa araçta kalın.",
+        "Su aracın içine doluyorsa aracın tavanına çıkın.",
+        "Mümkünse {EMERGENCY_NUMBER} numarasını arayın ve tam yerinizi söyleyin."
+      ],
+      "en": [
+        "If trapped in a building, go to the highest level.",
+        "Get on the roof only if necessary, and signal for help once there.",
+        "If your car is trapped in rapidly moving water, stay inside.",
+        "If water is rising inside the car, get on the roof.",
+        "If possible, call {EMERGENCY_NUMBER} and give your exact location."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Kapalı bir çatı arasına (tavan arasına) çıkmayın; su yükselirse orada sıkışabilirsiniz.",
+        "Hızlı akan suyun üzerindeki köprülere girmeyin."
+      ],
+      "en": [
+        "Do not climb into a closed attic; you may become trapped by rising water.",
+        "Stay off bridges over fast-moving water."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Su yükselmeye devam ederse yeniden arayıp görevlilere bildirin."
+      ],
+      "en": [
+        "If water keeps rising, call again and update responders."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "selde mahsur kaldım",
+        "su bastı evde kaldım",
+        "araç suda",
+        "çatıya çık",
+        "sel araba"
+      ],
+      "en": [
+        "trapped by flood",
+        "car in water",
+        "flood roof",
+        "stuck flood"
+      ]
+    },
+    "source_id": "READY03",
+    "source_url": "https://www.ready.gov/floods",
+    "source_checked_date": "2026-12-13",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13"
   }
 ]

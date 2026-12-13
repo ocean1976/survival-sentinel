@@ -464,9 +464,26 @@ class SurveyTrees {
     'quake_car': 'quake_shaking',
     'quake_after': 'quake_after',
     'quake_trapped': 'quake_trapped',
-    'flood_home': 'flood_warning',
+    'flood_home': 'flood_water',
     'flood_car': 'flood_water',
     'flood_foot': 'flood_water',
+  };
+
+  /// Hızlı seçim cevabı -> önce gösterilecek ayrıntılı kart (2026-12-13).
+  /// Ör. "mahsur kaldım" genel tahliye kartından önce odada korunma ve
+  /// işaret verme kartını gösterir.
+  static const Map<String, String> leadCard = {
+    'fire_exit': 'fire_smoke_door_01',
+    'fire_trapped': 'fire_trapped_room_01',
+    'fire_kitchen': 'fire_kitchen_pan_01',
+    'quake_shaking': 'quake_where_01',
+    'quake_outside': 'quake_where_01',
+    'quake_car': 'quake_where_01',
+    'quake_trapped': 'quake_trapped_signal_01',
+    'quake_after': 'quake_after_actions_01',
+    'flood_home': 'flood_trapped_01',
+    'flood_car': 'flood_trapped_01',
+    'flood_foot': 'flood_depth_01',
   };
 
   // TODO(en): eski cevaplar şimdilik yalnızca TR; EN dilde de TR metin gösterilir.

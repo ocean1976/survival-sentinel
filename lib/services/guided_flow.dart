@@ -163,9 +163,10 @@ class GuidedFlow {
   }
 
   /// Doğrudan bir v2 senaryosunu çözer (ör. eski hızlı seçim cevabı).
-  FlowOutcome forScenario(String scenario) {
+  /// [lead] verilirse o kart listenin başına alınır.
+  FlowOutcome forScenario(String scenario, {String? lead}) {
     categoryId = trees.findScenario(scenario)?.$1.id;
-    return _resolve(scenario);
+    return _resolve(scenario, lead: lead);
   }
 
   /// Bir v2 seçenek anahtarını işler.
@@ -248,7 +249,7 @@ class GuidedFlow {
     }
   }
 
-  FlowOutcome _resolve(String scenario) {
+  FlowOutcome _resolve(String scenario, {String? lead}) {
     final cat = categoryId ?? trees.findScenario(scenario)?.$1.id ?? '';
     // Urgent senaryolar (ör. firstaid_emergency) statik acil ekrana gider.
     final found = trees.findScenario(scenario);
@@ -257,9 +258,11 @@ class GuidedFlow {
     }
     scenarioKey = scenario;
     // 1) Kaynaklı kartlar, sıkı aşama filtresiyle.
-    final cards = store
-        .forScenario(scenario, stage: stage, country: country)
-        .where((c) => !c.legacy)
+    final cards = ContentStore.leadFirst(
+            store
+                .forScenario(scenario, stage: stage, country: country)
+                .where((c) => !c.legacy),
+            lead)
         .take(3)
         .toList();
     if (cards.isNotEmpty) return FlowOutcome.cards(cards, cat, scenario);

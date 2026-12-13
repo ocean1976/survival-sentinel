@@ -76,8 +76,10 @@ void main() {
         await settle(tester);
         // RAG v5: yangın hızlı seçimi onaylı kaynaklı karta (fire_escape)
         // gider; acil senaryo olduğu için statik acil ekranda açılır.
-        expect(find.byKey(const ValueKey('urgent-card-fire_fire_escape_01')),
+        // "Mahsur kaldım": önce odada korunma ve işaret kartı (2026-12-13).
+        expect(find.byKey(const ValueKey('urgent-card-fire_trapped_room_01')),
             findsOneWidget);
+        expect(find.textContaining('açık renkli bir bez'), findsOneWidget);
         expect(find.textContaining('Sıcak kapıyı açma'), findsNothing);
       });
     }

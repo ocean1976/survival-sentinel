@@ -96,7 +96,7 @@ void main() {
 
     test('ağaçtaki bütün source_ids SOURCES.csv kaydında', () {
       final src = SourceRecord.fromCsv(read('assets/haven/sources.csv'));
-      expect(src.length, 59);
+      expect(src.length, 63);
       expect(trees.missingSources(src.map((s) => s.sourceId)), isEmpty);
       expect(src.firstWhere((s) => s.sourceId == 'IFRC01').reuseStatus,
           'reference_only');
@@ -112,12 +112,12 @@ void main() {
       expect(errs, contains('requires_model must be false'));
     });
 
-    test('GPT kartları: 76 kart (v3 32 + v5 44), hepsi senaryoya eşli',
+    test('GPT kartları: 85 kart (v3 32 + v5 44 + ayrıntı 9), senaryoya eşli',
         () {
       final s = loadStore(ContentGate.review);
       expect(s.rejected, isEmpty, reason: s.rejected.join('\n'));
       final gpt = s.allCards.where((c) => !c.legacy).toList();
-      expect(gpt.length, 76);
+      expect(gpt.length, 85);
       expect(gpt.where((c) => HealthPolicy.categories.contains(c.category)),
           isEmpty);
       for (final c in gpt) {
@@ -140,10 +140,10 @@ void main() {
       'special_care_care_equipment_01',
       'special_care_care_children_01',
     };
-    test('69 kart onaylı (v3 30 + v5 39), 7 kart reddedildi', () {
+    test('78 kart onaylı (v3 30 + v5 39 + ayrıntı 9), 7 red', () {
       final s = loadStore(ContentGate.production, real: true);
       final approved = s.allCards.where(s.isApproved).map((c) => c.cardId);
-      expect(approved.length, 69);
+      expect(approved.length, 78);
       expect(approved.toSet().intersection(rejected), isEmpty);
       for (final id in rejected) {
         expect(s.byId(id)!.reviewState, ReviewState.rejected);
@@ -171,6 +171,25 @@ void main() {
             reason: k);
       }
       expect(s.forScenario('quake_after').where(s.isApproved), isNotEmpty);
+    });
+
+    test('ayrıntılı kart hızlı seçimde genel karttan önce gelir', () {
+      final s = loadStore(ContentGate.production, real: true);
+      for (final e in SurveyTrees.leadCard.entries) {
+        final card = s.byId(e.value);
+        expect(card, isNotNull, reason: e.value);
+        expect(s.isApproved(card!), isTrue, reason: e.value);
+        expect(card.scenarioKey, SurveyTrees.v2Scenario[e.key],
+            reason: e.key);
+      }
+      final u = s.urgentCards(
+          scenarioKey: 'fire_escape', lead: 'fire_trapped_room_01');
+      expect(u.first.cardId, 'fire_trapped_room_01');
+      expect(u.map((c) => c.cardId), contains('fire_fire_escape_01'));
+      final flow = GuidedFlow(trees: trees, store: s);
+      final o =
+          flow.forScenario('quake_after', lead: 'quake_after_actions_01');
+      expect(o.cards.first.cardId, 'quake_after_actions_01');
     });
 
     test('hızlı seçim cevapları onaylı v2 senaryolarına gider', () {

@@ -449,15 +449,27 @@ class ContentStore {
   }
 
   /// Acil ekranda gösterilecek kartlar (görünür olanlar, eskiler hariç).
-  List<ContentCard> urgentCards({String? scenarioKey, String? country}) =>
-      _cards
-          .where((c) =>
+  /// [lead] verilirse o kart önce gelir (ör. mahsur kalma ayrıntısı).
+  List<ContentCard> urgentCards(
+          {String? scenarioKey, String? country, String? lead}) =>
+      leadFirst(
+          _cards.where((c) =>
               !c.legacy &&
               urgentScenarios.contains(c.scenarioKey) &&
               (scenarioKey == null || c.scenarioKey == scenarioKey) &&
               c.appliesTo(country) &&
-              isVisible(c))
-          .toList();
+              isVisible(c)),
+          lead);
+
+  /// Sırayı koruyarak [lead] kimlikli kartı başa alır.
+  static List<ContentCard> leadFirst(
+      Iterable<ContentCard> cards, String? lead) {
+    final list = cards.toList();
+    if (lead == null) return list;
+    final i = list.indexWhere((c) => c.cardId == lead);
+    if (i > 0) list.insert(0, list.removeAt(i));
+    return list;
+  }
 
   /// Senaryonun görünür kartlarının bulunduğu aşamalar.
   Set<String> stagesFor(String scenarioKey, {String? country}) =>
