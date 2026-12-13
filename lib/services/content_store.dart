@@ -97,6 +97,19 @@ class ContentStore {
     'mental_crisis',
   };
 
+  /// Sohbete hiç girmeyen acil senaryolar (sağlık, kimyasal maruziyet,
+  /// içme suyu acili, ruhsal kriz): yalnız statik acil ekranda.
+  /// 2026-12-13: diğer acil senaryoların onaylı kartları (deprem sırasında,
+  /// yangından kaçış, sel ...) sohbette modelin kaynağı olabilir; kullanıcı
+  /// "deprem sırasında nasıl çök-kapan-tutun yaparım" diye sorduğunda model
+  /// kaynaksız kalıyordu. Acil ekran ve hızlı seçim aynen çalışır.
+  static const neverInChat = {
+    'firstaid_emergency',
+    'water_emergency',
+    'chemical_exposure',
+    'mental_crisis',
+  };
+
   /// Sağlık incelemesi gerektiren kategoriler.
   static const clinicalCategories = {'first_aid', 'pandemic'};
 
@@ -264,7 +277,7 @@ class ContentStore {
         return false;
       }
       if (c.scenarioKeys.isNotEmpty &&
-          c.scenarioKeys.every(urgentScenarios.contains)) {
+          c.scenarioKeys.every(neverInChat.contains)) {
         return false;
       }
       return c.matchesStage(stage);
@@ -489,7 +502,7 @@ class ContentStore {
     _df.clear();
     for (final c in _cards) {
       if (!isApproved(c)) continue; // never_index_drafts
-      if (urgentScenarios.contains(c.scenarioKey)) continue;
+      if (neverInChat.contains(c.scenarioKey)) continue;
       final tokens = _tokens([
         c.title.joined,
         c.summary.joined,
@@ -633,7 +646,7 @@ class ContentStore {
     for (final c in cards.where(isApproved)) {
       final src = source(c.sourceId);
       buf.writeln('<card id="${c.cardId}">');
-      buf.writeln(c.toSkillText(lang, emergencyNumber: emergencyNumber));
+      buf.writeln(c.toModelText(lang, emergencyNumber: emergencyNumber));
       buf.writeln(
           'source: ${src?.publisher ?? ''} ${c.sourceUrl ?? src?.url ?? ''}');
       buf.writeln('</card>');

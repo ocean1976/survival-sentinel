@@ -85,38 +85,24 @@ void main() {
     }
   }
 
-  testWidgets('yazıdan anket tetiklenir, merhaba tetiklemez', (tester) async {
+  // 2026-12-13: yazılan mesaj anket açmaz, model (testte demo) cevaplar.
+  // Anket yalnız hızlı seçim düğmelerinde.
+  testWidgets('yazılan mesaj anket açmaz; hızlı seçim açar', (tester) async {
     await pumpChat(tester, size: const Size(412, 900));
-    await tester.enterText(find.byType(TextField), 'deprm oldu');
-    await tester.testTextInput.receiveAction(TextInputAction.send);
-    await settle(tester);
-    expect(find.text('> Şu an neredesin?'), findsOneWidget);
-
-    await tester.enterText(find.byType(TextField), 'merhaba');
-    await tester.testTextInput.receiveAction(TextInputAction.send);
-    await settle(tester);
-    expect(find.text('SENTINEL> Şu an neredesin?'), findsOneWidget);
-    expect(find.text('> Şu an neredesin?'), findsNothing);
-  });
-
-  testWidgets('bilgi sorusu ve düzeltme anket açmaz (telefon testi)',
-      (tester) async {
-    await pumpChat(tester, size: const Size(412, 900));
-    await tester.enterText(
-        find.byType(TextField), 'nükleer savaş çıkarsa ne yapmak lazım');
-    await tester.testTextInput.receiveAction(TextInputAction.send);
-    await settle(tester);
-    expect(find.textContaining('Şu an neredesin'), findsNothing);
-    expect(find.textContaining('tehlikede misin'), findsNothing);
-
-    await tester.enterText(find.byType(TextField), 'yangın demedim');
-    await tester.testTextInput.receiveAction(TextInputAction.send);
-    await settle(tester);
-    expect(find.text('> Yangın nerede?'), findsNothing);
-
-    // Gerçek yangın hâlâ anket açar.
-    await tester.enterText(find.byType(TextField), 'evde yangın çıktı');
-    await tester.testTextInput.receiveAction(TextInputAction.send);
+    for (final t in [
+      'deprm oldu',
+      'nükleer savaş çıkarsa ne yapmak lazım',
+      'yangın demedim',
+      'evde yangın çıktı',
+    ]) {
+      await tester.enterText(find.byType(TextField), t);
+      await tester.testTextInput.receiveAction(TextInputAction.send);
+      await settle(tester);
+      expect(find.textContaining('Şu an neredesin'), findsNothing, reason: t);
+      expect(find.textContaining('tehlikede mi'), findsNothing, reason: t);
+      expect(find.text('> Yangın nerede?'), findsNothing, reason: t);
+    }
+    await tapText(tester, find.text('Yangın').first);
     await settle(tester);
     expect(find.text('> Yangın nerede?'), findsOneWidget);
   });

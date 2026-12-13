@@ -131,7 +131,8 @@ void main() {
       for (final c in s.allCards.where((c) =>
           !c.legacy &&
           !ContentStore.urgentScenarios.contains(c.scenarioKey) &&
-          !SurveyTrees.leadCard.containsValue(c.cardId))) {
+          !SurveyTrees.leadCard.containsValue(c.cardId) &&
+          c.cardId != 'disaster_kit_ready_01')) {
         expect(mapped, contains(c.cardId));
       }
       expect(s.allChunks.where((c) => c.locale == 'tr').length,

@@ -122,6 +122,14 @@
       "source_url": "https://www.nhtsa.gov/winter-driving-tips",
       "decision": "approve",
       "round": 2
+    },
+    {
+      "card_id": "disaster_kit_ready_01",
+      "scenario_key": "disaster_supplies",
+      "source_id": "READY04",
+      "source_url": "https://www.ready.gov/kit",
+      "decision": "approve",
+      "round": 3
     }
   ],
   "lead_cards": {

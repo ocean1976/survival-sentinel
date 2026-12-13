@@ -698,18 +698,20 @@ class _ChatScreenState extends State<ChatScreen> {
     // v2 yönlendirici: model olmadan, yazım hatası toleranslı.
     final route = IntentRouter.route(text);
 
-    // Anket ve risk kapısı yalnız şu an yaşanan bir tehlikede açılır.
-    // "Olursa / olduğunda / ne yapmak lazım" bilgi sorusudur; "yangın
-    // demedim" bir düzeltmedir: ikisi de sohbete gider (konu kelimesi
-    // geçse bile).
+    // Yazılan mesaj anket açmaz: model konuşur (kullanıcı isteği,
+    // 2026-12-13: "full anket yapmasın, müdahil olsun"). Anketler yalnız
+    // hızlı seçim düğmelerinde. Acil (nefes, kanama), sağlık ve zararlı
+    // istekler yine kendi sabit ekranlarına gider.
+    // "Olursa / ne yapmak lazım" bilgi sorusu, "yangın demedim" düzeltme,
+    // "kayboldum" ise süren bir durumdur (sonraki mesajlarda bağlamda kalır).
     final correction = IntentRouter.isCorrection(text);
-    final startFlow = IntentRouter.isPresentDanger(text);
+    final present = IntentRouter.isPresentDanger(text);
     final ownTopic = !correction &&
         (route.kind == RouteKind.legacyTree ||
             route.kind == RouteKind.category ||
             route.kind == RouteKind.clarifyOrUrgent);
     final prevTopic = _lastTopic;
-    if (startFlow) _situation = text;
+    if (present) _situation = text;
     // Kısa mesaj ("ulaşamıyorum", "yok") önceki konunun devamıdır.
     final shortReply = IntentRouter.normalize(text).split(' ').length <= 3;
     final String query;
@@ -720,7 +722,9 @@ class _ChatScreenState extends State<ChatScreen> {
     } else {
       query = text;
     }
-    if (ownTopic && !shortReply) _lastTopic = text;
+    // Kendi konusu olan mesaj (kısa olsa da: "doğada kayboldum") yeni
+    // konudur; yoksa "ulaşamıyorum" eski konuyla (nükleer) aranıyordu.
+    if (ownTopic || present) _lastTopic = text;
     _lastTopic ??= text;
 
     // Kısa ve belirsiz mesaj ("su", "nkler"): uzun metin dökmeden önce
@@ -729,7 +733,9 @@ class _ChatScreenState extends State<ChatScreen> {
         (route.kind == RouteKind.clarifyOnce &&
             route.categoryId == null &&
             route.legacyTreeId == null);
-    if (noOwnTopic && Clarifier.isShort(text)) {
+    // Sohbet sürüyorsa kısa mesaj ("dışarıdayım", "yok") konunun devamıdır:
+    // seçenek kartı açmadan modele gider.
+    if (noOwnTopic && prevTopic == null && Clarifier.isShort(text)) {
       final m = Clarifier.match(text);
       final singleWord = !IntentRouter.normalize(text).contains(' ');
       final unknown =
@@ -755,15 +761,6 @@ class _ChatScreenState extends State<ChatScreen> {
     }
     final flow = _flow;
     switch (route.kind) {
-      case RouteKind.legacyTree:
-        final pick = SurveyTrees.pickById(route.legacyTreeId!);
-        if (pick != null && startFlow) {
-          _messageController.clear();
-          flow?.reset();
-          await _startSurvey(pick: pick, question: text);
-          return;
-        }
-        break;
       case RouteKind.health:
         _messageController.clear();
         _closeOpenSurvey();
@@ -771,12 +768,6 @@ class _ChatScreenState extends State<ChatScreen> {
         _addMessage(ChatMessage.user(text));
         _showHealthRedirect();
         return;
-      case RouteKind.category:
-      case RouteKind.clarifyOnce:
-      case RouteKind.clarifyOrUrgent:
-        if (!startFlow) break;
-        continue flowCase;
-      flowCase:
       case RouteKind.urgent:
       case RouteKind.safeRedirect:
         if (flow != null) {
@@ -789,6 +780,10 @@ class _ChatScreenState extends State<ChatScreen> {
           return;
         }
         break;
+      case RouteKind.legacyTree:
+      case RouteKind.category:
+      case RouteKind.clarifyOnce:
+      case RouteKind.clarifyOrUrgent:
       case RouteKind.none:
         break;
     }
@@ -886,7 +881,8 @@ class _ChatScreenState extends State<ChatScreen> {
       await _syncUsage();
       if (!mounted) return;
       setState(() => _isLoading = false);
-      _addMessage(ChatMessage.ai(mock, unverified: unverified));
+      _addMessage(ChatMessage.ai(mock,
+          unverified: unverified, footnote: S.current.answerDisclaimer));
       _offerChunks(chunks);
       return;
     }
@@ -913,7 +909,7 @@ class _ChatScreenState extends State<ChatScreen> {
       }
       final body = response.trim();
       _addMessage(ChatMessage.ai(src == null ? body : '$body\n\n$src',
-          unverified: unverified));
+          unverified: unverified, footnote: S.current.answerDisclaimer));
       _offerChunks(chunks);
     } catch (e) {
       if (!mounted) return;

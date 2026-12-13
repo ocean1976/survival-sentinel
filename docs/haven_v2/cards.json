@@ -551,6 +551,93 @@
     "reviewed_at": "2026-12-12"
   },
   {
+    "card_id": "disaster_kit_ready_01",
+    "category": "disaster",
+    "scenario_key": "disaster_supplies",
+    "stage": "prep",
+    "title": {
+      "tr": "Temel afet çantası: ne konur?",
+      "en": "Basic disaster supplies kit: what goes in"
+    },
+    "summary": {
+      "tr": "Ready.gov listesine göre birkaç gün yetecek temel malzemeler. Naylon örtü ve koli bandı, içeride sığınmak (dışarıdaki kirli havayı kesmek) içindir.",
+      "en": "The Ready.gov list of basic supplies for several days. Plastic sheeting and duct tape are for sheltering in place."
+    },
+    "steps": {
+      "tr": [
+        "Su: kişi başı günde yaklaşık 4 litre, birkaç günlük (içmek ve temizlik için).",
+        "Yiyecek: en az birkaç günlük bozulmayan yiyecek ve elle açılan konserve açacağı.",
+        "Pilli veya kurmalı radyo, el feneri ve yedek piller.",
+        "Yardım çağırmak için düdük.",
+        "Kirli havayı süzmeye yardım eden toz maskesi.",
+        "Naylon örtü, makas ve koli bandı: içeride sığınırken pencere, kapı ve havalandırma aralıklarını kapatmak için.",
+        "Kişisel temizlik için ıslak mendil, çöp poşeti ve plastik bağ.",
+        "Su, gaz, elektrik vanalarını kapatmak için İngiliz anahtarı veya pense.",
+        "Yerel haritalar; şarj aleti ve yedek bataryasıyla cep telefonu."
+      ],
+      "en": [
+        "Water: about one gallon per person per day for several days (drinking and sanitation).",
+        "Food: at least a several-day supply of non-perishable food, and a manual can opener.",
+        "Battery-powered or hand crank radio, flashlight and extra batteries.",
+        "A whistle to signal for help.",
+        "A dust mask to help filter contaminated air.",
+        "Plastic sheeting, scissors and duct tape to shelter in place.",
+        "Moist towelettes, garbage bags and plastic ties for personal sanitation.",
+        "A wrench or pliers to turn off utilities.",
+        "Local maps; a cell phone with chargers and a backup battery."
+      ]
+    },
+    "do_not": {
+      "tr": [
+        "Çantayı bir kez hazırlayıp unutmayın; bozulan yiyecek ve suyu, biten pilleri yenileyin."
+      ],
+      "en": [
+        "Do not pack the kit once and forget it; replace expired food, water and batteries."
+      ]
+    },
+    "seek_help_if": {
+      "tr": [
+        "Yetkililer içeride kalın derse sığınma talimatlarını izleyin."
+      ],
+      "en": [
+        "If authorities tell you to shelter in place, follow their instructions."
+      ]
+    },
+    "keywords": {
+      "tr": [
+        "afet çantası",
+        "deprem çantası",
+        "acil durum çantası",
+        "çöp poşeti",
+        "naylon",
+        "koli bandı",
+        "bant",
+        "hazırlık malzeme",
+        "nükleer hazırlık",
+        "sığınma"
+      ],
+      "en": [
+        "emergency kit",
+        "go bag",
+        "plastic sheeting",
+        "duct tape",
+        "supplies",
+        "shelter in place"
+      ]
+    },
+    "source_id": "READY04",
+    "source_url": "https://www.ready.gov/kit",
+    "source_checked_date": "2026-12-13",
+    "review_state": "approved",
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13"
+  },
+  {
     "card_id": "disaster_supplies_01",
     "category": "disaster",
     "scenario_key": "disaster_supplies",

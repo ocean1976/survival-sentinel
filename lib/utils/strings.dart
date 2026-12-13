@@ -39,6 +39,9 @@ class AppStrings {
   final String safetyRefusal;
   final String clarifyUnknown;
   final String memoryWindowNote;
+
+  /// Model yanıtlarının altındaki sabit not (CLAUDE.md §6).
+  final String answerDisclaimer;
   final String selfHarmSupport;
   final String realAiRow;
   final String realAiEnabled;
@@ -200,6 +203,7 @@ class AppStrings {
     required this.safetyRefusal,
     required this.clarifyUnknown,
     required this.memoryWindowNote,
+    required this.answerDisclaimer,
     required this.selfHarmSupport,
     required this.realAiRow,
     required this.realAiEnabled,
@@ -349,6 +353,8 @@ class AppStrings {
         'Bunu yaşadığın için çok üzgünüm, yalnız değilsin. Şu an kendini tehlikede hissediyorsan hemen yerel acil numarayı ara (Türkiye\'de 112) ya da yanındaki birine haber ver. Konuşmak, yardım istemek güçlü bir adımdır.',
     memoryWindowNote:
         'Konuşmanın başını artık hatırlamıyorum. Yeni bir konu için YENİ\'ye basabilirsin.',
+    answerDisclaimer:
+        'Bu bilgi profesyonel yardımın yerini almaz; yetkililerin talimatları önce gelir.',
     clarifyUnknown:
         '"{text}" yazdın, tam anlayamadım. Hangi konuda yardım lazım?',
     safetyRefusal:
@@ -520,6 +526,8 @@ class AppStrings {
         'I am really sorry you are going through this, you are not alone. If you feel in danger right now, call your local emergency number or tell someone near you. Reaching out for help is a strong step.',
     memoryWindowNote:
         'I no longer remember the start of this conversation. Tap NEW to start a new topic.',
+    answerDisclaimer:
+        'This does not replace professional help; instructions from authorities come first.',
     clarifyUnknown:
         'You wrote "{text}" and I did not quite get it. Which topic do you need help with?',
     safetyRefusal:

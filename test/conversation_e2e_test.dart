@@ -108,19 +108,46 @@ void main() {
 
   testWidgets('doğada kayboldum, sonra ulaşamıyorum', (tester) async {
     await pump(tester);
+    await say(tester, 'nükleer savaş çıkarsa ne yapmak lazım');
     await say(tester, 'doğada kayboldum');
-    // şu an tehlike: rehberli akış açılır (model çağrılmaz)
-    expect(ai.prompts, isEmpty);
+    // yazılan mesaj anket açmaz: model kayıp kartıyla cevaplar
+    expect(ai.prompts, hasLength(2));
+    expect(cardIds(ai.prompts.last), contains('outdoor_lost_01'));
     await say(tester, 'arama kurtarmaya ulaşamıyorum telefon çekmiyor');
-    expect(ai.prompts, hasLength(1));
+    expect(ai.prompts, hasLength(3));
     dump('ulaşamıyorum');
     expect(history(ai.prompts.last), contains('kayboldum'));
     // Hâlâ kayıp: kayıp kartı bağlamda kalır, yalnız iletişim kartı değil.
     expect(cardIds(ai.prompts.last).where((c) => c.startsWith('outdoor')),
         isNotEmpty);
     await say(tester, 'ulaşamıyorum');
-    expect(ai.prompts, hasLength(2));
+    expect(ai.prompts, hasLength(4));
     dump('ulaşamıyorum (kısa)');
+    // Konu nükleere kaymaz (telefon testi 2026-12-13).
+    final ids = cardIds(ai.prompts.last).join(' ');
+    expect(ids, isNot(contains('nuclear')));
+    expect(ids, contains('outdoor'));
+  });
+
+  testWidgets('deprem: dışarıdayım ve çök-kapan-tutun sorusu', (tester) async {
+    await pump(tester);
+    await say(tester, 'deprem sırasında nasıl çök kapan tutun yapabilirim');
+    expect(ai.prompts, hasLength(1));
+    dump('çök kapan tutun');
+    expect(cardIds(ai.prompts.last).join(' '), contains('quake'));
+    await say(tester, 'dışarıdayım');
+    expect(ai.prompts, hasLength(2));
+    dump('dışarıdayım');
+    expect(cardIds(ai.prompts.last).join(' '), contains('quake'));
+  });
+
+  testWidgets('çöp poşeti ve bant sorusu kaynak bulur', (tester) async {
+    await pump(tester);
+    await say(tester,
+        'diyorlarki nukleer savas icin hazirliklar arasonda cop poseti ve bant lazim dogrumu');
+    dump('çöp poşeti bant');
+    expect(cardIds(ai.prompts.last), contains('disaster_kit_ready_01'));
+    expect(ai.prompts.last, contains('Evet'));
   });
 
   testWidgets('LLM ile görüşmek istiyorum: sohbet', (tester) async {

@@ -96,7 +96,7 @@ void main() {
 
     test('ağaçtaki bütün source_ids SOURCES.csv kaydında', () {
       final src = SourceRecord.fromCsv(read('assets/haven/sources.csv'));
-      expect(src.length, 64);
+      expect(src.length, 65);
       expect(trees.missingSources(src.map((s) => s.sourceId)), isEmpty);
       expect(src.firstWhere((s) => s.sourceId == 'IFRC01').reuseStatus,
           'reference_only');
@@ -112,12 +112,12 @@ void main() {
       expect(errs, contains('requires_model must be false'));
     });
 
-    test('GPT kartları: 92 kart (v3 32 + v5 44 + ayrıntı 16), senaryoya eşli',
+    test('GPT kartları: 93 kart (v3 32 + v5 44 + ayrıntı 17), senaryoya eşli',
         () {
       final s = loadStore(ContentGate.review);
       expect(s.rejected, isEmpty, reason: s.rejected.join('\n'));
       final gpt = s.allCards.where((c) => !c.legacy).toList();
-      expect(gpt.length, 92);
+      expect(gpt.length, 93);
       expect(gpt.where((c) => HealthPolicy.categories.contains(c.category)),
           isEmpty);
       for (final c in gpt) {
@@ -140,10 +140,10 @@ void main() {
       'special_care_care_equipment_01',
       'special_care_care_children_01',
     };
-    test('85 kart onaylı (v3 30 + v5 39 + ayrıntı 16), 7 red', () {
+    test('86 kart onaylı (v3 30 + v5 39 + ayrıntı 17), 7 red', () {
       final s = loadStore(ContentGate.production, real: true);
       final approved = s.allCards.where(s.isApproved).map((c) => c.cardId);
-      expect(approved.length, 85);
+      expect(approved.length, 86);
       expect(approved.toSet().intersection(rejected), isEmpty);
       for (final id in rejected) {
         expect(s.byId(id)!.reviewState, ReviewState.rejected);
@@ -161,14 +161,26 @@ void main() {
           contains('outdoor_lost_01'));
     });
 
-    test('v5: deprem/yangın/sel acil kartları yalnız acil ekranda', () {
+    // 2026-12-13: acil ekran aynen; deprem/yangın/sel kartları sohbette de
+    // modelin kaynağı. Sağlık/kimyasal/su acili/ruhsal kriz hiç girmez.
+    test('acil kartlar acil ekranda; sağlık dışındakiler sohbette de', () {
       final s = loadStore(ContentGate.production, real: true);
       for (final k in ['quake_shaking', 'fire_escape', 'flood_water']) {
         final u = s.urgentCards(scenarioKey: k);
         expect(u, isNotEmpty, reason: k);
         expect(s.search(u.first.title.tr).map((h) => h.card.cardId),
-            isNot(contains(u.first.cardId)),
+            contains(u.first.cardId),
             reason: k);
+      }
+      expect(
+          s
+              .search('çöp poşeti ve bant lazım mı')
+              .map((h) => h.card.cardId),
+          contains('disaster_kit_ready_01'));
+      for (final c in s.allCards
+          .where((c) => ContentStore.neverInChat.contains(c.scenarioKey))) {
+        expect(s.search(c.title.tr).map((h) => h.card.cardId),
+            isNot(contains(c.cardId)));
       }
       expect(s.forScenario('quake_after').where(s.isApproved), isNotEmpty);
     });

@@ -281,6 +281,30 @@ class ContentCard {
     return fill(raw, lang, emergencyNumber: emergencyNumber);
   }
 
+  /// Modele verilen düz bilgi metni: başlık, özet, maddeler. Ekrandaki
+  /// "▲ ACİL / » PROTOKOL 01." biçimi modele verilmez; küçük model onu
+  /// kopyalayıp kalıp cevap üretiyordu (telefon testi 2026-12-13).
+  String toModelText(String lang, {String? emergencyNumber}) {
+    final en = lang == 'en';
+    final buf = StringBuffer()..writeln(title.of(lang));
+    final s = summary.of(lang);
+    if (s.isNotEmpty) buf.writeln(s);
+    for (final st in steps.of(lang)) {
+      buf.writeln('- $st');
+    }
+    final dn = doNot.of(lang);
+    if (dn.isNotEmpty) {
+      buf.writeln(en ? 'Do not:' : 'Yapmayın:');
+      for (final d in dn) {
+        buf.writeln('- $d');
+      }
+    }
+    for (final h in seekHelpIf.of(lang)) {
+      buf.writeln('- $h');
+    }
+    return fill(buf.toString().trim(), lang, emergencyNumber: emergencyNumber);
+  }
+
   String _toSkillText(String lang, {String? sourceLine, String? stamp}) {
     final en = lang == 'en';
     final buf = StringBuffer();
