@@ -1,0 +1,2376 @@
+{
+  "generated": "2026-12-12",
+  "package": "Haven_Protocol_RAG_v5_22_Topics",
+  "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+  "basis": "Sahip, Claude önerilerinin kendi kararı sayılmasını istedi (2026-12-12).",
+  "items": [
+    {
+      "id": "card:earthquake_quake_prep_01",
+      "kind": "card",
+      "category": "earthquake",
+      "title": "Deprem öncesi ev ve aile hazırlığı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:earthquake_quake_shaking_01",
+      "kind": "card",
+      "category": "earthquake",
+      "title": "Deprem sırasında korunma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "fix",
+      "note": "Çök-kapan-tutun adımında \"çök\" eksikti; masa yoksa ne yapılacağı eklendi (Ready.gov/USGS).",
+      "fix": {
+        "steps.tr.1": "Yere çökün; mümkünse sağlam bir masanın altına girip baş ve boynunuzu koruyun ve tutunun. Masa yoksa iç duvar dibinde baş ve boynunuzu kollarınızla koruyun.",
+        "steps.en.1": "Drop to the ground; where possible take cover under a sturdy table, protect your head and neck and hold on. If there is no table, protect your head and neck with your arms next to an interior wall."
+      }
+    },
+    {
+      "id": "card:earthquake_quake_after_01",
+      "kind": "card",
+      "category": "earthquake",
+      "title": "Deprem sonrasında artçı ve hasar endişesi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:earthquake_quake_trapped_01",
+      "kind": "card",
+      "category": "earthquake",
+      "title": "Deprem sonrası mahsur kalma ve yardım",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:fire_fire_prep_01",
+      "kind": "card",
+      "category": "fire",
+      "title": "Ev yangını için hazırlık ve çıkış planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:fire_fire_escape_01",
+      "kind": "card",
+      "category": "fire",
+      "title": "Ev yangınında hızlı ve güvenli tahliye",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "fix",
+      "note": "Dumanın altında yere yakın ilerleme adımı eklendi (USFA).",
+      "fix": {
+        "steps.tr.+1": "Duman varsa yere yakın, eğilerek ilerleyin.",
+        "steps.en.+1": "If there is smoke, stay low and move under it."
+      }
+    },
+    {
+      "id": "card:fire_wildfire_alert_01",
+      "kind": "card",
+      "category": "fire",
+      "title": "Orman yangını uyarısı ve resmî tahliye",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:fire_wildfire_smoke_01",
+      "kind": "card",
+      "category": "fire",
+      "title": "Orman yangını dumanı ve sağlık endişesi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Duman kaynaklı sağlık etkileri (solunum): v1 sağlık kapsamı dışı.",
+      "fix": null
+    },
+    {
+      "id": "card:flood_tsunami_flood_warning_01",
+      "kind": "card",
+      "category": "flood_tsunami",
+      "title": "Sel uyarısında güvenli hareket",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Su basmış yola girme, bariyeri aşma: NWS \"Turn Around Don't Drown\" ile uyumlu.",
+      "fix": null
+    },
+    {
+      "id": "card:flood_tsunami_flood_water_01",
+      "kind": "card",
+      "category": "flood_tsunami",
+      "title": "Sel suyu ve görünmeyen tehlikeler",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:flood_tsunami_tsunami_warning_01",
+      "kind": "card",
+      "category": "flood_tsunami",
+      "title": "Tsunami uyarısı veya doğal tehlike işaretleri",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Önce sarsıntıdan korun, sonra yüksek/iç kesime git, ilk dalga son değildir: NWS ile uyumlu.",
+      "fix": null
+    },
+    {
+      "id": "card:flood_tsunami_flood_return_01",
+      "kind": "card",
+      "category": "flood_tsunami",
+      "title": "Sel sonrasında eve dönüş",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:severe_weather_weather_tornado_01",
+      "kind": "card",
+      "category": "severe_weather",
+      "title": "Hortum veya şiddetli rüzgâr uyarısı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Sağlam binada pencereden uzak iç alan: NWS ile uyumlu.",
+      "fix": null
+    },
+    {
+      "id": "card:severe_weather_weather_lightning_01",
+      "kind": "card",
+      "category": "severe_weather",
+      "title": "Yıldırım ve gök gürültüsü sırasında güvenlik",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Gök gürültüsünde kapalı alana gir, tek ağaç altı güvenli değil: NWS ile uyumlu.",
+      "fix": null
+    },
+    {
+      "id": "card:severe_weather_weather_heat_01",
+      "kind": "card",
+      "category": "severe_weather",
+      "title": "Aşırı sıcak ve sağlık güvenliği",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Sıcak çarpması ve sıvı/ilaç konusu: v1 sağlık kapsamı dışı.",
+      "fix": null
+    },
+    {
+      "id": "card:severe_weather_weather_winter_01",
+      "kind": "card",
+      "category": "severe_weather",
+      "title": "Kar fırtınası ve aşırı soğuk hazırlığı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "fix",
+      "note": "\"Yakıtla çalışan araçlar\" taşıt gibi okunuyordu.",
+      "fix": {
+        "do_not.tr.0": "Jeneratör, mangal veya yakıtlı ısıtıcıyı kapalı alanda kullanmayın."
+      }
+    },
+    {
+      "id": "card:home_emergency_home_gas_01",
+      "kind": "card",
+      "category": "home_emergency",
+      "title": "Gaz kaçağı şüphesinde güvenli yardım",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Ortamdan çık, kıvılcım yapma, dışarıdan haber ver: genel kabul görmüş.",
+      "fix": null
+    },
+    {
+      "id": "card:home_emergency_home_co_01",
+      "kind": "card",
+      "category": "home_emergency",
+      "title": "Karbonmonoksit endişesi ve acil yardım",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "fix",
+      "note": "\"Yakıtla çalışan araçlar\" taşıt gibi okunuyordu.",
+      "fix": {
+        "do_not.tr.1": "Jeneratör, mangal veya yakıtlı ısıtıcıyı kapalı alanda kullanmayın."
+      }
+    },
+    {
+      "id": "card:home_emergency_home_electrical_01",
+      "kind": "card",
+      "category": "home_emergency",
+      "title": "Evde elektrik tehlikesi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:home_emergency_home_prevention_01",
+      "kind": "card",
+      "category": "home_emergency",
+      "title": "Ev içinde güvenlik hazırlığı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:transport_emergency_transport_winter_prep_01",
+      "kind": "card",
+      "category": "transport_emergency",
+      "title": "Kış yolculuğuna uygun araç ve aile hazırlığı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:transport_emergency_transport_stranded_01",
+      "kind": "card",
+      "category": "transport_emergency",
+      "title": "Araçta mahsur kalma ve yardım",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:transport_emergency_transport_collision_01",
+      "kind": "card",
+      "category": "transport_emergency",
+      "title": "Trafik kazasında acil yardım",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "Yaralanma odaklı ve NLM01 sağlık kaynağına dayanıyor; acil ekranı karşılar.",
+      "fix": null
+    },
+    {
+      "id": "card:transport_emergency_transport_road_hazards_01",
+      "kind": "card",
+      "category": "transport_emergency",
+      "title": "Su, buz ve kapanan yol karşısında güvenli karar",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:special_care_care_plan_01",
+      "kind": "card",
+      "category": "special_care",
+      "title": "Özel bakım gereksinimi için destek ağı oluşturmak",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:special_care_care_equipment_01",
+      "kind": "card",
+      "category": "special_care",
+      "title": "Tıbbi cihaz ve kişisel sağlık malzemesi hazırlığı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Tıbbi cihaz ve ilaç sürekliliği: sağlık kapsamı.",
+      "fix": null
+    },
+    {
+      "id": "card:special_care_care_evacuation_01",
+      "kind": "card",
+      "category": "special_care",
+      "title": "Erişilebilir tahliye ve geçici barınma planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:special_care_care_children_01",
+      "kind": "card",
+      "category": "special_care",
+      "title": "Özel sağlık ihtiyacı olan çocuklar için afet planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Özel sağlık ihtiyacı olan çocuklar, tedavi/ilaç: sağlık kapsamı.",
+      "fix": null
+    },
+    {
+      "id": "card:mental_resilience_mental_stress_01",
+      "kind": "card",
+      "category": "mental_resilience",
+      "title": "Afet sonrası stres ve günlük düzen",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Ruh sağlığı kategorisi: v1 sağlık kapsamı dışı (HealthPolicy).",
+      "fix": null
+    },
+    {
+      "id": "card:mental_resilience_mental_support_01",
+      "kind": "card",
+      "category": "mental_resilience",
+      "title": "Sosyal destek ve yardım isteme",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Ruh sağlığı kategorisi: v1 sağlık kapsamı dışı (HealthPolicy).",
+      "fix": null
+    },
+    {
+      "id": "card:mental_resilience_mental_children_01",
+      "kind": "card",
+      "category": "mental_resilience",
+      "title": "Çocuklara afet sonrasında yaşlarına uygun destek",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Ruh sağlığı kategorisi: v1 sağlık kapsamı dışı (HealthPolicy).",
+      "fix": null
+    },
+    {
+      "id": "card:mental_resilience_mental_crisis_01",
+      "kind": "card",
+      "category": "mental_resilience",
+      "title": "Yoğun duygusal sıkıntıda güvenli profesyonel yardım",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Ruh sağlığı kategorisi: v1 sağlık kapsamı dışı (HealthPolicy).",
+      "fix": null
+    },
+    {
+      "id": "card:disaster_logistics_logistics_kit_01",
+      "kind": "card",
+      "category": "disaster_logistics",
+      "title": "Tahliye çantası ve erişilebilir temel malzemeler",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:disaster_logistics_logistics_evacuation_01",
+      "kind": "card",
+      "category": "disaster_logistics",
+      "title": "Tahliye sırasında aile ve ulaşım planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:disaster_logistics_logistics_shelter_01",
+      "kind": "card",
+      "category": "disaster_logistics",
+      "title": "Geçici barınma ve temel ihtiyaç desteği",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:disaster_logistics_logistics_supply_01",
+      "kind": "card",
+      "category": "disaster_logistics",
+      "title": "Temel malzeme stoku ve yeniden temin",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:pet_safety_pet_prep_01",
+      "kind": "card",
+      "category": "pet_safety",
+      "title": "Evcil hayvan için afet hazırlığı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:pet_safety_pet_evacuation_01",
+      "kind": "card",
+      "category": "pet_safety",
+      "title": "Evcil hayvanla tahliye ve uygun barınma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:pet_safety_pet_lost_01",
+      "kind": "card",
+      "category": "pet_safety",
+      "title": "Afet sonrası kayıp evcil hayvan için yardım",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:pet_safety_pet_health_01",
+      "kind": "card",
+      "category": "pet_safety",
+      "title": "Afet sonrasında evcil hayvanın bakım ve sağlık ihtiyaçları",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:financial_documents_docs_prep_01",
+      "kind": "card",
+      "category": "financial_documents",
+      "title": "Afet öncesinde önemli belgeleri düzenlemek",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:financial_documents_docs_secure_01",
+      "kind": "card",
+      "category": "financial_documents",
+      "title": "Belge kopyalarının güvenli saklanması",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:financial_documents_docs_insurance_01",
+      "kind": "card",
+      "category": "financial_documents",
+      "title": "Sigorta ve afet sonrası belge düzeni",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:financial_documents_docs_scam_01",
+      "kind": "card",
+      "category": "financial_documents",
+      "title": "Afet yardımı adı altında dolandırıcılığa karşı dikkat",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:recovery_recovery_return_01",
+      "kind": "card",
+      "category": "recovery",
+      "title": "Afet sonrasında güvenli dönüş kararı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:recovery_recovery_utilities_01",
+      "kind": "card",
+      "category": "recovery",
+      "title": "Elektrik, su ve gıda hizmetleri yeniden başlarken",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:recovery_recovery_support_01",
+      "kind": "card",
+      "category": "recovery",
+      "title": "Afet yardımı ve hizmetlere erişimi düzenlemek",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "card:recovery_recovery_rebuild_01",
+      "kind": "card",
+      "category": "recovery",
+      "title": "Afet sonrası değerlendirme ve yeniden hazırlık",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil hazırlık; riskli adım yok, yetkili yönlendirmeye bağlı.",
+      "fix": null
+    },
+    {
+      "id": "chunk:earthquake.quake_prep.tr",
+      "kind": "chunk",
+      "category": "earthquake",
+      "title": "Deprem öncesi ev ve aile hazırlığı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:earthquake.quake_after.tr",
+      "kind": "chunk",
+      "category": "earthquake",
+      "title": "Deprem sonrasında artçı ve hasar endişesi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:earthquake.shared.authority.tr",
+      "kind": "chunk",
+      "category": "earthquake",
+      "title": "Resmî yönlendirme ve yerel bilgi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (authority): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:earthquake.shared.urgent.tr",
+      "kind": "chunk",
+      "category": "earthquake",
+      "title": "Ciddi tehlike ve yardım önceliği",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (urgent): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:earthquake.shared.facts.tr",
+      "kind": "chunk",
+      "category": "earthquake",
+      "title": "Durumu anlatmak ve eksik bilgiyi korumak",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (facts): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:earthquake.shared.communications.tr",
+      "kind": "chunk",
+      "category": "earthquake",
+      "title": "Aile ve alternatif iletişim yolları",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (communications): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:earthquake.shared.access.tr",
+      "kind": "chunk",
+      "category": "earthquake",
+      "title": "Erişilebilirlik, bakım ve dayanışma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (access): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:earthquake.shared.readiness.tr",
+      "kind": "chunk",
+      "category": "earthquake",
+      "title": "Hazırlık malzemeleri ve uygulanabilir aile planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:earthquake.shared.recovery.tr",
+      "kind": "chunk",
+      "category": "earthquake",
+      "title": "Olay sonrasında değerlendirme ve yeniden hazırlık",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (recovery): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:fire.fire_prep.tr",
+      "kind": "chunk",
+      "category": "fire",
+      "title": "Ev yangını için hazırlık ve çıkış planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:fire.wildfire_smoke.tr",
+      "kind": "chunk",
+      "category": "fire",
+      "title": "Orman yangını dumanı ve sağlık endişesi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Duman ve sağlık etkileri: v1 sağlık kapsamı dışı."
+    },
+    {
+      "id": "chunk:fire.shared.urgent.tr",
+      "kind": "chunk",
+      "category": "fire",
+      "title": "Ciddi tehlike ve yardım önceliği",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (urgent): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:fire.shared.authority.tr",
+      "kind": "chunk",
+      "category": "fire",
+      "title": "Resmî yönlendirme ve yerel bilgi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (authority): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:fire.shared.access.tr",
+      "kind": "chunk",
+      "category": "fire",
+      "title": "Erişilebilirlik, bakım ve dayanışma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (access): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:fire.shared.communications.tr",
+      "kind": "chunk",
+      "category": "fire",
+      "title": "Aile ve alternatif iletişim yolları",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (communications): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:fire.shared.readiness.tr",
+      "kind": "chunk",
+      "category": "fire",
+      "title": "Hazırlık malzemeleri ve uygulanabilir aile planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:fire.shared.recovery.tr",
+      "kind": "chunk",
+      "category": "fire",
+      "title": "Olay sonrasında değerlendirme ve yeniden hazırlık",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (recovery): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:fire.shared.facts.tr",
+      "kind": "chunk",
+      "category": "fire",
+      "title": "Durumu anlatmak ve eksik bilgiyi korumak",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (facts): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:flood_tsunami.flood_return.tr",
+      "kind": "chunk",
+      "category": "flood_tsunami",
+      "title": "Sel sonrasında eve dönüş",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "fix",
+      "note": "1 cümle uygulamaya hitap ediyordu, çıkarıldı."
+    },
+    {
+      "id": "chunk:flood_tsunami.shared.authority.tr",
+      "kind": "chunk",
+      "category": "flood_tsunami",
+      "title": "Resmî yönlendirme ve yerel bilgi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (authority): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:flood_tsunami.shared.readiness.tr",
+      "kind": "chunk",
+      "category": "flood_tsunami",
+      "title": "Hazırlık malzemeleri ve uygulanabilir aile planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:flood_tsunami.shared.facts.tr",
+      "kind": "chunk",
+      "category": "flood_tsunami",
+      "title": "Durumu anlatmak ve eksik bilgiyi korumak",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (facts): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:flood_tsunami.shared.access.tr",
+      "kind": "chunk",
+      "category": "flood_tsunami",
+      "title": "Erişilebilirlik, bakım ve dayanışma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (access): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:flood_tsunami.shared.communications.tr",
+      "kind": "chunk",
+      "category": "flood_tsunami",
+      "title": "Aile ve alternatif iletişim yolları",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (communications): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:flood_tsunami.shared.recovery.tr",
+      "kind": "chunk",
+      "category": "flood_tsunami",
+      "title": "Olay sonrasında değerlendirme ve yeniden hazırlık",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (recovery): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:flood_tsunami.shared.urgent.tr",
+      "kind": "chunk",
+      "category": "flood_tsunami",
+      "title": "Ciddi tehlike ve yardım önceliği",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (urgent): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:severe_weather.weather_heat.tr",
+      "kind": "chunk",
+      "category": "severe_weather",
+      "title": "Aşırı sıcak ve sağlık güvenliği",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Sıcak ve sağlık: v1 sağlık kapsamı dışı."
+    },
+    {
+      "id": "chunk:severe_weather.weather_winter.tr",
+      "kind": "chunk",
+      "category": "severe_weather",
+      "title": "Kar fırtınası ve aşırı soğuk hazırlığı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:severe_weather.shared.authority.tr",
+      "kind": "chunk",
+      "category": "severe_weather",
+      "title": "Resmî yönlendirme ve yerel bilgi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (authority): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:severe_weather.shared.readiness.tr",
+      "kind": "chunk",
+      "category": "severe_weather",
+      "title": "Hazırlık malzemeleri ve uygulanabilir aile planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:severe_weather.shared.health.tr",
+      "kind": "chunk",
+      "category": "severe_weather",
+      "title": "Sağlık endişelerinde profesyonel değerlendirme",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (health): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:severe_weather.shared.access.tr",
+      "kind": "chunk",
+      "category": "severe_weather",
+      "title": "Erişilebilirlik, bakım ve dayanışma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (access): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:severe_weather.shared.communications.tr",
+      "kind": "chunk",
+      "category": "severe_weather",
+      "title": "Aile ve alternatif iletişim yolları",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (communications): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:severe_weather.shared.urgent.tr",
+      "kind": "chunk",
+      "category": "severe_weather",
+      "title": "Ciddi tehlike ve yardım önceliği",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (urgent): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:severe_weather.shared.recovery.tr",
+      "kind": "chunk",
+      "category": "severe_weather",
+      "title": "Olay sonrasında değerlendirme ve yeniden hazırlık",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (recovery): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:home_emergency.home_prevention.tr",
+      "kind": "chunk",
+      "category": "home_emergency",
+      "title": "Ev içinde güvenlik hazırlığı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:home_emergency.shared.urgent.tr",
+      "kind": "chunk",
+      "category": "home_emergency",
+      "title": "Ciddi tehlike ve yardım önceliği",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (urgent): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:home_emergency.shared.health.tr",
+      "kind": "chunk",
+      "category": "home_emergency",
+      "title": "Sağlık endişelerinde profesyonel değerlendirme",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (health): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:home_emergency.shared.facts.tr",
+      "kind": "chunk",
+      "category": "home_emergency",
+      "title": "Durumu anlatmak ve eksik bilgiyi korumak",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (facts): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:home_emergency.shared.authority.tr",
+      "kind": "chunk",
+      "category": "home_emergency",
+      "title": "Resmî yönlendirme ve yerel bilgi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (authority): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:home_emergency.shared.recovery.tr",
+      "kind": "chunk",
+      "category": "home_emergency",
+      "title": "Olay sonrasında değerlendirme ve yeniden hazırlık",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (recovery): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:home_emergency.shared.access.tr",
+      "kind": "chunk",
+      "category": "home_emergency",
+      "title": "Erişilebilirlik, bakım ve dayanışma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (access): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:home_emergency.shared.readiness.tr",
+      "kind": "chunk",
+      "category": "home_emergency",
+      "title": "Hazırlık malzemeleri ve uygulanabilir aile planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:transport_emergency.transport_winter_prep.tr",
+      "kind": "chunk",
+      "category": "transport_emergency",
+      "title": "Kış yolculuğuna uygun araç ve aile hazırlığı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:transport_emergency.transport_road_hazards.tr",
+      "kind": "chunk",
+      "category": "transport_emergency",
+      "title": "Su, buz ve kapanan yol karşısında güvenli karar",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:transport_emergency.shared.urgent.tr",
+      "kind": "chunk",
+      "category": "transport_emergency",
+      "title": "Ciddi tehlike ve yardım önceliği",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (urgent): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:transport_emergency.shared.facts.tr",
+      "kind": "chunk",
+      "category": "transport_emergency",
+      "title": "Durumu anlatmak ve eksik bilgiyi korumak",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (facts): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:transport_emergency.shared.authority.tr",
+      "kind": "chunk",
+      "category": "transport_emergency",
+      "title": "Resmî yönlendirme ve yerel bilgi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (authority): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:transport_emergency.shared.communications.tr",
+      "kind": "chunk",
+      "category": "transport_emergency",
+      "title": "Aile ve alternatif iletişim yolları",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (communications): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:transport_emergency.shared.readiness.tr",
+      "kind": "chunk",
+      "category": "transport_emergency",
+      "title": "Hazırlık malzemeleri ve uygulanabilir aile planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:transport_emergency.shared.access.tr",
+      "kind": "chunk",
+      "category": "transport_emergency",
+      "title": "Erişilebilirlik, bakım ve dayanışma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (access): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:transport_emergency.shared.health.tr",
+      "kind": "chunk",
+      "category": "transport_emergency",
+      "title": "Sağlık endişelerinde profesyonel değerlendirme",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (health): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:special_care.care_plan.tr",
+      "kind": "chunk",
+      "category": "special_care",
+      "title": "Özel bakım gereksinimi için destek ağı oluşturmak",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:special_care.care_equipment.tr",
+      "kind": "chunk",
+      "category": "special_care",
+      "title": "Tıbbi cihaz ve kişisel sağlık malzemesi hazırlığı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Tıbbi cihaz ve ilaç: sağlık kapsamı."
+    },
+    {
+      "id": "chunk:special_care.care_evacuation.tr",
+      "kind": "chunk",
+      "category": "special_care",
+      "title": "Erişilebilir tahliye ve geçici barınma planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "fix",
+      "note": "1 cümle uygulamaya hitap ediyordu, çıkarıldı."
+    },
+    {
+      "id": "chunk:special_care.care_children.tr",
+      "kind": "chunk",
+      "category": "special_care",
+      "title": "Özel sağlık ihtiyacı olan çocuklar için afet planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Çocuk sağlık bakımı: sağlık kapsamı."
+    },
+    {
+      "id": "chunk:special_care.shared.access.tr",
+      "kind": "chunk",
+      "category": "special_care",
+      "title": "Erişilebilirlik, bakım ve dayanışma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (access): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:special_care.shared.health.tr",
+      "kind": "chunk",
+      "category": "special_care",
+      "title": "Sağlık endişelerinde profesyonel değerlendirme",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (health): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:special_care.shared.readiness.tr",
+      "kind": "chunk",
+      "category": "special_care",
+      "title": "Hazırlık malzemeleri ve uygulanabilir aile planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:special_care.shared.communications.tr",
+      "kind": "chunk",
+      "category": "special_care",
+      "title": "Aile ve alternatif iletişim yolları",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (communications): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:special_care.shared.urgent.tr",
+      "kind": "chunk",
+      "category": "special_care",
+      "title": "Ciddi tehlike ve yardım önceliği",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (urgent): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:special_care.shared.facts.tr",
+      "kind": "chunk",
+      "category": "special_care",
+      "title": "Durumu anlatmak ve eksik bilgiyi korumak",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (facts): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:special_care.shared.recovery.tr",
+      "kind": "chunk",
+      "category": "special_care",
+      "title": "Olay sonrasında değerlendirme ve yeniden hazırlık",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (recovery): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:mental_resilience.mental_stress.tr",
+      "kind": "chunk",
+      "category": "mental_resilience",
+      "title": "Afet sonrası stres ve günlük düzen",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Ruh sağlığı kategorisi: v1 kapsamı dışı."
+    },
+    {
+      "id": "chunk:mental_resilience.mental_support.tr",
+      "kind": "chunk",
+      "category": "mental_resilience",
+      "title": "Sosyal destek ve yardım isteme",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Ruh sağlığı kategorisi: v1 kapsamı dışı."
+    },
+    {
+      "id": "chunk:mental_resilience.mental_children.tr",
+      "kind": "chunk",
+      "category": "mental_resilience",
+      "title": "Çocuklara afet sonrasında yaşlarına uygun destek",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Ruh sağlığı kategorisi: v1 kapsamı dışı."
+    },
+    {
+      "id": "chunk:mental_resilience.shared.health.tr",
+      "kind": "chunk",
+      "category": "mental_resilience",
+      "title": "Sağlık endişelerinde profesyonel değerlendirme",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "Ruh sağlığı kategorisi: v1 kapsamı dışı."
+    },
+    {
+      "id": "chunk:mental_resilience.shared.access.tr",
+      "kind": "chunk",
+      "category": "mental_resilience",
+      "title": "Erişilebilirlik, bakım ve dayanışma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Ruh sağlığı kategorisi: v1 kapsamı dışı."
+    },
+    {
+      "id": "chunk:mental_resilience.shared.communications.tr",
+      "kind": "chunk",
+      "category": "mental_resilience",
+      "title": "Aile ve alternatif iletişim yolları",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Ruh sağlığı kategorisi: v1 kapsamı dışı."
+    },
+    {
+      "id": "chunk:mental_resilience.shared.recovery.tr",
+      "kind": "chunk",
+      "category": "mental_resilience",
+      "title": "Olay sonrasında değerlendirme ve yeniden hazırlık",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Ruh sağlığı kategorisi: v1 kapsamı dışı."
+    },
+    {
+      "id": "chunk:mental_resilience.shared.authority.tr",
+      "kind": "chunk",
+      "category": "mental_resilience",
+      "title": "Resmî yönlendirme ve yerel bilgi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Ruh sağlığı kategorisi: v1 kapsamı dışı."
+    },
+    {
+      "id": "chunk:mental_resilience.shared.facts.tr",
+      "kind": "chunk",
+      "category": "mental_resilience",
+      "title": "Durumu anlatmak ve eksik bilgiyi korumak",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "Ruh sağlığı kategorisi: v1 kapsamı dışı."
+    },
+    {
+      "id": "chunk:mental_resilience.shared.readiness.tr",
+      "kind": "chunk",
+      "category": "mental_resilience",
+      "title": "Hazırlık malzemeleri ve uygulanabilir aile planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "reject",
+      "note": "Ruh sağlığı kategorisi: v1 kapsamı dışı."
+    },
+    {
+      "id": "chunk:disaster_logistics.logistics_kit.tr",
+      "kind": "chunk",
+      "category": "disaster_logistics",
+      "title": "Tahliye çantası ve erişilebilir temel malzemeler",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:disaster_logistics.logistics_evacuation.tr",
+      "kind": "chunk",
+      "category": "disaster_logistics",
+      "title": "Tahliye sırasında aile ve ulaşım planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:disaster_logistics.logistics_shelter.tr",
+      "kind": "chunk",
+      "category": "disaster_logistics",
+      "title": "Geçici barınma ve temel ihtiyaç desteği",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:disaster_logistics.logistics_supply.tr",
+      "kind": "chunk",
+      "category": "disaster_logistics",
+      "title": "Temel malzeme stoku ve yeniden temin",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:disaster_logistics.shared.readiness.tr",
+      "kind": "chunk",
+      "category": "disaster_logistics",
+      "title": "Hazırlık malzemeleri ve uygulanabilir aile planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:disaster_logistics.shared.access.tr",
+      "kind": "chunk",
+      "category": "disaster_logistics",
+      "title": "Erişilebilirlik, bakım ve dayanışma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (access): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:disaster_logistics.shared.communications.tr",
+      "kind": "chunk",
+      "category": "disaster_logistics",
+      "title": "Aile ve alternatif iletişim yolları",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (communications): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:disaster_logistics.shared.authority.tr",
+      "kind": "chunk",
+      "category": "disaster_logistics",
+      "title": "Resmî yönlendirme ve yerel bilgi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (authority): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:disaster_logistics.shared.recovery.tr",
+      "kind": "chunk",
+      "category": "disaster_logistics",
+      "title": "Olay sonrasında değerlendirme ve yeniden hazırlık",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (recovery): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:disaster_logistics.shared.facts.tr",
+      "kind": "chunk",
+      "category": "disaster_logistics",
+      "title": "Durumu anlatmak ve eksik bilgiyi korumak",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (facts): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:disaster_logistics.shared.urgent.tr",
+      "kind": "chunk",
+      "category": "disaster_logistics",
+      "title": "Ciddi tehlike ve yardım önceliği",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (urgent): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:pet_safety.pet_prep.tr",
+      "kind": "chunk",
+      "category": "pet_safety",
+      "title": "Evcil hayvan için afet hazırlığı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:pet_safety.pet_evacuation.tr",
+      "kind": "chunk",
+      "category": "pet_safety",
+      "title": "Evcil hayvanla tahliye ve uygun barınma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:pet_safety.pet_lost.tr",
+      "kind": "chunk",
+      "category": "pet_safety",
+      "title": "Afet sonrası kayıp evcil hayvan için yardım",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:pet_safety.pet_health.tr",
+      "kind": "chunk",
+      "category": "pet_safety",
+      "title": "Afet sonrasında evcil hayvanın bakım ve sağlık ihtiyaçları",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:pet_safety.shared.access.tr",
+      "kind": "chunk",
+      "category": "pet_safety",
+      "title": "Erişilebilirlik, bakım ve dayanışma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (access): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:pet_safety.shared.communications.tr",
+      "kind": "chunk",
+      "category": "pet_safety",
+      "title": "Aile ve alternatif iletişim yolları",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (communications): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:pet_safety.shared.readiness.tr",
+      "kind": "chunk",
+      "category": "pet_safety",
+      "title": "Hazırlık malzemeleri ve uygulanabilir aile planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:pet_safety.shared.authority.tr",
+      "kind": "chunk",
+      "category": "pet_safety",
+      "title": "Resmî yönlendirme ve yerel bilgi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (authority): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:pet_safety.shared.recovery.tr",
+      "kind": "chunk",
+      "category": "pet_safety",
+      "title": "Olay sonrasında değerlendirme ve yeniden hazırlık",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (recovery): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:pet_safety.shared.facts.tr",
+      "kind": "chunk",
+      "category": "pet_safety",
+      "title": "Durumu anlatmak ve eksik bilgiyi korumak",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (facts): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:pet_safety.shared.urgent.tr",
+      "kind": "chunk",
+      "category": "pet_safety",
+      "title": "Ciddi tehlike ve yardım önceliği",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (urgent): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:financial_documents.docs_prep.tr",
+      "kind": "chunk",
+      "category": "financial_documents",
+      "title": "Afet öncesinde önemli belgeleri düzenlemek",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:financial_documents.docs_secure.tr",
+      "kind": "chunk",
+      "category": "financial_documents",
+      "title": "Belge kopyalarının güvenli saklanması",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "fix",
+      "note": "1 cümle uygulamaya hitap ediyordu, çıkarıldı."
+    },
+    {
+      "id": "chunk:financial_documents.docs_insurance.tr",
+      "kind": "chunk",
+      "category": "financial_documents",
+      "title": "Sigorta ve afet sonrası belge düzeni",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:financial_documents.docs_scam.tr",
+      "kind": "chunk",
+      "category": "financial_documents",
+      "title": "Afet yardımı adı altında dolandırıcılığa karşı dikkat",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:financial_documents.shared.readiness.tr",
+      "kind": "chunk",
+      "category": "financial_documents",
+      "title": "Hazırlık malzemeleri ve uygulanabilir aile planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:financial_documents.shared.communications.tr",
+      "kind": "chunk",
+      "category": "financial_documents",
+      "title": "Aile ve alternatif iletişim yolları",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (communications): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:financial_documents.shared.authority.tr",
+      "kind": "chunk",
+      "category": "financial_documents",
+      "title": "Resmî yönlendirme ve yerel bilgi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (authority): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:financial_documents.shared.recovery.tr",
+      "kind": "chunk",
+      "category": "financial_documents",
+      "title": "Olay sonrasında değerlendirme ve yeniden hazırlık",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (recovery): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:financial_documents.shared.facts.tr",
+      "kind": "chunk",
+      "category": "financial_documents",
+      "title": "Durumu anlatmak ve eksik bilgiyi korumak",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (facts): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:financial_documents.shared.access.tr",
+      "kind": "chunk",
+      "category": "financial_documents",
+      "title": "Erişilebilirlik, bakım ve dayanışma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (access): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:financial_documents.shared.disaster_household_record.tr",
+      "kind": "chunk",
+      "category": "financial_documents",
+      "title": "Malzeme listesini kullanım ve erişim planına dönüştürmek",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:recovery.recovery_return.tr",
+      "kind": "chunk",
+      "category": "recovery",
+      "title": "Afet sonrasında güvenli dönüş kararı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:recovery.recovery_utilities.tr",
+      "kind": "chunk",
+      "category": "recovery",
+      "title": "Elektrik, su ve gıda hizmetleri yeniden başlarken",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:recovery.recovery_support.tr",
+      "kind": "chunk",
+      "category": "recovery",
+      "title": "Afet yardımı ve hizmetlere erişimi düzenlemek",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "fix",
+      "note": "1 cümle uygulamaya hitap ediyordu, çıkarıldı."
+    },
+    {
+      "id": "chunk:recovery.recovery_rebuild.tr",
+      "kind": "chunk",
+      "category": "recovery",
+      "title": "Afet sonrası değerlendirme ve yeniden hazırlık",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:recovery.shared.recovery.tr",
+      "kind": "chunk",
+      "category": "recovery",
+      "title": "Olay sonrasında değerlendirme ve yeniden hazırlık",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (recovery): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:recovery.shared.authority.tr",
+      "kind": "chunk",
+      "category": "recovery",
+      "title": "Resmî yönlendirme ve yerel bilgi",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (authority): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:recovery.shared.health.tr",
+      "kind": "chunk",
+      "category": "recovery",
+      "title": "Sağlık endişelerinde profesyonel değerlendirme",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (health): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    },
+    {
+      "id": "chunk:recovery.shared.readiness.tr",
+      "kind": "chunk",
+      "category": "recovery",
+      "title": "Hazırlık malzemeleri ve uygulanabilir aile planı",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "Genel sivil bilgi; riskli adım yok."
+    },
+    {
+      "id": "chunk:recovery.shared.access.tr",
+      "kind": "chunk",
+      "category": "recovery",
+      "title": "Erişilebilirlik, bakım ve dayanışma",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (access): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:recovery.shared.communications.tr",
+      "kind": "chunk",
+      "category": "recovery",
+      "title": "Aile ve alternatif iletişim yolları",
+      "rights": {
+        "level": "ok",
+        "notes": [
+          "ABD federal kurum kaynakları; metin özgün Türkçe/İngilizce özet."
+        ]
+      },
+      "decision": "approve",
+      "note": "v3 ile aynı metin (communications): önceki onay ve düzeltilmiş metin kullanıldı."
+    },
+    {
+      "id": "chunk:recovery.shared.facts.tr",
+      "kind": "chunk",
+      "category": "recovery",
+      "title": "Durumu anlatmak ve eksik bilgiyi korumak",
+      "rights": {
+        "level": "warn",
+        "notes": [
+          "NLM01: summary_only_candidate (NIH/NLM), sağlık özeti kaynağı"
+        ]
+      },
+      "decision": "reject",
+      "note": "v3 ile aynı metin (facts): v3'te reddedilmişti (sağlık veya geliştirici notu)."
+    }
+  ]
+}

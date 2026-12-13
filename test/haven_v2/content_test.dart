@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:survival_sentinel/models/content_card.dart';
 import 'package:survival_sentinel/models/question_tree.dart';
+import 'package:survival_sentinel/models/survey_tree.dart';
 import 'package:survival_sentinel/services/content_store.dart';
 import 'package:survival_sentinel/services/emergency_contacts.dart';
 import 'package:survival_sentinel/services/guided_flow.dart';
@@ -13,10 +14,20 @@ import 'package:survival_sentinel/services/intent_router.dart';
 
 String read(String p) => File(p).readAsStringSync();
 
-ContentStore loadStore(ContentGate gate, {DateTime? now}) {
+/// Kartları taslağa çevirir: onay kapısı mekanizması testleri paketin
+/// güncel onay durumundan bağımsız kalsın diye.
+String asDrafts(String raw) => jsonEncode([
+      for (final c in jsonDecode(raw) as List)
+        {...(c as Map<String, dynamic>), 'review_state': 'draft_needs_review'}
+          ..remove('reviews')
+    ]);
+
+/// [real] true ise paketteki gerçek onaylar kullanılır.
+ContentStore loadStore(ContentGate gate, {DateTime? now, bool real = false}) {
   final s = ContentStore(gate: gate, now: now == null ? null : () => now);
   s.loadSources(read('assets/haven/sources.csv'));
-  s.loadCardsJson(read('assets/haven/cards.json'));
+  final cards = read('assets/haven/cards.json');
+  s.loadCardsJson(real ? cards : asDrafts(cards));
   s.addLegacyAnswers();
   s.rebuildIndex();
   return s;
@@ -74,8 +85,8 @@ void main() {
       expect(jsonDecode(read('assets/haven/cards.json')), docs);
     });
 
-    test('QUESTION_TREES şema geçerli, 10 kategori, TR/EN', () {
-      expect(trees.categories.length, 10);
+    test('QUESTION_TREES şema geçerli, 22 kategori (v5), TR/EN', () {
+      expect(trees.categories.length, 22);
       expect(trees.requiresModel, isFalse);
       for (final c in trees.categories) {
         expect(c.label.tr, isNotEmpty);
@@ -85,7 +96,7 @@ void main() {
 
     test('ağaçtaki bütün source_ids SOURCES.csv kaydında', () {
       final src = SourceRecord.fromCsv(read('assets/haven/sources.csv'));
-      expect(src.length, 25);
+      expect(src.length, 70);
       expect(trees.missingSources(src.map((s) => s.sourceId)), isEmpty);
       expect(src.firstWhere((s) => s.sourceId == 'IFRC01').reuseStatus,
           'reference_only');
@@ -101,19 +112,116 @@ void main() {
       expect(errs, contains('requires_model must be false'));
     });
 
-    test('GPT kartları: 32 kart (sağlık hariç), hepsi senaryoya eşli',
+    test('GPT kartları: 93 kart (v3 32 + v5 44 + ayrıntı 17), senaryoya eşli',
         () {
       final s = loadStore(ContentGate.review);
       expect(s.rejected, isEmpty, reason: s.rejected.join('\n'));
       final gpt = s.allCards.where((c) => !c.legacy).toList();
-      expect(gpt.length, 32);
+      expect(gpt.length, 93);
       expect(gpt.where((c) => HealthPolicy.categories.contains(c.category)),
           isEmpty);
       for (final c in gpt) {
         expect(trees.findScenario(c.scenarioKey), isNotNull, reason: c.cardId);
         expect(s.source(c.sourceId), isNotNull, reason: c.cardId);
       }
-      expect(s.allCards.where((c) => c.legacy).length, 20);
+      expect(s.allCards.where((c) => c.legacy).length, 14);
+    });
+  });
+
+  group('sahip onayı (2026-12-12)', () {
+    // v3: 2 sağlık kartı (sahip). v5 (Claude ön incelemesi, sahip
+    // yetkisiyle): duman, sıcak, çarpışma, tıbbi cihaz, çocuk bakımı.
+    const rejected = {
+      'fallout_health_01',
+      'chemical_exposure_01',
+      'fire_wildfire_smoke_01',
+      'severe_weather_weather_heat_01',
+      'transport_emergency_transport_collision_01',
+      'special_care_care_equipment_01',
+      'special_care_care_children_01',
+    };
+    test('86 kart onaylı (v3 30 + v5 39 + ayrıntı 17), 7 red', () {
+      final s = loadStore(ContentGate.production, real: true);
+      final approved = s.allCards.where(s.isApproved).map((c) => c.cardId);
+      expect(approved.length, 86);
+      expect(approved.toSet().intersection(rejected), isEmpty);
+      for (final id in rejected) {
+        expect(s.byId(id)!.reviewState, ReviewState.rejected);
+        expect(s.isVisible(s.byId(id)!), isFalse);
+      }
+      expect(s.allCards.where((c) => c.legacy).where(s.isApproved), isEmpty);
+    });
+
+    test('production: onaylı kart arama ve senaryoda görünür', () {
+      final s = loadStore(ContentGate.production, real: true);
+      expect(s.indexedCount, greaterThan(0));
+      expect(s.forScenario('outdoor_lost', stage: 'now').map((c) => c.cardId),
+          contains('outdoor_lost_01'));
+      expect(s.search('yolumu kaybettim').map((h) => h.card.cardId),
+          contains('outdoor_lost_01'));
+    });
+
+    // 2026-12-13: acil ekran aynen; deprem/yangın/sel kartları sohbette de
+    // modelin kaynağı. Sağlık/kimyasal/su acili/ruhsal kriz hiç girmez.
+    test('acil kartlar acil ekranda; sağlık dışındakiler sohbette de', () {
+      final s = loadStore(ContentGate.production, real: true);
+      for (final k in ['quake_shaking', 'fire_escape', 'flood_water']) {
+        final u = s.urgentCards(scenarioKey: k);
+        expect(u, isNotEmpty, reason: k);
+        expect(s.search(u.first.title.tr).map((h) => h.card.cardId),
+            contains(u.first.cardId),
+            reason: k);
+      }
+      expect(
+          s
+              .search('çöp poşeti ve bant lazım mı')
+              .map((h) => h.card.cardId),
+          contains('disaster_kit_ready_01'));
+      for (final c in s.allCards
+          .where((c) => ContentStore.neverInChat.contains(c.scenarioKey))) {
+        expect(s.search(c.title.tr).map((h) => h.card.cardId),
+            isNot(contains(c.cardId)));
+      }
+      expect(s.forScenario('quake_after').where(s.isApproved), isNotEmpty);
+    });
+
+    test('ayrıntılı kart hızlı seçimde genel karttan önce gelir', () {
+      final s = loadStore(ContentGate.production, real: true);
+      for (final e in SurveyTrees.leadCard.entries) {
+        final card = s.byId(e.value);
+        expect(card, isNotNull, reason: e.value);
+        expect(s.isApproved(card!), isTrue, reason: e.value);
+        expect(card.scenarioKey, SurveyTrees.v2Scenario[e.key],
+            reason: e.key);
+      }
+      // Lead olmadan da ayrıntılı kart genel karttan önce gelir.
+      final g = s.urgentCards(scenarioKey: 'home_gas').map((c) => c.cardId);
+      expect(g.first, 'home_gas_leak_01');
+      final u = s.urgentCards(
+          scenarioKey: 'fire_escape', lead: 'fire_trapped_room_01');
+      expect(u.first.cardId, 'fire_trapped_room_01');
+      expect(u.map((c) => c.cardId), contains('fire_fire_escape_01'));
+      final flow = GuidedFlow(trees: trees, store: s);
+      final o =
+          flow.forScenario('quake_after', lead: 'quake_after_actions_01');
+      expect(o.cards.first.cardId, 'quake_after_actions_01');
+    });
+
+    test('hızlı seçim cevapları onaylı v2 senaryolarına gider', () {
+      final s = loadStore(ContentGate.production, real: true);
+      final flow = GuidedFlow(trees: trees, store: s);
+      for (final e in SurveyTrees.v2Scenario.entries) {
+        expect(trees.findScenario(e.value), isNotNull, reason: e.key);
+        final o = flow.forScenario(e.value);
+        if (ContentStore.urgentScenarios.contains(e.value)) {
+          expect(o.kind, FlowOutcomeKind.urgent, reason: e.key);
+          expect(s.urgentCards(scenarioKey: e.value), isNotEmpty,
+              reason: e.key);
+        } else {
+          expect(o.kind, FlowOutcomeKind.cards, reason: e.key);
+          expect(o.cards.every(s.isApproved), isTrue, reason: e.key);
+        }
+      }
     });
   });
 
@@ -285,8 +393,22 @@ void main() {
       expect(c.numberFor(null), isNull);
     });
     test('production: doğrulanmamış numara gösterilmez', () {
-      final c = EmergencyContacts(gate: ContentGate.production)..loadJson(raw);
+      final c = EmergencyContacts(gate: ContentGate.production)
+        ..loadJson(raw.replaceAll('"approved"', '"draft"'));
       expect(c.numberFor('TR'), isNull);
+    });
+    test('2026-12-13: 29 ülke doğrulandı, Latin Amerika dahil', () {
+      final c = EmergencyContacts(gate: ContentGate.production)..loadJson(raw);
+      expect(c.all.length, 29);
+      expect(c.numberFor('TR')!.display('tr'), '112');
+      expect(c.numberFor('MX')!.display('tr'), '911');
+      expect(c.numberFor('BR')!.display('tr'),
+          '193 (itfaiye) / 192 (ambulans) / 190 (polis)');
+      expect(c.numberFor('AR')!.display('en'),
+          '100 (fire) / 911 (ambulance, police)');
+      for (final e in c.all) {
+        expect(e.reviewState, ReviewState.approved, reason: e.country);
+      }
     });
     test('review: taslak numara gösterilir', () {
       final c = EmergencyContacts(gate: ContentGate.review)..loadJson(raw);
@@ -359,16 +481,14 @@ void main() {
           f.answer('v2:topic:outdoor_lost').kind, FlowOutcomeKind.unavailable);
     });
 
-    test('farklı aşamanın kartı sessizce gösterilmez, sorulur', () {
+    test('seçilen aşamada kart yoksa aynı konunun kartı gösterilir', () {
       final f = flow(loadStore(ContentGate.review));
       f.startCategory('outdoor');
       f.answer('v2:risk:no');
       f.answer('v2:stage:now');
       final o = f.answer('v2:topic:outdoor_supplies'); // kart: prep
-      expect(o.kind, FlowOutcomeKind.ask);
-      expect(o.node!.options.single.answerKey, 'v2:stagealt:prep');
-      expect(f.answer('v2:stagealt:prep').cards.single.cardId,
-          'outdoor_supplies_01');
+      expect(o.kind, FlowOutcomeKind.cards);
+      expect(o.cards.map((c) => c.cardId), contains('outdoor_supplies_01'));
     });
 
     test('acil konu seçeneği her zaman acil ekrana gider', () {
@@ -419,7 +539,7 @@ void main() {
           .options
           .map((o) => o.answerKey)
           .toList();
-      expect(keys.length, 8);
+      expect(keys.length, 19);
       expect(keys, isNot(contains('v2:cat:first_aid')));
       expect(keys, isNot(contains('v2:cat:pandemic')));
     });

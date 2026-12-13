@@ -1,0 +1,149 @@
+{
+  "generated": "2026-12-13",
+  "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+  "basis": "Sahip: \"Ayrıntı lazım, insanlara gerçekten yardım etsin\" (2026-12-13); önceki yetki devri.",
+  "rule": "Her adım kaynağın metnine dayanır; sağlık bakımı adımı yok.",
+  "cards": [
+    {
+      "card_id": "fire_smoke_door_01",
+      "scenario_key": "fire_escape",
+      "source_id": "READY01",
+      "source_url": "https://www.ready.gov/home-fires",
+      "decision": "approve"
+    },
+    {
+      "card_id": "fire_trapped_room_01",
+      "scenario_key": "fire_escape",
+      "source_id": "READY01",
+      "source_url": "https://www.ready.gov/home-fires",
+      "decision": "approve"
+    },
+    {
+      "card_id": "fire_clothes_01",
+      "scenario_key": "fire_escape",
+      "source_id": "READY01",
+      "source_url": "https://www.ready.gov/home-fires",
+      "decision": "approve"
+    },
+    {
+      "card_id": "fire_kitchen_pan_01",
+      "scenario_key": "fire_escape",
+      "source_id": "USFA03",
+      "source_url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/",
+      "decision": "approve"
+    },
+    {
+      "card_id": "quake_where_01",
+      "scenario_key": "quake_shaking",
+      "source_id": "READY02",
+      "source_url": "https://www.ready.gov/earthquakes",
+      "decision": "approve"
+    },
+    {
+      "card_id": "quake_trapped_signal_01",
+      "scenario_key": "quake_trapped",
+      "source_id": "READY02",
+      "source_url": "https://www.ready.gov/earthquakes",
+      "decision": "approve"
+    },
+    {
+      "card_id": "quake_after_actions_01",
+      "scenario_key": "quake_after",
+      "source_id": "READY02",
+      "source_url": "https://www.ready.gov/earthquakes",
+      "decision": "approve"
+    },
+    {
+      "card_id": "flood_depth_01",
+      "scenario_key": "flood_water",
+      "source_id": "NWS02",
+      "source_url": "https://www.weather.gov/safety/flood-during",
+      "decision": "approve"
+    },
+    {
+      "card_id": "flood_trapped_01",
+      "scenario_key": "flood_water",
+      "source_id": "READY03",
+      "source_url": "https://www.ready.gov/floods",
+      "decision": "approve"
+    },
+    {
+      "card_id": "tornado_where_01",
+      "scenario_key": "weather_tornado",
+      "source_id": "NWS05",
+      "source_url": "https://www.weather.gov/safety/tornado-during",
+      "decision": "approve",
+      "round": 2
+    },
+    {
+      "card_id": "lightning_detail_01",
+      "scenario_key": "weather_lightning",
+      "source_id": "NWS04",
+      "source_url": "https://www.weather.gov/safety/lightning-tips",
+      "decision": "approve",
+      "round": 2
+    },
+    {
+      "card_id": "tsunami_signs_01",
+      "scenario_key": "tsunami_warning",
+      "source_id": "NWS03",
+      "source_url": "https://www.weather.gov/safety/tsunami-during",
+      "decision": "approve",
+      "round": 2
+    },
+    {
+      "card_id": "home_co_prevent_01",
+      "scenario_key": "home_co",
+      "source_id": "CDC30",
+      "source_url": "https://www.cdc.gov/carbon-monoxide/about/",
+      "decision": "approve",
+      "round": 2
+    },
+    {
+      "card_id": "home_gas_leak_01",
+      "scenario_key": "home_gas",
+      "source_id": "CDC21",
+      "source_url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+      "decision": "approve",
+      "round": 2
+    },
+    {
+      "card_id": "home_electrical_water_01",
+      "scenario_key": "home_electrical",
+      "source_id": "CDC21",
+      "source_url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+      "decision": "approve",
+      "round": 2
+    },
+    {
+      "card_id": "transport_stranded_winter_01",
+      "scenario_key": "transport_stranded",
+      "source_id": "NHTSA01",
+      "source_url": "https://www.nhtsa.gov/winter-driving-tips",
+      "decision": "approve",
+      "round": 2
+    },
+    {
+      "card_id": "disaster_kit_ready_01",
+      "scenario_key": "disaster_supplies",
+      "source_id": "READY04",
+      "source_url": "https://www.ready.gov/kit",
+      "decision": "approve",
+      "round": 3
+    }
+  ],
+  "lead_cards": {
+    "fire_exit": "fire_smoke_door_01",
+    "fire_trapped": "fire_trapped_room_01",
+    "fire_kitchen": "fire_kitchen_pan_01",
+    "quake_shaking": "quake_where_01",
+    "quake_outside": "quake_where_01",
+    "quake_car": "quake_where_01",
+    "quake_trapped": "quake_trapped_signal_01",
+    "quake_after": "quake_after_actions_01",
+    "flood_home": "flood_trapped_01",
+    "flood_car": "flood_trapped_01",
+    "flood_foot": "flood_depth_01"
+  },
+  "ordering": "Ayrıntılı kartlar senaryonun genel kartından önce gelir."
+}

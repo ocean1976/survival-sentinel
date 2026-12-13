@@ -904,6 +904,1021 @@
           }
         ]
       }
+    },
+    {
+      "id": "earthquake",
+      "label": {
+        "tr": "Deprem",
+        "en": "Earthquake"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi konuda yardıma ihtiyacınız var?",
+          "en": "What kind of help do you need?"
+        },
+        "options": [
+          {
+            "id": "quake_prep",
+            "scenario_key": "quake_prep",
+            "label": {
+              "tr": "Deprem öncesi ev ve aile hazırlığı",
+              "en": "Household and family earthquake preparedness"
+            },
+            "route": "retrieval",
+            "card_id": "earthquake_quake_prep_01",
+            "source_ids": [
+              "CDC17",
+              "FEMA01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "quake_shaking",
+            "scenario_key": "quake_shaking",
+            "label": {
+              "tr": "Deprem sırasında korunma",
+              "en": "Protection during earthquake shaking"
+            },
+            "route": "urgent_static",
+            "card_id": "earthquake_quake_shaking_01",
+            "source_ids": [
+              "CDC18",
+              "USGS01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "quake_after",
+            "scenario_key": "quake_after",
+            "label": {
+              "tr": "Deprem sonrasında artçı ve hasar endişesi",
+              "en": "Aftershocks and damage concerns following an earthquake"
+            },
+            "route": "retrieval",
+            "card_id": "earthquake_quake_after_01",
+            "source_ids": [
+              "CDC19",
+              "CDC28"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "quake_trapped",
+            "scenario_key": "quake_trapped",
+            "label": {
+              "tr": "Deprem sonrası mahsur kalma ve yardım",
+              "en": "Trapped after an earthquake and seeking help"
+            },
+            "route": "urgent_static",
+            "card_id": "earthquake_quake_trapped_01",
+            "source_ids": [
+              "CDC19"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "earthquake_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fire",
+      "label": {
+        "tr": "Yangın",
+        "en": "Fire and wildfire"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi konuda yardıma ihtiyacınız var?",
+          "en": "What kind of help do you need?"
+        },
+        "options": [
+          {
+            "id": "fire_prep",
+            "scenario_key": "fire_prep",
+            "label": {
+              "tr": "Ev yangını için hazırlık ve çıkış planı",
+              "en": "Household fire preparedness and escape plan"
+            },
+            "route": "retrieval",
+            "card_id": "fire_fire_prep_01",
+            "source_ids": [
+              "USFA01",
+              "USFA02"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "fire_escape",
+            "scenario_key": "fire_escape",
+            "label": {
+              "tr": "Ev yangınında hızlı ve güvenli tahliye",
+              "en": "Rapid safe evacuation from a home fire"
+            },
+            "route": "urgent_static",
+            "card_id": "fire_fire_escape_01",
+            "source_ids": [
+              "USFA01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "wildfire_alert",
+            "scenario_key": "wildfire_alert",
+            "label": {
+              "tr": "Orman yangını uyarısı ve resmî tahliye",
+              "en": "Wildfire alerts and official evacuation directions"
+            },
+            "route": "urgent_static",
+            "card_id": "fire_wildfire_alert_01",
+            "source_ids": [
+              "CDC20"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "wildfire_smoke",
+            "scenario_key": "wildfire_smoke",
+            "label": {
+              "tr": "Orman yangını dumanı ve sağlık endişesi",
+              "en": "Wildfire smoke and healthcare concerns"
+            },
+            "route": "retrieval",
+            "card_id": "fire_wildfire_smoke_01",
+            "source_ids": [
+              "CDC20"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "fire_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flood_tsunami",
+      "label": {
+        "tr": "Sel ve tsunami",
+        "en": "Flood and tsunami"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi konuda yardıma ihtiyacınız var?",
+          "en": "What kind of help do you need?"
+        },
+        "options": [
+          {
+            "id": "flood_warning",
+            "scenario_key": "flood_warning",
+            "label": {
+              "tr": "Sel uyarısında güvenli hareket",
+              "en": "Safe action when a flood warning applies"
+            },
+            "route": "urgent_static",
+            "card_id": "flood_tsunami_flood_warning_01",
+            "source_ids": [
+              "NWS02"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "flood_water",
+            "scenario_key": "flood_water",
+            "label": {
+              "tr": "Sel suyu ve görünmeyen tehlikeler",
+              "en": "Floodwater and hazards that may not be visible"
+            },
+            "route": "urgent_static",
+            "card_id": "flood_tsunami_flood_water_01",
+            "source_ids": [
+              "NWS02",
+              "CDC21"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "tsunami_warning",
+            "scenario_key": "tsunami_warning",
+            "label": {
+              "tr": "Tsunami uyarısı veya doğal tehlike işaretleri",
+              "en": "Tsunami warnings or natural danger signs"
+            },
+            "route": "urgent_static",
+            "card_id": "flood_tsunami_tsunami_warning_01",
+            "source_ids": [
+              "NWS03",
+              "CDC19"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "flood_return",
+            "scenario_key": "flood_return",
+            "label": {
+              "tr": "Sel sonrasında eve dönüş",
+              "en": "Returning home after a flood"
+            },
+            "route": "retrieval",
+            "card_id": "flood_tsunami_flood_return_01",
+            "source_ids": [
+              "CDC21",
+              "CDC28"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "flood_tsunami_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "severe_weather",
+      "label": {
+        "tr": "Aşırı hava koşulları",
+        "en": "Severe weather"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi konuda yardıma ihtiyacınız var?",
+          "en": "What kind of help do you need?"
+        },
+        "options": [
+          {
+            "id": "weather_tornado",
+            "scenario_key": "weather_tornado",
+            "label": {
+              "tr": "Hortum veya şiddetli rüzgâr uyarısı",
+              "en": "Tornado or severe wind warning"
+            },
+            "route": "urgent_static",
+            "card_id": "severe_weather_weather_tornado_01",
+            "source_ids": [
+              "NWS05"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "weather_lightning",
+            "scenario_key": "weather_lightning",
+            "label": {
+              "tr": "Yıldırım ve gök gürültüsü sırasında güvenlik",
+              "en": "Lightning and thunderstorm safety"
+            },
+            "route": "urgent_static",
+            "card_id": "severe_weather_weather_lightning_01",
+            "source_ids": [
+              "NWS04"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "weather_heat",
+            "scenario_key": "weather_heat",
+            "label": {
+              "tr": "Aşırı sıcak ve sağlık güvenliği",
+              "en": "Extreme heat and healthcare safety"
+            },
+            "route": "retrieval",
+            "card_id": "severe_weather_weather_heat_01",
+            "source_ids": [
+              "CDC22"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "weather_winter",
+            "scenario_key": "weather_winter",
+            "label": {
+              "tr": "Kar fırtınası ve aşırı soğuk hazırlığı",
+              "en": "Winter storm and severe cold preparedness"
+            },
+            "route": "retrieval",
+            "card_id": "severe_weather_weather_winter_01",
+            "source_ids": [
+              "NWS06",
+              "NHTSA01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "severe_weather_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "home_emergency",
+      "label": {
+        "tr": "Ev içi acil durumlar",
+        "en": "Household emergencies"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi konuda yardıma ihtiyacınız var?",
+          "en": "What kind of help do you need?"
+        },
+        "options": [
+          {
+            "id": "home_gas",
+            "scenario_key": "home_gas",
+            "label": {
+              "tr": "Gaz kaçağı şüphesinde güvenli yardım",
+              "en": "Safe assistance for a suspected gas leak"
+            },
+            "route": "urgent_static",
+            "card_id": "home_emergency_home_gas_01",
+            "source_ids": [
+              "CDC21",
+              "CDC19"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "home_co",
+            "scenario_key": "home_co",
+            "label": {
+              "tr": "Karbonmonoksit endişesi ve acil yardım",
+              "en": "Carbon monoxide concern and emergency assistance"
+            },
+            "route": "urgent_static",
+            "card_id": "home_emergency_home_co_01",
+            "source_ids": [
+              "CDC15"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "home_electrical",
+            "scenario_key": "home_electrical",
+            "label": {
+              "tr": "Evde elektrik tehlikesi",
+              "en": "Electrical hazards in a household"
+            },
+            "route": "urgent_static",
+            "card_id": "home_emergency_home_electrical_01",
+            "source_ids": [
+              "CDC21",
+              "CDC28"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "home_prevention",
+            "scenario_key": "home_prevention",
+            "label": {
+              "tr": "Ev içinde güvenlik hazırlığı",
+              "en": "Household safety preparedness"
+            },
+            "route": "retrieval",
+            "card_id": "home_emergency_home_prevention_01",
+            "source_ids": [
+              "USFA02",
+              "CDC15"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "home_emergency_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transport_emergency",
+      "label": {
+        "tr": "Ulaşım acil durumları",
+        "en": "Transport emergencies"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi konuda yardıma ihtiyacınız var?",
+          "en": "What kind of help do you need?"
+        },
+        "options": [
+          {
+            "id": "transport_winter_prep",
+            "scenario_key": "transport_winter_prep",
+            "label": {
+              "tr": "Kış yolculuğuna uygun araç ve aile hazırlığı",
+              "en": "Vehicle and household preparation for winter travel"
+            },
+            "route": "retrieval",
+            "card_id": "transport_emergency_transport_winter_prep_01",
+            "source_ids": [
+              "NHTSA01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "transport_stranded",
+            "scenario_key": "transport_stranded",
+            "label": {
+              "tr": "Araçta mahsur kalma ve yardım",
+              "en": "Stranded in a vehicle and requesting assistance"
+            },
+            "route": "urgent_static",
+            "card_id": "transport_emergency_transport_stranded_01",
+            "source_ids": [
+              "NHTSA01",
+              "CDC15"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "transport_collision",
+            "scenario_key": "transport_collision",
+            "label": {
+              "tr": "Trafik kazasında acil yardım",
+              "en": "Emergency assistance after a road collision"
+            },
+            "route": "urgent_static",
+            "card_id": "transport_emergency_transport_collision_01",
+            "source_ids": [
+              "NLM01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "transport_road_hazards",
+            "scenario_key": "transport_road_hazards",
+            "label": {
+              "tr": "Su, buz ve kapanan yol karşısında güvenli karar",
+              "en": "Safe decisions about flooded, icy or closed roads"
+            },
+            "route": "retrieval",
+            "card_id": "transport_emergency_transport_road_hazards_01",
+            "source_ids": [
+              "NWS02",
+              "NHTSA01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "transport_emergency_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "special_care",
+      "label": {
+        "tr": "Özel bakım gereksinimleri",
+        "en": "Special care needs"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi konuda yardıma ihtiyacınız var?",
+          "en": "What kind of help do you need?"
+        },
+        "options": [
+          {
+            "id": "care_plan",
+            "scenario_key": "care_plan",
+            "label": {
+              "tr": "Özel bakım gereksinimi için destek ağı oluşturmak",
+              "en": "Establish an assistance network for individual care needs"
+            },
+            "route": "retrieval",
+            "card_id": "special_care_care_plan_01",
+            "source_ids": [
+              "CDC14",
+              "CDC08",
+              "FEMA01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "care_equipment",
+            "scenario_key": "care_equipment",
+            "label": {
+              "tr": "Tıbbi cihaz ve kişisel sağlık malzemesi hazırlığı",
+              "en": "Preparing for medical equipment and personal healthcare supplies"
+            },
+            "route": "retrieval",
+            "card_id": "special_care_care_equipment_01",
+            "source_ids": [
+              "CDC14",
+              "CDC15"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "care_evacuation",
+            "scenario_key": "care_evacuation",
+            "label": {
+              "tr": "Erişilebilir tahliye ve geçici barınma planı",
+              "en": "Accessible evacuation and temporary shelter arrangements"
+            },
+            "route": "retrieval",
+            "card_id": "special_care_care_evacuation_01",
+            "source_ids": [
+              "CDC29",
+              "FEMA01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "care_children",
+            "scenario_key": "care_children",
+            "label": {
+              "tr": "Özel sağlık ihtiyacı olan çocuklar için afet planı",
+              "en": "Disaster planning for children with specialised healthcare needs"
+            },
+            "route": "retrieval",
+            "card_id": "special_care_care_children_01",
+            "source_ids": [
+              "CDC29"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "special_care_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mental_resilience",
+      "label": {
+        "tr": "Psikolojik dayanıklılık",
+        "en": "Mental resilience"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi konuda yardıma ihtiyacınız var?",
+          "en": "What kind of help do you need?"
+        },
+        "options": [
+          {
+            "id": "mental_stress",
+            "scenario_key": "mental_stress",
+            "label": {
+              "tr": "Afet sonrası stres ve günlük düzen",
+              "en": "Disaster-related stress and everyday routines"
+            },
+            "route": "retrieval",
+            "card_id": "mental_resilience_mental_stress_01",
+            "source_ids": [
+              "SAMHSA01",
+              "CDC23"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "mental_support",
+            "scenario_key": "mental_support",
+            "label": {
+              "tr": "Sosyal destek ve yardım isteme",
+              "en": "Social support and asking for assistance"
+            },
+            "route": "retrieval",
+            "card_id": "mental_resilience_mental_support_01",
+            "source_ids": [
+              "SAMHSA01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "mental_children",
+            "scenario_key": "mental_children",
+            "label": {
+              "tr": "Çocuklara afet sonrasında yaşlarına uygun destek",
+              "en": "Age-appropriate support for children following a disaster"
+            },
+            "route": "retrieval",
+            "card_id": "mental_resilience_mental_children_01",
+            "source_ids": [
+              "CDC24"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "mental_crisis",
+            "scenario_key": "mental_crisis",
+            "label": {
+              "tr": "Yoğun duygusal sıkıntıda güvenli profesyonel yardım",
+              "en": "Safe professional assistance for intense emotional distress"
+            },
+            "route": "urgent_static",
+            "card_id": "mental_resilience_mental_crisis_01",
+            "source_ids": [
+              "SAMHSA01",
+              "NLM01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "mental_resilience_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "disaster_logistics",
+      "label": {
+        "tr": "Afet lojistiği",
+        "en": "Disaster logistics"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi konuda yardıma ihtiyacınız var?",
+          "en": "What kind of help do you need?"
+        },
+        "options": [
+          {
+            "id": "logistics_kit",
+            "scenario_key": "logistics_kit",
+            "label": {
+              "tr": "Tahliye çantası ve erişilebilir temel malzemeler",
+              "en": "Evacuation bag and accessible essential supplies"
+            },
+            "route": "retrieval",
+            "card_id": "disaster_logistics_logistics_kit_01",
+            "source_ids": [
+              "FEMA06",
+              "FEMA02"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "logistics_evacuation",
+            "scenario_key": "logistics_evacuation",
+            "label": {
+              "tr": "Tahliye sırasında aile ve ulaşım planı",
+              "en": "Household and transport arrangements for evacuation"
+            },
+            "route": "retrieval",
+            "card_id": "disaster_logistics_logistics_evacuation_01",
+            "source_ids": [
+              "FEMA01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "logistics_shelter",
+            "scenario_key": "logistics_shelter",
+            "label": {
+              "tr": "Geçici barınma ve temel ihtiyaç desteği",
+              "en": "Temporary shelter and assistance with essential needs"
+            },
+            "route": "retrieval",
+            "card_id": "disaster_logistics_logistics_shelter_01",
+            "source_ids": [
+              "FEMA01",
+              "CDC14"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "logistics_supply",
+            "scenario_key": "logistics_supply",
+            "label": {
+              "tr": "Temel malzeme stoku ve yeniden temin",
+              "en": "Essential supply inventory and replenishment"
+            },
+            "route": "retrieval",
+            "card_id": "disaster_logistics_logistics_supply_01",
+            "source_ids": [
+              "FEMA06",
+              "CDC11"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "disaster_logistics_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pet_safety",
+      "label": {
+        "tr": "Evcil hayvan güvenliği",
+        "en": "Pet safety"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi konuda yardıma ihtiyacınız var?",
+          "en": "What kind of help do you need?"
+        },
+        "options": [
+          {
+            "id": "pet_prep",
+            "scenario_key": "pet_prep",
+            "label": {
+              "tr": "Evcil hayvan için afet hazırlığı",
+              "en": "Emergency preparedness for household pets"
+            },
+            "route": "retrieval",
+            "card_id": "pet_safety_pet_prep_01",
+            "source_ids": [
+              "CDC25"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "pet_evacuation",
+            "scenario_key": "pet_evacuation",
+            "label": {
+              "tr": "Evcil hayvanla tahliye ve uygun barınma",
+              "en": "Evacuating with a pet and finding suitable shelter"
+            },
+            "route": "retrieval",
+            "card_id": "pet_safety_pet_evacuation_01",
+            "source_ids": [
+              "CDC25"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "pet_lost",
+            "scenario_key": "pet_lost",
+            "label": {
+              "tr": "Afet sonrası kayıp evcil hayvan için yardım",
+              "en": "Assistance for a pet missing after a disaster"
+            },
+            "route": "retrieval",
+            "card_id": "pet_safety_pet_lost_01",
+            "source_ids": [
+              "CDC25"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "pet_health",
+            "scenario_key": "pet_health",
+            "label": {
+              "tr": "Afet sonrasında evcil hayvanın bakım ve sağlık ihtiyaçları",
+              "en": "Pet care and healthcare needs after a disaster"
+            },
+            "route": "retrieval",
+            "card_id": "pet_safety_pet_health_01",
+            "source_ids": [
+              "CDC25"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "pet_safety_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "financial_documents",
+      "label": {
+        "tr": "Finansal ve belge güvenliği",
+        "en": "Financial and document security"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi konuda yardıma ihtiyacınız var?",
+          "en": "What kind of help do you need?"
+        },
+        "options": [
+          {
+            "id": "docs_prep",
+            "scenario_key": "docs_prep",
+            "label": {
+              "tr": "Afet öncesinde önemli belgeleri düzenlemek",
+              "en": "Organise important records before a disaster"
+            },
+            "route": "retrieval",
+            "card_id": "financial_documents_docs_prep_01",
+            "source_ids": [
+              "CFPB01",
+              "FEMA07"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "docs_secure",
+            "scenario_key": "docs_secure",
+            "label": {
+              "tr": "Belge kopyalarının güvenli saklanması",
+              "en": "Safe storage of document copies"
+            },
+            "route": "retrieval",
+            "card_id": "financial_documents_docs_secure_01",
+            "source_ids": [
+              "FEMA07",
+              "CFPB01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "docs_insurance",
+            "scenario_key": "docs_insurance",
+            "label": {
+              "tr": "Sigorta ve afet sonrası belge düzeni",
+              "en": "Insurance and documentation after a disaster"
+            },
+            "route": "retrieval",
+            "card_id": "financial_documents_docs_insurance_01",
+            "source_ids": [
+              "CFPB01",
+              "FEMA07",
+              "CDC28"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "docs_scam",
+            "scenario_key": "docs_scam",
+            "label": {
+              "tr": "Afet yardımı adı altında dolandırıcılığa karşı dikkat",
+              "en": "Watch for fraud presented as disaster assistance"
+            },
+            "route": "retrieval",
+            "card_id": "financial_documents_docs_scam_01",
+            "source_ids": [
+              "FTC01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "financial_documents_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recovery",
+      "label": {
+        "tr": "Afet sonrası toparlanma",
+        "en": "Disaster recovery"
+      },
+      "start": "risk_gate",
+      "after_risk": "stage",
+      "after_stage": "topic",
+      "topic": {
+        "prompt": {
+          "tr": "Hangi konuda yardıma ihtiyacınız var?",
+          "en": "What kind of help do you need?"
+        },
+        "options": [
+          {
+            "id": "recovery_return",
+            "scenario_key": "recovery_return",
+            "label": {
+              "tr": "Afet sonrasında güvenli dönüş kararı",
+              "en": "Safe return decisions after a disaster"
+            },
+            "route": "retrieval",
+            "card_id": "recovery_recovery_return_01",
+            "source_ids": [
+              "CDC28"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "recovery_utilities",
+            "scenario_key": "recovery_utilities",
+            "label": {
+              "tr": "Elektrik, su ve gıda hizmetleri yeniden başlarken",
+              "en": "When electricity, water and food services resume"
+            },
+            "route": "retrieval",
+            "card_id": "recovery_recovery_utilities_01",
+            "source_ids": [
+              "CDC28",
+              "CDC21"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "recovery_support",
+            "scenario_key": "recovery_support",
+            "label": {
+              "tr": "Afet yardımı ve hizmetlere erişimi düzenlemek",
+              "en": "Organising access to disaster assistance and services"
+            },
+            "route": "retrieval",
+            "card_id": "recovery_recovery_support_01",
+            "source_ids": [
+              "CDC28",
+              "FEMA07",
+              "CFPB01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "recovery_rebuild",
+            "scenario_key": "recovery_rebuild",
+            "label": {
+              "tr": "Afet sonrası değerlendirme ve yeniden hazırlık",
+              "en": "Post-disaster review and renewed preparedness"
+            },
+            "route": "retrieval",
+            "card_id": "recovery_recovery_rebuild_01",
+            "source_ids": [
+              "CDC28",
+              "SAMHSA01",
+              "FEMA01"
+            ],
+            "review_state": "review_required"
+          },
+          {
+            "id": "recovery_unknown",
+            "label": {
+              "tr": "Emin değilim / diğer",
+              "en": "Not sure / other"
+            },
+            "route": "clarify_once"
+          }
+        ]
+      }
     }
   ],
   "normalization": {

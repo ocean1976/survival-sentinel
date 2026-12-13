@@ -1,0 +1,1459 @@
+{
+ "source_id": "ATP35021",
+ "source_url": "https://irp.fas.org/doddir/army/atp3-50-21.pdf",
+ "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+ "checked": "2026-12-13",
+ "dropped": [
+  {
+   "major": "PERSONNEL RECOVERY",
+   "chapter": "Overview",
+   "reason": "askerî personel kurtarma (SERE), hayatta kalma tıbbı özeti",
+   "chars": 5188
+  },
+  {
+   "major": "SURVIVAL PATTERN",
+   "chapter": "Overview",
+   "reason": "askerî izolasyon planı (ISG/EPA); kısaltma şekli resim",
+   "chars": 2481
+  },
+  {
+   "major": "SURVIVAL MEDICINE VERSUS TRADITIONAL MEDICINE",
+   "chapter": "Survival Medicine",
+   "reason": "tıbbi: bölüm 2 tamamı",
+   "chars": 106030
+  },
+  {
+   "major": "PLANTS",
+   "chapter": "Food",
+   "reason": "yenebilir bitki tanıma ve deneme: yanlış tanıma öldürücü",
+   "chars": 16760
+  },
+  {
+   "major": "KILLING DEVICES",
+   "chapter": "Food",
+   "reason": "doğaçlama silah (sopa, mızrak, sapan)",
+   "chars": 1197
+  },
+  {
+   "major": "FIELD-EXPEDIENT WEAPONS",
+   "chapter": "Survival Equipment",
+   "reason": "doğaçlama silahlar",
+   "chars": 13059
+  }
+ ],
+ "cuts": [
+  {
+   "major": "PSYCHOLOGY OF SURVIVAL",
+   "reason": "intihar: model bağlamına girmez, kendine zarar destek ekranına gider",
+   "removed": "z Thoughts about death or suicide."
+  },
+  {
+   "major": "PREPARING WATER",
+   "reason": "tıbbi: sudan bulaşan hastalıkların belirtileri",
+   "removed": "DRINKING WATER HAZARDS 3-36. Isolated persons drinking non-potable water may become ill from ingesting harmful organisms that can cause diarrhea and lead to death. Two prevalent pathogens found in most water sources throughout the world are— z Giardia. Giardia causes giardiasis. This is an illness caused by Giardia lamblia, a single-celled, microscopic parasite that lives in the intestines of people and animals. The parasite is passed in the bowel movement of an infected person or animal. It is characterized by an extreme case of runny diarrhea accompanied by severe cramps, weight loss, and dehydration. The symptoms usually appear one to two weeks after the infection with the parasite. In a healthy person, the symptoms can last from four to six weeks. If giardiasis is suspected, isolated persons should increase their intake potable water to remain hydrated. z Cryptosporidium. This also a small parasite, which causes cryptosporidiosis. It is much like giardiasis, only more severe and prolonged, and there is no known cure but time. Diarrhea may be mild and can last from 3 days to several weeks. Note. The only effective means of neutralizing cryptosporidium is by boiling or by using a commercial micro filter or reverse-osmosis filtration system. Chemical disinfectants such as iodine tablets or bleach have not shown to be 100 percent effective in eliminating cryptosporidium. 3-37. Examples of other illnesses and organisms include: z Dysentery. Personnel may experience severe, prolonged diarrhea with bloody stools, fever, and weakness. z Cholera and typhoid. Personnel may be susceptible to these diseases regardless of inoculations. Cholera can cause profuse, watery diarrhea, vomiting, and leg cramps. Typhoid symptoms include fever, headache, and loss of appetite, constipation, and bleeding in the bowel. z Hepatitis A. Symptoms include diarrhea, abdominal pain, jaundice, and dark urine. This infection can spread through close person-to-person contact or of ingestion contaminated water or food. z Flukes. Stagnant, polluted water-especially in tropical areas-often contains blood flukes. If swallowed, flukes bore into the bloodstream, live as parasites, and cause disease. z Leeches. If leech is swallowed, it can hook onto the throat passage or inside the nose and create a wound before moving to another area. Each wound can become infected."
+  },
+  {
+   "major": "PREPARING WATER",
+   "reason": "kimyasal arıtma dozları (iyot, çamaşır suyu damlası): eski karar, doz bilgisi onaysız",
+   "removed": "Types of Chemical Purification 3-43. The following are types of chemical purification: z Purification tablets. When using water purification tablets always follow the manufacturer's instructions for the recommended use of the product. Always verify that the tablets are within their specified stale date to ensure proper dosage. The tasks should be completed before the mission. z Tincture of iodine. Use 5 drops of 2 percent tincture of iodine per full quart of water. If the water is cloudy or cold use 10 drops to ensure proper purification. After the iodine is mixed in, allow the water to stand for 30 minutes before drinking. If the water is cold and cloudy, wait 60 minutes. z Providine iodine. Use 2 drops of 10 percent military-grade povidone iodine per full quart of water. Titrated providine iodine is the civilian equivalent at only 2 percent strength, and so requires 10 drops per quart. Let the water stand for 30 minutes. If the water is cold and clear, wait 60 minutes. If it is very cold or cloudy, add 4 drops and wait 60 minutes. WARNING If the isolated person is allergic to shellfish, they may also be allergic to iodine. An alternative is the use of bleach or boiling. z Chlorine bleach. Place 2 drops of chlorine bleach (5.25 percent sodium hypochlorite) for 1 quart of water and let it rest for 30 minutes. If cold and cloudy, wait 60 minutes. Remember that not all bleach is the same around the world; check the available level of sodium hypochlorite."
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "balık zehirleme bitkileri: zehirli madde, çoğu yerde yasak",
+   "removed": "Poison 4-163. Poison may also be used to catch fish. Poison works quickly and allows an isolated person to remain concealed while it takes effect. It also enables an isolated person to catch several fish at one time. When using fish poison, be sure to gather all of the affected fish, because many dead fish floating downstream could arouse suspicion. Some plants that grow in warm regions of the world contain rotenone, a substance that stuns or kills cold-blooded animals but does not harm persons who eat the animals. The best place to use rotenone, or rotenone-producing plants, is in ponds or the headwaters of small streams containing fish. Rotenone works quickly on fish in water 70° F (21° C) or above. The fish rise helplessly to the surface. It works slowly in water 50 to 70° F (10 to 21° C) and is ineffective in water below 50° F (10° C). The following plants, used as indicated, will stun or kill fish (see figures 4-32a on page 4-42 and 4-32b, on page 4-43): z Anamirta cocculus. This woody vine grows in southern Asia and on islands of the South Pacific. Crush the bean-shaped seeds and throw them in the water. z Croton tiglium. This shrub or small tree grows in waste areas on islands of the South Pacific. It bears seeds in three angled capsules. Crush the seeds and throw them into the water. z Barringtonia. These large trees grow near the sea in Malaya and parts of Polynesia. They bear a fleshy one-seeded fruit. Crush the seeds, bark, and throw them into the water. z Derris eliptica. This large genus of tropical shrubs and woody vines is the main source of commercially produced rotenone. Grind the roots into a powder and mix with water. Throw a large quantity of the mixture into the water. z Duboisia. This shrub grows in Australia and bears white clusters of flowers and berrylike fruit. Crush the plants and throw them into the water. z Tephrosia. This species of small shrubs, which bears bean-like pods, grows throughout the tropics. Crush or bruise bundles of leaves and stems and throw them into the water. z Lime. Lime can be acquired from commercial sources and in agricultural areas that use large quantities of it. It can also be produced burning coral or seashells. Throw the lime into the water. z Nut husks. Crush green husks from butternuts or black walnuts. Throw the husks into the water."
+  }
+ ],
+ "figures_tables": [
+  {
+   "major": "WATER SOURCES AND INDICATORS",
+   "reason": "tablo (PDF metninde bozuk)",
+   "removed": "Table 3-1. Means to make potable water Environment Sources of Water Means of Obtaining and/or Making Potable Remarks Frigid areas x Snow and ice x Melt and purify x Do not eat without melting! Eating snow or ice can reduce body temperature and lead to more dehydration. x Snow or ice are no purer than the water from which they come. x Sea ice that is gray in color or opaque is salty. Do not use it "
+  },
+  {
+   "major": "WATER SOURCES AND INDICATORS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 3-1. Bamboo water catch (or rain catcher)"
+  },
+  {
+   "major": "WATER SOURCES AND INDICATORS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 3-2. Water machine"
+  },
+  {
+   "major": "WATER FROM PLANTS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 3-3. Procuring water from green bamboo"
+  },
+  {
+   "major": "WATER FROM PLANTS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 3-4. Vine water procurement technique"
+  },
+  {
+   "major": "WATER FROM PLANTS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 3-5. Water from Banana Stump"
+  },
+  {
+   "major": "WATER FROM PLANTS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 3-6. How to open a coconut"
+  },
+  {
+   "major": "WATER FROM PLANTS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 3-7. Vegetation bag still"
+  },
+  {
+   "major": "WATER FROM PLANTS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 3-8. Transpiration bag still"
+  },
+  {
+   "major": "BELOW-GROUND SOLAR STILL",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 3-9. Belowground solar still"
+  },
+  {
+   "major": "BELOW-GROUND SOLAR STILL",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 3-10. Beach well"
+  },
+  {
+   "major": "BELOW-GROUND SOLAR STILL",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 3-11. Sub-surface Water"
+  },
+  {
+   "major": "PREPARING WATER",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 3-12. Water filtering systems"
+  },
+  {
+   "major": "BASIC COOKING AND PRESERVATION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-1. Boiling"
+  },
+  {
+   "major": "MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-7. Simple loop snare"
+  },
+  {
+   "major": "MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-8. Apache foot snare"
+  },
+  {
+   "major": "MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-9. Drag noose snare"
+  },
+  {
+   "major": "MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-10. Twitch-up snare"
+  },
+  {
+   "major": "MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-11. Squirrel pole noose"
+  },
+  {
+   "major": "MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-12. Noosing wand"
+  },
+  {
+   "major": "MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-13. Treadle spring snare"
+  },
+  {
+   "major": "MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-14. Deadfall."
+  },
+  {
+   "major": "MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-15. Paiute deadfall"
+  },
+  {
+   "major": "MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-16. Bow trap"
+  },
+  {
+   "major": "MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-17. Pig spear shaft"
+  },
+  {
+   "major": "MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-18. Bottle trap"
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-19. Deer skinning example"
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-20. Mist net bird snare"
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-21. Ojibwa bird pole"
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-22. Cleaning a snake"
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-23. Turtles with poisonous flesh"
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-24. Amphibians"
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-25. Fish with poisonous flesh"
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-26. Improvised fish hooks"
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-27. Stakeout"
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-28. Making a gill net"
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-29. Setting a gill net in a stream"
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-30. Various types of fish traps"
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-31. Types of spear points"
+  },
+  {
+   "major": "BUTCHERING MAMMALS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 4-33. Edible mollusks"
+  },
+  {
+   "major": "FIRE BASICS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 5-1. Fire triangle"
+  },
+  {
+   "major": "FIRE BASICS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 5-2. Types of firewalls"
+  },
+  {
+   "major": "BUILDING A FIRE",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 5-3. Base and brace"
+  },
+  {
+   "major": "BUILDING A FIRE",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 5-4 provides examples of tinder, kindling, and fuel."
+  },
+  {
+   "major": "BUILDING A FIRE",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 5-4. Tinder and kindling examples"
+  },
+  {
+   "major": "BUILDING A FIRE",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 5-5. Fire lays"
+  },
+  {
+   "major": "FIRE STARTING TECHNIQUES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 5-6. Starting a fire with a battery"
+  },
+  {
+   "major": "FIRE STARTING TECHNIQUES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 5-7. Using a convex lens as a fire-starter"
+  },
+  {
+   "major": "FIRE STARTING TECHNIQUES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 5-8. Flint and steel fire-starter"
+  },
+  {
+   "major": "FIRE STARTING TECHNIQUES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 5-9. Fire plow"
+  },
+  {
+   "major": "FIRE STARTING TECHNIQUES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 5-10. Bow and drill fire-starter"
+  },
+  {
+   "major": "FIRE STARTING TECHNIQUES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 5-11. Hand drill fire-starter"
+  },
+  {
+   "major": "FIRE STARTING TECHNIQUES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 5-12. Fire bundle"
+  },
+  {
+   "major": "CONSTRUCTION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 6-1. Types of naturally occurring shelters"
+  },
+  {
+   "major": "CONSTRUCTION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 6-2. Poncho lean-to"
+  },
+  {
+   "major": "CONSTRUCTION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 6-3. Poncho tent using overhanging branch"
+  },
+  {
+   "major": "CONSTRUCTION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 6-4. Poncho tent using center support"
+  },
+  {
+   "major": "CONSTRUCTION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 6-5. Types of manmade shelters"
+  },
+  {
+   "major": "CONSTRUCTION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 6-6. A-frame shelters"
+  },
+  {
+   "major": "CONSTRUCTION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 6-7 Snow Cave"
+  },
+  {
+   "major": "CONSTRUCTION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 6-8 Tree-Pit Snow Shelter"
+  },
+  {
+   "major": "CONSTRUCTION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 6-9. Raised Platform Shelter"
+  },
+  {
+   "major": "CONSTRUCTION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 6-10- Field-expedient Lean-to and Fire Reflector"
+  },
+  {
+   "major": "CONSTRUCTION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 6-11- Below Ground Desert Shelter"
+  },
+  {
+   "major": "CONSTRUCTION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 6-12- Swamp bed"
+  },
+  {
+   "major": "CONSTRUCTION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 6-13. Debris hut"
+  },
+  {
+   "major": "CONSTRUCTION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 6-14. Placement of ventilation holes in a snow cave"
+  },
+  {
+   "major": "WATER CROSSINGS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-1. Using a pole method to ford stream"
+  },
+  {
+   "major": "WATER CROSSINGS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-2. Using a pole for multiple crossing"
+  },
+  {
+   "major": "WATER CROSSINGS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-3. River crossing using rope"
+  },
+  {
+   "major": "WATER CROSSINGS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-4. Brush raft"
+  },
+  {
+   "major": "WATER CROSSINGS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-5. Australian poncho raft"
+  },
+  {
+   "major": "WATER CROSSINGS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-6. Log raft"
+  },
+  {
+   "major": "WATER CROSSINGS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-7. Two-log raft"
+  },
+  {
+   "major": "DETERMINE CARDINAL DIRECTION",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-8. Shadow-tip method"
+  },
+  {
+   "major": "DETERMINE CARDINAL DIRECTION",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-9. Equal-shadow method"
+  },
+  {
+   "major": "DETERMINE CARDINAL DIRECTION",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-10. Watch method"
+  },
+  {
+   "major": "DETERMINE CARDINAL DIRECTION",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-11. Northern sky"
+  },
+  {
+   "major": "DETERMINE CARDINAL DIRECTION",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-12. Southern sky"
+  },
+  {
+   "major": "NAVIGATION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-13. Floating needle compass"
+  },
+  {
+   "major": "NAVIGATION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-14. Orientating a map to terrain features"
+  },
+  {
+   "major": "NAVIGATION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-15. A hill"
+  },
+  {
+   "major": "NAVIGATION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-16. A saddle"
+  },
+  {
+   "major": "NAVIGATION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-17. A valley"
+  },
+  {
+   "major": "NAVIGATION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-18. A ridge"
+  },
+  {
+   "major": "NAVIGATION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-19. A depression"
+  },
+  {
+   "major": "NAVIGATION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-20. A draw"
+  },
+  {
+   "major": "NAVIGATION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-21. A spur"
+  },
+  {
+   "major": "NAVIGATION METHODS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-22. A cliff"
+  },
+  {
+   "major": "MEASURING DISTANCES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-23. Graphic scale"
+  },
+  {
+   "major": "MEASURING DISTANCES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-24 Measure map distance—straight line"
+  },
+  {
+   "major": "MEASURING DISTANCES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-25. Measure map distance—curved line"
+  },
+  {
+   "major": "MEASURING DISTANCES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-26. Measuring azimuth on a map"
+  },
+  {
+   "major": "MEASURING DISTANCES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 7-27. Plotting a direction Measuring Distances by Paces"
+  },
+  {
+   "major": "CORDAGE AND LASHING",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 8-8. Making cordage"
+  },
+  {
+   "major": "CORDAGE AND LASHING",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 8-9. Horseshoe pack"
+  },
+  {
+   "major": "CORDAGE AND LASHING",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 8-10. Square pack"
+  },
+  {
+   "major": "CORDAGE AND LASHING",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure 8-11. Containers for boiling food"
+  },
+  {
+   "major": "ROPE TERMINOLOGY",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-1. Elements of ropes and knots"
+  },
+  {
+   "major": "BASIC KNOTS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-2. Overhand"
+  },
+  {
+   "major": "BASIC KNOTS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-3. Round turn and two half hitches"
+  },
+  {
+   "major": "BASIC KNOTS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-4. Figure-eight knot"
+  },
+  {
+   "major": "KNOTS FOR JOINING ROPE",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-5. Square knot"
+  },
+  {
+   "major": "KNOTS FOR JOINING ROPE",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-6. Single sheet bend"
+  },
+  {
+   "major": "KNOTS FOR JOINING ROPE",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-7. Double sheet bend"
+  },
+  {
+   "major": "KNOTS FOR MAKING LOOPS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-8. Bowline knot"
+  },
+  {
+   "major": "KNOTS FOR MAKING LOOPS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-9. Bowline on a bight knot"
+  },
+  {
+   "major": "KNOTS FOR MAKING LOOPS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-10. French bowline"
+  },
+  {
+   "major": "KNOTS FOR MAKING LOOPS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-11. Speir knot"
+  },
+  {
+   "major": "HITCHES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-12. Half hitch and a two half hitch"
+  },
+  {
+   "major": "HITCHES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-13. Timber hitch"
+  },
+  {
+   "major": "HITCHES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-14. Timber hitch and half hitch"
+  },
+  {
+   "major": "HITCHES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-15. Clove hitch"
+  },
+  {
+   "major": "HITCHES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-16. Sheepshank"
+  },
+  {
+   "major": "HITCHES",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-17. Prussic"
+  },
+  {
+   "major": "LASHINGS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-18. Square lashing"
+  },
+  {
+   "major": "LASHINGS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-19. Diagonal lashing"
+  },
+  {
+   "major": "LASHINGS",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-20. Shear lashing"
+  },
+  {
+   "major": "ROPE CONSTRUCTION",
+   "reason": "tablo (PDF metninde bozuk)",
+   "removed": "Table A-1. Tensile strength of natural fibers Fiber Tensile Strength (in Pounds) Green grass 100 to 250 Bark fiber 500 to 1,500 Palm fiber 650 to 2,000 Sedges 2,000 to 2,500 Money rope (lianas) 560 to 700 Lawyer vine (calamus), ½-inch diameter 1,200 Note. Doubling the diameter quadruples the tensile strength; half the diameter reduces the tensile strength to one-fourth."
+  },
+  {
+   "major": "ROPE CONSTRUCTION",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-21. Twisting fibers"
+  },
+  {
+   "major": "ROPE CONSTRUCTION",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-22. Three-strand braid"
+  },
+  {
+   "major": "ROPE CONSTRUCTION",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-23. Broad braid"
+  },
+  {
+   "major": "ROPE CONSTRUCTION",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-24. Finish braid"
+  },
+  {
+   "major": "ROPE CONSTRUCTION",
+   "reason": "şekil yazısı (resim yok)",
+   "removed": "Figure A-25. Whipping the end of a rope"
+  }
+ ],
+ "trained": [
+  {
+   "chunk_id": "atp.water.water_from_plants.1.en",
+   "note": "bitki tanıma gerektirir"
+  },
+  {
+   "chunk_id": "atp.water.water_from_plants.2.en",
+   "note": "bitki tanıma gerektirir"
+  },
+  {
+   "chunk_id": "atp.water.water_from_plants.3.en",
+   "note": "bitki tanıma gerektirir"
+  },
+  {
+   "chunk_id": "atp.water.water_from_plants.4.en",
+   "note": "bitki tanıma gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.mammals.1.en",
+   "note": "avlanma, tuzak: eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.mammals.2.en",
+   "note": "avlanma, tuzak: eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.mammals.3.en",
+   "note": "avlanma, tuzak: eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.mammals.4.en",
+   "note": "avlanma, tuzak: eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.mammals.5.en",
+   "note": "avlanma, tuzak: eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.mammals.6.en",
+   "note": "avlanma, tuzak: eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.mammals.7.en",
+   "note": "avlanma, tuzak: eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.mammals.8.en",
+   "note": "avlanma, tuzak: eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.mammals.9.en",
+   "note": "avlanma, tuzak: eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.mammals.10.en",
+   "note": "avlanma, tuzak: eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.1.en",
+   "note": "hayvan kesme; kuş, böcek, sürüngen, balık, kabuklu: zehirlenme riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.2.en",
+   "note": "hayvan kesme; kuş, böcek, sürüngen, balık, kabuklu: zehirlenme riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.3.en",
+   "note": "hayvan kesme; kuş, böcek, sürüngen, balık, kabuklu: zehirlenme riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.4.en",
+   "note": "hayvan kesme; kuş, böcek, sürüngen, balık, kabuklu: zehirlenme riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.5.en",
+   "note": "hayvan kesme; kuş, böcek, sürüngen, balık, kabuklu: zehirlenme riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.6.en",
+   "note": "hayvan kesme; kuş, böcek, sürüngen, balık, kabuklu: zehirlenme riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.7.en",
+   "note": "hayvan kesme; kuş, böcek, sürüngen, balık, kabuklu: zehirlenme riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.8.en",
+   "note": "hayvan kesme; kuş, böcek, sürüngen, balık, kabuklu: zehirlenme riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.9.en",
+   "note": "hayvan kesme; kuş, böcek, sürüngen, balık, kabuklu: zehirlenme riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.10.en",
+   "note": "hayvan kesme; kuş, böcek, sürüngen, balık, kabuklu: zehirlenme riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.11.en",
+   "note": "hayvan kesme; kuş, böcek, sürüngen, balık, kabuklu: zehirlenme riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.12.en",
+   "note": "hayvan kesme; kuş, böcek, sürüngen, balık, kabuklu: zehirlenme riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.13.en",
+   "note": "hayvan kesme; kuş, böcek, sürüngen, balık, kabuklu: zehirlenme riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.14.en",
+   "note": "hayvan kesme; kuş, böcek, sürüngen, balık, kabuklu: zehirlenme riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.water_crossings.1.en",
+   "note": "su geçişi, sal: boğulma riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.water_crossings.2.en",
+   "note": "su geçişi, sal: boğulma riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.water_crossings.3.en",
+   "note": "su geçişi, sal: boğulma riski, eğitim gerektirir"
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.water_crossings.4.en",
+   "note": "su geçişi, sal: boğulma riski, eğitim gerektirir"
+  }
+ ],
+ "chunks": [
+  {
+   "chunk_id": "atp.overview.psychology_of_survival.1.en",
+   "title": "UYARI, psikolojik destek yerine geçmez: Army Survival Overview: Psychology Of Survival (1/3)",
+   "chars": 3062
+  },
+  {
+   "chunk_id": "atp.overview.psychology_of_survival.2.en",
+   "title": "UYARI, psikolojik destek yerine geçmez: Army Survival Overview: Psychology Of Survival (2/3)",
+   "chars": 2329
+  },
+  {
+   "chunk_id": "atp.overview.psychology_of_survival.3.en",
+   "title": "UYARI, psikolojik destek yerine geçmez: Army Survival Overview: Psychology Of Survival (3/3)",
+   "chars": 1006
+  },
+  {
+   "chunk_id": "atp.water.hydration_considerations.en",
+   "title": "Army Survival Water: Hydration Considerations",
+   "chars": 2150
+  },
+  {
+   "chunk_id": "atp.water.water_sources_and_indicators.1.en",
+   "title": "Army Survival Water: Water Sources And Indicators (1/2)",
+   "chars": 2334
+  },
+  {
+   "chunk_id": "atp.water.water_sources_and_indicators.2.en",
+   "title": "Army Survival Water: Water Sources And Indicators (2/2)",
+   "chars": 2439
+  },
+  {
+   "chunk_id": "atp.water.water_from_plants.1.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Water: Water From Plants (1/4)",
+   "chars": 2510
+  },
+  {
+   "chunk_id": "atp.water.water_from_plants.2.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Water: Water From Plants (2/4)",
+   "chars": 2146
+  },
+  {
+   "chunk_id": "atp.water.water_from_plants.3.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Water: Water From Plants (3/4)",
+   "chars": 2298
+  },
+  {
+   "chunk_id": "atp.water.water_from_plants.4.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Water: Water From Plants (4/4)",
+   "chars": 548
+  },
+  {
+   "chunk_id": "atp.water.below_ground_solar_still.1.en",
+   "title": "Army Survival Water: Below-Ground Solar Still (1/2)",
+   "chars": 2168
+  },
+  {
+   "chunk_id": "atp.water.below_ground_solar_still.2.en",
+   "title": "Army Survival Water: Below-Ground Solar Still (2/2)",
+   "chars": 2120
+  },
+  {
+   "chunk_id": "atp.water.preparing_water.1.en",
+   "title": "Army Survival Water: Preparing Water (1/3)",
+   "chars": 2109
+  },
+  {
+   "chunk_id": "atp.water.preparing_water.2.en",
+   "title": "Army Survival Water: Preparing Water (2/3)",
+   "chars": 2509
+  },
+  {
+   "chunk_id": "atp.water.preparing_water.3.en",
+   "title": "Army Survival Water: Preparing Water (3/3)",
+   "chars": 995
+  },
+  {
+   "chunk_id": "atp.food.food_considerations.1.en",
+   "title": "Army Survival Food: Food Considerations (1/5)",
+   "chars": 2158
+  },
+  {
+   "chunk_id": "atp.food.food_considerations.2.en",
+   "title": "Army Survival Food: Food Considerations (2/5)",
+   "chars": 2047
+  },
+  {
+   "chunk_id": "atp.food.food_considerations.3.en",
+   "title": "Army Survival Food: Food Considerations (3/5)",
+   "chars": 2261
+  },
+  {
+   "chunk_id": "atp.food.food_considerations.4.en",
+   "title": "Army Survival Food: Food Considerations (4/5)",
+   "chars": 2211
+  },
+  {
+   "chunk_id": "atp.food.food_considerations.5.en",
+   "title": "Army Survival Food: Food Considerations (5/5)",
+   "chars": 2370
+  },
+  {
+   "chunk_id": "atp.food.basic_cooking_and_preservation_methods.1.en",
+   "title": "Army Survival Food: Basic Cooking And Preservation Methods (1/4)",
+   "chars": 2010
+  },
+  {
+   "chunk_id": "atp.food.basic_cooking_and_preservation_methods.2.en",
+   "title": "Army Survival Food: Basic Cooking And Preservation Methods (2/4)",
+   "chars": 2119
+  },
+  {
+   "chunk_id": "atp.food.basic_cooking_and_preservation_methods.3.en",
+   "title": "Army Survival Food: Basic Cooking And Preservation Methods (3/4)",
+   "chars": 2447
+  },
+  {
+   "chunk_id": "atp.food.basic_cooking_and_preservation_methods.4.en",
+   "title": "Army Survival Food: Basic Cooking And Preservation Methods (4/4)",
+   "chars": 1089
+  },
+  {
+   "chunk_id": "atp.food.preserving_food.1.en",
+   "title": "Army Survival Food: Preserving Food (1/2)",
+   "chars": 2486
+  },
+  {
+   "chunk_id": "atp.food.preserving_food.2.en",
+   "title": "Army Survival Food: Preserving Food (2/2)",
+   "chars": 1699
+  },
+  {
+   "chunk_id": "atp.food.mammals.1.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Mammals (1/10)",
+   "chars": 3035
+  },
+  {
+   "chunk_id": "atp.food.mammals.2.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Mammals (2/10)",
+   "chars": 2613
+  },
+  {
+   "chunk_id": "atp.food.mammals.3.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Mammals (3/10)",
+   "chars": 2539
+  },
+  {
+   "chunk_id": "atp.food.mammals.4.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Mammals (4/10)",
+   "chars": 2150
+  },
+  {
+   "chunk_id": "atp.food.mammals.5.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Mammals (5/10)",
+   "chars": 2290
+  },
+  {
+   "chunk_id": "atp.food.mammals.6.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Mammals (6/10)",
+   "chars": 2368
+  },
+  {
+   "chunk_id": "atp.food.mammals.7.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Mammals (7/10)",
+   "chars": 3868
+  },
+  {
+   "chunk_id": "atp.food.mammals.8.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Mammals (8/10)",
+   "chars": 4406
+  },
+  {
+   "chunk_id": "atp.food.mammals.9.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Mammals (9/10)",
+   "chars": 2236
+  },
+  {
+   "chunk_id": "atp.food.mammals.10.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Mammals (10/10)",
+   "chars": 1666
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.1.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Butchering Mammals (1/14)",
+   "chars": 2091
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.2.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Butchering Mammals (2/14)",
+   "chars": 2263
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.3.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Butchering Mammals (3/14)",
+   "chars": 2387
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.4.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Butchering Mammals (4/14)",
+   "chars": 2302
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.5.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Butchering Mammals (5/14)",
+   "chars": 2557
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.6.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Butchering Mammals (6/14)",
+   "chars": 2233
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.7.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Butchering Mammals (7/14)",
+   "chars": 2241
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.8.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Butchering Mammals (8/14)",
+   "chars": 2461
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.9.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Butchering Mammals (9/14)",
+   "chars": 2597
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.10.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Butchering Mammals (10/14)",
+   "chars": 2260
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.11.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Butchering Mammals (11/14)",
+   "chars": 2590
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.12.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Butchering Mammals (12/14)",
+   "chars": 2145
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.13.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Butchering Mammals (13/14)",
+   "chars": 2271
+  },
+  {
+   "chunk_id": "atp.food.butchering_mammals.14.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Food: Butchering Mammals (14/14)",
+   "chars": 619
+  },
+  {
+   "chunk_id": "atp.fire.fire_basics.1.en",
+   "title": "Army Survival Fire: Fire Basics (1/2)",
+   "chars": 2757
+  },
+  {
+   "chunk_id": "atp.fire.fire_basics.2.en",
+   "title": "Army Survival Fire: Fire Basics (2/2)",
+   "chars": 1670
+  },
+  {
+   "chunk_id": "atp.fire.building_a_fire.1.en",
+   "title": "Army Survival Fire: Building A Fire (1/6)",
+   "chars": 2484
+  },
+  {
+   "chunk_id": "atp.fire.building_a_fire.2.en",
+   "title": "Army Survival Fire: Building A Fire (2/6)",
+   "chars": 3038
+  },
+  {
+   "chunk_id": "atp.fire.building_a_fire.3.en",
+   "title": "Army Survival Fire: Building A Fire (3/6)",
+   "chars": 2060
+  },
+  {
+   "chunk_id": "atp.fire.building_a_fire.4.en",
+   "title": "Army Survival Fire: Building A Fire (4/6)",
+   "chars": 3410
+  },
+  {
+   "chunk_id": "atp.fire.building_a_fire.5.en",
+   "title": "Army Survival Fire: Building A Fire (5/6)",
+   "chars": 2545
+  },
+  {
+   "chunk_id": "atp.fire.building_a_fire.6.en",
+   "title": "Army Survival Fire: Building A Fire (6/6)",
+   "chars": 1966
+  },
+  {
+   "chunk_id": "atp.fire.fire_starting_techniques.1.en",
+   "title": "Army Survival Fire: Fire Starting Techniques (1/7)",
+   "chars": 1961
+  },
+  {
+   "chunk_id": "atp.fire.fire_starting_techniques.2.en",
+   "title": "Army Survival Fire: Fire Starting Techniques (2/7)",
+   "chars": 2247
+  },
+  {
+   "chunk_id": "atp.fire.fire_starting_techniques.3.en",
+   "title": "Army Survival Fire: Fire Starting Techniques (3/7)",
+   "chars": 2364
+  },
+  {
+   "chunk_id": "atp.fire.fire_starting_techniques.4.en",
+   "title": "Army Survival Fire: Fire Starting Techniques (4/7)",
+   "chars": 2613
+  },
+  {
+   "chunk_id": "atp.fire.fire_starting_techniques.5.en",
+   "title": "Army Survival Fire: Fire Starting Techniques (5/7)",
+   "chars": 2564
+  },
+  {
+   "chunk_id": "atp.fire.fire_starting_techniques.6.en",
+   "title": "Army Survival Fire: Fire Starting Techniques (6/7)",
+   "chars": 2993
+  },
+  {
+   "chunk_id": "atp.fire.fire_starting_techniques.7.en",
+   "title": "Army Survival Fire: Fire Starting Techniques (7/7)",
+   "chars": 1706
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.primary_shelter.1.en",
+   "title": "Army Survival Shelter and Clothing: Primary Shelter (1/3)",
+   "chars": 2379
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.primary_shelter.2.en",
+   "title": "Army Survival Shelter and Clothing: Primary Shelter (2/3)",
+   "chars": 3900
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.primary_shelter.3.en",
+   "title": "Army Survival Shelter and Clothing: Primary Shelter (3/3)",
+   "chars": 377
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.shelter_considerations.1.en",
+   "title": "Army Survival Shelter and Clothing: Shelter Considerations (1/2)",
+   "chars": 2336
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.shelter_considerations.2.en",
+   "title": "Army Survival Shelter and Clothing: Shelter Considerations (2/2)",
+   "chars": 363
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.construction_methods.1.en",
+   "title": "Army Survival Shelter and Clothing: Construction Methods (1/10)",
+   "chars": 2343
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.construction_methods.2.en",
+   "title": "Army Survival Shelter and Clothing: Construction Methods (2/10)",
+   "chars": 3889
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.construction_methods.3.en",
+   "title": "Army Survival Shelter and Clothing: Construction Methods (3/10)",
+   "chars": 2387
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.construction_methods.4.en",
+   "title": "Army Survival Shelter and Clothing: Construction Methods (4/10)",
+   "chars": 2444
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.construction_methods.5.en",
+   "title": "Army Survival Shelter and Clothing: Construction Methods (5/10)",
+   "chars": 2513
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.construction_methods.6.en",
+   "title": "Army Survival Shelter and Clothing: Construction Methods (6/10)",
+   "chars": 3135
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.construction_methods.7.en",
+   "title": "Army Survival Shelter and Clothing: Construction Methods (7/10)",
+   "chars": 2925
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.construction_methods.8.en",
+   "title": "Army Survival Shelter and Clothing: Construction Methods (8/10)",
+   "chars": 2453
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.construction_methods.9.en",
+   "title": "Army Survival Shelter and Clothing: Construction Methods (9/10)",
+   "chars": 2356
+  },
+  {
+   "chunk_id": "atp.shelter_and_clothing.construction_methods.10.en",
+   "title": "Army Survival Shelter and Clothing: Construction Methods (10/10)",
+   "chars": 804
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.decision_to_stay_or_move.1.en",
+   "title": "Army Survival Movement and Navigation: Decision To Stay Or Move (1/3)",
+   "chars": 2481
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.decision_to_stay_or_move.2.en",
+   "title": "Army Survival Movement and Navigation: Decision To Stay Or Move (2/3)",
+   "chars": 3692
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.decision_to_stay_or_move.3.en",
+   "title": "Army Survival Movement and Navigation: Decision To Stay Or Move (3/3)",
+   "chars": 2489
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.water_crossings.1.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Movement and Navigation: Water Crossings (1/4)",
+   "chars": 2831
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.water_crossings.2.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Movement and Navigation: Water Crossings (2/4)",
+   "chars": 2690
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.water_crossings.3.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Movement and Navigation: Water Crossings (3/4)",
+   "chars": 2405
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.water_crossings.4.en",
+   "title": "DİKKAT, eğitimli kişiler için: Army Survival Movement and Navigation: Water Crossings (4/4)",
+   "chars": 2452
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.determine_cardinal_direction.1.en",
+   "title": "Army Survival Movement and Navigation: Determine Cardinal Direction (1/7)",
+   "chars": 2262
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.determine_cardinal_direction.2.en",
+   "title": "Army Survival Movement and Navigation: Determine Cardinal Direction (2/7)",
+   "chars": 2844
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.determine_cardinal_direction.3.en",
+   "title": "Army Survival Movement and Navigation: Determine Cardinal Direction (3/7)",
+   "chars": 2013
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.determine_cardinal_direction.4.en",
+   "title": "Army Survival Movement and Navigation: Determine Cardinal Direction (4/7)",
+   "chars": 2148
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.determine_cardinal_direction.5.en",
+   "title": "Army Survival Movement and Navigation: Determine Cardinal Direction (5/7)",
+   "chars": 2576
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.determine_cardinal_direction.6.en",
+   "title": "Army Survival Movement and Navigation: Determine Cardinal Direction (6/7)",
+   "chars": 2582
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.determine_cardinal_direction.7.en",
+   "title": "Army Survival Movement and Navigation: Determine Cardinal Direction (7/7)",
+   "chars": 1301
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.navigation_methods.1.en",
+   "title": "Army Survival Movement and Navigation: Navigation Methods (1/8)",
+   "chars": 2019
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.navigation_methods.2.en",
+   "title": "Army Survival Movement and Navigation: Navigation Methods (2/8)",
+   "chars": 2287
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.navigation_methods.3.en",
+   "title": "Army Survival Movement and Navigation: Navigation Methods (3/8)",
+   "chars": 3136
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.navigation_methods.4.en",
+   "title": "Army Survival Movement and Navigation: Navigation Methods (4/8)",
+   "chars": 2504
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.navigation_methods.5.en",
+   "title": "Army Survival Movement and Navigation: Navigation Methods (5/8)",
+   "chars": 2315
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.navigation_methods.6.en",
+   "title": "Army Survival Movement and Navigation: Navigation Methods (6/8)",
+   "chars": 2248
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.navigation_methods.7.en",
+   "title": "Army Survival Movement and Navigation: Navigation Methods (7/8)",
+   "chars": 3984
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.navigation_methods.8.en",
+   "title": "Army Survival Movement and Navigation: Navigation Methods (8/8)",
+   "chars": 2651
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.measuring_distances.1.en",
+   "title": "Army Survival Movement and Navigation: Measuring Distances (1/2)",
+   "chars": 2515
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.measuring_distances.2.en",
+   "title": "Army Survival Movement and Navigation: Measuring Distances (2/2)",
+   "chars": 1864
+  },
+  {
+   "chunk_id": "atp.movement_and_navigation.field_expedient_guidelines_for_distance_from_a.en",
+   "title": "Army Survival Movement and Navigation: Field-Expedient Guidelines For Distance From a Landmark",
+   "chars": 2091
+  },
+  {
+   "chunk_id": "atp.survival_equipment.maintaining_equipment.1.en",
+   "title": "Army Survival Survival Equipment: Maintaining Equipment (1/2)",
+   "chars": 2499
+  },
+  {
+   "chunk_id": "atp.survival_equipment.maintaining_equipment.2.en",
+   "title": "Army Survival Survival Equipment: Maintaining Equipment (2/2)",
+   "chars": 847
+  },
+  {
+   "chunk_id": "atp.survival_equipment.cordage_and_lashing.1.en",
+   "title": "Army Survival Survival Equipment: Cordage And Lashing (1/5)",
+   "chars": 1960
+  },
+  {
+   "chunk_id": "atp.survival_equipment.cordage_and_lashing.2.en",
+   "title": "Army Survival Survival Equipment: Cordage And Lashing (2/5)",
+   "chars": 2569
+  },
+  {
+   "chunk_id": "atp.survival_equipment.cordage_and_lashing.3.en",
+   "title": "Army Survival Survival Equipment: Cordage And Lashing (3/5)",
+   "chars": 2320
+  },
+  {
+   "chunk_id": "atp.survival_equipment.cordage_and_lashing.4.en",
+   "title": "Army Survival Survival Equipment: Cordage And Lashing (4/5)",
+   "chars": 2267
+  },
+  {
+   "chunk_id": "atp.survival_equipment.cordage_and_lashing.5.en",
+   "title": "Army Survival Survival Equipment: Cordage And Lashing (5/5)",
+   "chars": 1302
+  },
+  {
+   "chunk_id": "atp.knots_and_rope.rope_terminology.en",
+   "title": "Army Survival Knots and Rope: Rope Terminology",
+   "chars": 3215
+  },
+  {
+   "chunk_id": "atp.knots_and_rope.basic_knots.en",
+   "title": "Army Survival Knots and Rope: Basic Knots",
+   "chars": 1423
+  },
+  {
+   "chunk_id": "atp.knots_and_rope.knots_for_joining_rope.1.en",
+   "title": "Army Survival Knots and Rope: Knots For Joining Rope (1/2)",
+   "chars": 2239
+  },
+  {
+   "chunk_id": "atp.knots_and_rope.knots_for_joining_rope.2.en",
+   "title": "Army Survival Knots and Rope: Knots For Joining Rope (2/2)",
+   "chars": 477
+  },
+  {
+   "chunk_id": "atp.knots_and_rope.knots_for_making_loops.1.en",
+   "title": "Army Survival Knots and Rope: Knots For Making Loops (1/2)",
+   "chars": 2226
+  },
+  {
+   "chunk_id": "atp.knots_and_rope.knots_for_making_loops.2.en",
+   "title": "Army Survival Knots and Rope: Knots For Making Loops (2/2)",
+   "chars": 1316
+  },
+  {
+   "chunk_id": "atp.knots_and_rope.hitches.1.en",
+   "title": "Army Survival Knots and Rope: Hitches (1/2)",
+   "chars": 2043
+  },
+  {
+   "chunk_id": "atp.knots_and_rope.hitches.2.en",
+   "title": "Army Survival Knots and Rope: Hitches (2/2)",
+   "chars": 1532
+  },
+  {
+   "chunk_id": "atp.knots_and_rope.lashings.en",
+   "title": "Army Survival Knots and Rope: Lashings",
+   "chars": 2112
+  },
+  {
+   "chunk_id": "atp.knots_and_rope.rope_construction.1.en",
+   "title": "Army Survival Knots and Rope: Rope Construction (1/4)",
+   "chars": 2271
+  },
+  {
+   "chunk_id": "atp.knots_and_rope.rope_construction.2.en",
+   "title": "Army Survival Knots and Rope: Rope Construction (2/4)",
+   "chars": 2556
+  },
+  {
+   "chunk_id": "atp.knots_and_rope.rope_construction.3.en",
+   "title": "Army Survival Knots and Rope: Rope Construction (3/4)",
+   "chars": 2952
+  },
+  {
+   "chunk_id": "atp.knots_and_rope.rope_construction.4.en",
+   "title": "Army Survival Knots and Rope: Rope Construction (4/4)",
+   "chars": 1437
+  }
+ ],
+ "warned": [
+  {
+   "chunk_id": "atp.overview.psychology_of_survival.1.en",
+   "note": "Hayatta kalma zihniyeti (stres, korku, moral). Psikolojik destek veya tedavi yerine geçmez; sağlık sorusu ve kendine zarar ayrı yola gider."
+  },
+  {
+   "chunk_id": "atp.overview.psychology_of_survival.2.en",
+   "note": "Hayatta kalma zihniyeti (stres, korku, moral). Psikolojik destek veya tedavi yerine geçmez; sağlık sorusu ve kendine zarar ayrı yola gider."
+  },
+  {
+   "chunk_id": "atp.overview.psychology_of_survival.3.en",
+   "note": "Hayatta kalma zihniyeti (stres, korku, moral). Psikolojik destek veya tedavi yerine geçmez; sağlık sorusu ve kendine zarar ayrı yola gider."
+  }
+ ]
+}

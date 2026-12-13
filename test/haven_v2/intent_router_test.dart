@@ -170,6 +170,40 @@ void main() {
       expect(IntentRouter.route('nfs almyo').kind, RouteKind.urgent);
     });
 
+    test('bilgi sorusu, şu an tehlike ve düzeltme ayrılır', () {
+      for (final t in [
+        'nükleer savaş çıkarsa ne yapmak lazım',
+        'nükleer serpinti olduğunda ne yapmak lazım',
+        'deprem olursa ne yapmalıyım',
+        'sel durumunda nasıl hazırlanırım',
+        'what if there is an earthquake',
+      ]) {
+        expect(IntentRouter.isHypothetical(t), isTrue, reason: t);
+        expect(IntentRouter.isPresentDanger(t), isFalse, reason: t);
+      }
+      for (final t in [
+        'deprm oldu',
+        'evde yangın çıktı',
+        'sel geldi',
+        'doğada kayboldum',
+        'şu an deprem var',
+        'evde yangin var',
+      ]) {
+        expect(IntentRouter.isPresentDanger(t), isTrue, reason: t);
+      }
+      for (final t in ['yangin demedim', 'onu sormadım', 'beni anlamıyorsun']) {
+        expect(IntentRouter.isCorrection(t), isTrue, reason: t);
+        expect(IntentRouter.isPresentDanger(t), isFalse, reason: t);
+      }
+      expect(IntentRouter.isPresentDanger('yangın tüpü var mı'), isFalse);
+    });
+
+    test('serpinti deprem (sarsıntı) sayılmaz', () {
+      final r = IntentRouter.route('nükleer serpinti olduğunda ne yapmak lazım');
+      expect(r.legacyTreeId, isNull);
+      expect(r.categoryId, anyOf('fallout', 'nuclear'));
+    });
+
     test('mevcut 5 senaryo ağacı korunur (şu anda oluyor)', () {
       expect(IntentRouter.route('deprm oldu').legacyTreeId, 'quake');
       expect(IntentRouter.route('yangın çıktı').legacyTreeId, 'fire');
@@ -204,5 +238,15 @@ void main() {
       expect(IntentRouter.tokenMatch('nfs', 'nefes'), greaterThan(0));
       expect(IntentRouter.tokenMatch('su', 'sel'), 0);
     });
+  });
+
+  test('tam kelime sesli harf iskeletiyle başka köke eşlenmez (böyle ~ bayıl)',
+      () {
+    for (final t in ['böyle bir şey', 'boyle', 'genel olarak böyle bir şey olduğunda hazır olmak istiyorum']) {
+      expect(IntentRouter.route(t).kind, isNot(RouteKind.urgent), reason: t);
+    }
+    // Gerçek sesli harf düşürme hâlâ anlaşılır.
+    expect(IntentRouter.route('nfs almiyor').kind, RouteKind.urgent);
+    expect(IntentRouter.route('nklr savas').categoryId, 'nuclear');
   });
 }

@@ -32,6 +32,21 @@ class GuideChunk {
   final CardReviews reviews;
   final String version;
 
+  /// Başka dildeki kullanıcıya da model bağlamı olarak verilebilir (ör.
+  /// CERT kitabının İngilizce özgün metni; model kullanıcının diline
+  /// çevirir). Kullanıcıya doğrudan yalnız kendi dilinde gösterilir.
+  final bool crossLocale;
+
+  /// 'trained': eğitim/ekipman gerektirir; DİKKAT etiketli, yalnız
+  /// ayrıntılı rehberde gösterilir, modelin ilk cevabına girmez.
+  final String tier;
+
+  bool get trainedOnly => tier == 'trained';
+
+  /// 'verbatim_federal_text': ABD federal kurum metni, aynen alınmış ve
+  /// güvenlik incelemesinden geçmiş (ör. FEMA CERT kitabı).
+  final String sectionKind;
+
   const GuideChunk({
     required this.chunkId,
     required this.canonicalId,
@@ -53,6 +68,9 @@ class GuideChunk {
     required this.clinicalReviewRequired,
     this.reviews = const CardReviews(),
     this.version = '1',
+    this.crossLocale = false,
+    this.tier = 'public',
+    this.sectionKind = '',
   });
 
   static List<String> _list(dynamic v) =>
@@ -97,6 +115,9 @@ class GuideChunk {
       clinicalReviewRequired: j['clinical_review_required'] == true,
       reviews: CardReviews.read(j['reviews']),
       version: (j['version'] ?? '1').toString(),
+      crossLocale: j['cross_locale'] == true,
+      tier: (j['tier'] ?? 'public').toString(),
+      sectionKind: (j['section_kind'] ?? '').toString(),
     );
   }
 
@@ -113,8 +134,11 @@ class GuideChunk {
     buf.writeln(title.toUpperCase());
     buf.writeln();
     // Kaynak metinde kalan "?." / "!." gibi çift noktalama ekranda düzelir.
-    buf.writeln(body.trim().replaceAllMapped(
-        RegExp(r'([?!])\.'), (m) => m.group(1)!));
+    // ABD kaynaklarındaki "9-1-1" kullanıcının ülkesinin numarası olur.
+    buf.writeln(body
+        .trim()
+        .replaceAllMapped(RegExp(r'([?!])\.'), (m) => m.group(1)!)
+        .replaceAll(RegExp(r'\b9-1-1\b|\b911\b'), '{EMERGENCY_NUMBER}'));
     if (sourceLine != null) {
       buf.writeln();
       buf.writeln(sourceLine);

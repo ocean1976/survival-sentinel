@@ -19,7 +19,11 @@ class UrgentScreen extends StatefulWidget {
   /// İlgili acil senaryo (ör. firstaid_emergency). Kartı görünürse
   /// statik olarak gösterilir; RAG veya model beklenmez.
   final String? scenarioKey;
-  const UrgentScreen({super.key, required this.theme, this.scenarioKey});
+
+  /// Önce gösterilecek kart (ör. hızlı seçimde "mahsur kaldım").
+  final String? leadCardId;
+  const UrgentScreen(
+      {super.key, required this.theme, this.scenarioKey, this.leadCardId});
 
   @override
   State<UrgentScreen> createState() => _UrgentScreenState();
@@ -40,7 +44,8 @@ class _UrgentScreenState extends State<UrgentScreen> {
   Future<void> _pickCountry() async {
     final lang = S.language.value;
     final s = V2Strings.of(lang);
-    final list = _c.contacts.all;
+    final list = _c.contacts.all
+      ..sort((a, b) => a.name.of(lang).compareTo(b.name.of(lang)));
     final picked = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: widget.theme.paperBg,
@@ -145,6 +150,9 @@ class _UrgentScreenState extends State<UrgentScreen> {
                         ),
                       ],
                     ),
+                    const SizedBox(height: 12),
+                    Text(s.emergencyWhat,
+                        key: const ValueKey('urgent-what'), style: body(14)),
                     const SizedBox(height: 16),
                     Text(s.emergencyLead,
                         style: body(18).copyWith(fontWeight: FontWeight.bold)),
@@ -162,7 +170,7 @@ class _UrgentScreenState extends State<UrgentScreen> {
                           if (contact != null) ...[
                             Text(
                               S.format(s.emergencyCallVerified,
-                                  {'number': contact.number}),
+                                  {'number': contact.display(lang)}),
                               style: body(28).copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: const Color(0xFFE5534B)),
@@ -208,7 +216,8 @@ class _UrgentScreenState extends State<UrgentScreen> {
                         ? const <ContentCard>[]
                         : _c.store.urgentCards(
                             scenarioKey: widget.scenarioKey,
-                            country: country)) ...[
+                            country: country,
+                            lead: widget.leadCardId)) ...[
                       const SizedBox(height: 16),
                       Container(
                         key: ValueKey('urgent-card-${card.cardId}'),
@@ -221,7 +230,7 @@ class _UrgentScreenState extends State<UrgentScreen> {
                             sourceLine: _c.store.sourceLine(card, lang),
                             stamp:
                                 _c.store.isApproved(card) ? null : s.draftStamp,
-                            emergencyNumber: contact?.number,
+                            emergencyNumber: contact?.display(lang),
                           ),
                           style: body(14),
                         ),

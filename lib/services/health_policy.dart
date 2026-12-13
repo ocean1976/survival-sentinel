@@ -14,7 +14,12 @@ class HealthPolicy {
   static const bool enabled = false;
 
   /// Kapatılan v2 kategorileri (kartlar, rehber bölümleri, akış).
-  static const Set<String> categories = {'first_aid', 'pandemic'};
+  /// v5 (2026-12-12): ruh sağlığı (mental_resilience) da kapsam dışı.
+  static const Set<String> categories = {
+    'first_aid',
+    'pandemic',
+    'mental_resilience',
+  };
 
   /// Kapatılan eski anket ağaçları (CPR, kanama / turnike).
   static const Set<String> legacyTrees = {'breath', 'blood'};

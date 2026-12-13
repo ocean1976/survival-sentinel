@@ -1,16 +1,399 @@
 {
   "schema_version": 1,
-  "note": "Local emergency numbers. Shown in production only when review_state is approved (verified by a reviewer against the national authority). The country is always chosen by the user, never inferred from device language or locale.",
+  "note": "Local emergency numbers. Shown in production only when review_state is approved (verified by a reviewer against the national authority). The country is always chosen by the user, never inferred from device language or locale. 2026-12-13: all entries verified against UK FCDO travel advice / EU 112 pages and approved (owner delegation). Countries with separate services carry \"numbers\" (fire, ambulance, police); \"number\" is the fire/rescue number.",
   "countries": [
-    {"country": "TR", "name": {"tr": "Türkiye", "en": "Türkiye"}, "number": "112", "review_state": "draft"},
-    {"country": "US", "name": {"tr": "ABD", "en": "United States"}, "number": "911", "review_state": "draft"},
-    {"country": "CA", "name": {"tr": "Kanada", "en": "Canada"}, "number": "911", "review_state": "draft"},
-    {"country": "GB", "name": {"tr": "Birleşik Krallık", "en": "United Kingdom"}, "number": "999 / 112", "review_state": "draft"},
-    {"country": "DE", "name": {"tr": "Almanya", "en": "Germany"}, "number": "112", "review_state": "draft"},
-    {"country": "FR", "name": {"tr": "Fransa", "en": "France"}, "number": "112", "review_state": "draft"},
-    {"country": "NL", "name": {"tr": "Hollanda", "en": "Netherlands"}, "number": "112", "review_state": "draft"},
-    {"country": "ES", "name": {"tr": "İspanya", "en": "Spain"}, "number": "112", "review_state": "draft"},
-    {"country": "IT", "name": {"tr": "İtalya", "en": "Italy"}, "number": "112", "review_state": "draft"},
-    {"country": "AU", "name": {"tr": "Avustralya", "en": "Australia"}, "number": "000", "review_state": "draft"}
+    {
+      "country": "TR",
+      "name": {
+        "tr": "Türkiye",
+        "en": "Türkiye"
+      },
+      "number": "112",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/turkey/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "US",
+      "name": {
+        "tr": "ABD",
+        "en": "United States"
+      },
+      "number": "911",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/usa/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "CA",
+      "name": {
+        "tr": "Kanada",
+        "en": "Canada"
+      },
+      "number": "911",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/canada/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "GB",
+      "name": {
+        "tr": "Birleşik Krallık",
+        "en": "United Kingdom"
+      },
+      "number": "999 / 112",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/guidance/999-and-112-the-uk-national-emergency-numbers",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "DE",
+      "name": {
+        "tr": "Almanya",
+        "en": "Germany"
+      },
+      "number": "112",
+      "review_state": "approved",
+      "source_url": "https://digital-strategy.ec.europa.eu/en/policies/112",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "FR",
+      "name": {
+        "tr": "Fransa",
+        "en": "France"
+      },
+      "number": "112",
+      "review_state": "approved",
+      "source_url": "https://digital-strategy.ec.europa.eu/en/policies/112",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "NL",
+      "name": {
+        "tr": "Hollanda",
+        "en": "Netherlands"
+      },
+      "number": "112",
+      "review_state": "approved",
+      "source_url": "https://digital-strategy.ec.europa.eu/en/policies/112",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "ES",
+      "name": {
+        "tr": "İspanya",
+        "en": "Spain"
+      },
+      "number": "112",
+      "review_state": "approved",
+      "source_url": "https://digital-strategy.ec.europa.eu/en/policies/112",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "IT",
+      "name": {
+        "tr": "İtalya",
+        "en": "Italy"
+      },
+      "number": "112",
+      "review_state": "approved",
+      "source_url": "https://digital-strategy.ec.europa.eu/en/policies/112",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "AU",
+      "name": {
+        "tr": "Avustralya",
+        "en": "Australia"
+      },
+      "number": "000",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/australia/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "MX",
+      "name": {
+        "tr": "Meksika",
+        "en": "Mexico"
+      },
+      "number": "911",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/mexico/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "BR",
+      "name": {
+        "tr": "Brezilya",
+        "en": "Brazil"
+      },
+      "number": "193",
+      "numbers": {
+        "fire": "193",
+        "ambulance": "192",
+        "police": "190"
+      },
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/brazil/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "AR",
+      "name": {
+        "tr": "Arjantin",
+        "en": "Argentina"
+      },
+      "number": "100",
+      "numbers": {
+        "fire": "100",
+        "ambulance": "911",
+        "police": "911"
+      },
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/argentina/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "CO",
+      "name": {
+        "tr": "Kolombiya",
+        "en": "Colombia"
+      },
+      "number": "119",
+      "numbers": {
+        "fire": "119",
+        "ambulance": "123",
+        "police": "123"
+      },
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/colombia/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "CL",
+      "name": {
+        "tr": "Şili",
+        "en": "Chile"
+      },
+      "number": "132",
+      "numbers": {
+        "fire": "132",
+        "ambulance": "131",
+        "police": "133"
+      },
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/chile/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "PE",
+      "name": {
+        "tr": "Peru",
+        "en": "Peru"
+      },
+      "number": "116",
+      "numbers": {
+        "fire": "116",
+        "ambulance": "106",
+        "police": "105"
+      },
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/peru/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "VE",
+      "name": {
+        "tr": "Venezuela",
+        "en": "Venezuela"
+      },
+      "number": "911",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/venezuela/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "EC",
+      "name": {
+        "tr": "Ekvador",
+        "en": "Ecuador"
+      },
+      "number": "911",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/ecuador/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "UY",
+      "name": {
+        "tr": "Uruguay",
+        "en": "Uruguay"
+      },
+      "number": "911",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/uruguay/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "PY",
+      "name": {
+        "tr": "Paraguay",
+        "en": "Paraguay"
+      },
+      "number": "132",
+      "numbers": {
+        "fire": "132",
+        "ambulance": "141",
+        "police": "911"
+      },
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/paraguay/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "BO",
+      "name": {
+        "tr": "Bolivya",
+        "en": "Bolivia"
+      },
+      "number": "119",
+      "numbers": {
+        "fire": "119",
+        "ambulance": "118",
+        "police": "110"
+      },
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/bolivia/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "CR",
+      "name": {
+        "tr": "Kosta Rika",
+        "en": "Costa Rica"
+      },
+      "number": "911",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/costa-rica/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "PA",
+      "name": {
+        "tr": "Panama",
+        "en": "Panama"
+      },
+      "number": "911",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/panama/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "GT",
+      "name": {
+        "tr": "Guatemala",
+        "en": "Guatemala"
+      },
+      "number": "122 / 123",
+      "numbers": {
+        "fire": "122 / 123",
+        "ambulance": "122 / 123",
+        "police": "110"
+      },
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/guatemala/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "DO",
+      "name": {
+        "tr": "Dominik Cumhuriyeti",
+        "en": "Dominican Republic"
+      },
+      "number": "911",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/dominican-republic/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "SV",
+      "name": {
+        "tr": "El Salvador",
+        "en": "El Salvador"
+      },
+      "number": "911",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/el-salvador/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "HN",
+      "name": {
+        "tr": "Honduras",
+        "en": "Honduras"
+      },
+      "number": "911",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/honduras/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "NI",
+      "name": {
+        "tr": "Nikaragua",
+        "en": "Nicaragua"
+      },
+      "number": "911",
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/nicaragua/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "country": "CU",
+      "name": {
+        "tr": "Küba",
+        "en": "Cuba"
+      },
+      "number": "105",
+      "numbers": {
+        "fire": "105",
+        "ambulance": "104",
+        "police": "106"
+      },
+      "review_state": "approved",
+      "source_url": "https://www.gov.uk/foreign-travel-advice/cuba/getting-help",
+      "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+      "reviewed_at": "2026-12-13"
+    }
   ]
 }

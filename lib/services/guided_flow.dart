@@ -162,6 +162,13 @@ class GuidedFlow {
     }
   }
 
+  /// Doğrudan bir v2 senaryosunu çözer (ör. eski hızlı seçim cevabı).
+  /// [lead] verilirse o kart listenin başına alınır.
+  FlowOutcome forScenario(String scenario, {String? lead}) {
+    categoryId = trees.findScenario(scenario)?.$1.id;
+    return _resolve(scenario, lead: lead);
+  }
+
   /// Bir v2 seçenek anahtarını işler.
   FlowOutcome answer(String key) {
     final body = key.substring(prefix.length);
@@ -242,7 +249,7 @@ class GuidedFlow {
     }
   }
 
-  FlowOutcome _resolve(String scenario) {
+  FlowOutcome _resolve(String scenario, {String? lead}) {
     final cat = categoryId ?? trees.findScenario(scenario)?.$1.id ?? '';
     // Urgent senaryolar (ör. firstaid_emergency) statik acil ekrana gider.
     final found = trees.findScenario(scenario);
@@ -251,15 +258,24 @@ class GuidedFlow {
     }
     scenarioKey = scenario;
     // 1) Kaynaklı kartlar, sıkı aşama filtresiyle.
-    final cards = store
-        .forScenario(scenario, stage: stage, country: country)
-        .where((c) => !c.legacy)
+    final cards = ContentStore.leadFirst(
+            store
+                .forScenario(scenario, stage: stage, country: country)
+                .where((c) => !c.legacy),
+            lead)
         .take(3)
         .toList();
     if (cards.isNotEmpty) return FlowOutcome.cards(cards, cat, scenario);
-    // 2) Başka aşamada kart var: ilgisiz kart gösterme, kullanıcıya sor.
-    final other = store.stagesFor(scenario, country: country);
-    if (other.isNotEmpty) return FlowOutcome.ask(_stageAltNode(other));
+    // 2) Aynı konunun başka aşama kartı var: "kart yok" diye soru sormak
+    // yerine onu göster (konu aynı, kullanıcı yeni bir soruya takılmasın).
+    final any = ContentStore.leadFirst(
+            store
+                .forScenario(scenario, country: country)
+                .where((c) => !c.legacy),
+            lead)
+        .take(3)
+        .toList();
+    if (any.isNotEmpty) return FlowOutcome.cards(any, cat, scenario);
     // 3) Eski 28 cevabın ağacı (review kapısında taslak).
     final legacyTree = ContentStore.legacyTreeForScenario(scenario);
     if (legacyTree != null &&
@@ -267,22 +283,6 @@ class GuidedFlow {
       return FlowOutcome.legacy(legacyTree);
     }
     return FlowOutcome.unavailable(category: cat, scenario: scenario);
-  }
-
-  SurveyNode _stageAltNode(Set<String> stages) {
-    final opts = trees.stage.options.where((o) => stages.contains(o.id));
-    return SurveyNode(
-      questionTr: V2Strings.tr.stageAltPrompt,
-      questionEn: V2Strings.en.stageAltPrompt,
-      options: [
-        for (final o in opts)
-          SurveyOption(
-              labelTr: o.label.tr,
-              labelEn: o.label.en,
-              answerKey: '${prefix}stagealt:${o.id}'),
-      ],
-      skipAnswerKey: '${prefix}unavailable',
-    );
   }
 
   SurveyNode _riskNode() {

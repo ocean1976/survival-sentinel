@@ -1,0 +1,638 @@
+{
+ "source_id": "CERTHA",
+ "source_url": "https://www.ready.gov/sites/default/files/2019.CERT_.HazardAnnexes.PM_.FINAL_.508c.pdf",
+ "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+ "checked": "2026-12-13",
+ "dropped_sections": [
+  {
+   "annex": "Earthquake",
+   "heading": "Myth",
+   "reason": "mit/gerçek tablosu",
+   "chars": 8177
+  },
+  {
+   "annex": "Extreme Heat",
+   "heading": "Myth",
+   "reason": "mit/gerçek tablosu (sıcak çarpması satırı tıbbi)",
+   "chars": 1984
+  },
+  {
+   "annex": "Hurricane",
+   "heading": "Saffir-Simpson Hurricane Scale",
+   "reason": "tablo",
+   "chars": 601
+  },
+  {
+   "annex": "Tornado",
+   "heading": "Enhanced Fujita Damage Scale",
+   "reason": "tablo",
+   "chars": 1652
+  },
+  {
+   "annex": "Tornado",
+   "heading": "Myth",
+   "reason": "mit/gerçek tablosu",
+   "chars": 2145
+  },
+  {
+   "annex": "Tsunami",
+   "heading": "Myth",
+   "reason": "mit/gerçek tablosu",
+   "chars": 891
+  }
+ ],
+ "cuts": [
+  {
+   "annex": "Avalanche",
+   "heading": "Avalanche Preparedness",
+   "reason": "tablo",
+   "removed": "Table 1: North American Public Avalanche Danger Scale Travel Advice Likelihood of Avalanches Avalanche Size and Distribution Extreme Avoid all avalanche terrain. Natural and humantriggered avalanches certain. Large to very large avalanches in many areas. High Very dangerous avalanche conditions. Travel in avalanche terrain is not recommended. Natural avalanches likely; humantriggered avalanches very likely. Large avalanches in many areas; or very large avalanches in specific areas. Considerable Dangerous avalanche conditions. Careful snowpack evaluation, cautious route-finding, and conservative decision-making essential. Natural avalanches possible; humantriggered avalanches likely. Small avalanches in many areas; or large avalanches in specific areas; or very large avalanches in isolated areas. Moderate Heightened avalanche conditions on specific terrain features. Evaluate snow and terrain carefully; identify features of concern. Natural avalanches unlikely; humantriggered avalanches possible. Small avalanches in specific areas; or large avalanches in isolated areas. Low Generally safe avalanche conditions. Watch for unstable snow on isolated terrain features. Natural and humantriggered avalanches unlikely. Small avalanches in isolated areas or extreme terrain. Danger Level"
+  },
+  {
+   "annex": "Avalanche",
+   "heading": "After an Avalanche",
+   "reason": "tıbbi: kurtarılanın tedavisi; eğitimli kurtarma",
+   "removed": "If an avalanche buries your partner, make a brief call to 9-1-1 before you initiate an immediate search. Rescued victims will likely require immediate medical attention. Treatment for suffocation, hypothermia, traumatic injuries, and/or shock is commonly required for avalanche victims."
+  },
+  {
+   "annex": "Earthquake",
+   "heading": "Earthquake Facts",
+   "reason": "tablo (büyüklük, Mercalli)",
+   "removed": "Table 2 below displays intensity levels that are typically observed at locations near the epicenter of earthquakes, while Table 3 provides an abbreviated, modified Mercalli Intensity Scale. Table 2: Earthquake Measures Typical Maximum Modified Mercalli Intensity Magnitude 1.0 – 3.0 I 3.0 – 3.9 II – III 4.0 – 4.9 IV – V 5.0 – 5.9 VI – VII 6.0 – 6.9 VII – IX 7.0 and higher VIII or higher Table 3: Abbreviated Modified Mercalli Intensity Scale Scale Description I Not felt except by a very few under especially favorable conditions. II Felt only by a few persons at rest, especially on upper floors of buildings. III Felt quite noticeably by persons indoors, especially on upper floors of buildings. Many people do not recognize it as an earthquake. Standing motor cars may rock slightly. Vibrations similar to the passing of a truck. Duration estimated. IV Felt indoors by many, outdoors by few during the day. At night, some awakened. Dishes, windows, doors disturbed; walls make cracking sound. Sensation like heavy truck striking building. Standing motor cars rocked noticeably. V Felt by nearly everyone; many awakened. Some dishes, windows broken. Unstable objects overturned. Pendulum clocks may stop. VI Felt by all, many frightened. Some heavy furniture moved; a few instances of fallen plaster. Damage slight. VII Damage negligible in buildings of good design and construction; slight to moderate in well-built ordinary structures; considerable damage in poorly built or badly designed structures; some chimneys broken VIII Damage slight in specially designed structures; considerable damage in ordinary substantial buildings with partial collapse. Damage great in poorly built structures. Fall of chimneys, factory stacks, columns, monuments, walls. Heavy furniture overturned. IX Damage considerable in specially designed structures; well-designed frame structures thrown out of plumb. Damage great in substantial buildings, with partial collapse. Buildings shifted off foundations. X Some well-built wooden structures destroyed; most masonry and frame structures destroyed with foundations. Rails bent. XI Few, if any (masonry) structures remain standing. Bridges destroyed. Rails bent greatly. XII Damage total. Lines of sight and level are distorted. Objects thrown into the air."
+  },
+  {
+   "annex": "Earthquake",
+   "heading": "After an Earthquake",
+   "reason": "mit tablosu girişi",
+   "removed": "Table 4 below reviews some common myths about earthquakes and explains why each is not true. Table 4: Earthquake Myths and Facts"
+  },
+  {
+   "annex": "Extreme Heat",
+   "heading": "During Extreme Heat",
+   "reason": "tıbbi: sıcak krampı, sıcak bitkinliği, sıcak çarpması belirti ve müdahale",
+   "removed": "Heat cramps: Heat cramps are often the first signal that the body is suffering extreme heat. - Symptoms: Muscular pains or spasms, usually in the abdomen, arms, or legs, which may occur with strenuous activity. - Actions: Get the person to a cooler location and remove excess clothing. Give cool sports drinks containing salt and sugar or water if sports drinks aren’t available. Do not give liquids with caffeine or alcohol. Discontinue liquids if the victim is nauseated. Seek medical attention if the cramps do not subside in one hour; the victim has heart problems; or the victim is on a low-sodium diet. • Heat exhaustion: More severe than heat cramps, heat exhaustion results from a loss of water and salt in the body. It may develop quickly after extended exertion, or slowly after days of conditions of extreme heat and excessive sweating without adequate fluid and salt replacement. - Symptoms: Heavy sweating, paleness, muscle cramps, tiredness, weakness, dizziness, headache, nausea or vomiting, and/or fainting. - Actions: Move the victim to an air-conditioned place and lie him or her down. Loosen or remove excess clothing. Lower the victim’s body temperature by placing them in a cool shower or bath, or by applying cool, wet cloths. Give sips of water or cool sports drinks containing salt and sugar. Do not give liquids with caffeine or alcohol. Discontinue liquids if victim is nauseated. Seek immediate medical attention if the victim does not improve, is unable to take fluids, begins vomiting, or exhibits any severe symptoms. In addition, seek medical attention if the victim has heart problems or high blood pressure or if the symptoms worsen or last for longer than an hour. • Heat stroke: Heat stroke is the most serious heat-related illness as it can cause permanent injury or even death. It requires immediate medical attention. It occurs when the body is no longer able to regulate temperature and is unable to cool down. The body’s temperature rises rapidly, the sweating mechanism fails, and the body is unable to cool down. Body temperature may rise to 106 degrees Fahrenheit or higher within 10 to 15 minutes. - Symptoms: An extremely high body temperature (i.e., above 103 degrees Fahrenheit) taken orally; red, hot, and dry skin with no sweat; rapid, strong pulse; throbbing headache; dizziness; nausea; confusion; and/or unconsciousness. - Actions: Call 9-1-1 for emergency medical services or get the victim to a hospital immediately. Delay can be fatal. Until the emergency medical personnel arrive on scene or during transport to the hospital, take the following measures: • Move the victim to a cooler environment and remove the victim’s excess clothing; cool the victim using whatever methods are available. • Try a cool bath, sponging, ice packs, or wrap the victim’s body in a cold, wet sheet to reduce core body temperature; • Monitor body temperature and continue cooling efforts until the body temperature reaches 101 – 102 degrees Fahrenheit; • Do not give the victim fluids to drink; • Watch for breathing problems; and • Call the hospital emergency room for more instructions if there is a delay in the medical response. Sometimes a victim’s muscles will begin to twitch uncontrollably because of heat stroke. If this happens, keep the victim from injury but do not place any object in the mouth and do not give fluids. Turn the victim on his or her side to make sure the airway remains open in case the victim begins vomiting."
+  },
+  {
+   "annex": "Extreme Heat",
+   "heading": "During Extreme Heat",
+   "reason": "mit tablosu girişi",
+   "removed": "Table 5 below reviews some common myths about extreme heat and explains why each is not true. Table 5: Extreme Heat Myths and Facts"
+  },
+  {
+   "annex": "Tornado",
+   "heading": "After a Tornado",
+   "reason": "mit tablosu girişi",
+   "removed": "Table 8 below reviews some common myths about tornados and explains why each is not true. Table 8: Tornado Myths and Facts"
+  },
+  {
+   "annex": "Tsunami",
+   "heading": "After a Tsunami",
+   "reason": "mit tablosu girişi",
+   "removed": "Table 9 below reviews some common myths about tsunamis and explains why each is not true. Table 9: Tsunami Myths and Facts"
+  },
+  {
+   "annex": "Winter Storm",
+   "heading": "Winter Storm Facts",
+   "reason": "tıbbi: donma ve hipotermi belirti ve müdahale",
+   "removed": "Frostbite: Frostbite is a bodily injury caused by freezing resulting in loss of feeling and color in affected areas. It most often affects the nose, ears, cheeks, chin, fingers, or toes. Frostbite can permanently damage the body, and severe cases can lead to amputation. At the first sign of redness or pain in any skin area, get out of the cold or protect any exposed skin—frostbite may be beginning. Symptoms of frostbite include: - A white or grayish-yellow skin tone; - Skin that feels unusually firm or waxy; and - Numbness in extremities. People with frostbite require medical treatment. First, determine whether the victim also shows signs of hypothermia (defined below). If hypothermia is present, warm the body core before the extremities. If there is frostbite, but no sign of hypothermia, follow the ensuing guidance: - Get to a warm room as soon as possible. - Do not walk on frostbitten feet or toes unless necessary. - Immerse the affected area in warm—not hot—water. (The temperature should be comfortable to the touch for unaffected parts of the body). • Alternatively, warm the affected area using body heat. For example, you can use the heat of an armpit to warm frostbitten fingers. - Do not rub the frostbitten area or massage it at all, as this can cause more damage. - Do not use a heating pad, heat lamp, or the heat from a stove, fireplace, or radiator to warm yourself, as doing so may burn the affected areas that are numb. • Hypothermia: Hypothermia is a dangerous condition that can occur when a person is exposed to cold temperatures for a prolonged period. When exposed to cold temperatures, the body begins to lose heat faster than it is produced. Lengthy exposures will eventually use up the body’s stored energy, which leads to lower body temperature. While hypothermia is most likely at very cold temperatures, it can occur even at cool temperatures (above 40 degrees Fahrenheit) if a person becomes chilled from rain, sweat, or submersion in cold water. Hypothermia may also be caused by trauma. People with very serious injuries are more susceptible to hypothermia and it can increase the risk of death. The primary signs and symptoms of hypothermia are: - Shivering; - Exhaustion; - Confusion; - Fumbling hands; - Memory loss; - Slurred speech; and - Drowsiness. If you notice any of these signs, take the person’s temperature. If it is below 95 degrees Fahrenheit, the situation is an emergency. Begin warming the person, as follows: - Get survivor to a warm room or shelter. - Remove wet clothing. - Put something in between the patient and the ground to prevent additional heat loss. - Warm the center of the body first—chest, neck, head, and groin—using an electric blanket, if available. You can also use skin-to-skin contact under loose, dry layers of blankets, clothing, towels, or sheets. - Warm beverages can help increase body temperature, but do not give alcoholic beverages. Do not try to give beverages to an unconscious person. - After body temperature increases, keep the person dry and wrapped in a warm blanket, including the head and neck. - Keep them sheltered (i.e., out of the elements) and warm with blankets, sleeping bags, cardboard, etc. - Do not attempt to use massage to warm affected body parts. - Place an unconscious patient in the recovery position."
+  }
+ ],
+ "trained": [
+  {
+   "chunk_id": "cert.avalanche.during_an_avalanche.en",
+   "note": "Eğitim ve çığ ekipmanı (verici, sonda, kürek) gerektirir."
+  }
+ ],
+ "chunks": [
+  {
+   "chunk_id": "cert.avalanche.overview.en",
+   "title": "CERT Avalanche: Overview",
+   "chars": 325
+  },
+  {
+   "chunk_id": "cert.avalanche.avalanche_impacts.en",
+   "title": "CERT Avalanche: Avalanche Impacts",
+   "chars": 386
+  },
+  {
+   "chunk_id": "cert.avalanche.avalanche_facts.en",
+   "title": "CERT Avalanche: Avalanche Facts",
+   "chars": 2267
+  },
+  {
+   "chunk_id": "cert.avalanche.avalanche_preparedness.en",
+   "title": "CERT Avalanche: Avalanche Preparedness",
+   "chars": 2183
+  },
+  {
+   "chunk_id": "cert.avalanche.during_an_avalanche.en",
+   "title": "DİKKAT, eğitimli kişiler için: CERT Avalanche: During an Avalanche",
+   "chars": 550
+  },
+  {
+   "chunk_id": "cert.avalanche.after_an_avalanche.en",
+   "title": "CERT Avalanche: After an Avalanche",
+   "chars": 206
+  },
+  {
+   "chunk_id": "cert.earthquake.overview.en",
+   "title": "CERT Earthquake: Overview",
+   "chars": 689
+  },
+  {
+   "chunk_id": "cert.earthquake.earthquake_impacts.en",
+   "title": "CERT Earthquake: Earthquake Impacts",
+   "chars": 372
+  },
+  {
+   "chunk_id": "cert.earthquake.earthquake_facts.en",
+   "title": "CERT Earthquake: Earthquake Facts",
+   "chars": 1940
+  },
+  {
+   "chunk_id": "cert.earthquake.earthquake_preparedness.en",
+   "title": "CERT Earthquake: Earthquake Preparedness",
+   "chars": 1839
+  },
+  {
+   "chunk_id": "cert.earthquake.during_an_earthquake.1.en",
+   "title": "CERT Earthquake: During an Earthquake (1/2)",
+   "chars": 2314
+  },
+  {
+   "chunk_id": "cert.earthquake.during_an_earthquake.2.en",
+   "title": "CERT Earthquake: During an Earthquake (2/2)",
+   "chars": 540
+  },
+  {
+   "chunk_id": "cert.earthquake.after_an_earthquake.en",
+   "title": "CERT Earthquake: After an Earthquake",
+   "chars": 2436
+  },
+  {
+   "chunk_id": "cert.extreme_heat.overview.en",
+   "title": "CERT Extreme Heat: Overview",
+   "chars": 868
+  },
+  {
+   "chunk_id": "cert.extreme_heat.extreme_heat_impacts.en",
+   "title": "CERT Extreme Heat: Extreme Heat Impacts",
+   "chars": 1256
+  },
+  {
+   "chunk_id": "cert.extreme_heat.extreme_heat_preparedness.en",
+   "title": "CERT Extreme Heat: Extreme Heat Preparedness",
+   "chars": 1283
+  },
+  {
+   "chunk_id": "cert.extreme_heat.during_extreme_heat.en",
+   "title": "CERT Extreme Heat: During Extreme Heat",
+   "chars": 1922
+  },
+  {
+   "chunk_id": "cert.fire.overview.en",
+   "title": "CERT Fire: Overview",
+   "chars": 1129
+  },
+  {
+   "chunk_id": "cert.fire.fire_impacts.en",
+   "title": "CERT Fire: Fire Impacts",
+   "chars": 389
+  },
+  {
+   "chunk_id": "cert.fire.fire_facts.en",
+   "title": "CERT Fire: Fire Facts",
+   "chars": 1412
+  },
+  {
+   "chunk_id": "cert.fire.home_fire_preparedness.1.en",
+   "title": "CERT Fire: Home Fire Preparedness (1/2)",
+   "chars": 2432
+  },
+  {
+   "chunk_id": "cert.fire.home_fire_preparedness.2.en",
+   "title": "CERT Fire: Home Fire Preparedness (2/2)",
+   "chars": 582
+  },
+  {
+   "chunk_id": "cert.fire.during_a_home_fire.en",
+   "title": "CERT Fire: During a Home Fire",
+   "chars": 1463
+  },
+  {
+   "chunk_id": "cert.fire.after_a_home_fire.en",
+   "title": "CERT Fire: After a Home Fire",
+   "chars": 506
+  },
+  {
+   "chunk_id": "cert.fire.wildfire_preparedness.en",
+   "title": "CERT Fire: Wildfire Preparedness",
+   "chars": 2514
+  },
+  {
+   "chunk_id": "cert.fire.during_a_wildfire.en",
+   "title": "CERT Fire: During a Wildfire",
+   "chars": 820
+  },
+  {
+   "chunk_id": "cert.fire.after_a_wildfire.en",
+   "title": "CERT Fire: After a Wildfire",
+   "chars": 1280
+  },
+  {
+   "chunk_id": "cert.floods.overview.en",
+   "title": "CERT Floods: Overview",
+   "chars": 2401
+  },
+  {
+   "chunk_id": "cert.floods.flood_impacts.en",
+   "title": "CERT Floods: Flood Impacts",
+   "chars": 1939
+  },
+  {
+   "chunk_id": "cert.floods.flood_awareness.1.en",
+   "title": "CERT Floods: Flood Awareness (1/2)",
+   "chars": 2382
+  },
+  {
+   "chunk_id": "cert.floods.flood_awareness.2.en",
+   "title": "CERT Floods: Flood Awareness (2/2)",
+   "chars": 1346
+  },
+  {
+   "chunk_id": "cert.floods.during_a_flood.en",
+   "title": "CERT Floods: During a Flood",
+   "chars": 1789
+  },
+  {
+   "chunk_id": "cert.floods.after_a_flood.1.en",
+   "title": "CERT Floods: After a Flood (1/2)",
+   "chars": 2561
+  },
+  {
+   "chunk_id": "cert.floods.after_a_flood.2.en",
+   "title": "CERT Floods: After a Flood (2/2)",
+   "chars": 494
+  },
+  {
+   "chunk_id": "cert.hurricane.overview.en",
+   "title": "CERT Hurricane: Overview",
+   "chars": 2436
+  },
+  {
+   "chunk_id": "cert.hurricane.hurricane_impacts.en",
+   "title": "CERT Hurricane: Hurricane Impacts",
+   "chars": 1375
+  },
+  {
+   "chunk_id": "cert.hurricane.frequency_of_hurricanes.en",
+   "title": "CERT Hurricane: Frequency of Hurricanes",
+   "chars": 539
+  },
+  {
+   "chunk_id": "cert.hurricane.hurricane_preparedness.1.en",
+   "title": "CERT Hurricane: Hurricane Preparedness (1/5)",
+   "chars": 2386
+  },
+  {
+   "chunk_id": "cert.hurricane.hurricane_preparedness.2.en",
+   "title": "CERT Hurricane: Hurricane Preparedness (2/5)",
+   "chars": 2430
+  },
+  {
+   "chunk_id": "cert.hurricane.hurricane_preparedness.3.en",
+   "title": "CERT Hurricane: Hurricane Preparedness (3/5)",
+   "chars": 1205
+  },
+  {
+   "chunk_id": "cert.hurricane.hurricane_preparedness.4.en",
+   "title": "CERT Hurricane: Hurricane Preparedness (4/5)",
+   "chars": 2492
+  },
+  {
+   "chunk_id": "cert.hurricane.hurricane_preparedness.5.en",
+   "title": "CERT Hurricane: Hurricane Preparedness (5/5)",
+   "chars": 654
+  },
+  {
+   "chunk_id": "cert.hurricane.during_a_hurricane.1.en",
+   "title": "CERT Hurricane: During a Hurricane (1/2)",
+   "chars": 2522
+  },
+  {
+   "chunk_id": "cert.hurricane.during_a_hurricane.2.en",
+   "title": "CERT Hurricane: During a Hurricane (2/2)",
+   "chars": 1268
+  },
+  {
+   "chunk_id": "cert.hurricane.after_a_hurricane.1.en",
+   "title": "CERT Hurricane: After a Hurricane (1/2)",
+   "chars": 2322
+  },
+  {
+   "chunk_id": "cert.hurricane.after_a_hurricane.2.en",
+   "title": "CERT Hurricane: After a Hurricane (2/2)",
+   "chars": 503
+  },
+  {
+   "chunk_id": "cert.landslide.overview.en",
+   "title": "CERT Landslide: Overview",
+   "chars": 545
+  },
+  {
+   "chunk_id": "cert.landslide.landslide_impacts.en",
+   "title": "CERT Landslide: Landslide Impacts",
+   "chars": 534
+  },
+  {
+   "chunk_id": "cert.landslide.landslide_facts.en",
+   "title": "CERT Landslide: Landslide Facts",
+   "chars": 954
+  },
+  {
+   "chunk_id": "cert.landslide.landslide_preparedness.1.en",
+   "title": "CERT Landslide: Landslide Preparedness (1/2)",
+   "chars": 2597
+  },
+  {
+   "chunk_id": "cert.landslide.landslide_preparedness.2.en",
+   "title": "CERT Landslide: Landslide Preparedness (2/2)",
+   "chars": 1590
+  },
+  {
+   "chunk_id": "cert.landslide.during_a_landslide.en",
+   "title": "CERT Landslide: During a Landslide",
+   "chars": 801
+  },
+  {
+   "chunk_id": "cert.landslide.after_a_landslide.en",
+   "title": "CERT Landslide: After a Landslide",
+   "chars": 587
+  },
+  {
+   "chunk_id": "cert.nuclear_emergencies.overview.en",
+   "title": "CERT Nuclear Emergencies: Overview",
+   "chars": 918
+  },
+  {
+   "chunk_id": "cert.nuclear_emergencies.nuclear_power_plant_emergencies.en",
+   "title": "CERT Nuclear Emergencies: Nuclear Power Plant Emergencies",
+   "chars": 1333
+  },
+  {
+   "chunk_id": "cert.nuclear_emergencies.emergency_planning_zones.en",
+   "title": "CERT Nuclear Emergencies: Emergency Planning Zones",
+   "chars": 497
+  },
+  {
+   "chunk_id": "cert.nuclear_emergencies.minimizing_radiation_exposure.en",
+   "title": "CERT Nuclear Emergencies: Minimizing Radiation Exposure",
+   "chars": 806
+  },
+  {
+   "chunk_id": "cert.nuclear_emergencies.nuclear_emergency_terms.en",
+   "title": "CERT Nuclear Emergencies: Nuclear Emergency Terms",
+   "chars": 1073
+  },
+  {
+   "chunk_id": "cert.nuclear_emergencies.during_a_nuclear_power_plant_emergency.en",
+   "title": "CERT Nuclear Emergencies: During a Nuclear Power Plant Emergency",
+   "chars": 1777
+  },
+  {
+   "chunk_id": "cert.nuclear_emergencies.after_a_nuclear_power_plant_emergency.en",
+   "title": "CERT Nuclear Emergencies: After a Nuclear Power Plant Emergency",
+   "chars": 454
+  },
+  {
+   "chunk_id": "cert.nuclear_emergencies.nuclear_explosions.en",
+   "title": "CERT Nuclear Emergencies: Nuclear Explosions",
+   "chars": 1030
+  },
+  {
+   "chunk_id": "cert.nuclear_emergencies.hazards.en",
+   "title": "CERT Nuclear Emergencies: Hazards",
+   "chars": 1750
+  },
+  {
+   "chunk_id": "cert.nuclear_emergencies.what_to_do_now_prepare.en",
+   "title": "CERT Nuclear Emergencies: What to do Now: Prepare",
+   "chars": 705
+  },
+  {
+   "chunk_id": "cert.nuclear_emergencies.what_to_do_during_survive.en",
+   "title": "CERT Nuclear Emergencies: What to do During: Survive",
+   "chars": 1021
+  },
+  {
+   "chunk_id": "cert.nuclear_emergencies.what_to_do_after_be_safe.en",
+   "title": "CERT Nuclear Emergencies: What to do After: Be Safe",
+   "chars": 978
+  },
+  {
+   "chunk_id": "cert.nuclear_emergencies.take_an_active_role_in_your_safety.en",
+   "title": "CERT Nuclear Emergencies: Take an Active Role in Your Safety",
+   "chars": 299
+  },
+  {
+   "chunk_id": "cert.thunderstorms.overview.en",
+   "title": "CERT Thunderstorms: Overview",
+   "chars": 478
+  },
+  {
+   "chunk_id": "cert.thunderstorms.thunderstorm_impacts.en",
+   "title": "CERT Thunderstorms: Thunderstorm Impacts",
+   "chars": 1702
+  },
+  {
+   "chunk_id": "cert.thunderstorms.severe_thunderstorm_watches_and_warnings.en",
+   "title": "CERT Thunderstorms: Severe Thunderstorm Watches and Warnings",
+   "chars": 481
+  },
+  {
+   "chunk_id": "cert.thunderstorms.thunderstorm_preparedness.en",
+   "title": "CERT Thunderstorms: Thunderstorm Preparedness",
+   "chars": 1630
+  },
+  {
+   "chunk_id": "cert.thunderstorms.during_a_thunderstorm.en",
+   "title": "CERT Thunderstorms: During a Thunderstorm",
+   "chars": 2126
+  },
+  {
+   "chunk_id": "cert.thunderstorms.after_a_thunderstorm.en",
+   "title": "CERT Thunderstorms: After a Thunderstorm",
+   "chars": 488
+  },
+  {
+   "chunk_id": "cert.tornado.overview.en",
+   "title": "CERT Tornado: Overview",
+   "chars": 735
+  },
+  {
+   "chunk_id": "cert.tornado.tornado_impacts.en",
+   "title": "CERT Tornado: Tornado Impacts",
+   "chars": 201
+  },
+  {
+   "chunk_id": "cert.tornado.tornado_facts.en",
+   "title": "CERT Tornado: Tornado Facts",
+   "chars": 469
+  },
+  {
+   "chunk_id": "cert.tornado.tornado_preparedness.en",
+   "title": "CERT Tornado: Tornado Preparedness",
+   "chars": 2228
+  },
+  {
+   "chunk_id": "cert.tornado.during_a_tornado.en",
+   "title": "CERT Tornado: During a Tornado",
+   "chars": 1412
+  },
+  {
+   "chunk_id": "cert.tornado.after_a_tornado.en",
+   "title": "CERT Tornado: After a Tornado",
+   "chars": 880
+  },
+  {
+   "chunk_id": "cert.tsunami.overview.en",
+   "title": "CERT Tsunami: Overview",
+   "chars": 840
+  },
+  {
+   "chunk_id": "cert.tsunami.tsunami_impacts.en",
+   "title": "CERT Tsunami: Tsunami Impacts",
+   "chars": 559
+  },
+  {
+   "chunk_id": "cert.tsunami.tsunami_facts.en",
+   "title": "CERT Tsunami: Tsunami Facts",
+   "chars": 414
+  },
+  {
+   "chunk_id": "cert.tsunami.tsunami_preparedness.en",
+   "title": "CERT Tsunami: Tsunami Preparedness",
+   "chars": 2291
+  },
+  {
+   "chunk_id": "cert.tsunami.protecting_property.en",
+   "title": "CERT Tsunami: Protecting Property",
+   "chars": 519
+  },
+  {
+   "chunk_id": "cert.tsunami.alerts_and_warnings.en",
+   "title": "CERT Tsunami: Alerts and Warnings",
+   "chars": 2058
+  },
+  {
+   "chunk_id": "cert.tsunami.during_a_tsunami.en",
+   "title": "CERT Tsunami: During a Tsunami",
+   "chars": 1411
+  },
+  {
+   "chunk_id": "cert.tsunami.tsunamis_and_earthquakes.en",
+   "title": "CERT Tsunami: Tsunamis and Earthquakes",
+   "chars": 555
+  },
+  {
+   "chunk_id": "cert.tsunami.after_a_tsunami.en",
+   "title": "CERT Tsunami: After a Tsunami",
+   "chars": 1164
+  },
+  {
+   "chunk_id": "cert.volcano.overview.en",
+   "title": "CERT Volcano: Overview",
+   "chars": 1086
+  },
+  {
+   "chunk_id": "cert.volcano.types_of_volcanoes.en",
+   "title": "CERT Volcano: Types of Volcanoes",
+   "chars": 640
+  },
+  {
+   "chunk_id": "cert.volcano.volcano_impacts.en",
+   "title": "CERT Volcano: Volcano Impacts",
+   "chars": 306
+  },
+  {
+   "chunk_id": "cert.volcano.volcano_facts.en",
+   "title": "CERT Volcano: Volcano Facts",
+   "chars": 622
+  },
+  {
+   "chunk_id": "cert.volcano.eruptions.1.en",
+   "title": "CERT Volcano: Eruptions (1/3)",
+   "chars": 1096
+  },
+  {
+   "chunk_id": "cert.volcano.eruptions.2.en",
+   "title": "CERT Volcano: Eruptions (2/3)",
+   "chars": 2462
+  },
+  {
+   "chunk_id": "cert.volcano.eruptions.3.en",
+   "title": "CERT Volcano: Eruptions (3/3)",
+   "chars": 880
+  },
+  {
+   "chunk_id": "cert.volcano.accompanying_hazards.en",
+   "title": "CERT Volcano: Accompanying Hazards",
+   "chars": 166
+  },
+  {
+   "chunk_id": "cert.volcano.volcanic_eruption_preparedness.en",
+   "title": "CERT Volcano: Volcanic Eruption Preparedness",
+   "chars": 2373
+  },
+  {
+   "chunk_id": "cert.volcano.during_a_volcanic_eruption.en",
+   "title": "CERT Volcano: During a Volcanic Eruption",
+   "chars": 1761
+  },
+  {
+   "chunk_id": "cert.volcano.after_a_volcanic_eruption.en",
+   "title": "CERT Volcano: After a Volcanic Eruption",
+   "chars": 842
+  },
+  {
+   "chunk_id": "cert.winter_storm.overview.en",
+   "title": "CERT Winter Storm: Overview",
+   "chars": 1130
+  },
+  {
+   "chunk_id": "cert.winter_storm.winter_storm_impacts.en",
+   "title": "CERT Winter Storm: Winter Storm Impacts",
+   "chars": 1861
+  },
+  {
+   "chunk_id": "cert.winter_storm.winter_storm_facts.1.en",
+   "title": "CERT Winter Storm: Winter Storm Facts (1/2)",
+   "chars": 2541
+  },
+  {
+   "chunk_id": "cert.winter_storm.winter_storm_facts.2.en",
+   "title": "CERT Winter Storm: Winter Storm Facts (2/2)",
+   "chars": 1756
+  },
+  {
+   "chunk_id": "cert.winter_storm.winter_storm_preparedness.1.en",
+   "title": "CERT Winter Storm: Winter Storm Preparedness (1/2)",
+   "chars": 2368
+  },
+  {
+   "chunk_id": "cert.winter_storm.winter_storm_preparedness.2.en",
+   "title": "CERT Winter Storm: Winter Storm Preparedness (2/2)",
+   "chars": 1045
+  },
+  {
+   "chunk_id": "cert.winter_storm.during_a_winter_storm.en",
+   "title": "CERT Winter Storm: During a Winter Storm",
+   "chars": 1777
+  },
+  {
+   "chunk_id": "cert.winter_storm.after_a_winter_storm.en",
+   "title": "CERT Winter Storm: After a Winter Storm",
+   "chars": 418
+  }
+ ]
+}

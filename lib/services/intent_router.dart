@@ -207,9 +207,15 @@ class IntentRouter {
     if (token.isEmpty || stem.isEmpty) return 0;
     if (token == stem || token.startsWith(stem)) return 2;
     if (token.length < 3 || token[0] != stem[0]) return 0;
+    // Bilinen başka bir kelime yazım hatası sayılmaz (serpinti ~ sarsinti).
+    if (_noFuzzy.any(token.startsWith)) return 0;
     // Sesli harf düşürme ("nfs" = nefes, "ckmiyo" = cekmiyor).
+    // Yalnız gerçekten sesli harf düşmüşse: kelimede kökten az sesli harf
+    // olmalı. Yoksa "böyle" (byl) ~ "bayıl" (byl) gibi tam kelimeler
+    // birbirine eşleniyordu ("böyle bir şey olduğunda" -> ilk yardım acili).
     final ts = _skeleton(token), ss = _skeleton(stem);
-    if (ss.length >= 3 && ts.length >= 3) {
+    final dropped = token.length - ts.length < stem.length - ss.length;
+    if (dropped && ss.length >= 3 && ts.length >= 3) {
       if (ts.startsWith(ss)) return 1;
       if (ss.startsWith(ts) && ts.length >= ss.length - 1) return 1;
     }
@@ -224,6 +230,9 @@ class IntentRouter {
     }
     return 0;
   }
+
+  /// Kendi anlamı olan, başka köke bulanık eşlenmemesi gereken kelimeler.
+  static const List<String> _noFuzzy = ['serpinti', 'radyasyon', 'sirpinti'];
 
   static int _conceptScore(List<String> tokens, String norm, _Concept c) {
     var best = 0;
@@ -855,6 +864,63 @@ class IntentRouter {
   }
 
   static const _hazardCats = {'nuclear', 'fallout', 'chemical'};
+
+  // ---------------------------------------------------------------------
+  // Bilgi sorusu mu, şu an yaşanan tehlike mi, düzeltme mi
+  // ---------------------------------------------------------------------
+
+  /// Koşul / bilgi kalıpları: "olursa", "çıkarsa", "olduğunda",
+  /// "ne yapmak lazım", "nasıl hazırlanırım", "what if".
+  static final List<RegExp> _hypothetical = [
+    RegExp(r'\b\w+(ursa|irsa|arsa|orsa|erse|urse|irse|orse)\b'),
+    RegExp(r'\b\w*(olsa|olsaydi|olsak)\b'),
+    RegExp(r'\b\w+(dugunda|digunda|tugunda|tigunda|dugu zaman|digi zaman)\b'),
+    RegExp(r'\b(durumunda|halinde|aninda|sirasinda|esnasinda)\b'),
+    RegExp(r'\bne yap(mak|mali|ilir|mam gerek|mak gerek|mamiz)'),
+    RegExp(r'\b(nasil|neden|nedir|niye|hangi|mumkun mu)\b'),
+    RegExp(r'\b(bilgi|merak|ogren|anlat|acikla|hazirlan)\w*'),
+    RegExp(r'\b(what if|in case|how (do|to|can|should)|what should|what to do|why)\b'),
+  ];
+
+  /// Şu an yaşanıyor işaretleri: "şu an", "oldu", "yanıyor", "kayboldum".
+  static final List<RegExp> _present = [
+    RegExp(r'\b(su an|su anda|suan|simdi|hemen)\b'),
+    RegExp(r'\b(oldu|oluyor|cikti|basti|basiyor|geldi|geliyor|yaklasiyor|basladi|yaniyor|yikildi|coktu|sallaniyor|titriyor)\b'),
+    RegExp(r'\bvar\b(?! mi| mı)'),
+    RegExp(r'\b(mahsur|sikistim|sikistik|kayboldum|kaybolduk|kayboldu|imdat|yardim edin|tehlikedeyim|enkaz altinda)\b'),
+    RegExp(r'\b(right now|happening|i am lost|im lost|we are lost|trapped|stuck|help me|on fire)\b'),
+  ];
+
+  /// Kullanıcı yanlış anlaşıldığını söylüyor: "yangın demedim", "onu
+  /// sormadım", "yanlış anladın". Konu kelimesi geçse de akış başlamaz.
+  static final List<RegExp> _correction = [
+    RegExp(r'\b(demedim|demiyorum|sormadim|sormuyorum|kastetmedim|degil ki|o degil)\b'),
+    RegExp(r'\b(yanlis anla|anlamadin|anlamiyorsun|beni anlamiyor)\w*'),
+    RegExp(r"\b(i didnt say|i did not say|i didnt ask|not what i|you misunderstood)\b"),
+  ];
+
+  /// "Deprem olursa ne yapmalıyım", "nükleer serpinti olduğunda ne yapmak
+  /// lazım": bilgi / hazırlık sorusu. Şu an işareti varsa false.
+  static bool isHypothetical(String raw) {
+    final norm = normalize(raw);
+    if (norm.isEmpty) return false;
+    return _hypothetical.any((r) => r.hasMatch(norm)) &&
+        !_present.any((r) => r.hasMatch(norm));
+  }
+
+  /// Mesaj şu an yaşanan bir tehlikeyi anlatıyor mu. Koşul kalıbı tek
+  /// başına (işaretsiz) şu an sayılmaz; düzeltme ve olumsuzluk da sayılmaz.
+  static bool isPresentDanger(String raw) {
+    final norm = normalize(raw);
+    if (norm.isEmpty) return false;
+    if (isCorrection(raw) || _explicitNoDanger(norm)) return false;
+    return _present.any((r) => r.hasMatch(norm));
+  }
+
+  static bool isCorrection(String raw) {
+    final norm = normalize(raw);
+    return norm.isNotEmpty && _correction.any((r) => r.hasMatch(norm));
+  }
 
   /// Serbest metni yönlendirir. Saf fonksiyon: önceki konuyu taşımaz (T17).
   static RouteDecision route(String raw) {

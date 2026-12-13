@@ -6,8 +6,15 @@ class V2Strings {
   final String clarifyPrompt;
   final String emergencyButton;
   final String emergencyButtonShort;
+  final String emergencyIconLabel;
   final String emergencyTitle;
   final String emergencyLead;
+
+  /// ACİL düğmesinin ne yaptığını anlatan kısa satır.
+  final String emergencyHint;
+
+  /// Acil ekranının başında: bu ekran ne işe yarar.
+  final String emergencyWhat;
   final String emergencyCallVerified; // {number}
   final String emergencyNoCountry;
   final String emergencyUnverified;
@@ -35,8 +42,11 @@ class V2Strings {
     required this.clarifyPrompt,
     required this.emergencyButton,
     required this.emergencyButtonShort,
+    required this.emergencyIconLabel,
     required this.emergencyTitle,
     required this.emergencyLead,
+    required this.emergencyHint,
+    required this.emergencyWhat,
     required this.emergencyCallVerified,
     required this.emergencyNoCountry,
     required this.emergencyUnverified,
@@ -67,9 +77,13 @@ class V2Strings {
     clarifyPrompt: 'Tam olarak hangisi? Bir seçenek işaretle.',
     emergencyButton: 'ACİL YARDIM',
     emergencyButtonShort: 'ACİL\nYARDIM',
+    emergencyIconLabel: 'ACİL',
     emergencyTitle: 'ACİL YARDIM',
     emergencyLead:
         'Siz veya bir başkası ciddi ya da yakın tehlikedeyse önce yerel acil servisi arayın.',
+    emergencyHint: 'Acil numarayı ve beklerken yapılacak güvenli adımları gösterir',
+    emergencyWhat:
+        'Bu ekran, seçtiğiniz ülkenin acil numarasını ve yardım gelene kadar yapabileceğiniz güvenli adımları gösterir. İnternet ve yapay zekâ gerekmez. Uygulama sizin yerinize arama yapmaz; numarayı telefonunuzdan arayın.',
     emergencyCallVerified: 'Acil numara: {number}',
     emergencyNoCountry:
         'Ülke seçilmedi. Acil numara tahmin edilmez; bulunduğunuz ülkenin acil numarasını arayın.',
@@ -107,9 +121,13 @@ class V2Strings {
     clarifyPrompt: 'Which one exactly? Mark one option.',
     emergencyButton: 'HELP',
     emergencyButtonShort: 'HELP',
+    emergencyIconLabel: 'HELP',
     emergencyTitle: 'EMERGENCY HELP',
     emergencyLead:
         'If you or someone else is in serious or immediate danger, call local emergency services first.',
+    emergencyHint: 'Shows the emergency number and safe steps while you wait',
+    emergencyWhat:
+        'This screen shows the emergency number of the country you picked and safe steps you can take until help arrives. No internet or AI needed. The app does not place the call for you; dial the number from your phone.',
     emergencyCallVerified: 'Emergency number: {number}',
     emergencyNoCountry:
         'No country selected. The number is never guessed; call the emergency number of the country you are in.',

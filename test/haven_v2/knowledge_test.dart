@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:survival_sentinel/models/guide_chunk.dart';
 import 'package:survival_sentinel/models/question_tree.dart';
+import 'package:survival_sentinel/models/survey_tree.dart';
 import 'package:survival_sentinel/services/content_store.dart';
 import 'package:survival_sentinel/services/health_policy.dart';
 
@@ -11,11 +12,37 @@ import 'package:survival_sentinel/services/health_policy.dart';
 /// tekilleştirme ve acil senaryo ayrımı.
 String read(String p) => File(p).readAsStringSync();
 
-ContentStore loadStore(ContentGate gate) {
+/// Kart ve bölümleri taslağa çevirir: onay kapısı mekanizması testleri
+/// paketin güncel onay durumundan bağımsız kalsın diye.
+String asDrafts(String raw) => jsonEncode([
+      for (final c in jsonDecode(raw) as List)
+        {
+          ...(c as Map<String, dynamic>),
+          'review_state': 'draft_needs_review',
+          if (c.containsKey('publication_allowed')) 'publication_allowed': false,
+        }..remove('reviews')
+    ]);
+
+/// v3 + v5 paketi: CERT kitabı bölümleri (cert.*, 2026-12-13) ayrı bir
+/// kaynaktır, kendi testi var (test/cert_annexes_test.dart).
+String packageChunks() => jsonEncode([
+      for (final c in jsonDecode(read('assets/haven/rag_chunks.json')) as List)
+        if (!(c['chunk_id'] as String).startsWith('cert.') &&
+            !(c['chunk_id'] as String).startsWith('atp.') &&
+            !(c['chunk_id'] as String).startsWith('fm34.') &&
+            !(c['chunk_id'] as String).startsWith('fema2064.') &&
+            !(c['chunk_id'] as String).startsWith('bsa1911.'))
+          c
+    ]);
+
+/// [real] true ise paketteki gerçek onaylar kullanılır.
+ContentStore loadStore(ContentGate gate, {bool real = false}) {
   final s = ContentStore(gate: gate);
   s.loadSources(read('assets/haven/sources.csv'));
-  s.loadCardsJson(read('assets/haven/cards.json'));
-  s.loadChunksJson(read('assets/haven/rag_chunks.json'));
+  final cards = read('assets/haven/cards.json');
+  final chunks = packageChunks();
+  s.loadCardsJson(real ? cards : asDrafts(cards));
+  s.loadChunksJson(real ? chunks : asDrafts(chunks));
   s.addLegacyAnswers();
   s.rebuildIndex();
   return s;
@@ -70,25 +97,26 @@ void main() {
                   as List)
               .where((c) => !HealthPolicy.categories.contains(c['category']))
               .toList();
-      expect(jsonDecode(read('assets/haven/rag_chunks.json')), docs);
+      expect(jsonDecode(packageChunks()), docs);
       expect(
           read('assets/haven/sources.csv'),
           read('docs/haven_v2/knowledge_v3/SOURCES_EXPANDED.csv')
               .replaceFirst('﻿', ''));
     });
 
-    test('100 bölüm (sağlık hariç) yüklenir, hiçbiri reddedilmez, şema tutarlı',
+    test('314 bölüm (v3 + v5, sağlık hariç) yüklenir, hiçbiri reddedilmez, şema tutarlı',
         () {
       final s = loadStore(ContentGate.review);
       expect(s.rejected, isEmpty, reason: s.rejected.join('\n'));
       final chunks = s.allChunks;
-      expect(chunks.length, 100);
+      expect(chunks.length, 314);
       expect(chunks.where((c) => HealthPolicy.categories.contains(c.category)),
           isEmpty);
       final cardIds = s.allCards.map((c) => c.cardId).toSet();
       for (final c in chunks) {
         final words = c.body.trim().split(RegExp(r'\s+')).length;
-        expect(words, inInclusiveRange(140, 320), reason: c.chunkId);
+        // İncelemede uygulamaya hitap eden cümleler çıkarıldı; alt sınır 100.
+        expect(words, inInclusiveRange(100, 320), reason: c.chunkId);
         expect(trees.category(c.category), isNotNull, reason: c.chunkId);
         for (final k in c.scenarioKeys) {
           expect(trees.findScenario(k), isNotNull, reason: '${c.chunkId} $k');
@@ -109,11 +137,67 @@ void main() {
     test('her kart en az bir bölüme bağlı, iki dil eşit', () {
       final s = loadStore(ContentGate.review);
       final mapped = s.allChunks.expand((c) => c.cardIds).toSet();
-      for (final c in s.allCards.where((c) => !c.legacy)) {
+      // v5 acil (urgent_static) kartları yalnız statik acil ekrandadır;
+      // bölümü yoktur.
+      // 2026-12-13 ayrıntılı kartları (SurveyTrees.leadCard) bölümsüzdür.
+      for (final c in s.allCards.where((c) =>
+          !c.legacy &&
+          !ContentStore.urgentScenarios.contains(c.scenarioKey) &&
+          !SurveyTrees.leadCard.containsValue(c.cardId) &&
+          c.cardId != 'disaster_kit_ready_01')) {
         expect(mapped, contains(c.cardId));
       }
       expect(s.allChunks.where((c) => c.locale == 'tr').length,
           s.allChunks.where((c) => c.locale == 'en').length);
+    });
+  });
+
+  group('incelenmiş paket (2026-12-12)', () {
+    // v3: sağlık / acil / olgu bölümleri reddedildi. v5 (22 konu): aynı
+    // metnin kopyaları v3 kararını aldı; duman, sıcak, tıbbi cihaz ve
+    // çocuk bakımı bölümleri sağlık kapsamı nedeniyle reddedildi.
+    const rejected = {
+      'urgent',
+      'facts',
+      'health',
+      'fallout_health_01',
+      'chemical_exposure_01',
+      'v5',
+    };
+    const v5Rejected = {
+      'wildfire_smoke',
+      'weather_heat',
+      'care_equipment',
+      'care_children',
+    };
+    test('250 kayıt (TR+EN) onaylı ve indekste, 64 kayıt reddedildi', () {
+      final s = loadStore(ContentGate.production, real: true);
+      final approved = s.allChunks.where(s.isChunkApproved).toList();
+      expect(approved.length, 250);
+      expect(s.allChunks.length - approved.length, 64);
+      for (final c in s.allChunks.where((c) => !s.isChunkApproved(c))) {
+        final parts = c.canonicalId.split('.');
+        expect(rejected, contains(parts.first), reason: c.chunkId);
+        if (parts.first == 'v5') {
+          expect(v5Rejected, contains(parts[1]), reason: c.chunkId);
+        }
+      }
+      expect(s.indexedChunkCount, greaterThan(0));
+      expect(s.searchChunks('dondurucu elektrik kesintisi', lang: 'tr'),
+          isNotEmpty);
+      // v5 konuları arama ile bulunur.
+      expect(s.searchChunks('evcil hayvan tahliye', lang: 'tr'), isNotEmpty);
+      expect(s.searchChunks('sel sonrası eve dönüş', lang: 'tr'), isNotEmpty);
+    });
+
+    test('onaylı bölümlerde uygulamaya hitap eden cümle kalmadı', () {
+      final s = loadStore(ContentGate.production, real: true);
+      final meta = RegExp(
+          r'(uygulama|kullanıcı|asistan|haven)[^.]*(malıdır|melidir|mamalı|memeli)',
+          caseSensitive: false);
+      for (final c in s.allChunks.where(s.isChunkApproved)) {
+        expect(meta.hasMatch(c.body), isFalse, reason: c.chunkId);
+      }
     });
   });
 
@@ -221,8 +305,22 @@ void main() {
     final docs = (jsonDecode(read('docs/haven_v2/knowledge_v3/rag_chunks.json'))
             as List)
         .cast<Map<String, dynamic>>();
-    expect(docs.length, r['chunk_count']);
-    expect(docs.map((c) => c['content_sha256']).toSet().length,
+    // Rapor v3 paketine aittir; v5 kayıtları (2026-12-12) sonradan eklendi.
+    const v3Cats = {
+      'outdoor',
+      'first_aid',
+      'food_hygiene',
+      'water_safety',
+      'disaster',
+      'communications',
+      'pandemic',
+      'nuclear',
+      'fallout',
+      'chemical',
+    };
+    final v3 = docs.where((c) => v3Cats.contains(c['category'])).toList();
+    expect(v3.length, r['chunk_count']);
+    expect(v3.map((c) => c['content_sha256']).toSet().length,
         r['unique_content_chunks']);
     final s = loadStore(ContentGate.review);
     final kept = docs

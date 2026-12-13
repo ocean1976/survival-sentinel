@@ -438,7 +438,55 @@ class SurveyTrees {
     ),
   };
 
-  // TODO(en): 28 cevap şimdilik yalnızca TR; EN dilde de TR metin gösterilir.
+  /// İçerik incelemesinde (2026-12-12) kaldırılan eski cevaplar: hata veya
+  /// risk içeriyordu (docs/haven_v2/review/precheck.json). Ağaçtaki seçenek
+  /// kalır; cevabı olmadığı için "onaylı içerik yok" gösterilir.
+  static const Set<String> removedAnswers = {
+    'fire_wild',
+    'quake_after',
+    'lost_long_phone',
+    'lost_long_nophone',
+    'water_bleach',
+    'water_none',
+  };
+
+  /// Hızlı seçim cevabı -> onaylı v2 senaryosu (RAG v5, 2026-12-12).
+  /// Eşleşen cevaplar eski metin yerine onaylı kaynaklı kartı gösterir;
+  /// acil senaryolar statik acil ekranda o senaryonun kartını açar.
+  static const Map<String, String> v2Scenario = {
+    'fire_exit': 'fire_escape',
+    'fire_trapped': 'fire_escape',
+    'fire_car': 'fire_escape',
+    'fire_kitchen': 'fire_escape',
+    'fire_wild': 'wildfire_alert',
+    'quake_shaking': 'quake_shaking',
+    'quake_outside': 'quake_shaking',
+    'quake_car': 'quake_shaking',
+    'quake_after': 'quake_after',
+    'quake_trapped': 'quake_trapped',
+    'flood_home': 'flood_water',
+    'flood_car': 'flood_water',
+    'flood_foot': 'flood_water',
+  };
+
+  /// Hızlı seçim cevabı -> önce gösterilecek ayrıntılı kart (2026-12-13).
+  /// Ör. "mahsur kaldım" genel tahliye kartından önce odada korunma ve
+  /// işaret verme kartını gösterir.
+  static const Map<String, String> leadCard = {
+    'fire_exit': 'fire_smoke_door_01',
+    'fire_trapped': 'fire_trapped_room_01',
+    'fire_kitchen': 'fire_kitchen_pan_01',
+    'quake_shaking': 'quake_where_01',
+    'quake_outside': 'quake_where_01',
+    'quake_car': 'quake_where_01',
+    'quake_trapped': 'quake_trapped_signal_01',
+    'quake_after': 'quake_after_actions_01',
+    'flood_home': 'flood_trapped_01',
+    'flood_car': 'flood_trapped_01',
+    'flood_foot': 'flood_depth_01',
+  };
+
+  // TODO(en): eski cevaplar şimdilik yalnızca TR; EN dilde de TR metin gösterilir.
   static const Map<String, SurveyAnswer> answers = {
     'fire_exit': SurveyAnswer(
       urgent: 'Eşya toplama. Eğilerek hemen çık, acil numarayı dışarıdan ara.',
@@ -460,17 +508,6 @@ class SurveyTrees {
         'Bağırmak yerine ritmik vur; sesi daha iyi duyarlar.'
       ],
       important: 'Sıcak kapıyı açma; arkasında alev var.',
-    ),
-    'fire_wild': SurveyAnswer(
-      urgent:
-          'Rüzgâra karşı, yangından uzağa; yokuş aşağı ve açık alana hareket et.',
-      steps: [
-        'Yanmış, kül olmuş alan daha güvenlidir.',
-        'Ağzını bezle kapat, yere yakın hava daha temiz.',
-        'Dere, göl, kaya gibi yanmayan bir yere ulaş.',
-        'Acil numarayı ara, konumunu bildir.'
-      ],
-      important: 'Yokuş yukarı kaçma; ateş yukarı doğru hızlanır.',
     ),
     'fire_car': SurveyAnswer(
       urgent:
@@ -505,17 +542,6 @@ class SurveyTrees {
       ],
       important:
           'Sarsıntı sırasında dışarı koşma; en çok yaralanma bu anda olur.',
-    ),
-    'quake_after': SurveyAnswer(
-      urgent:
-          'Ayakkabı giy, gaz kokusu varsa vanayı kapat, binayı merdivenle terk et.',
-      steps: [
-        'Asansör kullanma.',
-        'Dışarıda bina, direk ve cam cephelerden uzak dur.',
-        'Artçılar ilk 72 saat sürer; hasarlı binaya girme.',
-        'Telefonu sadece acil için kullan, SMS tercih et.'
-      ],
-      important: 'Kıyıdaysan yüksek yere çık; tsunami riski.',
     ),
     'quake_outside': SurveyAnswer(
       urgent:
@@ -593,28 +619,6 @@ class SurveyTrees {
       ],
       important: 'Kısa yol arama; kayıpların çoğu kestirmede büyür.',
     ),
-    'lost_long_phone': SurveyAnswer(
-      urgent:
-          'Acil numarayı ara, konumunu paylaş; sonra telefonu uçak moduna al, pili koru.',
-      steps: [
-        'Açık ve görünür bir alana geç.',
-        'Yerinde kal; hareketli hedef zor bulunur.',
-        'Su kaynağı ara; aşağı eğime akar.',
-        'Parlak renkli eşyayı görünür yere ser.'
-      ],
-      important: 'Pil %20 altındaysa sadece saatte bir aç ve mesaj at.',
-    ),
-    'lost_long_nophone': SurveyAnswer(
-      urgent: 'Yerinde kal, görünür ol, barınak hazırla.',
-      steps: [
-        'Açık alanda 3 ateş veya 3 büyük taş işareti yap.',
-        'Rüzgâr almayan kuru zemine barınak kur.',
-        'Yerden yalıt: dal, yaprak.',
-        'Enerjini koru; kısa mesafe dışında dolaşma.'
-      ],
-      important:
-          'Bilmediğin bitki ve mantarı yeme; 3 hafta yemeksiz yaşarsın, zehirle değil.',
-    ),
     'lost_night': SurveyAnswer(
       urgent:
           'Karanlıkta ilerleme. Hemen barınak ve ısı: kat kat giyin, yerden yalıt.',
@@ -636,29 +640,6 @@ class SurveyTrees {
         'Günde en az 2 litre iç.'
       ],
       important: 'Radyatör suyu ve deniz suyu içme.',
-    ),
-    'water_bleach': SurveyAnswer(
-      urgent:
-          '1 litreye 2 damla kokusuz çamaşır suyu (bulanıksa 4), karıştır, 30 dakika bekle.',
-      steps: [
-        'Parfümlü veya katkılı çamaşır suyu kullanma.',
-        'Önce bezle süz.',
-        'Hafif klor kokusu olmalı; yoksa dozu tekrarla, 15 dakika bekle.',
-        'Kapalı kapta sakla.'
-      ],
-      important:
-          'Çamaşır suyu virüs ve bakteriyi öldürür, parazitlerin hepsini değil; mümkünse kaynat.',
-    ),
-    'water_none': SurveyAnswer(
-      urgent:
-          'Önce bilinen temiz kaynaklara bak: şofben tankı, buz, sebil, tuvalet rezervuar tankı (kimyasal yoksa).',
-      steps: [
-        'Yağmur suyu topla, temiz kapta.',
-        'Güneşte şeffaf pet şişede 6 saat beklet (kısmi arıtma).',
-        'Şüpheli suyu bez katlarından süz.',
-        'Koyu idrar görürsen hemen daha fazla iç.'
-      ],
-      important: 'Süzülmüş su hiç sudan iyidir; kaynatılmış daha iyi.',
     ),
   };
 }

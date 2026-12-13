@@ -41,12 +41,33 @@ class SmallTalk {
     'sagol', 'gorusuruz', 'hello', 'thanks', 'kimsin', 'naber',
   ];
 
+  /// Hayatta kalma dışı gündelik sohbet ya da konuşmanın kendisine dair
+  /// soru: "çok sıkıcı", "futbol sever misin", "bugün günlerde ne",
+  /// "hava nasıl olacak", "ilk ne konuşmuştuk". Kaynak aranmaz; model
+  /// sohbet geçmişiyle konuşur (telefon testi 2026-12-13: bu mesajlar önceki
+  /// konunun sel / nükleer kartlarıyla cevaplanıyordu).
+  static bool isCasual(String text) {
+    final q = IntentRouter.normalize(text);
+    return _casual.hasMatch(q);
+  }
+
+  static final RegExp _casual = RegExp(
+      r'\b(sikici\w*|sikil\w*|canim sikil\w*|futbol|mac\w*|film\w*|dizi\w*|'
+      r'muzik\w*|sarki\w*|oyun oyna\w*|okul\w*|ders\w*|sever mi\w*|'
+      r'ne dusunuyorsun|ne var ne yok|nasil gidiyor|'
+      r'bugun\w* ne|gunlerde ne|haber\w*|gundem\w*|'
+      r'hava (durumu|nasil)\w*|yarin hava\w*|'
+      r'konustu\w*|konusmustu\w*|ne dedi\w*|demisti\w*|soylemisti\w*|'
+      r'boring|bored|football|soccer|movie\w*|music|what.?s new|weather|'
+      r'what did (i|we) (say|talk))\b');
+
   /// Mesaj yalnız selam / hal hatır / teşekkür / kimlik sorusu mu?
   /// En fazla 6 kelime; her kelime sohbet kelimesi ya da birine bir harf
   /// uzaklıkta olmalı ("mdrhaba", "slam", "tşkler").
   static bool isSmallTalk(String text) {
     final norm = IntentRouter.normalize(text);
     if (norm.isEmpty) return false;
+    if (isTalkRequest(text)) return true;
     final tokens = norm.split(' ');
     if (tokens.length > 6) return false;
     var anchored = false;
@@ -75,6 +96,19 @@ class SmallTalk {
     'peki', 'anladim', 'super', 'harika', 'haha', 'hehe', 'morning',
     'evening', 'sup', 'geceler', 'aksamlar',
   };
+
+  /// "LLM ile görüşmek istiyorum", "yapay zekayla konuşayım", "seninle
+  /// sohbet etmek istiyorum": kullanıcı zaten bizimle konuşuyor.
+  static final RegExp _talk = RegExp(
+      r'\b(llm|yapay zeka\w*|ai|model\w*|seninle|sana|biriyle|bir insanla|asistan\w*)\b.{0,25}\b(konus|gorus|sohbet|yazis)\w*');
+  static final RegExp _talkEn = RegExp(
+      r'\b(talk|chat|speak)\b.{0,12}\b(llm|ai|model|you|assistant|someone)\b');
+
+  static bool isTalkRequest(String text) {
+    final norm = IntentRouter.normalize(text);
+    if (norm.split(' ').length > 8) return false;
+    return _talk.hasMatch(norm) || _talkEn.hasMatch(norm);
+  }
 
   static bool _isAnchorish(String t) => _anchorish.contains(t);
 

@@ -9,6 +9,7 @@ import '../models/guide_chunk.dart';
 import '../models/survey_tree.dart';
 import 'health_policy.dart';
 import 'intent_router.dart';
+import 'synonyms.dart';
 
 /// Hangi kartların kullanıcıya açılacağını belirleyen kapı.
 ///
@@ -75,10 +76,39 @@ class ContentStore {
 
   /// Acil senaryolar: kartları yalnız deterministik acil ekranda görünür;
   /// arama indeksine ve sohbet cevabına girmez (SOURCE_AUDIT.md).
+  /// v5 (2026-12-12): QUESTION_TREES içindeki tüm urgent_static rotaları.
   static const urgentScenarios = {
     'firstaid_emergency',
     'water_emergency',
     'chemical_exposure',
+    'quake_shaking',
+    'quake_trapped',
+    'fire_escape',
+    'wildfire_alert',
+    'flood_warning',
+    'flood_water',
+    'tsunami_warning',
+    'weather_tornado',
+    'weather_lightning',
+    'home_gas',
+    'home_co',
+    'home_electrical',
+    'transport_stranded',
+    'transport_collision',
+    'mental_crisis',
+  };
+
+  /// Sohbete hiç girmeyen acil senaryolar (sağlık, kimyasal maruziyet,
+  /// içme suyu acili, ruhsal kriz): yalnız statik acil ekranda.
+  /// 2026-12-13: diğer acil senaryoların onaylı kartları (deprem sırasında,
+  /// yangından kaçış, sel ...) sohbette modelin kaynağı olabilir; kullanıcı
+  /// "deprem sırasında nasıl çök-kapan-tutun yaparım" diye sorduğunda model
+  /// kaynaksız kalıyordu. Acil ekran ve hızlı seçim aynen çalışır.
+  static const neverInChat = {
+    'firstaid_emergency',
+    'water_emergency',
+    'chemical_exposure',
+    'mental_crisis',
   };
 
   /// Sağlık incelemesi gerektiren kategoriler.
@@ -188,7 +218,14 @@ class ContentStore {
       rejected.add(RejectedCard(c.chunkId, 'instruction-like text'));
       return;
     }
-    if (IntentRouter.isHarmfulRequest(c.body)) {
+    // Kelime sezgisi ("explosive eruptions ... spreading", "carbon monoxide
+    // poisoning ... build-up") federal afet metninde yanlış alarm verir;
+    // aynen alınmış ve güvenlik incelemesi yapılmış federal metin bu
+    // sezgiden muaf (talimat enjeksiyonu kontrolü yine geçerli).
+    final reviewedFederal = c.sectionKind == 'verbatim_federal_text' &&
+        c.reviews.safety &&
+        c.sourceIds.every((id) => source(id)?.reuseStatus == 'federal_candidate');
+    if (!reviewedFederal && IntentRouter.isHarmfulRequest(c.body)) {
       rejected.add(RejectedCard(c.chunkId, 'operational/technical content'));
       return;
     }
@@ -239,28 +276,78 @@ class ContentStore {
     String stage = 'unknown',
     int limit = 2,
     double minScore = 1.0,
+    bool forModel = false,
   }) {
     final idx = gate == ContentGate.review ? _chunkPreview : _chunkIndex;
-    final hits = idx.search(query, minScore: minScore, where: (c) {
-      if (c.locale != lang) return false;
+    final normQuery = IntentRouter.normalize(query);
+    final hits = idx.search(query, minScore: minScore, topicSuffices: forModel,
+        where: (c) {
+      // forModel: yalnız başka dildeki özgün metin (model çevirir); eğitim
+      // gerektiren bölümler ilk cevaba girmez.
+      if (forModel) {
+        if (!c.crossLocale || c.locale == lang || c.trainedOnly) return false;
+      } else if (c.locale != lang) {
+        return false;
+      }
       if (category != null && c.category != category) return false;
+      if (!subjectAllowed(c.category, normQuery)) return false;
       if (scenarioKey != null && !c.scenarioKeys.contains(scenarioKey)) {
         return false;
       }
       if (c.scenarioKeys.isNotEmpty &&
-          c.scenarioKeys.every(urgentScenarios.contains)) {
+          c.scenarioKeys.every(neverInChat.contains)) {
         return false;
       }
       return c.matchesStage(stage);
     });
+    var ranked = hits;
+    if (forModel) {
+      // Yabancı dildeki metinde çoğu zaman yalnız konu kelimesi eşleşir; o
+      // durumda kısa "genel bakış" bölümleri öne çıkmasın: sorunun aşamasına
+      // (hazırlık / şu an / sonrası) uyan, eylem içeren bölüm önce.
+      final want = queryStage(query);
+      final topics =
+          queryTerms(query).where(Synonyms.topics.contains).toSet();
+      int rank(GuideChunk c) {
+        final onTopic = topics.isEmpty || chunkMentions(c, topics);
+        final stage = c.stages.contains(want)
+            ? 0
+            : c.stages.isNotEmpty
+                ? 1
+                : 2;
+        return (onTopic ? 0 : 3) + stage;
+      }
+      final idx = {for (var i = 0; i < hits.length; i++) hits[i]: i};
+      ranked = [...hits]..sort((a, b) {
+          final r = rank(a).compareTo(rank(b));
+          return r != 0 ? r : idx[a]!.compareTo(idx[b]!);
+        });
+    }
     final seen = <String>{};
     final out = <GuideChunk>[];
-    for (final h in hits) {
+    for (final h in ranked) {
       if (!seen.add(h.contentSha256 ?? h.canonicalId)) continue;
       out.add(h);
       if (out.length >= limit) break;
     }
     return out;
+  }
+
+  /// Sorunun aşaması: 'prep' (hazırlık, "olursa"), 'after' (sonrası) ya da
+  /// 'now' (varsayılan: şu an ne yapmalı).
+  static String queryStage(String query) {
+    final q = IntentRouter.normalize(query);
+    if (RegExp(r'\b(sonra\w*|gecti\w*|bitti\w*|dindi\w*|after|aftermath|'
+            r'once\s+over|cleanup|temizl\w*|eve don\w*)\b')
+        .hasMatch(q)) {
+      return 'after';
+    }
+    if (RegExp(r'\b(hazirl\w*|hazir\w*|olursa|olsa|oncede\w*|onlem\w*|'
+            r'gelirse|cikarsa|prepar\w*|before|plan\w*|kit|canta\w*)\b')
+        .hasMatch(q)) {
+      return 'prep';
+    }
+    return 'now';
   }
 
   /// Senaryonun ayrıntılı bölümleri (sorgusuz): en dar eşleşen bölüm önce.
@@ -433,15 +520,27 @@ class ContentStore {
   }
 
   /// Acil ekranda gösterilecek kartlar (görünür olanlar, eskiler hariç).
-  List<ContentCard> urgentCards({String? scenarioKey, String? country}) =>
-      _cards
-          .where((c) =>
+  /// [lead] verilirse o kart önce gelir (ör. mahsur kalma ayrıntısı).
+  List<ContentCard> urgentCards(
+          {String? scenarioKey, String? country, String? lead}) =>
+      leadFirst(
+          _cards.where((c) =>
               !c.legacy &&
               urgentScenarios.contains(c.scenarioKey) &&
               (scenarioKey == null || c.scenarioKey == scenarioKey) &&
               c.appliesTo(country) &&
-              isVisible(c))
-          .toList();
+              isVisible(c)),
+          lead);
+
+  /// Sırayı koruyarak [lead] kimlikli kartı başa alır.
+  static List<ContentCard> leadFirst(
+      Iterable<ContentCard> cards, String? lead) {
+    final list = cards.toList();
+    if (lead == null) return list;
+    final i = list.indexWhere((c) => c.cardId == lead);
+    if (i > 0) list.insert(0, list.removeAt(i));
+    return list;
+  }
 
   /// Senaryonun görünür kartlarının bulunduğu aşamalar.
   Set<String> stagesFor(String scenarioKey, {String? country}) =>
@@ -461,7 +560,7 @@ class ContentStore {
     _df.clear();
     for (final c in _cards) {
       if (!isApproved(c)) continue; // never_index_drafts
-      if (urgentScenarios.contains(c.scenarioKey)) continue;
+      if (neverInChat.contains(c.scenarioKey)) continue;
       final tokens = _tokens([
         c.title.joined,
         c.summary.joined,
@@ -503,12 +602,27 @@ class ContentStore {
   /// teriminin (tek terimli sorguda o terimin) geçmesi gerekir. BM25 skoru
   /// küçük indekslerde (az onaylı kart) düşük kalır; bu yüzden eşik terim
   /// sayısına dayanır, skor yalnız sıralama ve büyük indekste ek eşiktir.
-  static bool _enough(int matched, int queryTerms, double score, double min) {
+  static bool _enough(int matched, int queryTerms, double score, double min,
+      [Set<String>? q]) {
     if (queryTerms == 0 || matched == 0) return false;
+    // Tek terimli soru yalnız bir konu kelimesiyse ("zelzele", "çadır")
+    // yeterli; "hava" gibi genel bir kelime tek başına kart getirmez.
+    if (queryTerms == 1 && q != null && !q.any(Synonyms.topics.contains)) {
+      return false;
+    }
     final need = queryTerms >= 2 ? 2 : 1;
     if (matched < need) return false;
     return matched >= 3 || score >= min * 0.25;
   }
+
+  static const _stopStems = {
+    'istiy', 'isted', 'ister', 'ogren', 'bilgi', 'bilmi', 'bilme', 'yapma',
+    'yapil', 'yapab', 'yapay', 'lazim', 'gerek', 'durum', 'olurs', 'oldug',
+    'olaca', 'oluyo', 'merak', 'soyle', 'anlat', 'acikl', 'want', 'need',
+    'know', 'learn', 'tell', 'about', 'pleas', 'lutfe', 'bana', 'beni',
+    'senin', 'neler', 'nedir', 'hakki', 'konus', 'nasil', 'neden', 'bunun',
+    'bunla', 'sunla', 'onlar', 'herse', 'birse', 'falan', 'filan',
+  };
 
   static const _stop = {
     've',
@@ -552,11 +666,41 @@ class ContentStore {
     'should',
   };
 
-  static List<String> _tokens(String text) => IntentRouter.normalize(text)
-      .split(' ')
-      .where((t) => t.length > 1 && !_stop.contains(t))
-      .map((t) => t.length > 6 ? t.substring(0, 6) : t) // kaba kök
-      .toList();
+  /// İçerik ve soru için arama terimleri. Eş anlamlılar ([Synonyms])
+  /// tek kanonik köke bağlanır: içerikte kanonik kök terimin yanına
+  /// eklenir, soruda terimin yerine geçer (tek terimli soru tek terim kalır).
+  static List<String> _tokens(String text, {bool query = false}) {
+    final norm = Synonyms.phrases(IntentRouter.normalize(text), replace: query);
+    final out = <String>[];
+    for (final t in norm.split(' ')) {
+      if (t.length < 2 || _stop.contains(t)) continue;
+      final st = Synonyms.stem(t); // kaba kök
+      // Genel fiil ve dolgu kökleri ("istiyorum", "öğrenmek", "durumu")
+      // arama terimi sayılmaz; yoksa her soru rastgele kart getirir.
+      if (_stopStems.contains(st)) continue;
+      final c = Synonyms.canonical(st);
+      if (query) {
+        out.add(c);
+      } else {
+        out.add(st);
+        if (c != st) out.add(c);
+      }
+    }
+    return out;
+  }
+
+  /// Sorunun arama terimleri (eş anlamlılar kanonik köke çevrilmiş).
+  static Set<String> queryTerms(String text) =>
+      _tokens(text, query: true).toSet();
+
+  /// Kartın başlığı veya anahtar kelimeleri bu terimlerden birini içeriyor
+  /// mu (düzeltilen konuyu bağlamdan çıkarmak için).
+  static bool cardMentions(ContentCard c, Set<String> terms) =>
+      _tokens([c.title.joined, ...c.keywords.all].join(' '))
+          .any(terms.contains);
+
+  static bool chunkMentions(GuideChunk c, Set<String> terms) =>
+      _tokens(c.title).any(terms.contains);
 
   /// Onaylı kartlarda BM25. Zayıf eşleşmede boş döner (model uydurmasın).
   List<CardHit> search(
@@ -566,15 +710,18 @@ class ContentStore {
     String? country,
     int limit = 3,
     double minScore = 1.0,
+    bool relaxed = false,
   }) {
     if (_indexed.isEmpty) return const [];
     const k1 = 1.2, b = 0.75;
-    final q = _tokens(query).toSet();
+    final q = _tokens(query, query: true).toSet();
     final n = _indexed.length;
     final hits = <CardHit>[];
+    final normQuery = IntentRouter.normalize(query);
     for (var i = 0; i < n; i++) {
       final c = _indexed[i];
       if (category != null && c.category != category) continue;
+      if (!subjectAllowed(c.category, normQuery)) continue;
       if (!c.matchesStage(stage) || !c.appliesTo(country)) continue;
       var score = 0.0;
       var matched = 0;
@@ -588,12 +735,30 @@ class ContentStore {
             (f * (k1 + 1)) /
             (f + k1 * (1 - b + b * _docLen[i] / (_avgLen == 0 ? 1 : _avgLen)));
       }
-      if (_enough(matched, q.length, score, minScore)) {
+      if (_enough(matched, q.length, score, minScore, q) ||
+          (relaxed &&
+              score >= minScore &&
+              q.any((t) => Synonyms.topics.contains(t) && _tf[i][t] != null))) {
         hits.add(CardHit(c, score));
       }
     }
     hits.sort((a, b) => b.score.compareTo(a.score));
     return hits.take(limit).toList();
+  }
+
+  /// Belirli bir özneye ait kategoriler yalnız o özne anılınca gelir
+  /// (telefon testi 2026-12-13: "kayboldum" kayıp evcil hayvan kartını,
+  /// "kimseye ulaşamıyorum" ile birlikte ilk sıraya getiriyordu).
+  static const Map<String, String> _subjectGates = {
+    'pet_safety': r'\b(hayvan\w*|evcil\w*|kedi\w*|kopek\w*|kus\w*|pet\w*|'
+        r'mama\w*|dog\w*|cat\w*|animal\w*)\b',
+    'special_care': r'\b(bebek\w*|cocu\w*|yasli\w*|engelli\w*|hamile\w*|'
+        r'tekerlekli\w*|baby|babies|child\w*|elder\w*|disab\w*|pregnan\w*)\b',
+  };
+
+  static bool subjectAllowed(String? category, String normQuery) {
+    final gate = _subjectGates[category];
+    return gate == null || RegExp(gate).hasMatch(normQuery);
   }
 
   /// Model bağlamı: yalnız onaylı kartlar, veri olarak işaretli.
@@ -603,7 +768,7 @@ class ContentStore {
     for (final c in cards.where(isApproved)) {
       final src = source(c.sourceId);
       buf.writeln('<card id="${c.cardId}">');
-      buf.writeln(c.toSkillText(lang, emergencyNumber: emergencyNumber));
+      buf.writeln(c.toModelText(lang, emergencyNumber: emergencyNumber));
       buf.writeln(
           'source: ${src?.publisher ?? ''} ${c.sourceUrl ?? src?.url ?? ''}');
       buf.writeln('</card>');
@@ -658,27 +823,34 @@ class _Bm25<T> {
     _len.add(tokens.length);
   }
 
+  /// [topicSuffices]: soru başka dildeki özgün metinde aranırken fiiller
+  /// ("patlarsa") eşleşmez; eşleşen bir konu terimi ("yanardağ") yeter.
   List<T> search(String query,
-      {required bool Function(T) where, double minScore = 1.0}) {
+      {required bool Function(T) where,
+      double minScore = 1.0,
+      bool topicSuffices = false}) {
     if (docs.isEmpty) return const [];
     const k1 = 1.2, b = 0.75;
     final avg = _len.reduce((x, y) => x + y) / _len.length;
-    final q = ContentStore._tokens(query).toSet();
+    final q = ContentStore._tokens(query, query: true).toSet();
     final n = docs.length;
     final scored = <MapEntry<T, double>>[];
     for (var i = 0; i < n; i++) {
       if (!where(docs[i])) continue;
       var s = 0.0;
       var matched = 0;
+      var topic = false;
       for (final t in q) {
         final f = _tf[i][t];
         if (f == null) continue;
         matched++;
+        if (Synonyms.topics.contains(t)) topic = true;
         final df = _df[t]!;
         final idf = math.log(1 + (n - df + 0.5) / (df + 0.5));
         s += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * _len[i] / avg));
       }
-      if (ContentStore._enough(matched, q.length, s, minScore)) {
+      if (ContentStore._enough(matched, q.length, s, minScore, q) ||
+          (topicSuffices && topic)) {
         scored.add(MapEntry(docs[i], s));
       }
     }

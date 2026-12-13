@@ -127,11 +127,11 @@ void main() {
         await tap(tester, find.textContaining('Hayır'));
         await tap(tester, find.textContaining('Şu anda oluyor'));
         await tap(tester, find.textContaining('Telefon veya internet kesik'));
-        // Kart sonrası takip: uzun rehber bölümü (taslak, damgalı).
+        // Kart sonrası takip: uzun rehber bölümü (onaylı, damgasız).
         expect(find.textContaining('Daha fazla ayrıntı'), findsOneWidget);
         await tap(tester, find.textContaining('Ayrıntılı rehberi göster'));
-        expect(find.textContaining('TASLAK · İNCELENMEDİ'), findsWidgets);
-        expect(find.textContaining('communications.'), findsWidgets);
+        expect(find.textContaining('TASLAK · İNCELENMEDİ'), findsNothing);
+        // Bölüm içeriği artık modelin tavsiyesine göre seçiliyor; metin sabit değil.
         expect(find.textContaining('{EMERGENCY_NUMBER}'), findsNothing);
       });
     }
@@ -156,8 +156,12 @@ void main() {
         expect(
             find.textContaining('Acil numara tahmin edilmez'), findsOneWidget);
         expect(find.textContaining('112'), findsNothing);
-        // Taslak acil kart damgalı; yer tutucu ham değil.
-        expect(find.textContaining('TASLAK · İNCELENMEDİ'), findsWidgets);
+        // Acil kart sahip onaylı (2026-12-12): damgasız; yer tutucu ham değil.
+        expect(
+            find.byKey(
+                const ValueKey('urgent-card-water_safety_emergency_01')),
+            findsOneWidget);
+        expect(find.textContaining('TASLAK · İNCELENMEDİ'), findsNothing);
         expect(find.textContaining('{EMERGENCY_NUMBER}'), findsNothing);
       });
     }
