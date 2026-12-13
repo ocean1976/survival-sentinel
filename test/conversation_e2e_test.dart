@@ -206,4 +206,34 @@ void main() {
     await say(tester, 'çığ altında kaldım');
     expect(ai.prompts.last.contains('DİKKAT, EĞİTİMLİ'), isFalse);
   });
+
+  // Telefon testi 2026-12-13 (2): "böyle" bulanık eşlemeyle "bayıl"a
+  // düşüp ilk yardım acil kartı açıyordu; yazım hatalı konu kart
+  // bulmuyordu; her balonda iki uyarı notu vardı.
+  testWidgets('"böyle bir şey olduğunda hazır olmak" acil değil, model cevaplar',
+      (tester) async {
+    await pump(tester);
+    await say(tester, 'genel olRak boyle bir sey oldugunda hazir olmak istiyorum');
+    expect(ai.prompts, hasLength(1));
+    expect(find.textContaining('Önce yerel acil servisi', skipOffstage: false),
+        findsNothing);
+  });
+
+  testWidgets('yazım hatalı konu ("nekleer") kaynak bulur', (tester) async {
+    await pump(tester);
+    await say(tester, 'pekala nekleer savalsri merak ediyorum');
+    expect(ai.prompts, hasLength(1));
+    final p = ai.prompts.last;
+    expect(cardIds(p).any((c) => c.contains('nuclear')) || p.contains('CERT NUCLEAR'),
+        isTrue);
+  });
+
+  testWidgets('cevap balonunda tek uyarı notu', (tester) async {
+    await pump(tester);
+    await say(tester, 'deprem için hazırlık nasıl yapılır');
+    expect(
+        find.textContaining('Bu bilgi profesyonel yardımın yerini almaz. İmkân',
+            skipOffstage: false),
+        findsNothing);
+  });
 }

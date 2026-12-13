@@ -210,8 +210,12 @@ class IntentRouter {
     // Bilinen başka bir kelime yazım hatası sayılmaz (serpinti ~ sarsinti).
     if (_noFuzzy.any(token.startsWith)) return 0;
     // Sesli harf düşürme ("nfs" = nefes, "ckmiyo" = cekmiyor).
+    // Yalnız gerçekten sesli harf düşmüşse: kelimede kökten az sesli harf
+    // olmalı. Yoksa "böyle" (byl) ~ "bayıl" (byl) gibi tam kelimeler
+    // birbirine eşleniyordu ("böyle bir şey olduğunda" -> ilk yardım acili).
     final ts = _skeleton(token), ss = _skeleton(stem);
-    if (ss.length >= 3 && ts.length >= 3) {
+    final dropped = token.length - ts.length < stem.length - ss.length;
+    if (dropped && ss.length >= 3 && ts.length >= 3) {
       if (ts.startsWith(ss)) return 1;
       if (ss.startsWith(ts) && ts.length >= ss.length - 1) return 1;
     }

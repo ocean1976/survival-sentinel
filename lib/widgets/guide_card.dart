@@ -117,7 +117,8 @@ class GuideCard extends StatelessWidget {
                   .copyWith(fontStyle: FontStyle.italic)),
         ]);
       }
-      if (!casual) {
+      // Tek uyarı notu: dipnot varsa o, yoksa standart uyarı.
+      if (!casual && footnote == null) {
         children.addAll([
           const SizedBox(height: 12),
           Text(f.disclaimer, style: _paper(10, color: t.paperMuted)),

@@ -239,4 +239,14 @@ void main() {
       expect(IntentRouter.tokenMatch('su', 'sel'), 0);
     });
   });
+
+  test('tam kelime sesli harf iskeletiyle başka köke eşlenmez (böyle ~ bayıl)',
+      () {
+    for (final t in ['böyle bir şey', 'boyle', 'genel olarak böyle bir şey olduğunda hazır olmak istiyorum']) {
+      expect(IntentRouter.route(t).kind, isNot(RouteKind.urgent), reason: t);
+    }
+    // Gerçek sesli harf düşürme hâlâ anlaşılır.
+    expect(IntentRouter.route('nfs almiyor').kind, RouteKind.urgent);
+    expect(IntentRouter.route('nklr savas').categoryId, 'nuclear');
+  });
 }

@@ -722,13 +722,16 @@ class _ChatScreenState extends State<ChatScreen> {
     if (present) _situation = text;
     // Kısa mesaj ("ulaşamıyorum", "yok") önceki konunun devamıdır.
     final shortReply = IntentRouter.normalize(text).split(' ').length <= 3;
+    // Yönlendirici yazım hatasını tanıdıysa ("nekleer" -> nükleer) arama
+    // da o konunun kelimesiyle yapılır; yoksa kart bulunmuyordu.
+    final topicWord = _categoryWords[route.categoryId] ?? '';
     final String query;
     if (prevTopic != null && correction) {
       query = prevTopic;
     } else if (prevTopic != null && (!ownTopic || shortReply)) {
       query = '$prevTopic $text';
     } else {
-      query = text;
+      query = '$text $topicWord'.trim();
     }
     // Kendi konusu olan mesaj (kısa olsa da: "doğada kayboldum") yeni
     // konudur; yoksa "ulaşamıyorum" eski konuyla (nükleer) aranıyordu.
@@ -816,6 +819,25 @@ class _ChatScreenState extends State<ChatScreen> {
         exclude: correction ? text : null);
   }
 
+  /// Kategori -> arama kelimesi (eş anlamlı sözlüğündeki kanonik kelime).
+  static const Map<String?, String> _categoryWords = {
+    'nuclear': 'nükleer',
+    'fallout': 'serpinti radyasyon',
+    'chemical': 'kimyasal',
+    'earthquake': 'deprem',
+    'fire': 'yangın',
+    'flood_tsunami': 'sel',
+    'severe_weather': 'fırtına',
+    'outdoor': 'doğa',
+    'water_safety': 'su',
+    'communications': 'iletişim',
+    'disaster': 'afet hazırlık',
+    'disaster_logistics': 'tahliye çanta',
+    'home_emergency': 'ev',
+    'transport_emergency': 'araç',
+    'food_hygiene': 'yiyecek',
+  };
+
   /// Modele giden kaynak metni üst sınırı (4096 token bağlama sistem
   /// metni, geçmiş ve yanıtla birlikte sığsın).
   static const int _contextChars = 3500;
@@ -882,9 +904,12 @@ class _ChatScreenState extends State<ChatScreen> {
     if (cards.isNotEmpty || chunks.isNotEmpty) {
       modelChunks = modelChunks.take(1).toList();
     }
-    final skill = cards.isEmpty && chunks.isEmpty && modelChunks.isEmpty
-        ? _skillRouter.match(query)
-        : null;
+    // Hayatta kalma dışı sohbet skill dosyasına eşlenmez (gevşek eşleşme
+    // "okula gitmek istemiyorum"u bir rehbere bağlıyordu).
+    final skill =
+        !offTopic && cards.isEmpty && chunks.isEmpty && modelChunks.isEmpty
+            ? _skillRouter.match(query)
+            : null;
     final parts = <String>[];
     final cardCtx = store.approvedContext(cards, _lang,
         emergencyNumber: _emergencyNumber);
