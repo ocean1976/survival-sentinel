@@ -499,11 +499,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                _stageLabel,
-                style: TextStyle(
-                  color: _theme.textPrimary,
-                  fontSize: 12,
+              // Uzun aşama metni ("Dosya bütünlüğü doğrulanıyor (SHA-256)")
+              // kutudan taşmasın: kalan genişliğe sarılır.
+              Expanded(
+                child: Text(
+                  _stageLabel,
+                  key: const ValueKey('onb-stage-label'),
+                  softWrap: true,
+                  style: TextStyle(
+                    color: _theme.textPrimary,
+                    fontSize: 12,
+                  ),
                 ),
               ),
               if (_phase == _DownloadPhase.downloading)

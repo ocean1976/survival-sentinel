@@ -99,6 +99,28 @@ void main() {
     expect(find.text('> Şu an neredesin?'), findsNothing);
   });
 
+  testWidgets('bilgi sorusu ve düzeltme anket açmaz (telefon testi)',
+      (tester) async {
+    await pumpChat(tester, size: const Size(412, 900));
+    await tester.enterText(
+        find.byType(TextField), 'nükleer savaş çıkarsa ne yapmak lazım');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await settle(tester);
+    expect(find.textContaining('Şu an neredesin'), findsNothing);
+    expect(find.textContaining('tehlikede misin'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'yangın demedim');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await settle(tester);
+    expect(find.text('> Yangın nerede?'), findsNothing);
+
+    // Gerçek yangın hâlâ anket açar.
+    await tester.enterText(find.byType(TextField), 'evde yangın çıktı');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await settle(tester);
+    expect(find.text('> Yangın nerede?'), findsOneWidget);
+  });
+
   testWidgets('bilmiyorum ilk seçeneği seçer', (tester) async {
     await pumpChat(tester, size: const Size(412, 900));
     await tapText(tester, find.text('Kayboldum').first);

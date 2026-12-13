@@ -47,6 +47,7 @@ class SmallTalk {
   static bool isSmallTalk(String text) {
     final norm = IntentRouter.normalize(text);
     if (norm.isEmpty) return false;
+    if (isTalkRequest(text)) return true;
     final tokens = norm.split(' ');
     if (tokens.length > 6) return false;
     var anchored = false;
@@ -75,6 +76,19 @@ class SmallTalk {
     'peki', 'anladim', 'super', 'harika', 'haha', 'hehe', 'morning',
     'evening', 'sup', 'geceler', 'aksamlar',
   };
+
+  /// "LLM ile görüşmek istiyorum", "yapay zekayla konuşayım", "seninle
+  /// sohbet etmek istiyorum": kullanıcı zaten bizimle konuşuyor.
+  static final RegExp _talk = RegExp(
+      r'\b(llm|yapay zeka\w*|ai|model\w*|seninle|sana|biriyle|bir insanla|asistan\w*)\b.{0,25}\b(konus|gorus|sohbet|yazis)\w*');
+  static final RegExp _talkEn = RegExp(
+      r'\b(talk|chat|speak)\b.{0,12}\b(llm|ai|model|you|assistant|someone)\b');
+
+  static bool isTalkRequest(String text) {
+    final norm = IntentRouter.normalize(text);
+    if (norm.split(' ').length > 8) return false;
+    return _talk.hasMatch(norm) || _talkEn.hasMatch(norm);
+  }
 
   static bool _isAnchorish(String t) => _anchorish.contains(t);
 

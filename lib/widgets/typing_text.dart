@@ -1,7 +1,21 @@
 import 'dart:async';
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 
+/// Daktilo yazısı: metin okunabilir sabit hızla akar, dokununca tamamlanır.
 class TypingText extends StatefulWidget {
+  /// Testlerde (flutter test) metin anında görünür; [debugInstant] ile
+  /// değiştirilebilir.
+  static bool? debugInstant;
+  static final bool _inTest =
+      !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
+  static bool get instant => debugInstant ?? _inTest;
+
+  /// Okunabilir hız: saniyede ~33 karakter (yaklaşık 5-6 kelime).
+  static const Duration defaultCharDuration = Duration(milliseconds: 30);
+
   final String text;
   final TextStyle style;
   final Color cursorColor;
@@ -14,7 +28,7 @@ class TypingText extends StatefulWidget {
     required this.text,
     required this.style,
     required this.cursorColor,
-    this.charDuration = const Duration(milliseconds: 15),
+    this.charDuration = defaultCharDuration,
     this.onProgress,
     this.onComplete,
   });
@@ -53,6 +67,18 @@ class _TypingTextState extends State<TypingText> {
     });
   }
 
+  /// Dokununca kalan metni hemen göster.
+  void _finish() {
+    if (_done) return;
+    _typeTimer?.cancel();
+    setState(() {
+      _visibleChars = widget.text.length;
+      _done = true;
+    });
+    widget.onProgress?.call();
+    widget.onComplete?.call();
+  }
+
   @override
   void dispose() {
     _typeTimer?.cancel();
@@ -63,17 +89,20 @@ class _TypingTextState extends State<TypingText> {
   @override
   Widget build(BuildContext context) {
     final visible = widget.text.substring(0, _visibleChars);
-    return Text.rich(
-      TextSpan(
-        style: widget.style,
-        children: [
-          TextSpan(text: visible),
-          TextSpan(
-            text: _cursorOn ? '█' : ' ',
-            style: widget.style.copyWith(color: widget.cursorColor),
-          ),
-          if (!_done) const TextSpan(text: ''),
-        ],
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: _finish,
+      child: Text.rich(
+        TextSpan(
+          style: widget.style,
+          children: [
+            TextSpan(text: visible),
+            TextSpan(
+              text: _cursorOn ? '█' : ' ',
+              style: widget.style.copyWith(color: widget.cursorColor),
+            ),
+          ],
+        ),
       ),
     );
   }

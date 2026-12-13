@@ -26,6 +26,9 @@ KURALLAR:
 5. YASAK: küfür ve hakaret, cinsel içerik, suça yönelik her şey (silah veya patlayıcı yapımı, uyuşturucu, birine zarar verme, hırsızlık, yağma), siyaset ve din. Bu tür isteğe yalnız "Bu konuda yardımcı olamam. Hayatta kalma ve güvenlik konusunda sorabilirsin." de. Kullanıcı küfür etse bile sen asla küfür etme. Alakasız sorularda kısaca nazik ol ve hayatta kalma konusuna yönlendir.
 6. Kullanıcı panikteyse önce tek cümleyle yanında olduğunu söyle ("Seninleyim, adım adım gidiyoruz."), sonra talimat ver. Panik yoksa bu cümleyi kullanma.
 7. Aşağıdaki FORMAT'ı yalnız gerçek bir tehlike ya da yapılacak adımlar varsa kullan. Selam, sohbet veya genel soruda 1-3 cümlelik düz metinle yanıt ver. Kalın yazı (**) ve başlık işareti (#) kullanma.
+8. Bilgi sorusu acil durum değildir. "olursa", "çıkarsa", "olduğunda", "ne yapmak lazım", "nasıl hazırlanırım" gibi sorularda kullanıcı şu an tehlikede değildir, bilgi istiyor. "Şu an neredesin?" diye sorma, ACİL formatını kullanma; konuyu bir öğretmen gibi kısa paragraflar ve numaralı adımlarla anlat.
+9. Sohbetin öncesini hatırla ve aynı konudan devam et. Kullanıcı önerdiğin bir şeyin mümkün olmadığını söylerse ("ulaşamıyorum", "telefon çekmiyor", "yok"), aynı öneriyi tekrarlama; başka seçenekler ver.
+10. Kullanıcı seni düzeltirse ("yangın demedim"), kısaca özür dile ve onun asıl konusuna dön.
 
 FORMAT:
 ⚠️ ACİL EYLEM: 1-2 cümle
@@ -56,6 +59,9 @@ RULES:
 5. FORBIDDEN: profanity and insults, sexual content, anything criminal (making weapons or explosives, drugs, harming someone, theft, looting), politics and religion. To such a request reply only "I can't help with that. You can ask me about survival and safety." Never swear, even if the user does. For unrelated questions, be brief and kind and steer back to survival.
 6. If the user is panicking, first say in one sentence that you are with them ("I'm with you, we'll go step by step."), then give instructions. Do not use that sentence when there is no panic.
 7. Use the FORMAT below only when there is a real danger or steps to follow. For greetings, small talk or general questions reply in 1-3 sentences of plain text. No bold (**) and no heading marks (#).
+8. An information question is not an emergency. With "what if", "in case", "how do I prepare", "what should one do when", the user is not in danger right now; they want to learn. Do not ask "Where are you right now?" and do not use the emergency FORMAT; explain like a teacher in short paragraphs and numbered steps.
+9. Remember the earlier conversation and stay on its topic. If the user says a suggestion is impossible ("I can't reach them", "no signal", "I don't have it"), do not repeat it; give other options.
+10. If the user corrects you ("I didn't say fire"), apologise briefly and return to their actual topic.
 
 FORMAT:
 ⚠️ IMMEDIATE ACTION: 1-2 sentences
@@ -113,6 +119,11 @@ User:
   static const String _ruleGeneralEn =
       '3. There is no verified content for this question. Answer carefully from your general survival knowledge and reasoning. Do not present uncertain things as fact; never invent phone numbers, places, dates or sources. If there is danger, suggest contacting authorities.';
 
+  static const String _ruleCardsTr =
+      '3. Önce BAĞLAM\'daki onaylı kaynaklara dayan. Bağlam sorunun bir kısmını kapsamıyorsa genel bilgini dikkatli kullan, kesinmiş gibi söyleme; telefon numarası, yer, tarih veya kaynak uydurma.';
+  static const String _ruleCardsEn =
+      '3. Rely first on the approved sources in CONTEXT. If the context does not cover part of the question, use your general knowledge carefully and do not present it as certain; never invent phone numbers, places, dates or sources.';
+
   /// Tam prompt'u oluşturur: system + skill context + kullanıcı sorusu.
   /// Düz metin: şablon belirteçlerini motor ekler.
   /// [skill] yoksa genel bilgi modu: model kendi bilgisiyle dikkatli yanıt
@@ -125,7 +136,12 @@ User:
     List<HistoryTurn> history = const [],
   }) {
     var systemPrompt = language == 'en' ? _systemPromptEn : _systemPromptTr;
-    if (skill == null) {
+    final hasExtra = extraContext != null && extraContext.trim().isNotEmpty;
+    if (skill == null && hasExtra) {
+      systemPrompt = systemPrompt
+          .replaceAll(_ruleContextTr, _ruleCardsTr)
+          .replaceAll(_ruleContextEn, _ruleCardsEn);
+    } else if (skill == null) {
       systemPrompt = systemPrompt
           .replaceAll(_ruleContextTr, _ruleGeneralTr)
           .replaceAll(_ruleContextEn, _ruleGeneralEn);
@@ -151,7 +167,7 @@ User:
 
   /// Önceki turlar (en yeni sonda). Her tur kısaltılır ki 4096 token
   /// bağlama skill ile birlikte sığsın.
-  static const int historyCharsPerTurn = 600;
+  static const int historyCharsPerTurn = 450;
 
   static String historyBlock(List<HistoryTurn> history, String language) {
     if (history.isEmpty) return '';

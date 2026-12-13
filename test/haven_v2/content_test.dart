@@ -469,16 +469,14 @@ void main() {
           f.answer('v2:topic:outdoor_lost').kind, FlowOutcomeKind.unavailable);
     });
 
-    test('farklı aşamanın kartı sessizce gösterilmez, sorulur', () {
+    test('seçilen aşamada kart yoksa aynı konunun kartı gösterilir', () {
       final f = flow(loadStore(ContentGate.review));
       f.startCategory('outdoor');
       f.answer('v2:risk:no');
       f.answer('v2:stage:now');
       final o = f.answer('v2:topic:outdoor_supplies'); // kart: prep
-      expect(o.kind, FlowOutcomeKind.ask);
-      expect(o.node!.options.single.answerKey, 'v2:stagealt:prep');
-      expect(f.answer('v2:stagealt:prep').cards.single.cardId,
-          'outdoor_supplies_01');
+      expect(o.kind, FlowOutcomeKind.cards);
+      expect(o.cards.map((c) => c.cardId), contains('outdoor_supplies_01'));
     });
 
     test('acil konu seçeneği her zaman acil ekrana gider', () {

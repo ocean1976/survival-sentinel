@@ -26,33 +26,37 @@ class EmergencyButton extends StatelessWidget {
     return Semantics(
       button: true,
       label: s.emergencyTitle,
-      child: Material(
-        color: const Color(0xFFB3261E),
-        child: InkWell(
-          key: const ValueKey('haven-emergency-button'),
-          onTap: () => open(context, theme),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
-            padding: EdgeInsets.symmetric(horizontal: compact ? 6 : 10),
-            decoration: BoxDecoration(
-              border: Border.all(color: const Color(0xFF7A1A14), width: 2),
-            ),
-            // Faktörlü Align: gevşek kısıtta (ör. floatingActionButton)
-            // bütün ekranı kaplamasın, yalnız yazı kadar yer tutsun.
-            child: Align(
-              widthFactor: 1,
-              heightFactor: 1,
-              child: Text(
-                compact ? s.emergencyButtonShort : s.emergencyButton,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                style: TextStyle(
-                  fontFamily: HavenFonts.stencil,
-                  fontFamilyFallback: HavenFonts.fallback,
-                  color: Colors.white,
-                  fontSize: compact ? 11 : 13,
-                  height: 1.05,
-                  letterSpacing: 1.2,
+      hint: s.emergencyHint,
+      child: Tooltip(
+        message: s.emergencyHint,
+        child: Material(
+          color: const Color(0xFFB3261E),
+          child: InkWell(
+            key: const ValueKey('haven-emergency-button'),
+            onTap: () => open(context, theme),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+              padding: EdgeInsets.symmetric(horizontal: compact ? 6 : 10),
+              decoration: BoxDecoration(
+                border: Border.all(color: const Color(0xFF7A1A14), width: 2),
+              ),
+              // Faktörlü Align: gevşek kısıtta (ör. floatingActionButton)
+              // bütün ekranı kaplamasın, yalnız yazı kadar yer tutsun.
+              child: Align(
+                widthFactor: 1,
+                heightFactor: 1,
+                child: Text(
+                  compact ? s.emergencyButtonShort : s.emergencyButton,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: TextStyle(
+                    fontFamily: HavenFonts.stencil,
+                    fontFamilyFallback: HavenFonts.fallback,
+                    color: Colors.white,
+                    fontSize: compact ? 11 : 13,
+                    height: 1.05,
+                    letterSpacing: 1.2,
+                  ),
                 ),
               ),
             ),
@@ -79,6 +83,7 @@ class EmergencyBar extends StatelessWidget {
       child: Semantics(
         button: true,
         label: s.emergencyTitle,
+        hint: s.emergencyHint,
         child: Material(
           color: const Color(0xFFB3261E),
           child: InkWell(
@@ -88,16 +93,34 @@ class EmergencyBar extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 44),
               alignment: Alignment.center,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text(
-                '▲ ${s.emergencyButton}',
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontFamily: HavenFonts.stencil,
-                  fontFamilyFallback: HavenFonts.fallback,
-                  color: Color(0xFFF5EFD8),
-                  fontSize: 15,
-                  letterSpacing: 2,
-                ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '▲ ${s.emergencyButton}',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: HavenFonts.stencil,
+                      fontFamilyFallback: HavenFonts.fallback,
+                      color: Color(0xFFF5EFD8),
+                      fontSize: 15,
+                      letterSpacing: 2,
+                    ),
+                  ),
+                  Text(
+                    s.emergencyHint,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: HavenFonts.mono,
+                      fontFamilyFallback: HavenFonts.fallback,
+                      color: Color(0xFFF5EFD8),
+                      fontSize: 11,
+                      height: 1.2,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

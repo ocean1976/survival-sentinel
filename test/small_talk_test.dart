@@ -56,4 +56,11 @@ void main() {
     expect(r.blocks.whereType<UrgentBlock>(), isEmpty);
     expect(r.blocks.whereType<ProtocolBlock>(), isEmpty);
   });
+
+  test('"LLM ile görüşmek istiyorum" sohbettir', () {
+    expect(SmallTalk.isSmallTalk('llm ile görüşmek istiyorum'), isTrue);
+    expect(SmallTalk.isSmallTalk('yapay zeka ile konuşmak istiyorum'), isTrue);
+    expect(SmallTalk.isSmallTalk('I want to talk to the AI'), isTrue);
+    expect(SmallTalk.isSmallTalk('arama kurtarma ile konuşamıyorum'), isFalse);
+  });
 }
