@@ -10,12 +10,15 @@ import 'package:survival_sentinel/services/haven_content.dart';
 
 class FakeAI extends AIService {
   final prompts = <String>[];
+
+  /// Doluysa her çağrıda bu metin döner (döngü testi).
+  String? fixed;
   @override
   Future<void> initialize({InitProgressCallback? onProgress}) async {}
   @override
   Future<String> generateResponse(String prompt) async {
     prompts.add(prompt);
-    return 'MODEL_YANITI_${prompts.length}';
+    return fixed ?? 'MODEL_YANITI_${prompts.length}';
   }
 
   @override
@@ -162,6 +165,27 @@ void main() {
     expect(p, contains('Hayatta kalma dışı konularda da sohbet'));
     // Konu dışı cevap "kaynak doğrulaması yok" damgası taşımaz.
     expect(find.textContaining('KAYNAK DOĞRULAMASI'), findsNothing);
+  });
+
+  testWidgets('hazırlık, sonra "sigorta demedim": sigorta bağlamdan çıkar',
+      (tester) async {
+    await pump(tester);
+    await say(tester, 'hazırlık yapmak istiyorum');
+    await say(tester, 'sigorta demedim');
+    final p = ai.prompts.last;
+    expect(p.toLowerCase().contains('sigorta ve afet sonrası belge'), isFalse);
+  });
+
+  testWidgets('aynı cevap tekrar gelirse bir kez yeniden üretilir',
+      (tester) async {
+    await pump(tester);
+    ai.fixed = 'İstanbul için hava durumunu kontrol ediyorum.';
+    await say(tester, 'hava durumunu öğrenmek istiyorum');
+    expect(ai.prompts, hasLength(1));
+    await say(tester, 'hava nasıl olacak');
+    expect(ai.prompts, hasLength(3));
+    expect(ai.prompts.last, contains('Önceki cevabını tekrarlama'));
+    expect(ai.prompts.first, contains('Telefonda internet yok'));
   });
 
   testWidgets('LLM ile görüşmek istiyorum: sohbet', (tester) async {

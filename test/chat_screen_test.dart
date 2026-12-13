@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:survival_sentinel/models/survey_tree.dart';
 import 'package:survival_sentinel/screens/chat_screen.dart';
+import 'package:survival_sentinel/screens/urgent_screen.dart';
 import 'package:survival_sentinel/services/haven_content.dart';
 
 /// Mock modda anket akışı ve büyük yazı boyutunda taşma kontrolü.
@@ -74,13 +75,27 @@ void main() {
 
         await tapText(tester, find.text('[2] Mahsur kaldım'));
         await settle(tester);
-        // RAG v5: yangın hızlı seçimi onaylı kaynaklı karta (fire_escape)
-        // gider; acil senaryo olduğu için statik acil ekranda açılır.
-        // "Mahsur kaldım": önce odada korunma ve işaret kartı (2026-12-13).
-        expect(find.byKey(const ValueKey('urgent-card-fire_trapped_room_01')),
-            findsOneWidget);
-        expect(find.textContaining('açık renkli bir bez'), findsOneWidget);
-        expect(find.textContaining('Sıcak kapıyı açma'), findsNothing);
+        // 2026-12-13: hızlı seçim acil senaryoya varınca acil ekran
+        // açılmaz; model o senaryonun onaylı kartlarıyla tavsiye verir
+        // (testte demo modu kartı gösterir). "Mahsur kaldım": önce odada
+        // korunma ve işaret kartı.
+        expect(find.byType(UrgentScreen), findsNothing);
+        await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 700)));
+        await settle(tester);
+        // Büyük yazıda liste tembel kurulur: yukarı kaydırarak ara.
+        final bez = find.textContaining('açık renkli bir bez');
+        final list = find
+            .descendant(
+                of: find.byType(ListView).first,
+                matching: find.byType(Scrollable))
+            .first;
+        for (var i = 0; i < 30 && bez.evaluate().isEmpty; i++) {
+          await tester.drag(list, const Offset(0, 250));
+          await tester.pump();
+        }
+        expect(find.textContaining('açık renkli bir bez', skipOffstage: false),
+            findsWidgets);
       });
     }
   }

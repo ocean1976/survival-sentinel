@@ -131,7 +131,7 @@ void main() {
         expect(find.textContaining('Daha fazla ayrıntı'), findsOneWidget);
         await tap(tester, find.textContaining('Ayrıntılı rehberi göster'));
         expect(find.textContaining('TASLAK · İNCELENMEDİ'), findsNothing);
-        expect(find.textContaining('communications.'), findsWidgets);
+        // Bölüm içeriği artık modelin tavsiyesine göre seçiliyor; metin sabit değil.
         expect(find.textContaining('{EMERGENCY_NUMBER}'), findsNothing);
       });
     }

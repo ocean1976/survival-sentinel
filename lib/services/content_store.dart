@@ -9,6 +9,7 @@ import '../models/guide_chunk.dart';
 import '../models/survey_tree.dart';
 import 'health_policy.dart';
 import 'intent_router.dart';
+import 'synonyms.dart';
 
 /// Hangi kartların kullanıcıya açılacağını belirleyen kapı.
 ///
@@ -544,12 +545,27 @@ class ContentStore {
   /// teriminin (tek terimli sorguda o terimin) geçmesi gerekir. BM25 skoru
   /// küçük indekslerde (az onaylı kart) düşük kalır; bu yüzden eşik terim
   /// sayısına dayanır, skor yalnız sıralama ve büyük indekste ek eşiktir.
-  static bool _enough(int matched, int queryTerms, double score, double min) {
+  static bool _enough(int matched, int queryTerms, double score, double min,
+      [Set<String>? q]) {
     if (queryTerms == 0 || matched == 0) return false;
+    // Tek terimli soru yalnız bir konu kelimesiyse ("zelzele", "çadır")
+    // yeterli; "hava" gibi genel bir kelime tek başına kart getirmez.
+    if (queryTerms == 1 && q != null && !q.any(Synonyms.topics.contains)) {
+      return false;
+    }
     final need = queryTerms >= 2 ? 2 : 1;
     if (matched < need) return false;
     return matched >= 3 || score >= min * 0.25;
   }
+
+  static const _stopStems = {
+    'istiy', 'isted', 'ister', 'ogren', 'bilgi', 'bilmi', 'bilme', 'yapma',
+    'yapil', 'yapab', 'yapay', 'lazim', 'gerek', 'durum', 'olurs', 'oldug',
+    'olaca', 'oluyo', 'merak', 'soyle', 'anlat', 'acikl', 'want', 'need',
+    'know', 'learn', 'tell', 'about', 'pleas', 'lutfe', 'bana', 'beni',
+    'senin', 'neler', 'nedir', 'hakki', 'konus', 'nasil', 'neden', 'bunun',
+    'bunla', 'sunla', 'onlar', 'herse', 'birse', 'falan', 'filan',
+  };
 
   static const _stop = {
     've',
@@ -593,11 +609,41 @@ class ContentStore {
     'should',
   };
 
-  static List<String> _tokens(String text) => IntentRouter.normalize(text)
-      .split(' ')
-      .where((t) => t.length > 1 && !_stop.contains(t))
-      .map((t) => t.length > 6 ? t.substring(0, 6) : t) // kaba kök
-      .toList();
+  /// İçerik ve soru için arama terimleri. Eş anlamlılar ([Synonyms])
+  /// tek kanonik köke bağlanır: içerikte kanonik kök terimin yanına
+  /// eklenir, soruda terimin yerine geçer (tek terimli soru tek terim kalır).
+  static List<String> _tokens(String text, {bool query = false}) {
+    final norm = Synonyms.phrases(IntentRouter.normalize(text), replace: query);
+    final out = <String>[];
+    for (final t in norm.split(' ')) {
+      if (t.length < 2 || _stop.contains(t)) continue;
+      final st = Synonyms.stem(t); // kaba kök
+      // Genel fiil ve dolgu kökleri ("istiyorum", "öğrenmek", "durumu")
+      // arama terimi sayılmaz; yoksa her soru rastgele kart getirir.
+      if (_stopStems.contains(st)) continue;
+      final c = Synonyms.canonical(st);
+      if (query) {
+        out.add(c);
+      } else {
+        out.add(st);
+        if (c != st) out.add(c);
+      }
+    }
+    return out;
+  }
+
+  /// Sorunun arama terimleri (eş anlamlılar kanonik köke çevrilmiş).
+  static Set<String> queryTerms(String text) =>
+      _tokens(text, query: true).toSet();
+
+  /// Kartın başlığı veya anahtar kelimeleri bu terimlerden birini içeriyor
+  /// mu (düzeltilen konuyu bağlamdan çıkarmak için).
+  static bool cardMentions(ContentCard c, Set<String> terms) =>
+      _tokens([c.title.joined, ...c.keywords.all].join(' '))
+          .any(terms.contains);
+
+  static bool chunkMentions(GuideChunk c, Set<String> terms) =>
+      _tokens(c.title).any(terms.contains);
 
   /// Onaylı kartlarda BM25. Zayıf eşleşmede boş döner (model uydurmasın).
   List<CardHit> search(
@@ -611,7 +657,7 @@ class ContentStore {
   }) {
     if (_indexed.isEmpty) return const [];
     const k1 = 1.2, b = 0.75;
-    final q = _tokens(query).toSet();
+    final q = _tokens(query, query: true).toSet();
     final n = _indexed.length;
     final hits = <CardHit>[];
     for (var i = 0; i < n; i++) {
@@ -630,8 +676,10 @@ class ContentStore {
             (f * (k1 + 1)) /
             (f + k1 * (1 - b + b * _docLen[i] / (_avgLen == 0 ? 1 : _avgLen)));
       }
-      if (_enough(matched, q.length, score, minScore) ||
-          (relaxed && matched >= 1 && score >= minScore)) {
+      if (_enough(matched, q.length, score, minScore, q) ||
+          (relaxed &&
+              score >= minScore &&
+              q.any((t) => Synonyms.topics.contains(t) && _tf[i][t] != null))) {
         hits.add(CardHit(c, score));
       }
     }
@@ -706,7 +754,7 @@ class _Bm25<T> {
     if (docs.isEmpty) return const [];
     const k1 = 1.2, b = 0.75;
     final avg = _len.reduce((x, y) => x + y) / _len.length;
-    final q = ContentStore._tokens(query).toSet();
+    final q = ContentStore._tokens(query, query: true).toSet();
     final n = docs.length;
     final scored = <MapEntry<T, double>>[];
     for (var i = 0; i < n; i++) {
@@ -721,7 +769,7 @@ class _Bm25<T> {
         final idf = math.log(1 + (n - df + 0.5) / (df + 0.5));
         s += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * _len[i] / avg));
       }
-      if (ContentStore._enough(matched, q.length, s, minScore)) {
+      if (ContentStore._enough(matched, q.length, s, minScore, q)) {
         scored.add(MapEntry(docs[i], s));
       }
     }

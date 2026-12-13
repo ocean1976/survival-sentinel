@@ -12,6 +12,7 @@ import '../models/guide_chunk.dart';
 import '../services/ai_service.dart';
 import '../services/clarifier.dart';
 import '../services/content_safety.dart';
+import '../services/content_store.dart';
 import '../services/follow_up.dart';
 import '../services/guided_flow.dart';
 import '../services/haven_content.dart';
@@ -222,8 +223,8 @@ class _ChatScreenState extends State<ChatScreen> {
 
   void _addMessage(ChatMessage message) {
     // Daktilo: her AI metni sabit hızla yazılır (testte anında).
-    if (message.kind == MessageKind.ai && !TypingText.instant) {
-      message.typingDone = false;
+    if (message.kind == MessageKind.ai) {
+      message.typingDone = TypingText.instant;
     }
     // Kullanıcı yeni bir şey yazdı/seçti: yarım kalan yazıları tamamla ki
     // onun mesajı sırada beklemesin.
@@ -363,7 +364,7 @@ class _ChatScreenState extends State<ChatScreen> {
         _addMessage(ChatMessage.survey(o.node!, (_flow?.picks ?? 0) + 1));
         break;
       case FlowOutcomeKind.urgent:
-        _showUrgent(o.scenarioKey);
+        await _adviseOrUrgent(o.scenarioKey);
         break;
       case FlowOutcomeKind.safeRedirect:
         _addMessage(ChatMessage.ai(_v2.safeRedirect, typingDone: true));
@@ -394,40 +395,9 @@ class _ChatScreenState extends State<ChatScreen> {
         _addMessage(ChatMessage.survey(node, (_flow?.picks ?? 0) + 1));
         break;
       case FlowOutcomeKind.cards:
-        if (!await _usage.canAskQuestion()) {
-          _addMessage(ChatMessage.ai(
-            S.format(S.current.dailyLimitReached,
-                {'limit': UsageService.dailyLimit.toString()}),
-            typingDone: true,
-          ));
-          return;
-        }
-        await _usage.recordQuestion();
-        for (final c in o.cards) {
-          _addMessage(ChatMessage.ai(_cardText(c), typingDone: true));
-        }
-        // Takip: uzun rehber bölümleri (kart hızlı cevap, rehber ayrıntı).
-        final scen = o.scenarioKey;
-        if (scen != null &&
-            _content.store
-                .chunksForScenario(scen,
-                    lang: _lang, stage: _flow?.stage ?? 'unknown')
-                .isNotEmpty) {
-          _addMessage(ChatMessage.survey(
-            SurveyNode(
-              questionTr: V2Strings.tr.morePrompt,
-              questionEn: V2Strings.en.morePrompt,
-              options: [
-                SurveyOption(
-                    labelTr: V2Strings.tr.moreOption,
-                    labelEn: V2Strings.en.moreOption,
-                    answerKey: '${GuidedFlow.prefix}more:$scen'),
-              ],
-              skipAnswerKey: '${GuidedFlow.prefix}done',
-            ),
-            (_flow?.picks ?? 0) + 1,
-          ));
-        }
+        // Akışın sonu: kartlar ekrana kalıp olarak dökülmez; model bu
+        // kartlara dayanarak kullanıcının seçtiği duruma göre anlatır.
+        await _adviseWithCards(o.cards.take(2).toList());
         break;
     }
   }
@@ -487,6 +457,44 @@ class _ChatScreenState extends State<ChatScreen> {
   void _openUrgentScreen([String? scenario, String? lead]) {
     EmergencyButton.open(context, _theme,
         scenarioKey: scenario, leadCardId: lead);
+  }
+
+  /// Hızlı seçim / konu akışı acil bir senaryoya vardı ("sel, evdeyim").
+  /// Kullanıcı tavsiye istiyor: model, o senaryonun onaylı kartlarıyla ve
+  /// seçtiği cevaplarla somut adımları anlatır (telefon testi 2026-12-13:
+  /// "insanlar tavsiye bekliyor, 112'yi ara değil"). Hayati sağlık acili,
+  /// kimyasal maruziyet, su acili, ruhsal kriz ve senaryosuz acil hâlâ
+  /// statik acil ekranına gider.
+  Future<void> _adviseOrUrgent(String? scenario, [String? lead]) async {
+    if (scenario == null || ContentStore.neverInChat.contains(scenario)) {
+      _showUrgent(scenario, lead);
+      return;
+    }
+    final cards = _content.store
+        .urgentCards(
+            scenarioKey: scenario, country: _content.country, lead: lead)
+        .take(2)
+        .toList();
+    if (cards.isEmpty) {
+      _showUrgent(scenario, lead);
+      return;
+    }
+    await _adviseWithCards(cards);
+  }
+
+  /// Hızlı seçim / konu akışının sonu: seçilen durum ve bu kartlarla model
+  /// tavsiyesi (kart metni kalıp olarak gösterilmez, kaynak satırı eklenir).
+  Future<void> _adviseWithCards(List<ContentCard> cards) async {
+    _closeOpenSurvey();
+    _flow?.reset();
+    final topic = _pendingQuestion ?? '';
+    final path = _surveyPath.join(', ');
+    final ask = _lang == 'en'
+        ? 'My situation: $topic${path.isEmpty ? '' : ', $path'}. What should I do right now?'
+        : 'Durumum: $topic${path.isEmpty ? '' : ', $path'}. Şu an ne yapmalıyım?';
+    _lastTopic = '$topic $path'.trim();
+    _situation = _lastTopic;
+    await _answerConversation(ask, _lastTopic!, forcedCards: cards);
   }
 
   void _showUrgent([String? scenario, String? lead]) {
@@ -606,7 +614,7 @@ class _ChatScreenState extends State<ChatScreen> {
       final lead = SurveyTrees.leadCard[answerKey];
       final o = flow.forScenario(v2, lead: lead);
       if (o.kind == FlowOutcomeKind.urgent) {
-        _showUrgent(v2, lead);
+        await _adviseOrUrgent(v2, lead);
         return;
       }
       if (o.kind != FlowOutcomeKind.unavailable) {
@@ -804,7 +812,8 @@ class _ChatScreenState extends State<ChatScreen> {
     setState(() => _selectedPickId = null);
     _addMessage(ChatMessage.user(text));
     await _answerConversation(text, query,
-        offTopic: route.kind == RouteKind.none);
+        offTopic: route.kind == RouteKind.none,
+        exclude: correction ? text : null);
   }
 
   /// Modele giden kaynak metni üst sınırı (4096 token bağlama sistem
@@ -817,7 +826,9 @@ class _ChatScreenState extends State<ChatScreen> {
   /// eklenir; bulunmazsa skill dosyası, o da yoksa genel bilgi
   /// ("KAYNAK DOĞRULAMASI YOK").
   Future<void> _answerConversation(String text, String query,
-      {bool offTopic = false}) async {
+      {bool offTopic = false,
+      String? exclude,
+      List<ContentCard>? forcedCards}) async {
     if (!await _usage.canAskQuestion()) {
       _addMessage(ChatMessage.ai(
         S.format(S.current.dailyLimitReached,
@@ -837,7 +848,7 @@ class _ChatScreenState extends State<ChatScreen> {
       return hits.map((h) => h.card).toList();
     }
 
-    final cards = find(query, 2);
+    final cards = forcedCards != null ? [...forcedCards] : find(query, 2);
     // Önceki durum (ör. "doğada kayboldum") yeni mesajın konusundan
     // farklıysa onun en iyi kartı da bağlamda kalsın: "ulaşamıyorum" diye
     // yazan kişi hâlâ kayıptır, yalnız iletişim kartı yetmez.
@@ -849,7 +860,16 @@ class _ChatScreenState extends State<ChatScreen> {
         cards.add(p.first);
       }
     }
-    final chunks = store.searchChunks(query, lang: _lang, limit: 2);
+    var chunks = store.searchChunks(query, lang: _lang, limit: 2);
+    // Düzeltme ("sigorta demedim"): düzeltilen konunun kart ve bölümleri
+    // bağlama girmesin, model o konuya geri dönmesin.
+    if (exclude != null) {
+      final ex = ContentStore.queryTerms(exclude);
+      cards.removeWhere((c) => ContentStore.cardMentions(c, ex));
+      chunks = chunks
+          .where((c) => !ContentStore.chunkMentions(c, ex))
+          .toList();
+    }
     final skill =
         cards.isEmpty && chunks.isEmpty ? _skillRouter.match(query) : null;
     final parts = <String>[];
@@ -901,7 +921,14 @@ class _ChatScreenState extends State<ChatScreen> {
         history: history,
       );
       final sw = Stopwatch()..start();
-      final response = await _aiService.generateResponse(prompt);
+      var response = await _aiService.generateResponse(prompt);
+      // Döngü koruması: önceki cevabın neredeyse aynısıysa bir kez daha,
+      // tekrar etmemesi söylenerek üretilir.
+      final last = _lastAiText();
+      if (last != null && _similar(response, last)) {
+        response = await _aiService.generateResponse(
+            '$prompt\n\n${_lang == 'en' ? '(Do not repeat your previous answer. Give new, concrete information.)' : '(Önceki cevabını tekrarlama. Yeni ve somut bilgi ver.)'}');
+      }
       sw.stop();
       _lastResponseMs = sw.elapsedMilliseconds;
       await _usage.recordQuestion();
@@ -928,6 +955,27 @@ class _ChatScreenState extends State<ChatScreen> {
       }
       _showError(S.format(S.current.genericError, {'error': e.toString()}));
     }
+  }
+
+  /// Son AI metni (şimdiki kullanıcı mesajından önce).
+  String? _lastAiText() {
+    for (var i = _messages.length - 1; i >= 0; i--) {
+      if (_messages[i].kind == MessageKind.ai) return _messages[i].text;
+    }
+    return null;
+  }
+
+  /// İki cevap kelime kümesi olarak %70'ten fazla örtüşüyor mu.
+  static bool _similar(String a, String b) {
+    Set<String> w(String s) => IntentRouter.normalize(s)
+        .split(' ')
+        .where((t) => t.length > 2)
+        .toSet();
+    final x = w(a), y = w(b);
+    if (x.isEmpty || y.isEmpty) return false;
+    final inter = x.intersection(y).length;
+    final union = x.union(y).length;
+    return inter / union > 0.7;
   }
 
   /// Bulunan rehber bölümleri için "Ayrıntılı rehberi göster" seçeneği.
