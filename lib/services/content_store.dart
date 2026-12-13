@@ -279,6 +279,7 @@ class ContentStore {
     bool forModel = false,
   }) {
     final idx = gate == ContentGate.review ? _chunkPreview : _chunkIndex;
+    final normQuery = IntentRouter.normalize(query);
     final hits = idx.search(query, minScore: minScore, topicSuffices: forModel,
         where: (c) {
       // forModel: yalnız başka dildeki özgün metin (model çevirir); eğitim
@@ -289,6 +290,7 @@ class ContentStore {
         return false;
       }
       if (category != null && c.category != category) return false;
+      if (!subjectAllowed(c.category, normQuery)) return false;
       if (scenarioKey != null && !c.scenarioKeys.contains(scenarioKey)) {
         return false;
       }
@@ -715,9 +717,11 @@ class ContentStore {
     final q = _tokens(query, query: true).toSet();
     final n = _indexed.length;
     final hits = <CardHit>[];
+    final normQuery = IntentRouter.normalize(query);
     for (var i = 0; i < n; i++) {
       final c = _indexed[i];
       if (category != null && c.category != category) continue;
+      if (!subjectAllowed(c.category, normQuery)) continue;
       if (!c.matchesStage(stage) || !c.appliesTo(country)) continue;
       var score = 0.0;
       var matched = 0;
@@ -740,6 +744,21 @@ class ContentStore {
     }
     hits.sort((a, b) => b.score.compareTo(a.score));
     return hits.take(limit).toList();
+  }
+
+  /// Belirli bir özneye ait kategoriler yalnız o özne anılınca gelir
+  /// (telefon testi 2026-12-13: "kayboldum" kayıp evcil hayvan kartını,
+  /// "kimseye ulaşamıyorum" ile birlikte ilk sıraya getiriyordu).
+  static const Map<String, String> _subjectGates = {
+    'pet_safety': r'\b(hayvan\w*|evcil\w*|kedi\w*|kopek\w*|kus\w*|pet\w*|'
+        r'mama\w*|dog\w*|cat\w*|animal\w*)\b',
+    'special_care': r'\b(bebek\w*|cocu\w*|yasli\w*|engelli\w*|hamile\w*|'
+        r'tekerlekli\w*|baby|babies|child\w*|elder\w*|disab\w*|pregnan\w*)\b',
+  };
+
+  static bool subjectAllowed(String? category, String normQuery) {
+    final gate = _subjectGates[category];
+    return gate == null || RegExp(gate).hasMatch(normQuery);
   }
 
   /// Model bağlamı: yalnız onaylı kartlar, veri olarak işaretli.

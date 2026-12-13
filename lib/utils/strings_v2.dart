@@ -6,6 +6,7 @@ class V2Strings {
   final String clarifyPrompt;
   final String emergencyButton;
   final String emergencyButtonShort;
+  final String emergencyIconLabel;
   final String emergencyTitle;
   final String emergencyLead;
 
@@ -41,6 +42,7 @@ class V2Strings {
     required this.clarifyPrompt,
     required this.emergencyButton,
     required this.emergencyButtonShort,
+    required this.emergencyIconLabel,
     required this.emergencyTitle,
     required this.emergencyLead,
     required this.emergencyHint,
@@ -75,6 +77,7 @@ class V2Strings {
     clarifyPrompt: 'Tam olarak hangisi? Bir seçenek işaretle.',
     emergencyButton: 'ACİL YARDIM',
     emergencyButtonShort: 'ACİL\nYARDIM',
+    emergencyIconLabel: 'ACİL',
     emergencyTitle: 'ACİL YARDIM',
     emergencyLead:
         'Siz veya bir başkası ciddi ya da yakın tehlikedeyse önce yerel acil servisi arayın.',
@@ -118,6 +121,7 @@ class V2Strings {
     clarifyPrompt: 'Which one exactly? Mark one option.',
     emergencyButton: 'HELP',
     emergencyButtonShort: 'HELP',
+    emergencyIconLabel: 'HELP',
     emergencyTitle: 'EMERGENCY HELP',
     emergencyLead:
         'If you or someone else is in serious or immediate danger, call local emergency services first.',

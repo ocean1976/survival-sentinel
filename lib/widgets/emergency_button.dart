@@ -10,7 +10,12 @@ import '../utils/theme.dart';
 class EmergencyButton extends StatelessWidget {
   final HavenTheme theme;
   final bool compact;
-  const EmergencyButton({super.key, required this.theme, this.compact = false});
+
+  /// Başlıkta küçük ikon (telefon + "ACİL"): sahip kararı 2026-12-13,
+  /// tam genişlik şerit sohbet alanından yer yiyordu.
+  final bool icon;
+  const EmergencyButton(
+      {super.key, required this.theme, this.compact = false, this.icon = false});
 
   static Future<void> open(BuildContext context, HavenTheme theme,
           {String? scenarioKey, String? leadCardId}) =>
@@ -20,9 +25,57 @@ class EmergencyButton extends StatelessWidget {
         fullscreenDialog: true,
       ));
 
+  Widget _icon(BuildContext context, V2Strings s) {
+    final mq = MediaQuery.of(context);
+    return MediaQuery(
+      data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2)),
+      child: Semantics(
+        button: true,
+        label: s.emergencyTitle,
+        hint: s.emergencyHint,
+        child: Tooltip(
+          message: s.emergencyHint,
+          child: Material(
+            color: const Color(0xFFB3261E),
+            child: InkWell(
+              key: const ValueKey('haven-emergency-button'),
+              onTap: () => open(context, theme),
+              child: Container(
+                width: 46,
+                height: 46,
+                decoration: BoxDecoration(
+                  border: Border.all(color: const Color(0xFF7A1A14), width: 2),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.call, color: Color(0xFFF5EFD8), size: 18),
+                    Text(
+                      s.emergencyIconLabel,
+                      maxLines: 1,
+                      style: const TextStyle(
+                        fontFamily: HavenFonts.stencil,
+                        fontFamilyFallback: HavenFonts.fallback,
+                        color: Color(0xFFF5EFD8),
+                        fontSize: 9,
+                        height: 1.1,
+                        letterSpacing: 1,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = V2Strings.of(S.language.value);
+    if (icon) return _icon(context, s);
     return Semantics(
       button: true,
       label: s.emergencyTitle,

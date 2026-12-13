@@ -185,7 +185,8 @@ void main() {
     await say(tester, 'hava nasıl olacak');
     expect(ai.prompts, hasLength(3));
     expect(ai.prompts.last, contains('Önceki cevabını tekrarlama'));
-    expect(ai.prompts.first, contains('Telefonda internet yok'));
+    // Hava durumu gündelik sohbet yolundan: internet olmadığını söyler.
+    expect(ai.prompts.first, contains('internetin olmadığı'));
   });
 
   testWidgets('sohbette aynı soru tekrarlanmaz (evet döngüsü)', (tester) async {

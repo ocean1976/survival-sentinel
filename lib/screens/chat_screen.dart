@@ -20,6 +20,7 @@ import '../services/health_policy.dart';
 import '../services/intent_router.dart';
 import '../services/skill_router.dart';
 import '../services/small_talk.dart';
+import '../services/synonyms.dart';
 import '../services/usage_service.dart';
 import '../utils/prompt_builder.dart';
 import '../utils/strings.dart';
@@ -714,21 +715,43 @@ class _ChatScreenState extends State<ChatScreen> {
     // "kayboldum" ise süren bir durumdur (sonraki mesajlarda bağlamda kalır).
     final correction = IntentRouter.isCorrection(text);
     final present = IntentRouter.isPresentDanger(text);
+    // Konu kelimesi (eş anlamlı sözlüğü: "stres", "sığınak", "bodrum")
+    // taşıyan mesaj da kendi konusudur: önceki konuyla aranmaz.
+    final hasTopicWord = ContentStore.queryTerms(text)
+        .any(Synonyms.topics.contains);
     final ownTopic = !correction &&
         (route.kind == RouteKind.legacyTree ||
             route.kind == RouteKind.category ||
-            route.kind == RouteKind.clarifyOrUrgent);
+            route.kind == RouteKind.clarifyOrUrgent ||
+            hasTopicWord);
+
+    // Gündelik sohbet / konuşmaya dair soru: kaynaksız sohbet, geçmişle.
+    // Sohbet cevabına verilen kısa onay ("evet", "olur") da sohbette kalır:
+    // önceki AI mesajının teklifini yerine getirir, eski konunun kartlarını
+    // açmaz.
+    final shortAnswer = IntentRouter.normalize(text).split(' ').length <= 2;
+    if (!present &&
+        !correction &&
+        route.kind == RouteKind.none &&
+        !hasTopicWord &&
+        (SmallTalk.isCasual(text) || (shortAnswer && _lastAiCasual()))) {
+      _messageController.clear();
+      _closeOpenSurvey();
+      setState(() => _selectedPickId = null);
+      _addMessage(ChatMessage.user(text));
+      await _answerSmallTalk(text);
+      return;
+    }
     final prevTopic = _lastTopic;
     if (present) _situation = text;
     // Kısa mesaj ("ulaşamıyorum", "yok") önceki konunun devamıdır.
-    final shortReply = IntentRouter.normalize(text).split(' ').length <= 3;
     // Yönlendirici yazım hatasını tanıdıysa ("nekleer" -> nükleer) arama
     // da o konunun kelimesiyle yapılır; yoksa kart bulunmuyordu.
     final topicWord = _categoryWords[route.categoryId] ?? '';
     final String query;
     if (prevTopic != null && correction) {
       query = prevTopic;
-    } else if (prevTopic != null && (!ownTopic || shortReply)) {
+    } else if (prevTopic != null && !ownTopic) {
       query = '$prevTopic $text';
     } else {
       query = '$text $topicWord'.trim();
@@ -815,8 +838,15 @@ class _ChatScreenState extends State<ChatScreen> {
     setState(() => _selectedPickId = null);
     _addMessage(ChatMessage.user(text));
     await _answerConversation(text, query,
-        offTopic: route.kind == RouteKind.none,
-        exclude: correction ? text : null);
+        offTopic: route.kind == RouteKind.none && !hasTopicWord,
+        exclude: correction ? text : null,
+        // Yeni durum ya da yönlendiricinin tanıdığı başka bir tehlike:
+        // önceki durumun kartı taşınmaz. Konu kelimesi tek başına
+        // ("telefon çekmiyor") durumu bitirmez: kişi hâlâ kayıptır.
+        newTopic: present ||
+            route.kind == RouteKind.legacyTree ||
+            _hazardCategories.contains(route.categoryId),
+        category: ownTopic ? route.categoryId : null);
   }
 
   /// Kategori -> arama kelimesi (eş anlamlı sözlüğündeki kanonik kelime).
@@ -850,6 +880,8 @@ class _ChatScreenState extends State<ChatScreen> {
   Future<void> _answerConversation(String text, String query,
       {bool offTopic = false,
       String? exclude,
+      bool newTopic = false,
+      String? category,
       List<ContentCard>? forcedCards}) async {
     if (!await _usage.canAskQuestion()) {
       _addMessage(ChatMessage.ai(
@@ -860,21 +892,44 @@ class _ChatScreenState extends State<ChatScreen> {
       return;
     }
     final store = _content.store;
-    List<ContentCard> find(String q, int limit) {
-      var hits = store.search(q, country: _content.country, limit: limit);
-      // Tek güçlü terim ("nükleer savaş çıkarsa"): gevşek arama.
-      if (hits.isEmpty) {
-        hits = store.search(q,
+    List<ContentCard> find(String q, int limit, {String? category}) {
+      // Yönlendirici konuyu tanıdıysa ("sel geldi" -> sel) önce o konunun
+      // kartları: "kayıp" kelimesi kayıp evcil hayvan kartını getiriyordu.
+      // Konunun en iyi kartı önce, kalan yer genel aramadan ("nükleer
+      // hazırlık + çöp poşeti" afet çantası kartını da bulsun).
+      final first = category == null
+          ? const <CardHit>[]
+          : store.search(q,
+              category: category, country: _content.country, limit: 1);
+      var hits = [
+        ...first,
+        ...store
+            .search(q, country: _content.country, limit: limit + 1)
+            .where((h) => !first.any((f) => f.card.cardId == h.card.cardId)),
+      ].take(limit).toList();
+      // Tek güçlü terim ("nükleer savaş çıkarsa") ya da eksik sonuç:
+      // gevşek aramayla tamamlanır ("kayboldum ve kimseye ulaşamıyorum"
+      // yalnız iletişim kartını buluyordu, kaybolma kartı gevşekte).
+      if (hits.length < limit) {
+        final more = store.search(q,
             country: _content.country, limit: limit, relaxed: true);
+        hits = [
+          ...hits,
+          ...more.where((m) => !hits.any((h) => h.card.cardId == m.card.cardId)),
+        ].take(limit).toList();
       }
       return hits.map((h) => h.card).toList();
     }
 
-    final cards = forcedCards != null ? [...forcedCards] : find(query, 2);
+    final cards = forcedCards != null
+        ? [...forcedCards]
+        : find(query, 2, category: category);
     // Önceki durum (ör. "doğada kayboldum") yeni mesajın konusundan
     // farklıysa onun en iyi kartı da bağlamda kalsın: "ulaşamıyorum" diye
     // yazan kişi hâlâ kayıptır, yalnız iletişim kartı yetmez.
-    final prev = _situation;
+    // Yalnız devam mesajında: yeni konu ("sel geldi", "deprem anında ne
+    // yapmalıyım") eski durumun kartını taşımaz.
+    final prev = newTopic ? null : _situation;
     if (prev != null && !query.contains(prev)) {
       final p = find(prev, 1);
       if (p.isNotEmpty && !cards.any((c) => c.cardId == p.first.cardId)) {
@@ -1014,6 +1069,21 @@ class _ChatScreenState extends State<ChatScreen> {
     return last != null && _similar(idea, last)
         ? S.current.smallTalkFallback
         : idea;
+  }
+
+  /// Başka bir tehlike: önceki durumun (ör. kayboldum) kartı taşınmaz.
+  /// İletişim, ev, hazırlık gibi konular durumu bitirmez.
+  static const Set<String> _hazardCategories = {
+    'nuclear', 'fallout', 'chemical', 'earthquake', 'fire',
+    'flood_tsunami', 'severe_weather',
+  };
+
+  /// Son AI mesajı sohbet (kaynaksız) cevabı mıydı.
+  bool _lastAiCasual() {
+    for (var i = _messages.length - 1; i >= 0; i--) {
+      if (_messages[i].kind == MessageKind.ai) return _messages[i].casual;
+    }
+    return false;
   }
 
   /// Son AI metni (şimdiki kullanıcı mesajından önce).
@@ -1295,9 +1365,8 @@ class _ChatScreenState extends State<ChatScreen> {
                   children: [
                     _buildHeader(),
                     HazardStripe(colorA: t.hazardA, colorB: t.hazardB),
-                    // Dar ekranda ACİL YARDIM tam genişlik şerit (başlıkta
-                    // yer yok); geniş ekranda başlıkta düğme.
-                    if (!wide) EmergencyBar(theme: t),
+                    // ACİL YARDIM başlıkta: dar ekranda küçük ikon, geniş
+                    // ekranda yazılı düğme (sahip kararı 2026-12-13).
                     if (_mockMode) _buildMockBanner(),
                     if (!_mockMode && _isModelLoaded) _buildAIActiveBanner(),
                     Expanded(
@@ -1620,6 +1689,15 @@ class _ChatScreenState extends State<ChatScreen> {
     final t = _theme;
     final f = S.field;
     final sub = f.headerSub;
+    // Başlık düğmeleri sabit yükseklikte; büyük yazıda (x2) satır taşmasın
+    // diye ölçek 1.3 ile sınırlı (sohbet metni tam ölçekte kalır).
+    final mq = MediaQuery.of(context);
+    return MediaQuery(
+        data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.3)),
+        child: _headerBox(t, f, sub));
+  }
+
+  Widget _headerBox(HavenTheme t, FieldStrings f, String sub) {
     return AnimatedContainer(
       duration: _modeTransition,
       decoration: BoxDecoration(
@@ -1719,10 +1797,10 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ),
           ),
-          if (MediaQuery.sizeOf(context).width >= _wideBreakpoint) ...[
-            const SizedBox(width: 8),
-            EmergencyButton(theme: t),
-          ],
+          const SizedBox(width: 8),
+          MediaQuery.sizeOf(context).width >= _wideBreakpoint
+              ? EmergencyButton(theme: t)
+              : EmergencyButton(theme: t, icon: true),
           const SizedBox(width: 8),
           _buildSOSButton(),
         ],

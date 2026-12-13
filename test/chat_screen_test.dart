@@ -129,7 +129,8 @@ void main() {
     await tapText(tester, find.text('[0] bilmiyorum, geç'));
     await settle(tester);
     // lost -> ilk seçenek "Az önce fark ettim" -> lost_fresh
-    expect(find.text('ACİL'), findsOneWidget);
+    // Başlıktaki ACİL ikonu + cevaptaki ACİL bloğu.
+    expect(find.text('ACİL'), findsNWidgets(2));
     expect(find.textContaining(SurveyTrees.answers['lost_fresh']!.important),
         findsOneWidget);
   });
