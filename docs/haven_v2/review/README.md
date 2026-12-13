@@ -48,3 +48,26 @@ kalma (`tools/review/add_detail_cards_2.py`, kaynak NWS03-05, CDC21, CDC30,
 NHTSA01). Ayrıntılı kartlar artık her senaryoda genel karttan önce sıralanır.
 Orman yangını için okunabilir ayrıntılı kaynak bulunamadı (ready.gov sayfası
 açılmadı, CDC20 yalnız duman/hava önerisi veriyor); genel kart kaldı.
+
+## CERT Afet Ekleri (FEMA 2019), 2026-12-13
+
+Sahip: "Konuştuğumuz kaynağın 2. kitabını detaylı şekilde ekleyelim", metne
+dokunmadan, tıbbi kısımlar hariç, eğitimli gönüllü kısımları DİKKAT etiketli.
+Kararlar Claude ön incelemesi, sahip yetkisiyle. Araç:
+`pdftotext <pdf> /tmp/annex.txt && python3 -I tools/review/import_cert_annexes.py /tmp/annex.txt`,
+kayıt `cert_annexes_2026-12-13.json` (her çıkarılan metin tek tek yazılı).
+
+- 13 afet, 106 İngilizce bölüm (`cert.*`, kaynak `CERTHA`). Metin aynen; yalnız
+  satır sonları birleştirildi, madde işaretleri "- " oldu.
+- Çıkarılanlar: sıcak krampı / bitkinliği / çarpması müdahalesi, donma ve
+  hipotermi müdahalesi, çığdan kurtarılanın tedavisi (tıbbi); büyüklük,
+  Mercalli, Saffir-Simpson, Fujita, çığ tehlike tabloları ve mit/gerçek
+  tabloları (PDF'ten bozuk çıkıyor, eylem içermiyor).
+- `cross_locale: true`: Türkçe kullanıcıya doğrudan gösterilmez, modelin
+  bağlamına girer, model Türkçe anlatır. Eşleşme eş anlamlı sözlükle.
+- `tier: trained` (çığ anında ekipmanla hareket): DİKKAT başlıklı, modele
+  gitmez, yalnız ayrıntılı rehberde.
+- Federal metinde kelime sezgisi yanlış alarm verdiği için ("explosive
+  eruptions ... spreading") `verbatim_federal_text` + güvenlik onaylı +
+  federal kaynaklı bölümler zararlı-içerik sezgisinden muaf; talimat
+  enjeksiyonu kontrolü sürer.

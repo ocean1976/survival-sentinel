@@ -50,7 +50,9 @@ class Synonyms {
     'firtina': ['bora', 'lodos', 'saganak', 'storm', 'thunderstorm', 'gale'],
     'yildirim': ['simsek', 'yildirim carpmasi', 'lightning', 'thunder'],
     'heyelan': ['toprak kaymasi', 'camur akmasi', 'landslide', 'mudslide'],
-    'cig': ['kar kaymasi', 'avalanche'],
+    'cig': ['kar kaymasi', 'avalanche', 'avalanches'],
+    'yanardag': ['volkan', 'volkanik', 'lav', 'patlama yapan dag', 'volcano',
+        'volcanic', 'lava', 'eruption', 'lahar', 'tephra'],
     'nukleer': [
       'atom', 'atom bombasi', 'nukleer savas', 'nukleer saldiri', 'nuke',
       'nuclear', 'atomic', 'nuclear war', 'nuclear attack',
@@ -183,8 +185,7 @@ class Synonyms {
   /// eşleşmeye yetenler. "hava", "durum" gibi genel kelimeler değil.
   static final Set<String> topics = {
     for (final k in groups.keys)
-      if (!IntentRouter.normalize(k).contains(' '))
-        stem(IntentRouter.normalize(k)),
+      stem(IntentRouter.normalize(k).replaceAll(' ', '')),
   };
 
   /// Kökün kanonik karşılığı; yoksa kendisi.

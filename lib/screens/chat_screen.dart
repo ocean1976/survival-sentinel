@@ -861,6 +861,11 @@ class _ChatScreenState extends State<ChatScreen> {
       }
     }
     var chunks = store.searchChunks(query, lang: _lang, limit: 2);
+    // Model için ek kaynak: kullanıcının dilinde olmasa da onaylı özgün
+    // metin (ör. FEMA CERT kitabı, İngilizce). Kullanıcıya gösterilmez,
+    // model kendi dilinde anlatır.
+    var modelChunks =
+        store.searchChunks(query, lang: _lang, limit: 2, forModel: true);
     // Düzeltme ("sigorta demedim"): düzeltilen konunun kart ve bölümleri
     // bağlama girmesin, model o konuya geri dönmesin.
     if (exclude != null) {
@@ -869,14 +874,24 @@ class _ChatScreenState extends State<ChatScreen> {
       chunks = chunks
           .where((c) => !ContentStore.chunkMentions(c, ex))
           .toList();
+      modelChunks = modelChunks
+          .where((c) => !ContentStore.chunkMentions(c, ex))
+          .toList();
     }
-    final skill =
-        cards.isEmpty && chunks.isEmpty ? _skillRouter.match(query) : null;
+    // Kart + kendi dilinde bölüm yeterliyse ek özgün metin bir tane yeter.
+    if (cards.isNotEmpty || chunks.isNotEmpty) {
+      modelChunks = modelChunks.take(1).toList();
+    }
+    final skill = cards.isEmpty && chunks.isEmpty && modelChunks.isEmpty
+        ? _skillRouter.match(query)
+        : null;
     final parts = <String>[];
     final cardCtx = store.approvedContext(cards, _lang,
         emergencyNumber: _emergencyNumber);
     if (cardCtx.isNotEmpty) parts.add(cardCtx);
-    for (final c in chunks) {
+    for (final c in [...chunks, ...modelChunks]) {
+      // Eğitim gerektiren (DİKKAT) bölüm yalnız ayrıntılı rehberde.
+      if (c.trainedOnly) continue;
       parts.add(_chunkText(c));
     }
     var ctx = parts.join('\n\n');
@@ -887,7 +902,9 @@ class _ChatScreenState extends State<ChatScreen> {
         ? store.sourceLine(cards.first, _lang)
         : chunks.isNotEmpty
             ? store.chunkSourceLine(chunks.first, _lang)
-            : null;
+            : modelChunks.isNotEmpty
+                ? store.chunkSourceLine(modelChunks.first, _lang)
+                : null;
     // Hayatta kalma dışı sohbet (kaynak yok, konu yok): düz sohbet balonu,
     // "kaynak doğrulaması yok" damgası ve not olmadan.
     final casual = offTopic && ctx.isEmpty && skill == null;
@@ -900,7 +917,9 @@ class _ChatScreenState extends State<ChatScreen> {
           ? _cardText(cards.first)
           : chunks.isNotEmpty
               ? _chunkText(chunks.first)
-              : (skill?.body ?? S.current.mockResponseNoSkill);
+              : modelChunks.isNotEmpty
+                  ? _chunkText(modelChunks.first)
+                  : (skill?.body ?? S.current.mockResponseNoSkill);
       await _mockPause();
       await _usage.recordQuestion();
       await _syncUsage();

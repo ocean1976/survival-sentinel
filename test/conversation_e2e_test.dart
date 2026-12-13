@@ -194,4 +194,16 @@ void main() {
     expect(ai.prompts, hasLength(1));
     expect(ai.prompts.last, contains('seninle sohbet ediyor'));
   });
+
+  testWidgets('CERT kitabı: Türkçe soruya İngilizce özgün bölüm bağlamda',
+      (tester) async {
+    await pump(tester);
+    await say(tester, 'yanardağ patlarsa ne yapmalıyım');
+    expect(ai.prompts, hasLength(1));
+    expect(ai.prompts.last, contains('CERT VOLCANO'));
+    expect(ai.prompts.last, contains('FEMA'));
+    // Eğitim gerektiren (DİKKAT) bölüm modele gitmez.
+    await say(tester, 'çığ altında kaldım');
+    expect(ai.prompts.last.contains('DİKKAT, EĞİTİMLİ'), isFalse);
+  });
 }

@@ -23,12 +23,19 @@ String asDrafts(String raw) => jsonEncode([
         }..remove('reviews')
     ]);
 
+/// v3 + v5 paketi: CERT kitabı bölümleri (cert.*, 2026-12-13) ayrı bir
+/// kaynaktır, kendi testi var (test/cert_annexes_test.dart).
+String packageChunks() => jsonEncode([
+      for (final c in jsonDecode(read('assets/haven/rag_chunks.json')) as List)
+        if (!(c['chunk_id'] as String).startsWith('cert.')) c
+    ]);
+
 /// [real] true ise paketteki gerçek onaylar kullanılır.
 ContentStore loadStore(ContentGate gate, {bool real = false}) {
   final s = ContentStore(gate: gate);
   s.loadSources(read('assets/haven/sources.csv'));
   final cards = read('assets/haven/cards.json');
-  final chunks = read('assets/haven/rag_chunks.json');
+  final chunks = packageChunks();
   s.loadCardsJson(real ? cards : asDrafts(cards));
   s.loadChunksJson(real ? chunks : asDrafts(chunks));
   s.addLegacyAnswers();
@@ -85,7 +92,7 @@ void main() {
                   as List)
               .where((c) => !HealthPolicy.categories.contains(c['category']))
               .toList();
-      expect(jsonDecode(read('assets/haven/rag_chunks.json')), docs);
+      expect(jsonDecode(packageChunks()), docs);
       expect(
           read('assets/haven/sources.csv'),
           read('docs/haven_v2/knowledge_v3/SOURCES_EXPANDED.csv')

@@ -218,7 +218,14 @@ class ContentStore {
       rejected.add(RejectedCard(c.chunkId, 'instruction-like text'));
       return;
     }
-    if (IntentRouter.isHarmfulRequest(c.body)) {
+    // Kelime sezgisi ("explosive eruptions ... spreading", "carbon monoxide
+    // poisoning ... build-up") federal afet metninde yanlış alarm verir;
+    // aynen alınmış ve güvenlik incelemesi yapılmış federal metin bu
+    // sezgiden muaf (talimat enjeksiyonu kontrolü yine geçerli).
+    final reviewedFederal = c.sectionKind == 'verbatim_federal_text' &&
+        c.reviews.safety &&
+        c.sourceIds.every((id) => source(id)?.reuseStatus == 'federal_candidate');
+    if (!reviewedFederal && IntentRouter.isHarmfulRequest(c.body)) {
       rejected.add(RejectedCard(c.chunkId, 'operational/technical content'));
       return;
     }
@@ -269,10 +276,18 @@ class ContentStore {
     String stage = 'unknown',
     int limit = 2,
     double minScore = 1.0,
+    bool forModel = false,
   }) {
     final idx = gate == ContentGate.review ? _chunkPreview : _chunkIndex;
-    final hits = idx.search(query, minScore: minScore, where: (c) {
-      if (c.locale != lang) return false;
+    final hits = idx.search(query, minScore: minScore, topicSuffices: forModel,
+        where: (c) {
+      // forModel: yalnız başka dildeki özgün metin (model çevirir); eğitim
+      // gerektiren bölümler ilk cevaba girmez.
+      if (forModel) {
+        if (!c.crossLocale || c.locale == lang || c.trainedOnly) return false;
+      } else if (c.locale != lang) {
+        return false;
+      }
       if (category != null && c.category != category) return false;
       if (scenarioKey != null && !c.scenarioKeys.contains(scenarioKey)) {
         return false;
@@ -283,14 +298,54 @@ class ContentStore {
       }
       return c.matchesStage(stage);
     });
+    var ranked = hits;
+    if (forModel) {
+      // Yabancı dildeki metinde çoğu zaman yalnız konu kelimesi eşleşir; o
+      // durumda kısa "genel bakış" bölümleri öne çıkmasın: sorunun aşamasına
+      // (hazırlık / şu an / sonrası) uyan, eylem içeren bölüm önce.
+      final want = queryStage(query);
+      final topics =
+          queryTerms(query).where(Synonyms.topics.contains).toSet();
+      int rank(GuideChunk c) {
+        final onTopic = topics.isEmpty || chunkMentions(c, topics);
+        final stage = c.stages.contains(want)
+            ? 0
+            : c.stages.isNotEmpty
+                ? 1
+                : 2;
+        return (onTopic ? 0 : 3) + stage;
+      }
+      final idx = {for (var i = 0; i < hits.length; i++) hits[i]: i};
+      ranked = [...hits]..sort((a, b) {
+          final r = rank(a).compareTo(rank(b));
+          return r != 0 ? r : idx[a]!.compareTo(idx[b]!);
+        });
+    }
     final seen = <String>{};
     final out = <GuideChunk>[];
-    for (final h in hits) {
+    for (final h in ranked) {
       if (!seen.add(h.contentSha256 ?? h.canonicalId)) continue;
       out.add(h);
       if (out.length >= limit) break;
     }
     return out;
+  }
+
+  /// Sorunun aşaması: 'prep' (hazırlık, "olursa"), 'after' (sonrası) ya da
+  /// 'now' (varsayılan: şu an ne yapmalı).
+  static String queryStage(String query) {
+    final q = IntentRouter.normalize(query);
+    if (RegExp(r'\b(sonra\w*|gecti\w*|bitti\w*|dindi\w*|after|aftermath|'
+            r'once\s+over|cleanup|temizl\w*|eve don\w*)\b')
+        .hasMatch(q)) {
+      return 'after';
+    }
+    if (RegExp(r'\b(hazirl\w*|hazir\w*|olursa|olsa|oncede\w*|onlem\w*|'
+            r'gelirse|cikarsa|prepar\w*|before|plan\w*|kit|canta\w*)\b')
+        .hasMatch(q)) {
+      return 'prep';
+    }
+    return 'now';
   }
 
   /// Senaryonun ayrıntılı bölümleri (sorgusuz): en dar eşleşen bölüm önce.
@@ -749,8 +804,12 @@ class _Bm25<T> {
     _len.add(tokens.length);
   }
 
+  /// [topicSuffices]: soru başka dildeki özgün metinde aranırken fiiller
+  /// ("patlarsa") eşleşmez; eşleşen bir konu terimi ("yanardağ") yeter.
   List<T> search(String query,
-      {required bool Function(T) where, double minScore = 1.0}) {
+      {required bool Function(T) where,
+      double minScore = 1.0,
+      bool topicSuffices = false}) {
     if (docs.isEmpty) return const [];
     const k1 = 1.2, b = 0.75;
     final avg = _len.reduce((x, y) => x + y) / _len.length;
@@ -761,15 +820,18 @@ class _Bm25<T> {
       if (!where(docs[i])) continue;
       var s = 0.0;
       var matched = 0;
+      var topic = false;
       for (final t in q) {
         final f = _tf[i][t];
         if (f == null) continue;
         matched++;
+        if (Synonyms.topics.contains(t)) topic = true;
         final df = _df[t]!;
         final idf = math.log(1 + (n - df + 0.5) / (df + 0.5));
         s += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * _len[i] / avg));
       }
-      if (ContentStore._enough(matched, q.length, s, minScore, q)) {
+      if (ContentStore._enough(matched, q.length, s, minScore, q) ||
+          (topicSuffices && topic)) {
         scored.add(MapEntry(docs[i], s));
       }
     }
