@@ -28,7 +28,10 @@ String asDrafts(String raw) => jsonEncode([
 String packageChunks() => jsonEncode([
       for (final c in jsonDecode(read('assets/haven/rag_chunks.json')) as List)
         if (!(c['chunk_id'] as String).startsWith('cert.') &&
-            !(c['chunk_id'] as String).startsWith('atp.'))
+            !(c['chunk_id'] as String).startsWith('atp.') &&
+            !(c['chunk_id'] as String).startsWith('fm34.') &&
+            !(c['chunk_id'] as String).startsWith('fema2064.') &&
+            !(c['chunk_id'] as String).startsWith('bsa1911.'))
           c
     ]);
 

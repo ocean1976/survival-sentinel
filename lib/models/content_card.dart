@@ -365,6 +365,7 @@ class SourceRecord {
 
   static const knownReuse = {
     'federal_candidate',
+    'public_domain',
     'summary_only_candidate',
     'reference_only',
     'retrieval_check_needed',

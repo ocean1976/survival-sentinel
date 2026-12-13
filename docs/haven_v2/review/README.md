@@ -90,3 +90,31 @@ kayıt `atp_3_50_21_2026-12-13.json`. 122 İngilizce bölüm (`atp.*`, kaynak
   ve bozuk tablolar.
 - DİKKAT (modele gitmez, yalnız ayrıntılı rehber): bitkiden su, avlanma ve
   tuzak, hayvan kesme / kuş / böcek / sürüngen / balık / kabuklu, su geçişleri.
+
+## 2026-12-13 ek el kitapları (sahip yükledi)
+
+Yöntem kararı: metin aynen, bölüm bölüm, kelime araması (BM25 + eş anlamlı
+sözlük). Vektör yok: telefona ayrı bir gömme modeli (yüzlerce MB) ve indeks
+ekler; bu boyutta kelime araması yetiyor. Toplam ek: yaklaşık 160 KB JSON.
+
+- FM 3-4 NBC Protection (1992, C2 1996): Dist A. Yalnız 4. bölümün sivile
+  uygun nükleer korunma kısımları (arazi, sığınak, toprak kalkanı, binalar,
+  EMP, patlama anı ve sonrası): 11 bölüm `fm34.*`. Teçhizat, MOPP, biyolojik
+  (sağlık), yaralılar, araç/uçak, sis perdesi alınmadı. Araç
+  `import_fm_3_4.py`, kayıt `fm_3_4_2026-12-13.json`.
+- FM 3-25.26 Map Reading (2005, C1 2006): "U.S. Government agencies and their
+  contractors only". ALINMADI.
+- FEMA P-2064 Are You Ready? (2020): federal eser. 32 bölüm `fema2064.*`.
+  Pandemi, sıcak çarpması belirti/tedavisi, ilaç, yaralı tedavisi, sigorta,
+  federal yardım, dolandırıcılık hattı, kriz danışmanlığı alınmadı. Araç
+  `import_fema_p2064.py` (pdfplumber ile sütun sütun okur).
+- Boy Scout Handbook (1911): kamu malı. Yalnız 2 zamansız kısım
+  (saatle yön bulma, ormanda kaybolunca), eski kalıplaşmış ifade içeren 3 cümle
+  çıkarıldı. Araç `import_bsa_1911.py`.
+- LDS Preparedness Manual: telifli yazıların derlemesi, "never for commercial
+  gain". ALINMADI.
+- Canadian Military Fieldcraft (B-GL-392-009): Crown copyright, içerik askerî
+  taktik (düşman bulma, hedef). ALINMADI.
+- ABD metinlerindeki "9-1-1", modele ve ekrana kullanıcının seçtiği ülkenin
+  acil numarası olarak gider (GuideChunk.display).
+

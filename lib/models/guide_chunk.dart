@@ -134,8 +134,11 @@ class GuideChunk {
     buf.writeln(title.toUpperCase());
     buf.writeln();
     // Kaynak metinde kalan "?." / "!." gibi çift noktalama ekranda düzelir.
-    buf.writeln(body.trim().replaceAllMapped(
-        RegExp(r'([?!])\.'), (m) => m.group(1)!));
+    // ABD kaynaklarındaki "9-1-1" kullanıcının ülkesinin numarası olur.
+    buf.writeln(body
+        .trim()
+        .replaceAllMapped(RegExp(r'([?!])\.'), (m) => m.group(1)!)
+        .replaceAll(RegExp(r'\b9-1-1\b|\b911\b'), '{EMERGENCY_NUMBER}'));
     if (sourceLine != null) {
       buf.writeln();
       buf.writeln(sourceLine);

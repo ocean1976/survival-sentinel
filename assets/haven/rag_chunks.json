@@ -23359,6 +23359,2236 @@
     "retrieval_mode": "lexical_index"
   },
   {
+    "chunk_id": "fm34.nuclear.terrain_use.en",
+    "canonical_chunk_id": "fm34.nuclear.terrain_use",
+    "section_id": "fm34.nuclear.terrain_use",
+    "category": "nuclear",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "Army NBC Protection, Nuclear: Terrain Use",
+    "body": "Terrain Use\nBy knowing how terrain affects nuclear weapons, soldiers can greatly reduce the risk of becoming casualties. With training and practice, they can learn to recognize defensive positions that will give them optimum protection against a nuclear blast.\nHills and Mountains\nReverse slopes of hills and mountains give some nuclear protection. Heat and light from the fireball of a nuclear blast and the initial radiation tend to be absorbed by hills and mountains. What is not absorbed deflects above the soldiers because of the slope.\nDepressions and Obstructions\nThe use of gullies, ravines, ditches, natural depressions, fallen trees, and caves can reduce nuclear casualties (see Figure 4-1). However, predicting the actual point of an enemy attack of a nuclear weapon is almost impossible. A friendly strike provides the soldier more time to prepare. The best protection remains an area below ground with some sort of overhead cover.",
+    "word_count": 148,
+    "scenario_keys": [
+      "nuclear_safety",
+      "nuclear_prepare"
+    ],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FM34NBC",
+    "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FM34NBC",
+        "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+        "title": "FM 3-4 NBC Protection (US Army / USMC, 1992, C2 1996)",
+        "publisher": "US Army",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_text",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "12455465f06a138de8afffcdabb65b9369f2993acdef6cfe74392bd4d3a466e4",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fm34.nuclear.shelter_selection.1.en",
+    "canonical_chunk_id": "fm34.nuclear.shelter_selection.1",
+    "section_id": "fm34.nuclear.shelter_selection.1",
+    "category": "nuclear",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "Army NBC Protection, Nuclear: Shelter Selection (1/3)",
+    "body": "Actions Before an Attack\nThe actions taken before an attack are most critical because they will increase the unit's survivability to the greatest possible extent. These actions range from selecting the right shelters, fortifying those shelters, and protecting vital equipment, to using equipment to increase survivability. These actions and good prior planning will increase unit survivability.\nShelter Selection\nWhenever the tactical situation permits, prepare unit defensive positions. These vary from individual fighting positions to improved defensive positions. In a nuclear environment, fighting positions and improved positions protect against nuclear effects. Primary concern should be shielding from gamma and neutron radiation. Gamma radiation protection requires thick layers of dense or heavy shielding material. Examples are lead, iron, and stone. On the other hand, light, hydrogen-based material gives good neutron radiation protection. Examples are water, paraffin, and oil. These materials absorb neutrons, and additional gamma radiation results. Shielding must be provided against this secondary radiation. Generally, the thicker the layers of each type of shielding material, the better the overall radiation protection. The next paragraphs discuss protection against nuclear effects.\nFoxholes\nDigging in provides the best nuclear defense. This is because earth is a good shielding material. A well-constructed fighting position gives excellent protection against initial nuclear effects. It can also reduce residual radiation (fallout). Figure 4-2 shows examples of fighting positions that give good protection.\nSoldiers must harden their foxholes/fighting positions against the blast wave as time permits. Lining or revetting foxholes can significantly increase survivability and decrease the size of the opening into the position. Smaller openings allow entry of less initial and residual radiation. However, many metal surfaces are good thermal reflectors. Cover these surfaces to prevent increased danger of burns from the heat of nuclear blasts. The smaller the foxhole opening, the better. Most of the gamma radiation in the bottom of a foxhole enters in through the opening. The smaller opening of a one-person foxhole reduces gamma radiation two to four times below the amount a two-person foxhole allows to enter.",
+    "word_count": 334,
+    "scenario_keys": [
+      "nuclear_safety",
+      "nuclear_prepare"
+    ],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FM34NBC",
+    "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FM34NBC",
+        "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+        "title": "FM 3-4 NBC Protection (US Army / USMC, 1992, C2 1996)",
+        "publisher": "US Army",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_text",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "276cfd367d56f2c17e3d8ada7487521decae82d417faa89812ceb6af62ad5f58",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fm34.nuclear.shelter_selection.2.en",
+    "canonical_chunk_id": "fm34.nuclear.shelter_selection.2",
+    "section_id": "fm34.nuclear.shelter_selection.2",
+    "category": "nuclear",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "Army NBC Protection, Nuclear: Shelter Selection (2/3)",
+    "body": "A deep fighting position or foxhole gives more radiation protection than a shallow one. It places a greater thickness of shielding material or earth between the occupant(s) and the nuclear detonation. Therefore, it provides greater reduction of initial radiation from entering the hole. In a two-person fighting position, radiation reduces by a factor of two for each 16 inches of foxhole depth. Therefore, a fighting position at depth of 4 feet provides six to eight times the protection than a shallow one. Thermal radiation can reach soldiers in foxholes by line-of-sight exposure or by reflection off the sides. Use dark, rough materials to cover potential reflecting surfaces and as protective cover for soldiers and equipment. Examples are wool (such as blankets) and canvas (such as shelter halves). Remember that thermal exposure may still burn or char these materials. Avoid direct contact with them. Do not use ponchos or other rubber or plastic materials alone as foxhole covers. These items might melt and cause burns. Simply covering a foxhole with ordinary metal screening material blocks the thermal radiation by about 50 percent. Use this screening for thermal protection without entirely blocking soldiers' view through ports. Soldiers must cover exposed portions, and they must keep low. Keeping low reduces thermal exposure just as it reduces nuclear radiation exposure.\nField-Expedient Overhead Cover\nAn overhead covering of earth or other material reduces exposure to thermal and initial nuclear radiation and fallout. Overhead covering helps prevent collapse. It also provides missile protection.\nBeware of poorly constructed overhead cover. The cover must be strong enough to withstand the blast wave. Figure 4-3 shows some examples of good field-expedient overhead cover. Use U-shaped metal pickets, timbers, or certain fabrics, and overlay them with sandbags or earth. Ammunition boxes filled with earth also make good cover. In constructing effective overhead cover, remember the following:\n- Choose dense covering materials.\n- Cover in depth.\n- Provide strong supports.\n- Cover as much of the opening as possible.",
+    "word_count": 328,
+    "scenario_keys": [
+      "nuclear_safety",
+      "nuclear_prepare"
+    ],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FM34NBC",
+    "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FM34NBC",
+        "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+        "title": "FM 3-4 NBC Protection (US Army / USMC, 1992, C2 1996)",
+        "publisher": "US Army",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_text",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "261eced30911f1d83269b13ab06c6bbf9e83da6a7ee8f373e4f46979beca439c",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fm34.nuclear.shelter_selection.3.en",
+    "canonical_chunk_id": "fm34.nuclear.shelter_selection.3",
+    "section_id": "fm34.nuclear.shelter_selection.3",
+    "category": "nuclear",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "Army NBC Protection, Nuclear: Shelter Selection (3/3)",
+    "body": "A vehicle provides expedient overhead cover. A simple and fast method is to drive a vehicle over the top of a foxhole (Figure 4-4). A heavy armored vehicle is better than a wheeled vehicle (of course, being inside an armored vehicle is even better). As with any type of overhead cover, initial radiation can still enter the fighting position through the earth sides or the openings in the sides of the vehicle (between treads, road wheels, and tires). If time allows, use sandbags to cover these openings. Remember, the vehicle is not a good neutron shield. Also, the blast wave may violently displace the vehicle and collapse a foxhole.",
+    "word_count": 109,
+    "scenario_keys": [
+      "nuclear_safety",
+      "nuclear_prepare"
+    ],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FM34NBC",
+    "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FM34NBC",
+        "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+        "title": "FM 3-4 NBC Protection (US Army / USMC, 1992, C2 1996)",
+        "publisher": "US Army",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_text",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "153e96e53ac29af78be0fce72bca381b28547dc9a6926b93a84cb48cac27c44b",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fm34.nuclear.earth_shielding.1.en",
+    "canonical_chunk_id": "fm34.nuclear.earth_shielding.1",
+    "section_id": "fm34.nuclear.earth_shielding.1",
+    "category": "nuclear",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "Army NBC Protection, Nuclear: Earth Shielding (1/2)",
+    "body": "Earth-Shielded Positions\nWell-constructed fighting positions and bunkers can provide excellent protection against all effects of a nuclear detonation. Radiation is still the greatest concern, though, because of its great penetrating power. Radiation scatters in all directions after a burst. Most, however, travels directly in a line-of-sight route from the fireball. It is important that as much earth cover as possible be placed between the soldier and the burst. The more earth cover, the better the shielding. Table 4-1 illustrates the value of increasing amounts of earth shielding from a hypothetical free-in-air dose. An open fighting position gives a protection factor of eight. It blocks most of the line-of-sight radiation and allows only a fraction of scattered radiation to enter. Each added 6-inch thickness of overhead earth cover reduces the scattered radiation by a factor of two.\nFlat earth cover of an underground shelter protects much better than an equivalent thickness of cover on a similar aboveground structure. This is because the underground line-of-sight thickness is greater. (See Figure 4-5.) A second layer of sandbags gives more protection to fighting positions. Each layer of sandbags, if filled with sand or compacted clay, reduces the transmitted radiation by a factor of two. Table 4-2 shows the payoff for adding layers of sandbags for a hypothetical free-in-air dose of 2,400 cGy.\nSand or compacted clay gives better radiation shielding than earth because it is denser. Each layer of sand-or clay-filled sandbags can give up to 66 percent more radiation protection than the same thickness of soil or soil-filled sandbags. For example, Table 4-1 shows that 12 inches of earth gives a protection factor of 24 (100 cGy) for a hypothetical 2,400 cGy dose, and Table 4-2 shows that 12 inches (three layers) of sand-or clay-filled sandbags gives a protection factor of 64 (38 cGy) for the same dose. Generally, heavier sandbags protect better than lighter ones. Avoid cracks between sandbags to prevent radiation leakage.\nNeutron radiation can be stopped. Water delays and absorbs neutrons, but since some gamma radiation is given off in the process, dense shielding is still required. Damp earth or concrete protects from both forms of radiation. For example, only 12 inches of",
+    "word_count": 363,
+    "scenario_keys": [
+      "nuclear_safety",
+      "nuclear_prepare"
+    ],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FM34NBC",
+    "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FM34NBC",
+        "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+        "title": "FM 3-4 NBC Protection (US Army / USMC, 1992, C2 1996)",
+        "publisher": "US Army",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_text",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "aa2bdc5e851d6d30317c6ecf5efbf494ff8f8ec29ce71f481d2d6e9e7ff5c1e7",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fm34.nuclear.earth_shielding.2.en",
+    "canonical_chunk_id": "fm34.nuclear.earth_shielding.2",
+    "section_id": "fm34.nuclear.earth_shielding.2",
+    "category": "nuclear",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "Army NBC Protection, Nuclear: Earth Shielding (2/2)",
+    "body": "concrete or 24 inches of damp earth reduce neutron radiation exposure by a factor of 10. Wet sandbags achieve a reduction factor of two for every 4-inch layer. Other expedient neutron-shielding materials include containers of water, fuel, or oil. Remember that radiation scatters in all directions, and shielding must provide all-around protection. Protect sandbags from exposure to thermal radiation. Sandbags can burn and spill their contents, which can then be moved more easily by the blast wave. Cover sandbags with a small amount of earth and/or sod (see Figure 4-6) to eliminate this problem. Covering sandbags also enhances camouflage and provides valuable additional conventional fragmentation protection.",
+    "word_count": 106,
+    "scenario_keys": [
+      "nuclear_safety",
+      "nuclear_prepare"
+    ],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FM34NBC",
+    "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FM34NBC",
+        "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+        "title": "FM 3-4 NBC Protection (US Army / USMC, 1992, C2 1996)",
+        "publisher": "US Army",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_text",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "a9e56f9fbdda376d255c6637204ae825406abd7dca3e99378d4c3337e1eaad32",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fm34.nuclear.buildings_as_shelter.1.en",
+    "canonical_chunk_id": "fm34.nuclear.buildings_as_shelter.1",
+    "section_id": "fm34.nuclear.buildings_as_shelter.1",
+    "category": "nuclear",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "Army NBC Protection, Nuclear: Buildings as Shelter (1/2)",
+    "body": "Buildings\nCertain types of buildings offer excellent shelter from nuclear hazards and require a minimum of time and effort to adapt for use. Choose buildings carefully. The stronger the structure, the better the protection against blast effects. The strongest are heavily framed buildings of steel and reinforced concrete. The worst choices are the shed-type industrial buildings with light frames and long beam span. Even well-constructed frame houses are stronger than the latter. Figure 4-7 shows some examples of typical structures that provide good protection. Ammunition storage bunkers also give exceptional protection. These are usually large enough for most vehicles and equipment.\nMany European rural and urban structures can provide good protection. Many types of pre-World War II European buildings provide good blast and radiation protection. Examples are farmhouses, churches, and municipal buildings. See Figure 4-8 for typical European rural and urban structures that provide such protection. Characteristics to look for include the following:\n- Pre-World War II design and construction. These have thick, full-span floor and ceiling beams; heavy roofing tiles; dense, reinforced walls; and, in most cases, a full basement.\n- Full basements constructed of concrete or stone. Make sure there is an exit directly to the outside as well as through the upper floors in case of emergency.\n- Thick-walled, masonry structured. A thickness of 36 centimeters (greater than 1 foot) is an indication of good, pre-World War II wall construction. In areas, particularly southern Germany, where construction details are typically concealed by stucco finish, desirable features underneath are noticeable when the outside walls are wet. These features include diagonal supports and blockworks.\n- Buildings with the least amount of glass. European windows and doors typically are protected by roll-up or folding shutters. These coverings provide some additional blast and thermal protection.\nA shielded building is best. Exterior rows of buildings in closely arranged groups (towns) shield buildings in the interior. These shielded structures suffer less blast overpressure and structural damage than exposed structures. However, debris and rubble problems and fire hazards may increase toward the center of town. Commanders should consider using shelters located two or three rows of buildings from the edge of town to avoid serious hindrance to postattack maneuver.",
+    "word_count": 365,
+    "scenario_keys": [
+      "nuclear_safety",
+      "nuclear_prepare"
+    ],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FM34NBC",
+    "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FM34NBC",
+        "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+        "title": "FM 3-4 NBC Protection (US Army / USMC, 1992, C2 1996)",
+        "publisher": "US Army",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_text",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "b4aed3518cd00a608bacc44ccab73b69cd24614e08717b3fc5898afa0074cc9a",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fm34.nuclear.buildings_as_shelter.2.en",
+    "canonical_chunk_id": "fm34.nuclear.buildings_as_shelter.2",
+    "section_id": "fm34.nuclear.buildings_as_shelter.2",
+    "category": "nuclear",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "Army NBC Protection, Nuclear: Buildings as Shelter (2/2)",
+    "body": "Soldiers should get belowground level. The basement, because it is below ground, provides increased blast protection and much more line-of-sight radiation protection than aboveground floors. This additional protection results from the surrounding earth fill. Add additional radiation protection by placing a layer of earth or sandbags on the floor above. This additional dead weight will be significant and may require shoring up the floor. Alternately, more protection can be gained by sandbagging a smaller shelter in the basement (such as a sturdy table) without increasing the possibility of the entire floor collapsing. Block windows with sandbags, and enhance the radiation protection and structural strength of any aboveground exterior walls by piling dirt and sandbags against the walls. Generally speaking, soldiers can reduce radiation by a factor of 10 in basements as compared to levels in aboveground floors.\nPositions inside of the building can make a difference if sufficient time is available to properly prepare it. On floors above ground, the center of the building offers the greatest protection from both initial and residual radiation. Below the ground, the corners of the building give the greatest protection. In either case, the dose to a prone soldier would be about one-half the dose to a standing soldier. The lesson here is to seek shelter in an underground structure and lie in a corner. If an underground shelter is not available, lie in the center of a shelter under a sturdy table (see Figure 4-9). Other options include lying inside a fireplace, under a stairway, or in a bathroom where the plumbing and relatively close spacing of walls might provide increased structural strength.",
+    "word_count": 270,
+    "scenario_keys": [
+      "nuclear_safety",
+      "nuclear_prepare"
+    ],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FM34NBC",
+    "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FM34NBC",
+        "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+        "title": "FM 3-4 NBC Protection (US Army / USMC, 1992, C2 1996)",
+        "publisher": "US Army",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_text",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "3f1962c84266e2a4fa1122737d2979c8aeb0c065efc4bd96f75caff436b3b64c",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fm34.nuclear.electromagnetic_pulse.en",
+    "canonical_chunk_id": "fm34.nuclear.electromagnetic_pulse",
+    "section_id": "fm34.nuclear.electromagnetic_pulse",
+    "category": "nuclear",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "Army NBC Protection, Nuclear: Electromagnetic Pulse",
+    "body": "Electromagnetic Pulse\nPrior to an attack where enough warning has been given to the soldiers, commanders must ensure that any electronic equipment such as radios and computers is turned off and protected. Electromagnetic pulse (EMP) is the high-energy, short duration pulse (similar in some respects to a bolt of lightning) generated by nuclear detonation. It can induce a current in any electrical conductor and temporarily disrupt or overload and damage components of improperly protected or unprotected electronic equipment. Transient radiation effects on electronics (TREE) and EMP are discussed in FM 3-3.",
+    "word_count": 91,
+    "scenario_keys": [
+      "nuclear_safety",
+      "nuclear_prepare"
+    ],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FM34NBC",
+    "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FM34NBC",
+        "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+        "title": "FM 3-4 NBC Protection (US Army / USMC, 1992, C2 1996)",
+        "publisher": "US Army",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_text",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "72f98e021912b6102bbcba473864db73f37b16d5a87d3c9b898a20e8920647ae",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fm34.nuclear.actions_during_and_after_a_nuclear_blast.1.en",
+    "canonical_chunk_id": "fm34.nuclear.actions_during_and_after_a_nuclear_blast.1",
+    "section_id": "fm34.nuclear.actions_during_and_after_a_nuclear_blast.1",
+    "category": "nuclear",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "Army NBC Protection, Nuclear: Actions During and After a Nuclear Blast (1/2)",
+    "body": "Actions During an Attack\nNuclear attack indicators are unmistakable. The bright flash, enormous explosion, high winds, and mushroom-shaped cloud clearly indicate a nuclear attack. An enemy attack would normally come without warning. Initial actions must therefore be automatic and instinctive. Dropping immediately and covering exposed skin provide protection against blast and thermal effects.\nImmediate Actions\nAn attack occurring without warning is immediately noticeable. The first indications will be very intense light. Heat and initial radiation come with the light, and blast follows within seconds. Time to take protective action will be minimal. If exposed when a detonation occurs, soldiers should do the following:\n- Immediately drop facedown. A log, a large rock, or any depression in the earth's surface provides some protection.\n- Close eyes.\n- Protect exposed skin from heat by putting hands and arms under or near the body and keeping the helmet on.\n- Remain facedown until the blast wave passes and debris stops falling.\n- Stay calm, check for injury, check weapons and equipment damage, and prepare to continue the mission.\nSoldiers in foxholes can take additional precautions. The foxhole puts more earth between soldiers and the potential source of radiation. They can curl up on one side, but the best position is on the back with knees drawn up to the chest (see Figure 4-11). This belly-up position may seem more vulnerable, but arms and legs are more radiation\u0002resistant and will protect the head and trunk. Store bulky equipment, such as packs or radios, in adjacent pits if they prevent soldiers getting low in their foxholes, or place these items over the face and hands for additional radiation and blast protection. Soldiers inside shelters should take protective actions. A blast wave can enter the shelter with great force, and the debris it carries can cause injuries. Lying facedown on the floor of the shelter offers worthwhile protection. However, soldiers should avoid the violent flow of air from doors or windows. Lying near a wall appears safer than standing away from a wall. Near a wall, reflection may increase the pressure wave. This is better,\nthough, than risking being blown out and injured by the blast. Constructing baffles or turns in shelter entrances can prevent overpressure buildups and entry of dust and debris (see Figure 4-12).\nActions After an Attack",
+    "word_count": 384,
+    "scenario_keys": [
+      "nuclear_safety",
+      "nuclear_prepare"
+    ],
+    "card_ids": [],
+    "stages": [
+      "now",
+      "after"
+    ],
+    "source_id": "FM34NBC",
+    "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FM34NBC",
+        "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+        "title": "FM 3-4 NBC Protection (US Army / USMC, 1992, C2 1996)",
+        "publisher": "US Army",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_text",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "578fe27151fda6df4d963319c8e18baa98c3af283ccc2bacd4db563efa719580",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fm34.nuclear.actions_during_and_after_a_nuclear_blast.2.en",
+    "canonical_chunk_id": "fm34.nuclear.actions_during_and_after_a_nuclear_blast.2",
+    "section_id": "fm34.nuclear.actions_during_and_after_a_nuclear_blast.2",
+    "category": "nuclear",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "Army NBC Protection, Nuclear: Actions During and After a Nuclear Blast (2/2)",
+    "body": "Protection must not stop when the attack ends. Immediately after an attack, soldiers must check for radioactive contamination, and then must reduce the hazard with basic soldier skills decon. Decontamination techniques to reduce radioactive contamination are to brush, scrape, or flush radiological contamination from surfaces. As a minimum, unit personnel cover foxholes and shelters, and radiac operators begin continuous monitoring. Covering the mouth with a handkerchief reduces the contaminants entering the lungs. This method is generally preferable to masking to avoid trapping contamination in the mask filter. For the commander, poststrike actions include damage assessment and restoration of combat power.",
+    "word_count": 100,
+    "scenario_keys": [
+      "nuclear_safety",
+      "nuclear_prepare"
+    ],
+    "card_ids": [],
+    "stages": [
+      "now",
+      "after"
+    ],
+    "source_id": "FM34NBC",
+    "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FM34NBC",
+        "source_url": "https://www.globalsecurity.org/wmd/library/policy/army/fm/3-4/index.html",
+        "title": "FM 3-4 NBC Protection (US Army / USMC, 1992, C2 1996)",
+        "publisher": "US Army",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_text",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "91800752d98db37ae74d138644204e01a9154e583c8eae926f3078a3ce60a334",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.active_shooter.en",
+    "canonical_chunk_id": "fema2064.active_shooter",
+    "section_id": "fema2064.active_shooter",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Active Shooter",
+    "body": "- If you see something or someone who is acting suspicious, report it to local law enforcement.\n- Run, Hide, or Fight.\nYou may need to use more than one option.\n  - Run.\nGetting away from the shooter(s) is the top priority. If safe to do so, warn others nearby and call 9-1-1. Describe each shooter, their locations, and weapons.\n  - Hide.\nIf you cannot get away safely, find a place to hide. Get out of the shooter’s view and stay quiet. Silence your electronic devices, lock and block doors, close blinds, and turn off the lights. Do not hide in groups—spread out along walls or hide separately. Try to communicate with police silently— such as through text messages or by putting a sign in an exterior window.\n  - Fight.\nAs a last resort, defend yourself.\nCommit to your actions and act aggressively to stop the shooter.\n- Take a training course to learn first aid skills, including how to stop bleeding and perform CPR (cardiopulmonary resuscitation). Learn how to help others at Ready.gov.\n- Make an emergency plan for places you visit often and practice that plan.\n- Identify two nearby exits each time you visit a building.\n- Map out places to hide. Good hiding places include: rooms without windows, behind solid doors with locks, under desks, or behind heavy furniture.\n- Keep hands visible and empty.\n- Know that law enforcement’s first task is to end the incident. They may have to pass injured persons along the way.\n- Follow law enforcement’s instructions and evacuate in the direction they describe.",
+    "word_count": 263,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "now"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "f5434e688bf783eaace0bf81f748f9b357d670997dd3ea905d338c245d31cb27",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.avalanche.en",
+    "canonical_chunk_id": "fema2064.avalanche",
+    "section_id": "fema2064.avalanche",
+    "category": "outdoor",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Avalanche",
+    "body": "- Always travel in pairs. Use a guide familiar with the area.\n- Take a training course to learn how to identify hazardous conditions, places to avoid, and the right way to use safety and rescue equipment.\n- Sign up for alerts on current avalanche danger, snowpack, and mountain weather conditions.\n- Watch for signs of increased danger, including recent avalanches and shooting cracks along slopes.\n- Avoid areas of increased risk like slopes steeper than 30 degrees or areas downhill of steep slopes.\n- Wear a helmet to help reduce head injuries and an avalanche beacon to help others locate you.\n- Carry a collapsible avalanche probe and a small shovel to help rescue others.\n- If an avalanche buries your partner or others, call 9-1-1 and then begin to search.",
+    "word_count": 132,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "331bb6d9fecc763f2eeaec19d9268b3738ad58cd6cc669c4f0af6afd581373e4",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.cyberattack.en",
+    "canonical_chunk_id": "fema2064.cyberattack",
+    "section_id": "fema2064.cyberattack",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Cyberattack",
+    "body": "- Keep software and operating systems up- to-date.\n- Use strong passwords and two-factor authentication.\n- Watch for suspicious activity. This could be any message that asks you to complete a task immediately, offers something that seems too good to be true, or asks for personal information.\n- Use encrypted (secure) internet communications.\n- Have antivirus and firewall solutions to block malware and other threats.\n- Regularly back up your files in an encrypted file or encrypted file storage device.\n- Limit the personal information you share online. Change privacy settings and deactivate location features.\n- Protect your home network by changing the administrative and Wi-Fi passwords regularly.",
+    "word_count": 108,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "683769f7dfdf508f5c6c669a303a3884c503516a2b222cf38e2e7e45f43cc6f7",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.earthquake.en",
+    "canonical_chunk_id": "fema2064.earthquake",
+    "section_id": "fema2064.earthquake",
+    "category": "earthquake",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Earthquake",
+    "body": "- Drop, Cover, and Hold On\n  - Drop to your hands and knees to minimize injuries from falls, and minimize movement to avoid debris— walking or running makes you vulnerable to moving, flying, or falling objects.\n  - Cover your head and neck with your arms and other objects. If sturdy furniture is nearby and you are able to crawl there without going through debris, cover under sturdy furniture to protect your body, and cover your head and neck with your arms and other objects.\n  - Hold on to stay covered during shaking.\n- Secure household and workplace items and appliances (bookshelves, light fixtures, mirrors, televisions, computers, refrigerators) to protect against falling debris.\n- Strengthen home and workplace structures based on a professional review to prevent possible damage from falling debris and buildings.\n- Do not run outside. If indoors, stay there until the shaking stops. If in bed, stay there and cover your head and neck with a pillow.\n- If in a vehicle, stop in a clear area that is away from buildings, trees, overpasses, underpasses, or utility wires. If near slopes, cliffs, or mountains, be alert for falling rocks and landslides.\n- If you are in a high-rise building, expect fire alarms and sprinklers to go off. Do not use elevators.\n- After the shaking stops, if you are in a damaged building and there is a safe way out through the debris, leave and go to an open space outside. Do not go back inside until an authority figure tells you it is safe.\n- Expect aftershocks to follow the largest shock of an earthquake sequence.\n- If you are trapped, send a text or bang on a pipe or wall. Cover your mouth for protection and instead of shouting, use a whistle.\n- If you are in an area prone to tsunamis, go inland or to higher ground immediately after the shaking stops.",
+    "word_count": 317,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now",
+      "after"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "91049301610b8e2f06532ef6b16bc4641a065d8ae29be7e6e92eb0c4f8468358",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.extreme_heat.en",
+    "canonical_chunk_id": "fema2064.extreme_heat",
+    "section_id": "fema2064.extreme_heat",
+    "category": "severe_weather",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Extreme Heat",
+    "body": "- Stay indoors in a place with working air conditioning.\n- Know methods for reducing heat impact.\nUse shades to block sun, wear light- colored and loose-fitting clothing, and stay hydrated to reduce heat impact.\n- If outdoors, seek shaded areas. Wear a wide-brimmed hat to protect your face from the sun. Avoid overexertion and physically demanding activity, especially during the warmest times of the day.\n- Never leave a child, adult, or animal alone inside a vehicle on a warm day.\n- Check on your family and neighbors.",
+    "word_count": 89,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "62e5bf374aa3a8f7dce3c6c8cba3a55bd4c231431557efd4cfac96a8b350ad1e",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.financial_preparedness.en",
+    "canonical_chunk_id": "fema2064.financial_preparedness",
+    "section_id": "fema2064.financial_preparedness",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Financial Preparedness",
+    "body": "- Safeguard important documents. Gather financial, household, and medical documents using the Emergency Financial First Aid Kit (EFFAK) as a guide to assist in securing critical information. Download a copy of the EFFAK from FEMA.gov.\n- Save money for a rainy day. Saving money and maintaining an emergency fund are smart practices that put you in a position to help yourself, your loved ones, and your community after a disaster. Set aside a certain amount of money each month or each pay period to add to your emergency reserve. You can use this reserve to help pay for rental, home, and/or flood insurance, and to purchase life-saving items like food, shelter, and water in an emergency.\n- Establish a cash-in-hand reserve. During disasters, you may experience extended power outages, the closing of banking institutions and limited or no access to credit cards and ATMs. To be prepared, you should keep cash on-hand in an easily- accessible but secure location. Keep a mixture of bills including ones, fives, and tens, with the highest bill being a twenty, to eliminate the challenge of finding change during an emergency.\n- Know your insurance coverage. Having insurance for your home, apartment, or business will help you repair, rebuild, or replace damage that occurs during a disaster. Review your insurance policies periodically and make sure they cover your needs. Your coverage may need to include additional policies for floods, earthquakes, water damage, tornadoes, or high winds in hurricane-prone areas.\nLearn more at FloodSmart.gov.\n- For additional resources and information, read the accompanying Hazard Information Sheets or visit Ready.gov/be- informed. To find supplementary information on financial preparedness, visit Ready.gov/financial-preparedness",
+    "word_count": 273,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "9ccfd04c5057e8eacc4620bb151386b6f7d7327f554ef38e505dec62d070ea11",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.flood.en",
+    "canonical_chunk_id": "fema2064.flood",
+    "section_id": "fema2064.flood",
+    "category": "flood_tsunami",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Flood",
+    "body": "- When you come across flooded roadways:\nTurn Around, Don’t Drown® . Six inches of moving water may be enough to knock you off your feet. As little as 12 inches of moving water may lift a small vehicle.\nFlood water depth is hard to determine and may contain hidden, dangerous debris.\n- Find out the type of flood risk(s) likely for your area. Depending on the specific location and type of flooding, plan for your evacuation, shelter, or move to a higher location nearby.\n- Take action to make sure your home or business buildings are prepared for floods.\nElevate the structure of new construction according to local floodplain management guidelines, so floods are less likely to damage it. Elevate critical utilities and waterproof basements. Move furniture, valuables, and important documents to a safe, elevated place.\n- Purchase flood insurance. Standard insurance policies do not cover flooding.\n- If told to evacuate, do so immediately.\nNever drive around barricades. Local responders use them to safely direct traffic out of flooded areas.\n- Seek high ground right away if you expect flooding.\n- If trapped in a building, go to the highest level of the building. Avoid basements and lower floors, but do not climb into a closed attic, as you may become trapped there if floodwater rises. Go onto the roof only if necessary. Signal for help.\n- After a flood, avoid wading in floodwater, which can contain dangerous debris and be contaminated.\n- Underground or downed power lines can also electrically charge the water.\n- Do not go into flooded buildings until an authority figure tells you it is safe to do so.\n- Use protective clothing like safety goggles, work gloves, hard hats, and waterproof boots when cleaning up after a flood. Be aware that snakes and other animals may be in your house.\n- Use a generator or other gasoline-powered machinery only outdoors and away from windows.\n- Be aware of the risk of electrocution. Do not touch electrical equipment if it is wet or if you are standing in water. If it is safe to do so, turn off the electricity to prevent electric shock.",
+    "word_count": 360,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now",
+      "after"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "5c8a50c9ba4d1addc6bde2b42f27b63e511aece039ab764b9e03b39b16dc88a9",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.hurricane.en",
+    "canonical_chunk_id": "fema2064.hurricane",
+    "section_id": "fema2064.hurricane",
+    "category": "severe_weather",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Hurricane",
+    "body": "- Before hurricane season begins, make plans for both evacuation and sheltering in place.\n- Become familiar with your evacuation zone, the evacuation route, and shelter locations.\n- Practice going to a safe shelter for high winds, such as a safe room or ICC 500 storm shelter. The next best protection is a small, interior, windowless room in a sturdy building on the lowest level that is not subject to flooding.\n- Gather needed supplies for at least three days. Keep in mind each person’s specific needs, including medication. Don’t forget the needs of pets.\n- Keep important documents in a safe place or create password-protected digital copies.\n- Prepare your home for both high winds and possible flooding. Declutter drains and gutters. Install check valves in plumbing to prevent backups. Consider hurricane shutters. Trim or remove damaged tree limbs on your property. Review insurance policies.\n- Prepare your home for both high winds and possible flooding. Inspect your roof, windows, and doors to ensure they work properly. Trim or remove damaged tree limbs on your property.\n- If told to evacuate, do so immediately. Do not drive around barricades.\n- If trapped in a building by flooding, go to the highest level of the building. Do not climb into a closed attic. You may become trapped by rising flood water.\n- Purchase flood insurance. Standard insurance policies do not cover flooding.",
+    "word_count": 232,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "2e5f6e50ebded0e4cc964cb26bbf9e7a85ff332e7ef8f7f19e6c02427de96b8e",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.landslide.en",
+    "canonical_chunk_id": "fema2064.landslide",
+    "section_id": "fema2064.landslide",
+    "category": "outdoor",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Landslide",
+    "body": "- Get regular professional reviews of new and existing construction in landslide risk areas.\n- Avoid building in areas at risk for a landslide, such as steep slopes or property close to cliffs, or near drainage ways or streams.\n- Plant ground cover and build walls to direct the mudflow around buildings.\n- Sign up to get emergency notifications for information on current conditions, or download emergency mobile phone applications like the Federal Emergency Management Agency (FEMA) app.\n- Recognize landslide warning signs, including new cracks in the ground or building foundations, soaked ground, soil moving away from foundations, changes in stream water levels, tilting objects indoors (such as doors) or outdoors (such as fences and poles), and unusual cracking or rumbling sounds.\n- Evacuate an area immediately after authorities tell you to. Signs of a landslide may not be visible, but the danger still exists.\n- Move away from the path of a landslide or debris flow. You may not be able to escape from the mudslide or debris flow once it starts, so stay away from the outer edges.\n- During landslide conditions, avoid rock ledges, bases of steep slopes, ravines, drainages, or narrow canyons.\n- After a landslide, stay away from the sliding area because more earth, rock, or debris may come loose.\n- Watch for flooding after a landslide, mud flow, or debris flow. Floods sometimes follow because they may be started by the same event.",
+    "word_count": 240,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now",
+      "after"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "f9a693e1b57c5f674c346f84c300c903316a17033307d1713c314884cb54a1c0",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.nuclear_explosion.en",
+    "canonical_chunk_id": "fema2064.nuclear_explosion",
+    "section_id": "fema2064.nuclear_explosion",
+    "category": "nuclear",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Nuclear Explosion",
+    "body": "- Get inside the nearest building to avoid radiation. The best locations are underground and in the middle of larger buildings made of brick or concrete.\n- Stay away from the outer walls and roof.\nThis will help provide protection from the blast, heat, and radiation of the detonation.\n- Stay inside for 24 hours unless local authorities provide other instructions.\n- Remove contaminated clothing and wipe off or wash unprotected skin if you were outside after the fallout arrived.\n- Protect yourself then clean any pets that were outside after the fallout arrived.\nGently brush your pet’s coat to remove any fallout particles and wash your pet with soap and water.\n- Stay tuned to any media available for official information such as when it is safe to exit and where you should go.\n- Your family should stay where they are inside. Reunite later to avoid exposure to dangerous radiation. Keep your pets inside.\n- Before an event, identify the best shelter locations near the places where you spend the most time, such as your home, work, or school.\n- Maintain a 24-hour emergency supply kit in your home and office.\n- Keep a battery-powered or hand crank radio on hand. These will continue to function after a nuclear event, while mobile phone, text messaging, television, and internet services may not.\n- Do not consume food or liquids that were left uncovered outdoors and may be contaminated by fallout.",
+    "word_count": 241,
+    "scenario_keys": [
+      "nuclear_safety"
+    ],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now",
+      "after"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "9b23d675f67812da78a6614d7210d757f99303993378ab29f3257d05c4561c9a",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.power_outage.en",
+    "canonical_chunk_id": "fema2064.power_outage",
+    "section_id": "fema2064.power_outage",
+    "category": "home_emergency",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Power Outage",
+    "body": "- Take an inventory now of the items you need that rely on electricity. Make backup plans, including relocation plans, if you have medical equipment or assistive technology devices that are dependent on power for life-sustaining purposes.\n- Plan for batteries and other alternatives to meet your needs when the power goes out.\n- Install battery-powered smoke detectors and carbon monoxide detectors in central locations on every floor of your home and outside of bedrooms. Electric detectors with battery backup are also acceptable.\n- Keep mobile phones and any battery- powered devices charged, and make sure you have backup charging methods such as a car charger.\n- Keep your car’s gas tank full. If you use your car to charge devices, do not leave the car running in a garage, partly closed space, or near a home to avoid carbon monoxide poisoning.\n- During a power outage, only use flashlights for lighting. Avoid using candles, as they could be a fire hazard.\n- Review your household power outage supplies. Ensure you have at least one flashlight with extra batteries per household member and a ready supply of nonperishable food and water.\n- Turn off or disconnect appliances and other equipment to protect them from quick power surges. Whenever possible, use surge protectors.\n- Avoid carbon monoxide poisoning.\nGenerators, camp stoves, or charcoal grills should always be used outdoors and at least 20 feet away from windows. Never use a gas stovetop or oven to heat your home. Follow manufacturer instructions.\n- Check on your neighbors. Older adults and young children are especially vulnerable to extreme temperatures.\n- Keep perishable food cold to avoid illness.\nKeep a thermometer in your refrigerator and freezer to monitor the temperature.\nWhen in doubt, throw it out! Throw away any food that has been exposed to temperatures 40 degrees or higher for two hours or more, or that has an unusual odor, color, or texture.",
+    "word_count": 320,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "ca2f51fa3dc662244442a7e81485a78e6a2b2edf870ef7999f1abdce1161254b",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.thunderstorm_lightning_and_hail.en",
+    "canonical_chunk_id": "fema2064.thunderstorm_lightning_and_hail",
+    "section_id": "fema2064.thunderstorm_lightning_and_hail",
+    "category": "severe_weather",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Thunderstorm, Lightning, and Hail",
+    "body": "- When thunder roars, go indoors. When you hear thunder or see lightning, immediately get inside a sturdy building or enclosed vehicle with a metal roof.\n- Do not take shelter in small sheds, gazebos, dugouts, bleachers, or in a convertible car. If necessary, take shelter in a car with a metal top and sides. Do not touch anything metal.\n- If boating or swimming, get to land and find a sturdy, grounded shelter or vehicle immediately.\n- When you expect thunderstorms, plan to be near sturdy shelter. Find a safe location nearby to immediately go to at the first sound of thunder.\n- Cut down or trim trees that may be in danger of falling on your home.\n- Secure outdoor objects that could blow away or cause damage.\n- Charge your mobile phone before the storm arrives.\n- Unplug all chargers when the storm arrives.\n- During thunderstorms, avoid running water or using landline phones. Electricity can travel through plumbing and phone lines.\n- During thunderstorms, pay attention to alerts from public officials. Watch for fallen power lines and trees.\n- Consider buying surge protectors, lightning rods, or a lightning protection system to protect your home, appliances, and electronic devices.",
+    "word_count": 202,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "8abfbe1a2722d732582ad2eeeeb32da95c1dfd65680130e0b422d114846a8c20",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.tornado.en",
+    "canonical_chunk_id": "fema2064.tornado",
+    "section_id": "fema2064.tornado",
+    "category": "severe_weather",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Tornado",
+    "body": "- In the case of a tornado watch, stay close to a safe room, shelter, or sturdy building.\n- Know the signs of a tornado, including a rotating funnel-shaped cloud, an approaching cloud of debris, or a loud roar—similar to a freight train.\n- Know where to go in your community should a tornado form. Consider building or installing your own safe room in your home or business. Every safe room that complies with FEMA guidelines will have a sign showing the entrance location.\n- The best shelter from a tornado is in a safe room built to FEMA P-361 standards, or a storm shelter built to ICC 500 standards. If you cannot get to a storm shelter or safe room, the next best protections are: an identified Best Available Refuge Area (BARA); or a small, interior, windowless room on the lowest level of a sturdy building that is not at risk of flooding. For more information, please visit FEMA.gov for guidance about community and residential safe rooms.\n- During a tornado warning, seek shelter.\nThe National Weather Service defines “Watch” and “Warning” differently for specific hazards, as explained at Weather.gov. Generally, a watch means conditions are possible, while a warning means an event is expected, imminent, or already happening. Follow both watches and warnings carefully to know the next actions to take.\n- Do not stay inside mobile homes or modular structures when tornadoes threaten. They are not safe.\n- Wear thick-soled shoes, long pants, and work gloves during cleanup.\n- After a tornado, take safety measures to avoid injury from debris, contaminated water, carbon monoxide poisoning, and electrocution.",
+    "word_count": 270,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now",
+      "after"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "5897a1f71fa2436b52991f57f4fd9e0ecaa7a12838b5b583110cc41f239e0906",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.tsunami.en",
+    "canonical_chunk_id": "fema2064.tsunami",
+    "section_id": "fema2064.tsunami",
+    "category": "flood_tsunami",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Tsunami",
+    "body": "- If you live near or visit a coastal area, learn about the tsunami risk. Some communities disproportionately affected by tsunamis have maps with evacuation zones and routes.\n- Sign up for local tsunami alerts and follow the guidance provided.\n- Learn the signs of a potential tsunami, such as an earthquake, a loud roar from the ocean, or unusual ocean behavior, such as a sudden rise or wall of water or sudden draining showing the ocean floor.\n- Know and practice community evacuation plans and map out your routes from home and work. Pick shelters 100 feet or more above sea level or at least one mile inland.\n- Get as elevated or as far inland as possible in the event of an official or natural tsunami warning.\n- Stay tuned for alerts and warnings once you are in a safe, elevated place.\n- After a tsunami, only return home or enter flood damaged buildings when authorities tell you it is safe to do so.",
+    "word_count": 166,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now",
+      "after"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "23cca80a3c846d870b8e103483d1c0e33518d31557051fab169383742646288b",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.volcano.en",
+    "canonical_chunk_id": "fema2064.volcano",
+    "section_id": "fema2064.volcano",
+    "category": "outdoor",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Volcano",
+    "body": "- Learn about community warning systems, and evacuation and shelter plans. The U.S.\nGeological Survey (USGS) Volcano Notification Service (VNS) also gives notifications.\n- Follow evacuation orders. If authorities give an evacuation order, evacuate immediately from the volcano area to avoid flying debris, hot gases, lateral blast, and lava flow.\n- Avoid areas downwind and river valleys downstream of the volcano. Wind and gravity will carry rubble and ash.\n- Take temporary shelter from volcanic ash where you are if you have enough supplies.\nCover ventilation openings, and seal doors and windows.\n- Avoid driving in heavy ash fall. Volcanic ash may clog engines and stall vehicles.\nMoving parts—including bearings, brakes, and transmissions—may become damaged from abrasion.\n- If outside, protect yourself from falling ash that can irritate skin and injure breathing passages, eyes, and open wounds. Wear goggles and eyeglasses (instead of contact lenses) and long-sleeved shirts and pants to reduce exposure to ash.\n- Keep several N95 respirators in your emergency kit to avoid breathing dangerous particles during and after an event. Fit test each mask to ensure a tight seal on the face. For more information about N95 respirators, visit CDC.gov.",
+    "word_count": 194,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "06e090720b889e3da1090d5652615d75c2d10e61b8dcf32c1005961fd96fc6b1",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.wildfire.en",
+    "canonical_chunk_id": "fema2064.wildfire",
+    "section_id": "fema2064.wildfire",
+    "category": "fire",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Wildfire",
+    "body": "- Set up defense zones around your home and property.\n- Remove gas, oil, propane, and other sources of fuel from within 30 feet of your property, as well as items likely to catch on fire, such as garbage and yard waste.\n- Reduce vegetation from 30 to 100 feet of your property. Trim trees, remove stray branches, and clear driveways. Work with your neighbors to remove underbrush and thin trees.\n- Remove tree and shrub canopies that patch together within 200 feet from any structure in the neighborhood.\n- Use fire-resistant construction materials when renovating or building new homes.\nAlways check and comply with local building codes and regulations before building.\n- Find an outdoor water source with a hose that can reach any area of your property.\n- Stay informed of weather conditions and other emergencies that may cause a wildfire.\n- Evacuate immediately once a notice has been issued to avoid your evacuation route being blocked by the wildfire.\n- Keep several N95 respirators in your emergency kit to avoid breathing dangerous particles during and after an event. Fit test each mask to ensure a tight seal on the face. For more information about N95 respirators, visit CDC.gov.\n- Listen to authorities to find out if it is safe to return home and whether water is safe to drink.\n- Avoid hot ash, charred trees, smoldering debris, and live embers. The ground may contain heat pockets that can burn you or spark another fire. Consider the danger to pets and livestock walking the ground.",
+    "word_count": 257,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now",
+      "after"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "2e0e2710cbeb6d75f328a141db7bc593991e3692190e2c2d1d4d0fc867ddf155",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.winter_storm.en",
+    "canonical_chunk_id": "fema2064.winter_storm",
+    "section_id": "fema2064.winter_storm",
+    "category": "severe_weather",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Winter Storm",
+    "body": "- Prepare your home to keep out the cold with insulation, caulking, and weather stripping.\n- Include warm clothing and blankets in your emergency supply kits.\n- Create an emergency supply kit for your car. Include jumper cables, sand, a flashlight, bottled water, and non- perishable snacks. Keep the gas tank full.\n- Install battery-powered smoke detectors and carbon monoxide detectors in central locations on every floor of your home and outside of bedrooms. Electric detectors with battery backup are also acceptable.\n- Limit your time outside. If you need to go outside, wear layers of warm clothing.\nWatch for signs of frostbite and hypothermia.\n- Avoid driving. If you are trapped, stay in your vehicle.\n- Avoid carbon monoxide poisoning. Only use generators and grills outdoors and away from windows. Never heat your home with a gas stovetop or oven.\n- Take refuge with family or friends if your home loses power or heat for more than a few hours, or if you do not have supplies to stay warm in your home overnight.\n- Use designated public shelters if no other safe refuge is available.\n- Check on neighbors. Older adults and young children are more at risk in extreme cold.",
+    "word_count": 203,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "a17edaef7e01d55dd5dab129ba65115643ef9384b75dc511c549366e05e6fbc6",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.make_a_plan.en",
+    "canonical_chunk_id": "fema2064.make_a_plan",
+    "section_id": "fema2064.make_a_plan",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Make a Plan",
+    "body": "An emergency plan can help you reach loved ones when normal communication methods are not working or are inaccessible. Most importantly, it may help you stay safe in a disaster and give you peace of mind. Consider making plans for evacuation, communication, and to protect critical documents and your property.",
+    "word_count": 50,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "48f694b2609dd21b29aafc77acd916d271331f41ade96fb62f9c255de6f5a6b1",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.create_a_family_emergency_communication_plan.en",
+    "canonical_chunk_id": "fema2064.create_a_family_emergency_communication_plan",
+    "section_id": "fema2064.create_a_family_emergency_communication_plan",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Create a Family Emergency Communication Plan",
+    "body": "Know how to contact and meet family members before, during, or after a disaster by making a Family Emergency Communication Plan. The first step is to collect all contact information from your family and add it to the communication plan. Include contact information for other important people or organizations as well, such as medical facilities, doctors, schools, or service providers.\nYou should also set an out-of-state point of contact, which enables everyone in your family to share updates through that person if local communication is unavailable. Be sure to have at least two forms of contact for that person.\nYou may also use social media as an important method of communication with your family.\nEncourage your entire family to sign up for social media applications such as Facebook Safety Check or American Red Cross Safe and Well.\nMake sure everyone understands the Family Emergency Communication Plan and carries a digital or wallet card copy at all times. You should also post a copy in a central location in your home, such as on your refrigerator or family bulletin board. You can find premade templates to build wallet cards and large print plans at Ready.gov. It is vital that your family practice your plan once you have developed it—just like you would a fire drill. Have regular household meetings to go over your communication plan and meeting place after a disaster.",
+    "word_count": 230,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "c17aa93e82ebbdb9ec616fa7db9d51b7b804d44221732b2c247e83d15a5452a9",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.know_local_plans_and_resources.en",
+    "canonical_chunk_id": "fema2064.know_local_plans_and_resources",
+    "section_id": "fema2064.know_local_plans_and_resources",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Know Local Plans and Resources",
+    "body": "Knowing what plans already exist can help you understand what you need to plan for and what resources are available. Ask local officials about your community’s emergency preparedness plans and learn about opportunities for education and training.\nParents and guardians should make sure that schools and daycare centers have emergency response plans. Ask how schools will communicate with parents and guardians during a crisis, and whether they keep enough food, water, and other basic supplies on hand. In addition, find out if schools are prepared to shelter in place, whether they have designated evacuation locations, and whether they have plans to reunite families.\nKnowing your loved ones are safe when away from home will give you peace of mind in emergencies.",
+    "word_count": 121,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "2f3745e6cd0edf2d0e992014402e7990d8012441c1715c99e289feed287ab7b5",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.make_an_evacuation_and_shelter_plan.1.en",
+    "canonical_chunk_id": "fema2064.make_an_evacuation_and_shelter_plan.1",
+    "section_id": "fema2064.make_an_evacuation_and_shelter_plan.1",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Make an Evacuation and Shelter Plan (1/2)",
+    "body": "You must find protection for you and your family when disaster strikes. Deciding whether to evacuate or to shelter in place depends on many factors, including the hazard you are facing and whether your shelter will keep you safe. Evacuation:\nLocal officials declare when a mandatory evacuation will occur. Local officials may also advise, but not require, evacuations. Sheltering : The best protection in high winds, tornadoes, and many other events is to find shelter in an interior room away from windows, doors, and flood waters. The next section—Take Action: Protect Yourself, Your Property, and Manage Risk—describes other things you may do to help strengthen your home against possible hazards, keeping you and your family safe.\nWhile this section gives guidance on evacuation and shelter, you should always follow the orders and advice of local government authorities and first responders.\nWhen you and your family evacuate, follow these guidelines:\n- Pick safe meeting places in several different directions so you will always have somewhere to go in an emergency.\nOne should be within your immediate neighborhood and another should be further away, such as in a nearby town.\n- Make sure that everyone in your household knows where to go during different types of disasters. Consider the locations that everyone goes to often.\n- Make sure these locations are accessible for household members and create a plan on how they will get there in the event of an emergency.\n- If you have a vehicle, keep a full tank of gas in it if an evacuation seems likely, and remember to never allow your gas tank to drop below half full. Plan to take only one car per family to reduce traffic and help others evacuate safely.\n- Become familiar with alternate routes and backup modes of transportation to get out of your area.\n- Leave early enough to avoid being trapped by severe weather. Follow the recommended evacuation routes and do not take shortcuts because they may be blocked.\n- Be alert for road hazards such as washed- out roads or bridges and downed power lines. Do not drive into flooded areas.\n- If you do not have a car, plan your transportation in case of an evacuation.\nMake plans with family, friends, or your local government.\n- Take your emergency supply kit with you during an evacuation.\n- Pay attention to your radio or smartphone/tablet and follow local evacuation instructions.\n- Take your pets with you but understand that only service animals may be allowed in public shelters. Research pet friendly shelters or places to board your pets before a disaster strikes.",
+    "word_count": 434,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "8eb7a15be3834ea81412b013aa578e6b7d251375cce23d8a2eb4c760ab4bd6b7",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.make_an_evacuation_and_shelter_plan.2.en",
+    "canonical_chunk_id": "fema2064.make_an_evacuation_and_shelter_plan.2",
+    "section_id": "fema2064.make_an_evacuation_and_shelter_plan.2",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Make an Evacuation and Shelter Plan (2/2)",
+    "body": "If you have enough time before evacuating:\n- Call, text message, or email the out-of-state contact in your Family Emergency Communication Plan to inform them of where you are going.\n- Keep your home safe by closing and locking doors and windows.\n- Unplug electrical equipment such as radios, televisions, and small appliances.\nLeave freezers and refrigerators plugged in, unless there is a risk of flooding.\n- If there is damage to your home and you are told to do so, shut off water, gas, and electricity before leaving. Learn how to do this before a disaster from a professional plumber or electrician, your local utility provider, or at Ready.gov.\n- Leave a note telling others when you left and where you are going.\n- Wear sturdy shoes and clothing that give protection such as long pants, long-sleeved shirts, and a hat.\n- Check with neighbors who may need a ride.",
+    "word_count": 151,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep",
+      "now"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "684d949a921cd9effd6e9786b7abf9afc823257b34393c6328d9f25578f846b7",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.gather_emergency_supplies.1.en",
+    "canonical_chunk_id": "fema2064.gather_emergency_supplies.1",
+    "section_id": "fema2064.gather_emergency_supplies.1",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Gather Emergency Supplies (1/2)",
+    "body": "Gathering emergency supplies for an emergency supply kit is an essential component to disaster preparedness. You should store emergency supplies in different places, such as your home, office, and vehicle.\nYour basic emergency supply kit should include the following:\n- Water.\nKeep one gallon of drinking water, per person, per day in your kit. Depending on where you live, you may wish to keep 3, 7, or even 14 days of water on hand.\n- Food.\nKeep as much non-perishable food, like cans and dry goods, as your family will need to survive a major disaster.\n- Cash.\nKeep enough cash on hand to buy food, fuel, and a few nights in a hotel in case you need to evacuate.\n- Battery-powered or hand crank radio and a National Oceanic and Atmospheric Administration (NOAA) All Hazards- Weather Radio with tone alert—keep extra batteries for both.\n- Flashlight and extra batteries.\n- First aid kit.\n- Whistle.\n- N95 respirator masks. Keep several in your kit and fit test each mask to ensure a tight seal on the face. They are light and small, but may keep you safe from smoke and chemicals.\n- Wrench or pliers to turn off utilities.\n- Can opener and other food preparation tools.\n- Local maps.\nOther items you may want to add to your emergency supply kit:\n- Prescription medications and glasses.\n- Infant formula and diapers.\n- Pet food and extra water for your pet.\n- Important family documents.\n- Cash and change.\n- Emergency reference material (e.g., a first aid book or information from Ready.gov).\n- Sleeping bag or warm blanket for each person; you may need extra bedding if you live in a cold climate.\n- Complete change of clothing, including a long-sleeved shirt, long pants, and sturdy shoes.\n- Water purification system.\n- Fire extinguisher.\n- Personal feminine hygiene products.\n- Camping mess kits for cooking, paper cups, plastic plates and utensils, and paper towels.\n- Paper and pencil.\n- Books, games, puzzles, or other activities for children and adults.\n- Cleaning supplies, soap, and hand sanitizer that has at least 60 percent alcohol.\nThis list serves only as a guide . Consider additional factors such as ages, diets, health, mobility, and the local climate. For additional resources, please visit Ready.gov.\nSince you do not know where you will be when an emergency happens, prepare supplies for home, work, and vehicles. Have separate, smaller sets of emergency supplies for your vehicle and workplace to last at least 24 hours in case you need to stay where you are. Include any essential medications in all supply kits.",
+    "word_count": 436,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "95a628c7e182801f1381ba13877fa36d04eee3d4b0935dd678adefa03845dffc",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.gather_emergency_supplies.2.en",
+    "canonical_chunk_id": "fema2064.gather_emergency_supplies.2",
+    "section_id": "fema2064.gather_emergency_supplies.2",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Gather Emergency Supplies (2/2)",
+    "body": "Home : Keep this kit in a designated place and have it ready in case you have to leave your home quickly.\nMake sure all family members know where the kit is kept. Office : Be prepared to shelter at work for at least 24 hours. Your work kit should include food, water, comfortable walking shoes, and other necessities like medicines. Vehicle : In case you become stranded, keep a kit of emergency supplies in your car.\nAfter putting together your emergency supply kits, check your needs every six months.\nUpdate your kit regularly, especially as your family’s needs change, to ensure it is ready and safe when disaster strikes.\nMaintain your kit by taking the following actions:\n- Keep canned foods in a dry, cool place.\n- Throw out any canned good that is expired or has become swollen, dented, or corroded.\n- Use foods before they go bad and replace them with fresh supplies.\n- Place new items at the back of the storage area and older ones in the front.\n- Keep items in airtight plastic bags and put your entire disaster supply kit in one or two easy-to-carry containers, such as an unused trashcan, camping backpack, or duffel bag.\nStore commercially bottled water with your kit, not tap water. For more information about clean drinking water and how to sanitize water if no clean water is available, visit Ready.gov.",
+    "word_count": 233,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "abdef825dc7b26941c18bd4e3c09b7d18469e36f010bc3313ba006d3322d5469",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.prepare_your_critical_documents.en",
+    "canonical_chunk_id": "fema2064.prepare_your_critical_documents",
+    "section_id": "fema2064.prepare_your_critical_documents",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Prepare Your Critical Documents",
+    "body": "It is important to find and gather your valuables and information that will help you recover quickly and effectively after a disaster. Collect these documents and make a list of your household belongings and valuables. This is a critical step because you may need this inventory list for insurance records. An overview of the items you should keep track of is below:\n- Household identification documents such as property deeds or leasing agreements.\n- Financial and legal documents like bank statements and paystubs.\n- Medical information and proof of insurance, including medical records and your doctor’s contact information.\n- Emergency or hotline contact information.\nFor a more detailed checklist and tips to help you prepare financially, read the Emergency Financial First Aid Kit.\nOnce you have put together your financial, legal, and contact information, it is important to protect it. Keep paper copies of these documents at home in a fire- and waterproof box or safe, in a bank safe deposit box, or with a person you trust. Keep electronic copies of these documents in a password protected, encrypted format on a removable flash or external hard drive in your fire- and waterproof box or safe, or use a secure cloud- based service.",
+    "word_count": 203,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "1549188f59a6eec5335fb4319142bd3a6999c58a20da6570341e046bf45adcfb",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.keep_informed_alerts_and_warnings.en",
+    "canonical_chunk_id": "fema2064.keep_informed_alerts_and_warnings",
+    "section_id": "fema2064.keep_informed_alerts_and_warnings",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Keep Informed: Alerts and Warnings",
+    "body": "There are many alert and warning systems to keep you and your family up-to-date while at work, home, school, or away. Learn which are available in areas you spend a lot of time and subscribe to them. Once you have signed up, officials in your area can send you text or email messages about local emergencies. Some may have mobile apps to ensure that you can receive the information when disasters happen. Workplaces, schools, and community-based or faith-based groups may have their own similar opt-in notification systems You can also use mobile apps with local alert functions to stay informed of hazards in your area. For example, the FEMA app offers notifications with information on local threats. Double check that your mobile devices can get Wireless Emergency Alerts (WEAs). Make a list of all the alert systems available to you, and make sure everyone in your household gets the alerts as part of your household communication plan.\nWith all notification systems, make sure you can find and understand the messages that are sent.\nAssistive communication devices can help people with disabilities and others with access and functional needs get forecasts, warnings, and emergency messages.",
+    "word_count": 194,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "3e1ecd8bad6ca72e6220a197951eec07d48ac87e12b37ea617a8aaea88e70fa9",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.protect_your_property.en",
+    "canonical_chunk_id": "fema2064.protect_your_property",
+    "section_id": "fema2064.protect_your_property",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Protect Your Property",
+    "body": "There are actions that you can take right now that can mitigate (i.e., to make less severe) the impact that a potential disaster might have on your home or property. Trimming trees away from your home, installing working shutters, anchoring your manufactured home, or creating a tornado safe room to protect your family are all examples of mitigation.\nMitigation techniques that strengthen your home are often beneficial for more than one type of disaster. While a professional must complete most structural mitigation, there are many do-it-yourself mitigation techniques as well. For details, visit Ready.gov and FEMA.gov.\nIf you are constructing a new home or building, use mitigation techniques to help you avoid damage in the future. First, find out if your site is subject to flooding or storm surge, exposed to possible significant ground shaking from earthquakes, built on a steep slope, or close to hazardous facilities. Once you select a suitable site, construction should meet and/or exceed relevant building codes . These include requirements for fire protection and life safety, as well as other measures like strengthening structures against high winds.\nPeople who live in existing homes can take actions to mitigate their structures for disasters, too. Examples include actions such as upgrading windows, doors, and garage doors to meet high-wind or windborne debris impact standards. Additionally, you can retrofit protective measures like tornado safe rooms into an existing home with professional help. Do not forget to let your insurance agent know about any mitigation measures you take—they may qualify you for more discounts or savings. See Ready.gov for more risk mitigation resources.",
+    "word_count": 264,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "8f1d0b35f43ad1e6843ef8fa222a5f64570d12155fadef1088589644aeea9f8b",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.practice_your_disaster_plans.1.en",
+    "canonical_chunk_id": "fema2064.practice_your_disaster_plans.1",
+    "section_id": "fema2064.practice_your_disaster_plans.1",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Practice Your Disaster Plans (1/2)",
+    "body": "Make a schedule to practice, update, and tailor your plans. Take the following actions regularly:\n- •\n- Test your evacuation and shelter plan.\n- Test your communication plan.\n- Refresh your emergency supplies (at least every six months).\n- Hold an emergency response drill.\n- Keep your critical documents safe and updated.\n- Review your inventory (update as your belongings change).\n- Have an insurance checkup.\nThe following is a proposed one-year timeline for implementing your disaster plan:\nMONTH 1:\nSign up for CPR and first aid training, as well as other hazard-specific training offered in your area or online. MONTH 2:\nMake and document a customized plan for your family. Consider the impact to your plan if multiple hazards occur at the same time, such as a pandemic and hurricane or an earthquake and tsunami. MONTH 3:\nBuild your financial savings, and keep a small amount of cash at home in a safe place.\nMONTH 4:\nTest your evacuation and shelter plan. Participate in a preparedness drill. MONTH 5:\nTest your Family Emergency Communication Plan. MONTH 6:\nSafeguard your important documents. MONTH 7:\nPlan with your neighbors and community leaders. MONTH 8:\nFind ways to make your home safer.\nMONTH 9:\nMake sure that everyone in your household knows where to go during different types of disasters. MONTH 10:\nAssemble or update supplies.\nTake Part in Your Community You can help support your community before, during, and after a disaster. Contact your local emergency manager to learn about opportunities near you. Nonprofits, faith- based organizations, schools, and civic groups are all great places to begin your search. Volunteer There are many ways to volunteer your time to help your community, including delivering food to older adults or organizing your own community project.\nConsider any special skills you can offer. Train Take training in CPR and basic first aid, as well as other hazard-specific training, such as active shooter safety. Donate Donating cash to a recognized disaster relief organization is the most effective way to contribute.\nEven small donations can make a big impact.\nMONTH 11:\nGet involved in your community. MONTH 12:\nDocument and insure property.\nPurchase flood insurance or other relevant coverage.\nBelow are some options to get you started in supporting community disaster resilience: • Community Emergency Response Team (CERT) Program (Ready.gov/CERT).\nCERT programs teach you basic disaster response skills, such as fire safety and emergency medical operations.\n- Participate in Community Emergency Preparedness Planning.\n(FEMA.gov).",
+    "word_count": 410,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "aaf3863e0cee450f789d09161475d78ab774fad18c402ed1b85d9b9dce6ee4dd",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.practice_your_disaster_plans.2.en",
+    "canonical_chunk_id": "fema2064.practice_your_disaster_plans.2",
+    "section_id": "fema2064.practice_your_disaster_plans.2",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Practice Your Disaster Plans (2/2)",
+    "body": "Many communities have local emergency preparedness councils that provide preparedness resources and plan for emergencies. To learn more, contact your local emergency manager.\n- Medical Reserve Corps (mrc.hhs.gov).\nThe Medical Reserve Corps is committed to improving the health, safety, and resiliency of local communities.\n- Neighborhood Watch (nnw.org) and Volunteers in Police Service (theiacp.org/VIPS). Both programs empower the public to protect their community through volunteer crime prevention.\n- Fire Corps (firecorps.org). Fire Corps lets community members volunteer their time and skills to local fire departments for non-emergencies.\n- American Red Cross (redcross.org). Local American Red Cross chapters can help train you in CPR and first aid and volunteer to help mass care and sheltering operations.\n- Voluntary Organizations Active in Disaster (VOAD) (nvoad.org). VOAD is a group of organizations that have made disaster-related work a priority and volunteer to help communities post- disaster.\n- Meals on Wheels America (mealsonwheelsamerica.org). Meals on Wheels America gives meals and important disaster preparedness information to older adults through community nutrition programs.\n- Civil Air Patrol (gocivilairpatrol.com). The Civil Air Patrol finds lost persons; gives comfort in times of disaster; and promotes science, technology, engineering, and mathematics (STEM) education.\n- American Radio Relay League (arrl.org).\nThe American Radio Relay League trains people interested in learning how to use ham radios.\n- You Are the Help Until Help Arrives (community.fema.gov/until-help-arrives).\nUntil Help Arrives is a program that teaches simple life saving skills to use until emergency services come to help.\n- Youth Preparedness (Ready.gov/kids).\nFEMA Youth Preparedness programs offers steps for young people to get involved in their community’s preparedness.\n- Join or Start a Preparedness Project (nationalservice.gov/serve). Learn how to find a need in your community, build a team to help, and complete your project.\n- Teach Others to Be Prepared (Ready.gov). Once you have prepared yourself and your family, become a leader in preparedness.\n- Make a Financial Donation (FEMA.gov/volunteer-donate- responsibly). Support major disasters by donating cash or goods that may help meet the needs of your community in times of disaster.",
+    "word_count": 338,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "prep"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "3fcae2bc2683ed02fb80d1c510a36a3637e92977224d14c0b439e3b4afd2e793",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.before_you_enter_your_home.en",
+    "canonical_chunk_id": "fema2064.before_you_enter_your_home",
+    "section_id": "fema2064.before_you_enter_your_home",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Before You Enter Your Home",
+    "body": "Use a flashlight to inspect your home. If you do not see much damage, carefully walk around the outside and check for loose or downed power lines, gas leaks, and/or structural damage.\nIf your house has been damaged, a qualified inspector should check to be sure it is safe to enter and occupy. Not only will you learn if the building is safe, but you will also learn what repairs you need to make. Never enter if you smell gas, notice floodwaters around the building, or if your home has fire damage that a qualified official has not yet inspected. If you have any doubts about safety, leave the area immediately and ask for an inspection by a qualified building inspector or structural engineer.",
+    "word_count": 124,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "after"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "1cd703124ec73187bdd231806d75560dbce610c9825a352fa78ef0d6c700a958",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.inside_your_home.en",
+    "canonical_chunk_id": "fema2064.inside_your_home",
+    "section_id": "fema2064.inside_your_home",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Inside Your Home",
+    "body": "Be careful when going inside your home after a disaster and keep the following things in mind: Natural Gas If you smell gas or hear a hissing or blowing sound, open a window and leave immediately. Only professionals should turn on your home’s gas supply. Do not smoke or use oil, gas lanterns, candles, or torches for lighting until you are sure there is no leaking gas or other flammable materials there. Sparks, Broken, Or Frayed Wires Do not check the electrical system if you are wet, standing in water, or unsure of your safety. If possible, turn off the electricity at the main fuse box or circuit breaker. Do not turn on the lights until you are sure they are safe to use. You may want to have an electrician inspect your wiring.\nRoof, Foundation, And Chimney Cracks Do not enter a building that shows any sign of structural damage like cracks in the walls, windows and doors out of square, or shifts in the foundation. Appliances If appliances are wet, turn off the electricity at the main fuse box or circuit breaker. Next, unplug appliances and allow them to dry.\nHave appliances checked by a professional before using them again. Have the electrical system checked by an electrician before turning the power back on. Water and Sewage Systems Check with your local water authority that your water is safe to drink. You may have a Boil Water Notice in affect for your area. Food and Other Supplies Food in the refrigerator should be safe during a power outage if the power is out for no more than four hours, and if you kept the door closed. Throw away any perishable food (such as meat, poultry, fish, eggs, and leftovers) that have been above 40 degrees Fahrenheit for over two hours. Throw away all food and other supplies that may have been contaminated or have come into contact with floodwater or fire. Basements If your basement has flooded, pump it out slowly (about one third of the water per day) to avoid damage. The walls may collapse, and the floor may buckle, if you pump out the basement while the surrounding ground is still saturated. Cabinets Be careful as you open cabinets; objects may fall.\nPests or Vermin Be aware of potential pest problems, such as mice, rats, insects, or snakes that may have come with the storm. Remember that disasters and life-threatening situations will increase the unpredictable nature of wild animals. Contact your local animal control office, wildlife resource office, emergency management office, or health department for more help.",
+    "word_count": 431,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "after"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "788911c148b9134050321ac673b2ffa56cbebec1f2a3945ac88e426d32e3abb5",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "fema2064.give_support.en",
+    "canonical_chunk_id": "fema2064.give_support",
+    "section_id": "fema2064.give_support",
+    "category": "disaster",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "FEMA Are You Ready: Give Support",
+    "body": "There are many ways you and your family can offer support to those in need after a disaster.\nIf you can, help your neighbors to restore your community. If possible, donate cash to disaster relief organizations, and be sure to check with local officials before volunteering or donating goods. Children, elderly people, non-native English speakers, people with disabilities, and others with access and functional needs are significantly affected after a disaster may need special care.\nFEMA P-2064 Catalog No.17219-1",
+    "word_count": 79,
+    "scenario_keys": [],
+    "card_ids": [],
+    "stages": [
+      "after"
+    ],
+    "source_id": "FEMAP2064",
+    "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "FEMAP2064",
+        "source_url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+        "title": "FEMA P-2064 Are You Ready? (September 2020)",
+        "publisher": "FEMA",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_pdf",
+        "reuse_status": "federal_candidate"
+      }
+    ],
+    "content_sha256": "cb034730c93e9f8bbfe959837811408dbb97637e5e98c500a8d2cacf5159bb70",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_federal_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "bsa1911.using_a_watch_as_a_compass.en",
+    "canonical_chunk_id": "bsa1911.using_a_watch_as_a_compass",
+    "section_id": "bsa1911.using_a_watch_as_a_compass",
+    "category": "outdoor",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "Boy Scout Handbook (1911): Using a Watch as a Compass",
+    "body": "The watch is often used to give the compass point exactly. Thus: Point the hour-hand to the sun; then, in the morning, half-way between the hour-hand and noon is due south. If afternoon, one must reckon half-way backward.\nThus: at 8 A. M., point the hour-hand to the sun and reckon forward half-way to noon; the south is at 10. If at 4 P. M., point the hour-hand at the sun and reckon back half\u0002way. The south is at two o'clock. The \"half-way\" is because the sun makes a course of twenty-four hours and the clock of but twelve. If we had a rational timepiece of twenty-four hours, it would fit in much better with all nature, and with the hour-hand pointed to the sun would make 12 o'clock, noon, always south.\nIf you cannot see the sun, get into a clear, open space, hold your knife point upright on your watch dial, and it will cast a faint shadow, showing where the sun really is, unless the clouds are very heavy.",
+    "word_count": 172,
+    "scenario_keys": [
+      "outdoor_lost"
+    ],
+    "card_ids": [],
+    "stages": [
+      "now"
+    ],
+    "source_id": "BSA1911",
+    "source_url": "https://www.gutenberg.org/ebooks/29558",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "BSA1911",
+        "source_url": "https://www.gutenberg.org/ebooks/29558",
+        "title": "Handbook for Boys (Boy Scouts of America, 1911)",
+        "publisher": "Boy Scouts of America (1911)",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_text",
+        "reuse_status": "public_domain"
+      }
+    ],
+    "content_sha256": "1a3c397c1bdab3a92f76775d1706a6ae56fdf4ec25cfff75435745b3ca713679",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "Tarihî kaynak (1911)",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_public_domain_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
+    "chunk_id": "bsa1911.what_to_do_when_lost_in_the_woods.en",
+    "canonical_chunk_id": "bsa1911.what_to_do_when_lost_in_the_woods",
+    "section_id": "bsa1911.what_to_do_when_lost_in_the_woods",
+    "category": "outdoor",
+    "locale": "en",
+    "cross_locale": true,
+    "title": "Boy Scout Handbook (1911): What To Do When Lost in the Woods",
+    "body": "\"Did you ever get lost in the woods?\" I once asked a company of twenty campers. Some answered, \"Yes; once or twice.\" Others said, \"Many a time.\" Only two said, \"No, never.\" Then I said, turning to the two, \"I know that all the others here have had plenty of experience, and that you two are the tenderfeet, and never lived in the woods.\" It is quite certain to come sooner or later; if you go camping, you will get lost in the woods. You can avoid it for long by always taking your bearings and noting the landscape before leaving the camp, and this you should always do; but still you will get lost some time, and it is well to be ready for it by carrying matches, knife, and compass.\nIt isn't serious. It cannot be so unless you do something foolish.\nThe first and most natural thing to do is to get on a hill, up a tree, or other high lookout, and seek for some landmark near camp. You may be sure of this much: You are not nearly so far from camp as you think you are. Your friends will soon find you.\nYou can help them best by signaling.\nThe worst thing you can do is to get frightened. The truly dangerous enemy is not the cold or the hunger so much as the fear. It is fear that robs the wanderer of his judgment and of his limb power; it is fear that turns the passing experience into a final tragedy. Only keep cool and all will be well.\nIf there is snow on the ground, you can follow your back track.\nIf you see no landmark, look for the smoke of the fire. Shout from time to time, and wait; for though you have been away for hours it is quite possible you are within earshot of your friends. If you happen to have a gun, fire it off twice in quick succession on your high lookout; then wait and listen. Do this several times and wait plenty long enough--perhaps an hour. If this brings no help, send up a distress signal--that is, make two smoke fires by smothering two bright fires with green leaves and rotten wood, and keep them at least fifty feet apart, or the wind will confuse them. Two shots or two smokes are usually understood to mean \"I am in trouble.\" Those in camp on seeing this should send up one smoke, which means, \"Camp is here.\"\nIf you have a dog or a horse with you, you may depend upon it he can bring you out all right; but usually you will have to rely on yourself. The simplest plan, when there is fresh snow and no wind, is to follow your own track back. No matter how far around or how crooked it may be, it will certainly bring you out safely. If you are sure of the general direction to the camp and determined to keep moving, leave a note pinned on a tree if you have paper; if not, write with charcoal on a piece of wood, and also make a good smoke, so that you can come back to this spot if you choose. But make certain that the fire cannot run, by clearing the ground around it and by banking it around with sods. And mark your course by breaking or cutting a twig every fifty feet. You can keep straight by the sun, the moon, or the stars, but when they are unseen you must be guided by the compass. I do not believe much in guidance by what are called nature's compass signs. It is usual to say, for example, that the north side of the tree has the most moss or the south side the most limbs, etc. While these are true in general, there are so many exceptions that when alarmed and in doubt as to which is north, one is not in a frame of mind to decide with certainty on such fine points.\nIf a strong west wind, for example, was blowing when you left camp, and has blown ever since, you can be pretty sure it is still a west wind; but the only safe and certain natural compass guides are the sun, moon, and stars.\nThe Pointers always point out the Pole-star. Of course, they go around it once in twenty-four hours, so this makes a kind of clock.\nThe stars, then, will enable you to keep straight if you travel. But thick woods, fog, or clouds are apt to come up, and without something to guide you are sure to go around in a circle.\nOld woodsmen commonly follow down the streams. These are certain to bring you out somewhere; but the very worst traveling is along the edges of the streams, and they take you a long way around. All things considered, it is usually best to stay right where you are, especially if in a wild country where there is no chance of finding a farm house. Make yourself comfortable for the night by gathering plenty of good wood while it is daylight, and building a wind screen on three sides, with the fire in front, and something to keep you off the ground. Do not worry but keep up a good fire; and when day comes renew your two smokes and wait. A good fire is the best friend of a lost man.",
+    "word_count": 914,
+    "scenario_keys": [
+      "outdoor_lost"
+    ],
+    "card_ids": [],
+    "stages": [
+      "now"
+    ],
+    "source_id": "BSA1911",
+    "source_url": "https://www.gutenberg.org/ebooks/29558",
+    "source_checked_date": "2026-12-13",
+    "sources": [
+      {
+        "source_id": "BSA1911",
+        "source_url": "https://www.gutenberg.org/ebooks/29558",
+        "title": "Handbook for Boys (Boy Scouts of America, 1911)",
+        "publisher": "Boy Scouts of America (1911)",
+        "source_checked_date": "2026-12-13",
+        "access_status": "uploaded_text",
+        "reuse_status": "public_domain"
+      }
+    ],
+    "content_sha256": "970f30bfc92b75bbd9f4f8c4e24d8935cd0698dab680c0c9fae70c0dd6610bf0",
+    "review_state": "approved",
+    "publication_allowed": true,
+    "clinical_review_required": false,
+    "reviews": {
+      "rights": true,
+      "editor": true,
+      "safety": true
+    },
+    "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+    "reviewed_at": "2026-12-13",
+    "tier": "public",
+    "tier_note": "Tarihî kaynak (1911)",
+    "urgent_display_rule": "follow_existing_risk_gate",
+    "scope": "civilian_public_safety",
+    "section_kind": "verbatim_public_domain_text",
+    "index_allowed": true,
+    "retrieval_mode": "lexical_index"
+  },
+  {
     "chunk_id": "atp.overview.psychology_of_survival.1.en",
     "canonical_chunk_id": "atp.overview.psychology_of_survival.1",
     "section_id": "atp.overview.psychology_of_survival.1",
@@ -23373,7 +25603,11 @@
       "outdoor_help"
     ],
     "card_ids": [],
-    "stages": [],
+    "stages": [
+      "prep",
+      "now",
+      "after"
+    ],
     "source_id": "ATP35021",
     "source_url": "https://irp.fas.org/doddir/army/atp3-50-21.pdf",
     "source_checked_date": "2026-12-13",
@@ -23422,7 +25656,11 @@
       "outdoor_help"
     ],
     "card_ids": [],
-    "stages": [],
+    "stages": [
+      "prep",
+      "now",
+      "after"
+    ],
     "source_id": "ATP35021",
     "source_url": "https://irp.fas.org/doddir/army/atp3-50-21.pdf",
     "source_checked_date": "2026-12-13",
@@ -23471,7 +25709,11 @@
       "outdoor_help"
     ],
     "card_ids": [],
-    "stages": [],
+    "stages": [
+      "prep",
+      "now",
+      "after"
+    ],
     "source_id": "ATP35021",
     "source_url": "https://irp.fas.org/doddir/army/atp3-50-21.pdf",
     "source_checked_date": "2026-12-13",

@@ -1,0 +1,27 @@
+{
+ "source_id": "BSA1911",
+ "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+ "checked": "2026-12-13",
+ "license": "US publication 1911, public domain",
+ "kept_only": [
+  "Using a Watch as a Compass",
+  "What To Do When Lost in the Woods"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "bsa1911.using_a_watch_as_a_compass.en",
+   "title": "Boy Scout Handbook (1911): Using a Watch as a Compass",
+   "chars": 917
+  },
+  {
+   "chunk_id": "bsa1911.what_to_do_when_lost_in_the_woods.en",
+   "title": "Boy Scout Handbook (1911): What To Do When Lost in the Woods",
+   "chars": 4662
+  }
+ ],
+ "dropped_sentences": [
+  "Hunters, Indians, yes, birds and beasts, get lost at times.",
+  "When you do miss your way, the first thing to remember is, like the Indian, \"You are not lost; it is the teepee that is lost.\"",
+  "The Pole or North Star, and the Great Bear (also called the Dipper and the Pointers), should be known to every boy as they are to every Indian."
+ ]
+}

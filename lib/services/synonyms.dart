@@ -92,6 +92,8 @@ class Synonyms {
         'communication'],
     'isaret': ['sinyal vermek', 'dikkat cekmek', 'signal', 'signaling',
         'flare'],
+    'bodrum': ['bodrum kati', 'basement', 'basements', 'mahzen', 'cellar'],
+    'kalkan': ['zirh', 'siper', 'shielding', 'shield', 'shielded'],
     // --- zihin (hayatta kalma psikolojisi, klinik değil) ---
     'stres': ['stress', 'stresli', 'stressor', 'stressors', 'gerginlik',
         'gergin', 'bunaldim', 'distress'],

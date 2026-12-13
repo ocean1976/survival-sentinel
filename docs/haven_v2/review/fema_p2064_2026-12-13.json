@@ -1,0 +1,236 @@
+{
+ "source_id": "FEMAP2064",
+ "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+ "checked": "2026-12-13",
+ "dropped": [
+  {
+   "heading": "Prepare for Disasters",
+   "reason": "giriş, içerik yok",
+   "chars": 6389
+  },
+  {
+   "heading": "Basic Protective Actions for all Disasters",
+   "reason": "PDF sayfası üst üste binen vurgulu metin, temiz okunamıyor; genel giriş",
+   "chars": 0
+  },
+  {
+   "heading": "Key Protective Actions for Specific Hazards",
+   "reason": "yalnız başlık",
+   "chars": 168
+  },
+  {
+   "heading": "Pandemics",
+   "reason": "sağlık: pandemi v1 dışında",
+   "chars": 992
+  },
+  {
+   "heading": "Take Action: Protect Yourself, Your Property, and Manage Risk",
+   "reason": "yalnız giriş",
+   "chars": 314
+  },
+  {
+   "heading": "Know Your Insurance Options and Document Your Property",
+   "reason": "ABD sigorta sistemi (NFIP); konu kaymasına yol açıyor",
+   "chars": 4656
+  },
+  {
+   "heading": "Recovering from a Disaster",
+   "reason": "giriş: sigorta ve sağlık",
+   "chars": 1668
+  },
+  {
+   "heading": "File an Insurance Claim",
+   "reason": "ABD sigorta talebi",
+   "chars": 2496
+  },
+  {
+   "heading": "Coping with Disaster",
+   "reason": "ruh sağlığı danışmanlığı ve salgın",
+   "chars": 870
+  },
+  {
+   "heading": "Disaster Assistance",
+   "reason": "ABD federal yardım ve dolandırıcılık hattı",
+   "chars": 3030
+  }
+ ],
+ "cuts": [
+  {
+   "heading": "Avalanche",
+   "reason": "tıbbi: yaralı tedavisi",
+   "removed": "- Treat others for suffocation, hypothermia, traumatic injury, or shock."
+  },
+  {
+   "heading": "Extreme Heat",
+   "reason": "tıbbi: sıcak çarpması belirti ve tedavisi",
+   "removed": "- Know and watch the signs of heat-related illnesses. Watch for cramps, exhaustion, and heat stroke. Learn quick treatment options and when to get medical help. - Extremely high body temperature, skin that is hot and red, dizziness and confusion, and a rapid and strong pulse are all heat stroke symptoms and may be a medical emergency. Call 9-1-1 or get the victim to a hospital immediately. Do not give the person anything to drink. Cool the person by removing their clothing and moving to a cooler environment. Try a cool bath, sponging, ice packs, or wrap in cold, wet sheets. Use fans and air conditioners, if available. Watch for breathing problems until emergency medical personnel arrive."
+  },
+  {
+   "heading": "Power Outage",
+   "reason": "ilaç",
+   "removed": "- If the power is out for more than a day, discard any medication that should be refrigerated, unless the drug’s label says otherwise."
+  }
+ ],
+ "chunks": [
+  {
+   "chunk_id": "fema2064.active_shooter.en",
+   "title": "FEMA Are You Ready: Active Shooter",
+   "chars": 1513
+  },
+  {
+   "chunk_id": "fema2064.avalanche.en",
+   "title": "FEMA Are You Ready: Avalanche",
+   "chars": 763
+  },
+  {
+   "chunk_id": "fema2064.cyberattack.en",
+   "title": "FEMA Are You Ready: Cyberattack",
+   "chars": 703
+  },
+  {
+   "chunk_id": "fema2064.earthquake.en",
+   "title": "FEMA Are You Ready: Earthquake",
+   "chars": 1803
+  },
+  {
+   "chunk_id": "fema2064.extreme_heat.en",
+   "title": "FEMA Are You Ready: Extreme Heat",
+   "chars": 522
+  },
+  {
+   "chunk_id": "fema2064.financial_preparedness.en",
+   "title": "FEMA Are You Ready: Financial Preparedness",
+   "chars": 1773
+  },
+  {
+   "chunk_id": "fema2064.flood.en",
+   "title": "FEMA Are You Ready: Flood",
+   "chars": 2089
+  },
+  {
+   "chunk_id": "fema2064.hurricane.en",
+   "title": "FEMA Are You Ready: Hurricane",
+   "chars": 1399
+  },
+  {
+   "chunk_id": "fema2064.landslide.en",
+   "title": "FEMA Are You Ready: Landslide",
+   "chars": 1446
+  },
+  {
+   "chunk_id": "fema2064.nuclear_explosion.en",
+   "title": "FEMA Are You Ready: Nuclear Explosion",
+   "chars": 1407
+  },
+  {
+   "chunk_id": "fema2064.power_outage.en",
+   "title": "FEMA Are You Ready: Power Outage",
+   "chars": 1934
+  },
+  {
+   "chunk_id": "fema2064.thunderstorm_lightning_and_hail.en",
+   "title": "FEMA Are You Ready: Thunderstorm, Lightning, and Hail",
+   "chars": 1196
+  },
+  {
+   "chunk_id": "fema2064.tornado.en",
+   "title": "FEMA Are You Ready: Tornado",
+   "chars": 1619
+  },
+  {
+   "chunk_id": "fema2064.tsunami.en",
+   "title": "FEMA Are You Ready: Tsunami",
+   "chars": 909
+  },
+  {
+   "chunk_id": "fema2064.volcano.en",
+   "title": "FEMA Are You Ready: Volcano",
+   "chars": 1253
+  },
+  {
+   "chunk_id": "fema2064.wildfire.en",
+   "title": "FEMA Are You Ready: Wildfire",
+   "chars": 1498
+  },
+  {
+   "chunk_id": "fema2064.winter_storm.en",
+   "title": "FEMA Are You Ready: Winter Storm",
+   "chars": 1182
+  },
+  {
+   "chunk_id": "fema2064.make_a_plan.en",
+   "title": "FEMA Are You Ready: Make a Plan",
+   "chars": 310
+  },
+  {
+   "chunk_id": "fema2064.create_a_family_emergency_communication_plan.en",
+   "title": "FEMA Are You Ready: Create a Family Emergency Communication Plan",
+   "chars": 1388
+  },
+  {
+   "chunk_id": "fema2064.know_local_plans_and_resources.en",
+   "title": "FEMA Are You Ready: Know Local Plans and Resources",
+   "chars": 766
+  },
+  {
+   "chunk_id": "fema2064.make_an_evacuation_and_shelter_plan.1.en",
+   "title": "FEMA Are You Ready: Make an Evacuation and Shelter Plan (1/2)",
+   "chars": 2580
+  },
+  {
+   "chunk_id": "fema2064.make_an_evacuation_and_shelter_plan.2.en",
+   "title": "FEMA Are You Ready: Make an Evacuation and Shelter Plan (2/2)",
+   "chars": 869
+  },
+  {
+   "chunk_id": "fema2064.gather_emergency_supplies.1.en",
+   "title": "FEMA Are You Ready: Gather Emergency Supplies (1/2)",
+   "chars": 2537
+  },
+  {
+   "chunk_id": "fema2064.gather_emergency_supplies.2.en",
+   "title": "FEMA Are You Ready: Gather Emergency Supplies (2/2)",
+   "chars": 1320
+  },
+  {
+   "chunk_id": "fema2064.prepare_your_critical_documents.en",
+   "title": "FEMA Are You Ready: Prepare Your Critical Documents",
+   "chars": 1241
+  },
+  {
+   "chunk_id": "fema2064.keep_informed_alerts_and_warnings.en",
+   "title": "FEMA Are You Ready: Keep Informed: Alerts and Warnings",
+   "chars": 1196
+  },
+  {
+   "chunk_id": "fema2064.protect_your_property.en",
+   "title": "FEMA Are You Ready: Protect Your Property",
+   "chars": 1707
+  },
+  {
+   "chunk_id": "fema2064.practice_your_disaster_plans.1.en",
+   "title": "FEMA Are You Ready: Practice Your Disaster Plans (1/2)",
+   "chars": 2584
+  },
+  {
+   "chunk_id": "fema2064.practice_your_disaster_plans.2.en",
+   "title": "FEMA Are You Ready: Practice Your Disaster Plans (2/2)",
+   "chars": 2362
+  },
+  {
+   "chunk_id": "fema2064.before_you_enter_your_home.en",
+   "title": "FEMA Are You Ready: Before You Enter Your Home",
+   "chars": 696
+  },
+  {
+   "chunk_id": "fema2064.inside_your_home.en",
+   "title": "FEMA Are You Ready: Inside Your Home",
+   "chars": 2492
+  },
+  {
+   "chunk_id": "fema2064.give_support.en",
+   "title": "FEMA Are You Ready: Give Support",
+   "chars": 514
+  }
+ ]
+}

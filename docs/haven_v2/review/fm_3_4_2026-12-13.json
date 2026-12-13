@@ -1,0 +1,117 @@
+{
+ "source_id": "FM34NBC",
+ "reviewer": "Claude ön incelemesi, sahip yetkisiyle (Murattt)",
+ "checked": "2026-12-13",
+ "distribution": "Approved for public release; distribution is unlimited.",
+ "not_imported": {
+  "FM 3-25.26 Map Reading and Land Navigation (2005, C1 2006)": "Distribution authorized to U.S. Government agencies and their contractors only"
+ },
+ "dropped_chapters": [
+  {
+   "part": "Introduction, Chapter 1-3",
+   "reason": "askerî teçhizat (MOPP, maske, antidot), birlik MOPP analizi, kimyasal zafiyet değerlendirmesi, misilleme"
+  },
+  {
+   "part": "Chapter 5 Biological Protection",
+   "reason": "sağlık (aşı, hijyen, ilk yardım): v1 sağlık kapsamı dışında"
+  },
+  {
+   "part": "Chapter 6, Appendix A-B",
+   "reason": "askerî toplu koruma sistemleri ve SOP, özel ortam operasyonları"
+  }
+ ],
+ "dropped": [
+  {
+   "heading": "Obscuration",
+   "reason": "askerî sis perdesi birlikleri",
+   "chars": 339
+  },
+  {
+   "heading": "Tents",
+   "reason": "sahra hastanesi ve hasta yatağı (tıbbi ortam)",
+   "chars": 1399
+  },
+  {
+   "heading": "Armored Vehicles",
+   "reason": "tank ve zırhlı araç (askerî)",
+   "chars": 2510
+  },
+  {
+   "heading": "Wheeled Vehicles",
+   "reason": "askerî araç operasyonu",
+   "chars": 1539
+  },
+  {
+   "heading": "Aircraft Ground Operations",
+   "reason": "askerî uçak",
+   "chars": 1008
+  },
+  {
+   "heading": "Nuclear Casualties",
+   "reason": "tıbbi: yaralı bakımı ve radyasyon yaralıları",
+   "chars": 406
+  },
+  {
+   "heading": "Nuclear Effects in Special Environments",
+   "reason": "yalnız eke yönlendirme",
+   "chars": 307
+  }
+ ],
+ "chunks": [
+  {
+   "chunk_id": "fm34.nuclear.terrain_use.en",
+   "title": "Army NBC Protection, Nuclear: Terrain Use",
+   "chars": 943
+  },
+  {
+   "chunk_id": "fm34.nuclear.shelter_selection.1.en",
+   "title": "Army NBC Protection, Nuclear: Shelter Selection (1/3)",
+   "chars": 2342
+  },
+  {
+   "chunk_id": "fm34.nuclear.shelter_selection.2.en",
+   "title": "Army NBC Protection, Nuclear: Shelter Selection (2/3)",
+   "chars": 2140
+  },
+  {
+   "chunk_id": "fm34.nuclear.shelter_selection.3.en",
+   "title": "Army NBC Protection, Nuclear: Shelter Selection (3/3)",
+   "chars": 637
+  },
+  {
+   "chunk_id": "fm34.nuclear.earth_shielding.1.en",
+   "title": "Army NBC Protection, Nuclear: Earth Shielding (1/2)",
+   "chars": 2308
+  },
+  {
+   "chunk_id": "fm34.nuclear.earth_shielding.2.en",
+   "title": "Army NBC Protection, Nuclear: Earth Shielding (2/2)",
+   "chars": 714
+  },
+  {
+   "chunk_id": "fm34.nuclear.buildings_as_shelter.1.en",
+   "title": "Army NBC Protection, Nuclear: Buildings as Shelter (1/2)",
+   "chars": 2466
+  },
+  {
+   "chunk_id": "fm34.nuclear.buildings_as_shelter.2.en",
+   "title": "Army NBC Protection, Nuclear: Buildings as Shelter (2/2)",
+   "chars": 1715
+  },
+  {
+   "chunk_id": "fm34.nuclear.electromagnetic_pulse.en",
+   "title": "Army NBC Protection, Nuclear: Electromagnetic Pulse",
+   "chars": 610
+  },
+  {
+   "chunk_id": "fm34.nuclear.actions_during_and_after_a_nuclear_blast.1.en",
+   "title": "Army NBC Protection, Nuclear: Actions During and After a Nuclear Blast (1/2)",
+   "chars": 2408
+  },
+  {
+   "chunk_id": "fm34.nuclear.actions_during_and_after_a_nuclear_blast.2.en",
+   "title": "Army NBC Protection, Nuclear: Actions During and After a Nuclear Blast (2/2)",
+   "chars": 715
+  }
+ ]
+}
