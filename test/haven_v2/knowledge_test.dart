@@ -27,7 +27,9 @@ String asDrafts(String raw) => jsonEncode([
 /// kaynaktır, kendi testi var (test/cert_annexes_test.dart).
 String packageChunks() => jsonEncode([
       for (final c in jsonDecode(read('assets/haven/rag_chunks.json')) as List)
-        if (!(c['chunk_id'] as String).startsWith('cert.')) c
+        if (!(c['chunk_id'] as String).startsWith('cert.') &&
+            !(c['chunk_id'] as String).startsWith('atp.'))
+          c
     ]);
 
 /// [real] true ise paketteki gerçek onaylar kullanılır.

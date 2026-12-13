@@ -114,9 +114,19 @@ class Synonyms {
         'filter water'],
     'yiyecek': ['gida', 'erzak', 'yemek', 'konserve', 'food', 'canned food',
         'rations'],
-    'ates yakma': ['kamp atesi', 'ates yakmak', 'cakmak', 'kibrit',
+    'ates yakma': [
+        'ates', 'atesi', 'atesin', 'fire starter', 'kamp atesi', 'ates yakmak', 'cakmak', 'kibrit',
         'campfire', 'fire starting', 'matches', 'lighter'],
     'battaniye': ['yorgan', 'uyku tulumu', 'blanket', 'sleeping bag'],
+    'dugum': ['dugum atmak', 'baglama', 'knot', 'knots', 'bowline', 'hitch',
+        'lashing'],
+    'halat': ['ip', 'sicim', 'urgan', 'rope', 'cord', 'cordage', 'paracord'],
+    'cira': ['kav', 'tutusturucu', 'tinder', 'kindling'],
+    'yon': ['yon bulma', 'kuzey', 'guney', 'north', 'south', 'direction',
+        'navigation', 'navigasyon', 'cardinal'],
+    'tuzak': ['kapan', 'snare', 'snares', 'trap', 'traps', 'trapping'],
+    'balik': ['balik tutmak', 'olta', 'fish', 'fishing'],
+    'gunes imbigi': ['solar still'],
   };
 
   /// Tek kelime biçimi (normalize + kesik kök) -> kanonik kök.
@@ -166,7 +176,15 @@ class Synonyms {
 
   /// Kaba kök: Türkçe ekleri için ilk 5 harf (çanta / çantası, poşet /
   /// poşeti aynı köke düşer).
-  static String stem(String t) => t.length > 5 ? t.substring(0, 5) : t;
+  /// Çok kelimeli kanonikler ("ormanyangini") kesilmez; yoksa "ormanda"
+  /// da "orman" köküne düşüp orman yangını sayılıyordu.
+  static String stem(String t) =>
+      t.length > 5 && !_joined.contains(t) ? t.substring(0, 5) : t;
+
+  static final Set<String> _joined = {
+    for (final k in groups.keys)
+      if (k.contains(' ')) IntentRouter.normalize(k).replaceAll(' ', ''),
+  };
 
   /// Normalize edilmiş metindeki çok kelimeli ifadelerin yanına kanonik
   /// kelimeyi ekler (içerik tarafı) ya da ifadeyi onunla değiştirir (soru

@@ -71,3 +71,18 @@ kayıt `cert_annexes_2026-12-13.json` (her çıkarılan metin tek tek yazılı).
   eruptions ... spreading") `verbatim_federal_text` + güvenlik onaylı +
   federal kaynaklı bölümler zararlı-içerik sezgisinden muaf; talimat
   enjeksiyonu kontrolü sürer.
+
+## ABD Ordusu ATP 3-50.21 Survival (Eylül 2018), 2026-12-13
+
+Kapak: "Approved for public release; distribution is unlimited." Sahip PDF
+metnini yükledi. Araç: `python3 -I tools/review/import_atp_3_50_21.py <metin>`,
+kayıt `atp_3_50_21_2026-12-13.json`. 122 İngilizce bölüm (`atp.*`, kaynak
+`ATP35021`, kategori outdoor), CERT ile aynı kurallar (cross_locale, DİKKAT).
+
+- Alınmadı: 1. bölüm (askerî kurtarma, ruh sağlığı, askerî izolasyon planı),
+  2. bölüm hayatta kalma tıbbı (tamamı), yenebilir bitki tanıma ve deneme,
+  doğaçlama silahlar (öldürme araçları dahil), kimyasal su arıtma dozları,
+  sudan bulaşan hastalık belirtileri, balık zehirleme bitkileri, şekil yazıları
+  ve bozuk tablolar.
+- DİKKAT (modele gitmez, yalnız ayrıntılı rehber): bitkiden su, avlanma ve
+  tuzak, hayvan kesme / kuş / böcek / sürüngen / balık / kabuklu, su geçişleri.
