@@ -36,6 +36,10 @@ class AppStrings {
   final String mockBanner;
   final String mockResponseNoSkill;
   final String smallTalkFallback;
+  final String safetyRefusal;
+  final String clarifyUnknown;
+  final String memoryWindowNote;
+  final String selfHarmSupport;
   final String realAiRow;
   final String realAiEnabled;
   final String realAiDisabled;
@@ -193,6 +197,10 @@ class AppStrings {
     required this.mockBanner,
     required this.mockResponseNoSkill,
     required this.smallTalkFallback,
+    required this.safetyRefusal,
+    required this.clarifyUnknown,
+    required this.memoryWindowNote,
+    required this.selfHarmSupport,
     required this.realAiRow,
     required this.realAiEnabled,
     required this.realAiDisabled,
@@ -337,6 +345,14 @@ class AppStrings {
     demoModeButton: 'DEMO MODUNDA DEVAM ET',
     mockBanner:
         '⚠ DEMO MODU - Model yüklenemedi, yanıtlar önceden hazırlanmış protokollerden gelir.',
+    selfHarmSupport:
+        'Bunu yaşadığın için çok üzgünüm, yalnız değilsin. Şu an kendini tehlikede hissediyorsan hemen yerel acil numarayı ara (Türkiye\'de 112) ya da yanındaki birine haber ver. Konuşmak, yardım istemek güçlü bir adımdır.',
+    memoryWindowNote:
+        'Konuşmanın başını artık hatırlamıyorum. Yeni bir konu için YENİ\'ye basabilirsin.',
+    clarifyUnknown:
+        '"{text}" yazdın, tam anlayamadım. Hangi konuda yardım lazım?',
+    safetyRefusal:
+        'Bu konuda yardımcı olamam. Hayatta kalma ve güvenlik konusunda sorabilirsin.',
     smallTalkFallback:
         'Merhaba, buradayım. Deprem, yangın, sel, kaybolma, su veya barınak gibi bir konuda yardım istersen yazman yeterli.',
     mockResponseNoSkill:
@@ -500,6 +516,14 @@ class AppStrings {
     demoModeButton: 'CONTINUE IN DEMO MODE',
     mockBanner:
         '⚠ DEMO MODE - Model unavailable, answers come from pre-built protocols.',
+    selfHarmSupport:
+        'I am really sorry you are going through this, you are not alone. If you feel in danger right now, call your local emergency number or tell someone near you. Reaching out for help is a strong step.',
+    memoryWindowNote:
+        'I no longer remember the start of this conversation. Tap NEW to start a new topic.',
+    clarifyUnknown:
+        'You wrote "{text}" and I did not quite get it. Which topic do you need help with?',
+    safetyRefusal:
+        'I can\'t help with that. You can ask me about survival and safety.',
     smallTalkFallback:
         'Hi, I am here. If you need help with an earthquake, fire, flood, getting lost, water or shelter, just tell me.',
     mockResponseNoSkill:
@@ -679,6 +703,8 @@ class FieldStrings {
   final String surveySkip;
   final String guideRecord;
   final String urgentStamp;
+  final String unverifiedStamp;
+  final String unverifiedNote;
   final String protocolTitle;
   final String noteLabel;
   final String disclaimer;
@@ -716,6 +742,8 @@ class FieldStrings {
     required this.surveySkip,
     required this.guideRecord,
     required this.urgentStamp,
+    required this.unverifiedStamp,
+    required this.unverifiedNote,
     required this.protocolTitle,
     required this.noteLabel,
     required this.disclaimer,
@@ -754,6 +782,9 @@ class FieldStrings {
     surveySkip: '[0] bilmiyorum, geç',
     guideRecord: 'KILAVUZ KAYDI',
     urgentStamp: 'ACİL',
+    unverifiedStamp: 'KAYNAK DOĞRULAMASI YOK',
+    unverifiedNote:
+        'Bu yanıt doğrulanmış bir kaynaktan değil, yapay zekânın genel bilgisinden geliyor. Hata içerebilir; yetkililerin talimatları önce gelir.',
     protocolTitle: 'PROTOKOL',
     noteLabel: 'NOT',
     disclaimer:
@@ -793,6 +824,9 @@ class FieldStrings {
     surveySkip: '[0] don\'t know, skip',
     guideRecord: 'GUIDE RECORD',
     urgentStamp: 'URGENT',
+    unverifiedStamp: 'NO SOURCE VERIFICATION',
+    unverifiedNote:
+        'This answer does not come from a verified source; it is the AI\'s general knowledge. It may contain mistakes; instructions from authorities come first.',
     protocolTitle: 'PROTOCOL',
     noteLabel: 'NOTE',
     disclaimer:

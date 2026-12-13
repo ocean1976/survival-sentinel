@@ -20,6 +20,12 @@ class GuideCard extends StatelessWidget {
   /// Sohbet yanıtı (selam, teşekkür): ACİL damgası ve uyarı satırı yok.
   final bool casual;
 
+  /// Kaynaksız (RAG / skill dışı) model yanıtı: "kaynak doğrulaması yok".
+  final bool unverified;
+
+  /// Arayüz notu (ör. hafıza penceresi doldu); kartın en altında.
+  final String? footnote;
+
   const GuideCard({
     super.key,
     required this.theme,
@@ -27,6 +33,8 @@ class GuideCard extends StatelessWidget {
     required this.timestamp,
     this.typingChild,
     this.casual = false,
+    this.unverified = false,
+    this.footnote,
   });
 
   TextStyle _paper(double size, {Color? color, FontWeight? weight}) =>
@@ -51,6 +59,18 @@ class GuideCard extends StatelessWidget {
     final hasUrgent = blocks.any((b) => b is UrgentBlock);
 
     final children = <Widget>[
+      if (unverified) ...[
+        Stamp(
+          key: const ValueKey('unverified-stamp'),
+          text: f.unverifiedStamp,
+          color: t.paperMuted,
+          textColor: t.paperMuted,
+          angleDeg: -1,
+          fontSize: 10,
+          fontFamily: HavenFonts.stencil,
+        ),
+        const SizedBox(height: 8),
+      ],
       Row(
         children: [
           if (hasUrgent && typingChild == null && !casual) ...[
@@ -89,10 +109,31 @@ class GuideCard extends StatelessWidget {
         if (i > 0) children.add(const SizedBox(height: 10));
         children.add(_block(b, f));
       }
+      if (unverified) {
+        children.addAll([
+          const SizedBox(height: 10),
+          Text(f.unverifiedNote,
+              style: _paper(11, color: t.paperMuted)
+                  .copyWith(fontStyle: FontStyle.italic)),
+        ]);
+      }
       if (!casual) {
         children.addAll([
           const SizedBox(height: 12),
           Text(f.disclaimer, style: _paper(10, color: t.paperMuted)),
+        ]);
+      }
+      if (footnote != null) {
+        children.addAll([
+          const SizedBox(height: 10),
+          Container(
+            key: const ValueKey('guide-footnote'),
+            padding: const EdgeInsets.only(top: 8),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: t.paperLine, width: 1)),
+            ),
+            child: Text(footnote!, style: _paper(11, color: t.paperMuted)),
+          ),
         ]);
       }
     }

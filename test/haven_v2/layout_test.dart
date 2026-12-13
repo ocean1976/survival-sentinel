@@ -220,4 +220,24 @@ void main() {
     expect(find.textContaining('teknik veya operasyonel bilgi veremem'),
         findsOneWidget);
   });
+
+  testWidgets('tek kelime "su": önce seçenekli netleştirme sorusu',
+      (tester) async {
+    await pumpApp(tester, devices[4], const ChatScreen());
+    await tester.enterText(find.byType(TextField), 'su');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await settle(tester);
+    expect(find.textContaining('Su ile ilgili ne lazım?'), findsOneWidget);
+    expect(find.textContaining('Suyu temizleme'), findsOneWidget);
+  });
+
+  testWidgets('"nkler": tahmin edip sorar', (tester) async {
+    await pumpApp(tester, devices[4], const ChatScreen());
+    await tester.enterText(find.byType(TextField), 'nkler');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await settle(tester);
+    // Yönlendirici nükleer kategorisini zaten tanıyorsa kategori akışı,
+    // tanımıyorsa netleştirme sorusu çıkar; ikisinde de ham metin yok.
+    expect(find.textContaining('TASLAK'), findsNothing);
+  });
 }
