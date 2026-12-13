@@ -13,6 +13,11 @@ class OnboardingScreen extends StatefulWidget {
   final UsageService usage;
   final VoidCallback onComplete;
 
+  /// Yalnız testler için: kurulum sayfasını doğrulama aşamasında açar
+  /// (uzun aşama metninin taşmadığını görmek için).
+  @visibleForTesting
+  static String? debugVerifyingLabel;
+
   const OnboardingScreen({
     super.key,
     required this.usage,
@@ -44,6 +49,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   void initState() {
     super.initState();
+    final label = OnboardingScreen.debugVerifyingLabel;
+    if (label != null) {
+      _phase = _DownloadPhase.verifying;
+      _stageLabel = label;
+      _received = _total;
+      WidgetsBinding.instance
+          .addPostFrameCallback((_) => _page.jumpToPage(2));
+      return;
+    }
     _prefillResumeState();
   }
 
@@ -198,9 +212,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     physics: const NeverScrollableScrollPhysics(),
                     onPageChanged: (i) => setState(() => _current = i),
                     children: [
-                      _welcomePage(),
-                      _featuresPage(),
-                      _setupPage(),
+                      _scrollPage(_welcomePage()),
+                      _scrollPage(_featuresPage()),
+                      _scrollPage(_setupPage()),
                     ],
                   ),
                 ),
@@ -214,19 +228,35 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
+  /// Büyük yazı / küçük ekranda sayfa alttan taşmasın: sığmazsa kayar,
+  /// sığarsa eskisi gibi tam yüksekliği kullanır.
+  Widget _scrollPage(Widget page) {
+    return LayoutBuilder(
+      builder: (context, box) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: box.maxHeight),
+          child: IntrinsicHeight(child: page),
+        ),
+      ),
+    );
+  }
+
   Widget _buildHeader() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
       child: Row(
         children: [
-          Text(
+          Flexible(
+            child: Text(
             'HAVEN PROTOCOL',
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: _theme.primary,
               fontSize: 16,
               fontWeight: FontWeight.bold,
               letterSpacing: 2,
             ),
+          ),
           ),
         ],
       ),
@@ -467,7 +497,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
+              Flexible(
+                child: Text(
                 '$mbReceived / $mbTotal MB',
                 style: TextStyle(
                   color: _theme.textMuted,
@@ -475,6 +506,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
+              ),
+              const SizedBox(width: 8),
               Text(
                 '${(pct * 100).toStringAsFixed(1)}%',
                 style: TextStyle(

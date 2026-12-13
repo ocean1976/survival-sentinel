@@ -1,0 +1,132 @@
+// Telefon testindeki konuşmaların uçtan uca tekrarı (2026-12-13).
+// Gerçek model yerine sahte servis: modele giden prompt yakalanır.
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:survival_sentinel/screens/chat_screen.dart';
+import 'package:survival_sentinel/services/ai_service.dart';
+import 'package:survival_sentinel/services/haven_content.dart';
+
+class FakeAI extends AIService {
+  final prompts = <String>[];
+  @override
+  Future<void> initialize({InitProgressCallback? onProgress}) async {}
+  @override
+  Future<String> generateResponse(String prompt) async {
+    prompts.add(prompt);
+    return 'MODEL_YANITI_${prompts.length}';
+  }
+
+  @override
+  void dispose() {}
+}
+
+const verbose = bool.fromEnvironment('E2E_VERBOSE');
+
+void main() {
+  late FakeAI ai;
+  setUp(() {
+    SharedPreferences.resetStatic();
+    rootBundle.clear();
+    SharedPreferences.setMockInitialValues({});
+    HavenContent.instance.resetForTest();
+    ai = FakeAI();
+    ChatScreen.debugAIServiceFactory = () => ai;
+  });
+  tearDown(() => ChatScreen.debugAIServiceFactory = null);
+
+  Future<void> pump(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(412, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const MaterialApp(home: ChatScreen()));
+    for (var i = 0; i < 100; i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump(const Duration(milliseconds: 200));
+      if (find.text('BÖLÜM 1 · DURUMU İŞARETLE').evaluate().isNotEmpty) break;
+    }
+  }
+
+  Future<void> say(WidgetTester tester, String text) async {
+    await tester.enterText(find.byType(TextField), text);
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    for (var i = 0; i < 15; i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)));
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+  }
+
+  List<String> cardIds(String p) => RegExp(r'<card id="([^"]+)">')
+      .allMatches(p)
+      .map((m) => m.group(1)!)
+      .toList();
+  String history(String p) {
+    final i = p.indexOf('(Bu sohbette daha önce');
+    return i < 0 ? '' : p.substring(i);
+  }
+
+  void dump(String label) {
+    if (!verbose) return;
+    final p = ai.prompts.last;
+    // ignore: avoid_print
+    print('--- $label\ncards: ${cardIds(p)}\nchunks: ${RegExp(r'Kaynak:[^\n]*').allMatches(p).map((m) => m.group(0)).toList()}\n${history(p)}\n');
+  }
+
+  testWidgets('nükleer bilgi sorusu, takip ve düzeltme', (tester) async {
+    await pump(tester);
+    await say(tester, 'nükleer savaş çıkarsa ne yapmak lazım');
+    expect(find.textContaining('Şu an neredesin'), findsNothing);
+    expect(find.textContaining('tehlikede misin'), findsNothing);
+    expect(ai.prompts, hasLength(1));
+    expect(find.textContaining('MODEL_YANITI_1'), findsOneWidget);
+    dump('nükleer çıkarsa');
+    expect(cardIds(ai.prompts.last).join(' '),
+        anyOf(contains('nuclear'), contains('fallout')));
+
+    await say(tester, 'nükleer serpinti olduğunda ne yapmak lazım');
+    expect(find.textContaining('Şu an neredesin'), findsNothing);
+    expect(ai.prompts, hasLength(2));
+    dump('serpinti olduğunda');
+    expect(history(ai.prompts.last), contains('nükleer savaş çıkarsa'));
+
+    await say(tester, 'detay ver');
+    expect(ai.prompts, hasLength(3));
+    dump('detay ver');
+    expect(history(ai.prompts.last), contains('serpinti'));
+
+    await say(tester, 'yangin demedim');
+    expect(find.text('> Yangın nerede?'), findsNothing);
+    expect(ai.prompts, hasLength(4));
+    dump('yangin demedim');
+    expect(history(ai.prompts.last), contains('serpinti'));
+    expect(cardIds(ai.prompts.last).where((c) => c.startsWith('fire')),
+        isEmpty);
+  });
+
+  testWidgets('doğada kayboldum, sonra ulaşamıyorum', (tester) async {
+    await pump(tester);
+    await say(tester, 'doğada kayboldum');
+    // şu an tehlike: rehberli akış açılır (model çağrılmaz)
+    expect(ai.prompts, isEmpty);
+    await say(tester, 'arama kurtarmaya ulaşamıyorum telefon çekmiyor');
+    expect(ai.prompts, hasLength(1));
+    dump('ulaşamıyorum');
+    expect(history(ai.prompts.last), contains('kayboldum'));
+    // Hâlâ kayıp: kayıp kartı bağlamda kalır, yalnız iletişim kartı değil.
+    expect(cardIds(ai.prompts.last).where((c) => c.startsWith('outdoor')),
+        isNotEmpty);
+    await say(tester, 'ulaşamıyorum');
+    expect(ai.prompts, hasLength(2));
+    dump('ulaşamıyorum (kısa)');
+  });
+
+  testWidgets('LLM ile görüşmek istiyorum: sohbet', (tester) async {
+    await pump(tester);
+    await say(tester, 'llm ile görüşmek istiyorum');
+    expect(ai.prompts, hasLength(1));
+    expect(ai.prompts.last, contains('seninle sohbet ediyor'));
+  });
+}

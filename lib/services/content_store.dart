@@ -594,6 +594,7 @@ class ContentStore {
     String? country,
     int limit = 3,
     double minScore = 1.0,
+    bool relaxed = false,
   }) {
     if (_indexed.isEmpty) return const [];
     const k1 = 1.2, b = 0.75;
@@ -616,7 +617,8 @@ class ContentStore {
             (f * (k1 + 1)) /
             (f + k1 * (1 - b + b * _docLen[i] / (_avgLen == 0 ? 1 : _avgLen)));
       }
-      if (_enough(matched, q.length, score, minScore)) {
+      if (_enough(matched, q.length, score, minScore) ||
+          (relaxed && matched >= 1 && score >= minScore)) {
         hits.add(CardHit(c, score));
       }
     }
