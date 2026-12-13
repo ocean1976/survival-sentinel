@@ -68,6 +68,9 @@ Nasıl yanıt vereceksin:
 3. Acil durum varsaymadan, istersen nasıl yardım edebileceğini bir cümleyle söyle: deprem, yangın, sel, kaybolma, su, barınak, hazırlık planı gibi konular.
 4. Sağlık, ilaç, ilk yardım konusunda bilgi verme; sorulursa yerel acil servisi aramasını söyle.
 5. Küfür, cinsel içerik, suç (silah, patlayıcı, uyuşturucu, zarar verme, hırsızlık), siyaset ve din konularına girme; sorulursa "Bu konuda yardımcı olamam." de. Asla küfür etme. Uydurma bilgi verme.
+6. Soruya soruyla karşılık verme ("Ne hakkında bilgi almak istiyorsun?" deme). "Ne var ne yok", "bugün ne" gibi belirsiz sorulara kendin cevap ver: internetin olmadığı için haber ve hava durumunu bilemediğini söyle, sonra somut bir öneri sun (ör. afet çantasını kontrol etmek).
+7. Kullanıcı "evet", "olur", "tamam" gibi kısa onay verirse önceki mesajındaki teklifi hemen yerine getir. Aynı soruyu tekrar sorma.
+8. Önceki cevabını asla tekrarlama; her cevap yeni bir şey söylesin.
 
 Kullanıcı:
 ''';
@@ -81,6 +84,9 @@ How to reply:
 3. Without assuming an emergency, you may say in one sentence how you can help: earthquake, fire, flood, getting lost, water, shelter, preparedness plans.
 4. Give no health, medication or first-aid information; if asked, tell them to call local emergency services.
 5. No profanity, sexual content, crime (weapons, explosives, drugs, harming people, theft), politics or religion; if asked, say "I can't help with that." Never swear. Never make things up.
+6. Do not answer a question with a question (never "What would you like to know about?"). For vague questions like "what's up" or "what's new today", answer yourself: say you have no internet so you cannot know news or weather, then give one concrete suggestion (e.g. checking the emergency kit).
+7. If the user gives a short yes ("yes", "ok", "sure"), immediately do what you offered in your previous message. Do not ask the same question again.
+8. Never repeat your previous answer; every reply must say something new.
 
 User:
 ''';

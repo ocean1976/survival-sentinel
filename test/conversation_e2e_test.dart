@@ -188,6 +188,20 @@ void main() {
     expect(ai.prompts.first, contains('Telefonda internet yok'));
   });
 
+  testWidgets('sohbette aynı soru tekrarlanmaz (evet döngüsü)', (tester) async {
+    await pump(tester);
+    ai.fixed = 'Bugün günlerde ne hakkında bilgi almak istiyorsun?';
+    await say(tester, 'bugün günlerde ne');
+    await say(tester, 'evet');
+    // İkinci cevap: yeniden üretildi, yine aynı geldi: tekrar yerine öneri.
+    expect(ai.prompts.last, contains('aynı soruyu tekrar sorma'));
+    expect(ai.prompts.first, contains('Soruya soruyla karşılık verme'));
+    expect(find.textContaining('afet çantanı', findRichText: true),
+        findsWidgets);
+    expect(find.textContaining('ne hakkında bilgi almak', findRichText: true),
+        findsOneWidget);
+  });
+
   testWidgets('LLM ile görüşmek istiyorum: sohbet', (tester) async {
     await pump(tester);
     await say(tester, 'llm ile görüşmek istiyorum');

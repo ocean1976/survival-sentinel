@@ -965,14 +965,7 @@ class _ChatScreenState extends State<ChatScreen> {
         history: history,
       );
       final sw = Stopwatch()..start();
-      var response = await _aiService.generateResponse(prompt);
-      // Döngü koruması: önceki cevabın neredeyse aynısıysa bir kez daha,
-      // tekrar etmemesi söylenerek üretilir.
-      final last = _lastAiText();
-      if (last != null && _similar(response, last)) {
-        response = await _aiService.generateResponse(
-            '$prompt\n\n${_lang == 'en' ? '(Do not repeat your previous answer. Give new, concrete information.)' : '(Önceki cevabını tekrarlama. Yeni ve somut bilgi ver.)'}');
-      }
+      final response = await _generateFresh(prompt) ?? _notRepeating();
       sw.stop();
       _lastResponseMs = sw.elapsedMilliseconds;
       await _usage.recordQuestion();
@@ -999,6 +992,28 @@ class _ChatScreenState extends State<ChatScreen> {
       }
       _showError(S.format(S.current.genericError, {'error': e.toString()}));
     }
+  }
+
+  /// Döngü koruması (her model yolu için): cevap önceki AI mesajının
+  /// neredeyse aynısıysa bir kez, tekrar etmemesi söylenerek yeniden üretilir.
+  /// Yine aynıysa null: çağıran tekrar yerine sabit bir metin gösterir.
+  Future<String?> _generateFresh(String prompt) async {
+    var response = await _aiService.generateResponse(prompt);
+    final last = _lastAiText();
+    if (last == null || !_similar(response, last)) return response;
+    response = await _aiService.generateResponse(
+        '$prompt\n\n${_lang == 'en' ? '(Do not repeat your previous answer and do not ask the same question again. Give new, concrete information.)' : '(Önceki cevabını tekrarlama, aynı soruyu tekrar sorma. Yeni ve somut bilgi ver.)'}');
+    return _similar(response, last) ? null : response;
+  }
+
+  /// Model takıldığında tekrar yerine: önceki mesaj öneri değilse öneri,
+  /// öneriyse genel yardım metni.
+  String _notRepeating() {
+    final last = _lastAiText();
+    final idea = S.current.smallTalkIdea;
+    return last != null && _similar(idea, last)
+        ? S.current.smallTalkFallback
+        : idea;
   }
 
   /// Son AI metni (şimdiki kullanıcı mesajından önce).
@@ -1109,20 +1124,18 @@ class _ChatScreenState extends State<ChatScreen> {
     setState(() => _isLoading = true);
     try {
       final sw = Stopwatch()..start();
-      final response = await _aiService.generateResponse(
-          PromptBuilder.buildChat(
-              userMessage: text, language: _lang, history: _recentTurns()));
+      final fresh = await _generateFresh(PromptBuilder.buildChat(
+          userMessage: text, language: _lang, history: _recentTurns()));
       sw.stop();
       _lastResponseMs = sw.elapsedMilliseconds;
       if (!mounted) return;
       setState(() => _isLoading = false);
-      final clean = response.trim();
+      final clean = (fresh ?? '').trim();
       if (ContentSafety.isUnsafe(clean)) {
         _showRefusal();
         return;
       }
-      _addMessage(ChatMessage.ai(
-          clean.isEmpty ? S.current.smallTalkFallback : clean,
+      _addMessage(ChatMessage.ai(clean.isEmpty ? _notRepeating() : clean,
           casual: true));
     } catch (_) {
       if (!mounted) return;

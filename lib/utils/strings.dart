@@ -36,6 +36,7 @@ class AppStrings {
   final String mockBanner;
   final String mockResponseNoSkill;
   final String smallTalkFallback;
+  final String smallTalkIdea;
   final String safetyRefusal;
   final String clarifyUnknown;
   final String memoryWindowNote;
@@ -200,6 +201,7 @@ class AppStrings {
     required this.mockBanner,
     required this.mockResponseNoSkill,
     required this.smallTalkFallback,
+    required this.smallTalkIdea,
     required this.safetyRefusal,
     required this.clarifyUnknown,
     required this.memoryWindowNote,
@@ -359,6 +361,8 @@ class AppStrings {
         '"{text}" yazdın, tam anlayamadım. Hangi konuda yardım lazım?',
     safetyRefusal:
         'Bu konuda yardımcı olamam. Hayatta kalma ve güvenlik konusunda sorabilirsin.',
+    smallTalkIdea:
+        'İnternetim yok, o yüzden haber ve hava durumunu bilemem. Bugün için önerim şu: afet çantanı bir gözden geçir. Su, el feneri, yedek pil ve düdük var mı? İstersen tam listeyi anlatayım.',
     smallTalkFallback:
         'Merhaba, buradayım. Deprem, yangın, sel, kaybolma, su veya barınak gibi bir konuda yardım istersen yazman yeterli.',
     mockResponseNoSkill:
@@ -532,6 +536,8 @@ class AppStrings {
         'You wrote "{text}" and I did not quite get it. Which topic do you need help with?',
     safetyRefusal:
         'I can\'t help with that. You can ask me about survival and safety.',
+    smallTalkIdea:
+        'I have no internet, so I cannot know the news or the weather. My suggestion for today: check your emergency kit. Do you have water, a flashlight, spare batteries and a whistle? I can give you the full list if you like.',
     smallTalkFallback:
         'Hi, I am here. If you need help with an earthquake, fire, flood, getting lost, water or shelter, just tell me.',
     mockResponseNoSkill:
