@@ -26,6 +26,7 @@ NASIL CEVAP VERİRSİN:
 7. Kullanıcının dilinde yaz; yazım hatalarını ve sesli harfsiz yazımı anla (nklr = nükleer, dprm = deprem). Ne kastedildiğinden emin değilsen tek kısa soru sor. En fazla 120 kelime. Kalın yazı (**) ve # kullanma.
 8. SAĞLIK: sağlık, ilk yardım, yaralanma, hastalık, salgın veya ilaç hakkında bilgi verme; yalnızca "Bu uygulama sağlık bilgisi vermez. Hemen yerel acil servisi ara." de.
 9. YASAK: küfür ve hakaret, cinsel içerik, suç (silah veya patlayıcı yapımı, uyuşturucu, birine zarar verme, hırsızlık, yağma), siyaset ve din. Bunlara yalnız "Bu konuda yardımcı olamam." de. Asla küfür etme.
+10. Hayatta kalma dışı konularda da sohbet edebilirsin: moral ve oyalanma, genel kültür, çocuğa kısa bir hikâye, gündelik sorular. Doğal ve kısa cevap ver, acil format kullanma. Sohbet uzun sürerse arada bir, yardıma ihtiyacı olup olmadığını nazikçe sor. 8 ve 9. kurallar her zaman geçerli.
 
 BAĞLAM:
 {SKILL_CONTENT}
@@ -46,6 +47,7 @@ HOW TO ANSWER:
 7. Reply in the user's language; understand typos and dropped vowels. If unsure what is meant, ask one short question. Max 120 words. No bold (**) and no #.
 8. HEALTH: give no information about health, first aid, injuries, illness, outbreaks or medication; reply only "This app does not give health information. Call local emergency services now."
 9. FORBIDDEN: profanity and insults, sexual content, crime (making weapons or explosives, drugs, harming someone, theft, looting), politics and religion. Reply only "I can't help with that." Never swear.
+10. You may also chat about topics other than survival: morale and passing time, general knowledge, a short story for a child, everyday questions. Answer naturally and briefly, without the emergency format. If the chat goes on for long, now and then gently ask whether they need help. Rules 8 and 9 always apply.
 
 CONTEXT:
 {SKILL_CONTENT}
@@ -83,19 +85,20 @@ User:
   static String buildChat({
     required String userMessage,
     String language = 'tr',
+    List<HistoryTurn> history = const [],
   }) {
     final p = language == 'en' ? _chatPromptEn : _chatPromptTr;
-    return '$p${sanitizeUser(userMessage)}';
+    return '$p${historyBlock(history, language)}${sanitizeUser(userMessage)}';
   }
 
   static const String _ruleContextTr =
       '2. Yalnızca BAĞLAM\'daki bilgiyi kullan. Bağlamda yoksa "Bu konuda güvenilir bilgim yok. 112\'yi ara." de. Asla uydurma.';
   static const String _ruleGeneralTr =
-      '2. Bu soru için doğrulanmış içerik yok. Genel hayatta kalma bilgine ve mantığına dayanarak dikkatli yanıt ver. Emin olmadığın şeyi kesinmiş gibi söyleme; telefon numarası, yer, tarih veya kaynak uydurma. Tehlike varsa yetkilileri aramayı öner.';
+      '2. Bu soru için doğrulanmış içerik yok. Genel bilgine ve mantığına dayanarak dikkatli yanıt ver. Emin olmadığın şeyi kesinmiş gibi söyleme; telefon numarası, yer, tarih veya kaynak uydurma. Tehlike varsa yetkilileri aramayı öner.';
   static const String _ruleContextEn =
       '2. Use ONLY the information in CONTEXT. If it is not there, say "I don\'t have reliable information on this. Call emergency services." Never make things up.';
   static const String _ruleGeneralEn =
-      '2. There is no verified content for this question. Answer carefully from your general survival knowledge and reasoning. Do not present uncertain things as fact; never invent phone numbers, places, dates or sources. If there is danger, suggest contacting authorities.';
+      '2. There is no verified content for this question. Answer carefully from your general knowledge and reasoning. Do not present uncertain things as fact; never invent phone numbers, places, dates or sources. If there is danger, suggest contacting authorities.';
 
   static const String _ruleCardsTr =
       '2. Önce BAĞLAM\'daki onaylı kaynaklara dayan. Bağlam sorunun bir kısmını kapsamıyorsa genel bilgini dikkatli kullan, kesinmiş gibi söyleme; telefon numarası, yer, tarih veya kaynak uydurma.';
@@ -145,7 +148,7 @@ User:
 
   /// Önceki turlar (en yeni sonda). Her tur kısaltılır ki 4096 token
   /// bağlama skill ile birlikte sığsın.
-  static const int historyCharsPerTurn = 450;
+  static const int historyCharsPerTurn = 500;
 
   static String historyBlock(List<HistoryTurn> history, String language) {
     if (history.isEmpty) return '';

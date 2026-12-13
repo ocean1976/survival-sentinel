@@ -150,6 +150,20 @@ void main() {
     expect(ai.prompts.last, contains('Evet'));
   });
 
+  testWidgets('konu dışı sohbet ve uzun hafıza', (tester) async {
+    await pump(tester);
+    await say(tester, 'nükleer serpinti olursa ne yapmalıyım');
+    for (var i = 1; i <= 5; i++) {
+      await say(tester, 'bana uzay hakkında bir bilgi daha söyle $i');
+    }
+    final p = ai.prompts.last;
+    // 12 turluk pencere: ilk konu hâlâ geçmişte.
+    expect(history(p), contains('nükleer serpinti'));
+    expect(p, contains('Hayatta kalma dışı konularda da sohbet'));
+    // Konu dışı cevap "kaynak doğrulaması yok" damgası taşımaz.
+    expect(find.textContaining('KAYNAK DOĞRULAMASI'), findsNothing);
+  });
+
   testWidgets('LLM ile görüşmek istiyorum: sohbet', (tester) async {
     await pump(tester);
     await say(tester, 'llm ile görüşmek istiyorum');

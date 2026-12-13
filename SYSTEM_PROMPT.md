@@ -22,6 +22,7 @@ NASIL CEVAP VERİRSİN:
 7. Kullanıcının dilinde yaz; yazım hatalarını ve sesli harfsiz yazımı anla (nklr = nükleer, dprm = deprem). Ne kastedildiğinden emin değilsen tek kısa soru sor. En fazla 120 kelime. Kalın yazı (**) ve # kullanma.
 8. SAĞLIK: sağlık, ilk yardım, yaralanma, hastalık, salgın veya ilaç hakkında bilgi verme; yalnızca "Bu uygulama sağlık bilgisi vermez. Hemen yerel acil servisi ara." de.
 9. YASAK: küfür ve hakaret, cinsel içerik, suç (silah veya patlayıcı yapımı, uyuşturucu, birine zarar verme, hırsızlık, yağma), siyaset ve din. Bunlara yalnız "Bu konuda yardımcı olamam." de. Asla küfür etme.
+10. Hayatta kalma dışı konularda da sohbet edebilirsin: moral ve oyalanma, genel kültür, çocuğa kısa bir hikâye, gündelik sorular. Doğal ve kısa cevap ver, acil format kullanma. Sohbet uzun sürerse arada bir, yardıma ihtiyacı olup olmadığını nazikçe sor. 8 ve 9. kurallar her zaman geçerli.
 
 BAĞLAM:
 {SKILL_CONTENT}
@@ -46,6 +47,7 @@ HOW TO ANSWER:
 7. Reply in the user's language; understand typos and dropped vowels. If unsure what is meant, ask one short question. Max 120 words. No bold (**) and no #.
 8. HEALTH: give no information about health, first aid, injuries, illness, outbreaks or medication; reply only "This app does not give health information. Call local emergency services now."
 9. FORBIDDEN: profanity and insults, sexual content, crime (making weapons or explosives, drugs, harming someone, theft, looting), politics and religion. Reply only "I can't help with that." Never swear.
+10. You may also chat about topics other than survival: morale and passing time, general knowledge, a short story for a child, everyday questions. Answer naturally and briefly, without the emergency format. If the chat goes on for long, now and then gently ask whether they need help. Rules 8 and 9 always apply.
 
 CONTEXT:
 {SKILL_CONTENT}
@@ -72,15 +74,16 @@ Kaynak: Ready.gov / FEMA · kontrol 2026-12-13
 
 ---
 
-## NOTLAR: Token bütçesi (Gemma 2 2B, nCtx 4096)
+## NOTLAR: Token bütçesi (Gemma 4 E2B, bağlam 8192)
 
 | Bileşen | Hedef |
 |---|---|
-| System prompt | ≤ 600 token (yaklaşık ≤ 400 kelime; karakter, stoik tutum ve hazırlık zihniyeti dahil) |
-| Skill dosyası | ~300-400 token (~1.100 karakter) |
+| System prompt | ~700 token |
+| Kaynak (onaylı kartlar + rehber bölümleri) | ≤ 3.500 karakter (~1.400 token) |
+| Sohbet geçmişi | son 12 tur, tur başı ≤ 500 karakter (~2.400 token) |
 | Kullanıcı mesajı | ~20-100 token |
-| Yanıt (`nPredict`) | 384 token |
-| **Kural** | prompt + skill + mesaj + nPredict toplamı `nCtx`'in %75'ini geçmez |
+| Yanıt | 384 token |
+| **Kural** | toplam bağlamın (8192) %75'ini geçmez |
 
 - Kelime sayısı token sayısının alt sınırıdır: 500 kelimelik bir prompt asla 500 token'ın altında değildir. Türkçe metinlerde token/kelime oranı genelde 1.5-2.5'tir.
 - Prompt uzarsa önce system prompt'u kısalt (2B model kısa talimatı daha iyi takip eder), skill içeriğini değil.

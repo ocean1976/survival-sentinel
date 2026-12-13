@@ -803,19 +803,21 @@ class _ChatScreenState extends State<ChatScreen> {
     _closeOpenSurvey();
     setState(() => _selectedPickId = null);
     _addMessage(ChatMessage.user(text));
-    await _answerConversation(text, query);
+    await _answerConversation(text, query,
+        offTopic: route.kind == RouteKind.none);
   }
 
   /// Modele giden kaynak metni üst sınırı (4096 token bağlama sistem
   /// metni, geçmiş ve yanıtla birlikte sığsın).
-  static const int _contextChars = 2400;
+  static const int _contextChars = 3500;
 
   /// Sohbet yanıtı. [query] kaynak araması içindir (kısa yanıtlarda önceki
   /// konu eklenir); modele kullanıcının kendi mesajı ve son turlar gider.
   /// Onaylı kart / bölüm bulunursa yanıt onlara dayanır ve kaynak satırı
   /// eklenir; bulunmazsa skill dosyası, o da yoksa genel bilgi
   /// ("KAYNAK DOĞRULAMASI YOK").
-  Future<void> _answerConversation(String text, String query) async {
+  Future<void> _answerConversation(String text, String query,
+      {bool offTopic = false}) async {
     if (!await _usage.canAskQuestion()) {
       _addMessage(ChatMessage.ai(
         S.format(S.current.dailyLimitReached,
@@ -866,7 +868,10 @@ class _ChatScreenState extends State<ChatScreen> {
         : chunks.isNotEmpty
             ? store.chunkSourceLine(chunks.first, _lang)
             : null;
-    final unverified = ctx.isEmpty && skill == null;
+    // Hayatta kalma dışı sohbet (kaynak yok, konu yok): düz sohbet balonu,
+    // "kaynak doğrulaması yok" damgası ve not olmadan.
+    final casual = offTopic && ctx.isEmpty && skill == null;
+    final unverified = !casual && ctx.isEmpty && skill == null;
     final history = _recentTurns();
     setState(() => _isLoading = true);
 
@@ -909,7 +914,9 @@ class _ChatScreenState extends State<ChatScreen> {
       }
       final body = response.trim();
       _addMessage(ChatMessage.ai(src == null ? body : '$body\n\n$src',
-          unverified: unverified, footnote: S.current.answerDisclaimer));
+          casual: casual,
+          unverified: unverified,
+          footnote: casual ? null : S.current.answerDisclaimer));
       _offerChunks(chunks);
     } catch (e) {
       if (!mounted) return;
@@ -957,9 +964,9 @@ class _ChatScreenState extends State<ChatScreen> {
     _openUrgentScreen();
   }
 
-  /// Son 6 tur (şimdiki kullanıcı mesajı hariç): kullanıcı soruları ve
+  /// Son 12 tur (şimdiki kullanıcı mesajı hariç): kullanıcı soruları ve
   /// metinli yanıtlar. Anket kartları atlanır.
-  static const int _historyTurns = 6;
+  static const int _historyTurns = 12;
 
   List<HistoryTurn> _recentTurns() {
     final turns = <HistoryTurn>[];
@@ -1011,7 +1018,8 @@ class _ChatScreenState extends State<ChatScreen> {
     try {
       final sw = Stopwatch()..start();
       final response = await _aiService.generateResponse(
-          PromptBuilder.buildChat(userMessage: text, language: _lang));
+          PromptBuilder.buildChat(
+              userMessage: text, language: _lang, history: _recentTurns()));
       sw.stop();
       _lastResponseMs = sw.elapsedMilliseconds;
       if (!mounted) return;

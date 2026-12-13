@@ -46,5 +46,9 @@ void main() {
     expect(p, contains('kısaca özür dile'));
     expect(p, contains('onaylı kaynaklara dayan'));
     expect(p, contains('nükleer serpinti olursa?'));
+    final chat = PromptBuilder.buildChat(
+        userMessage: 'sağol',
+        history: const [HistoryTurn(true, 'deprem çantası')]);
+    expect(chat, contains('Kullanıcı: deprem çantası'));
   });
 }

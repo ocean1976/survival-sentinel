@@ -17,7 +17,9 @@ import 'model_downloader.dart';
 ///   kalır; [dispose] modeli kapatır.
 class AIServicePlatform {
   /// Bağlam penceresi (girdi + çıktı). LiteRT-LM en az 1024 ister.
-  static const int contextTokens = 4096;
+  /// 2026-12-13: 4096'dan 8192'ye (kullanıcı uzun sohbet hafızası istedi;
+  /// 12 tur geçmiş + kaynak + talimat 4096'ya sığmıyordu).
+  static const int contextTokens = 8192;
 
   /// Yanıt başına üretilecek en fazla token.
   static const int maxOutputTokens = 384;
