@@ -58,6 +58,7 @@ class SmallTalk {
       r'bugun\w* ne|gunlerde ne|haber\w*|gundem\w*|'
       r'hava (durumu|nasil)\w*|yarin hava\w*|'
       r'konustu\w*|konusmustu\w*|ne dedi\w*|demisti\w*|soylemisti\w*|'
+      r'ne sor\w*|sormustu\w*|ilk sordu\w*|what did i ask|'
       r'boring|bored|football|soccer|movie\w*|music|what.?s new|weather|'
       r'what did (i|we) (say|talk))\b');
 
@@ -68,6 +69,7 @@ class SmallTalk {
     final norm = IntentRouter.normalize(text);
     if (norm.isEmpty) return false;
     if (isTalkRequest(text)) return true;
+    if (_phrases.contains(norm)) return true;
     final tokens = norm.split(' ');
     if (tokens.length > 6) return false;
     var anchored = false;
@@ -109,6 +111,14 @@ class SmallTalk {
     if (norm.split(' ').length > 8) return false;
     return _talk.hasMatch(norm) || _talkEn.hasMatch(norm);
   }
+
+  /// Kimlik / hal hatır kalıpları (normalize edilmiş, tam metin).
+  static const Set<String> _phrases = {
+    'how are you', 'how r u', 'how are u', 'what can you do',
+    'who are you', 'who made you', 'what are you',
+    'ne ise yararsin', 'ne ise yarar', 'seni kim yapti', 'seni kim yapmis',
+    'kim yapti seni', 'neler yapabilirsin', 'ne yapabilirsin',
+  };
 
   static bool _isAnchorish(String t) => _anchorish.contains(t);
 

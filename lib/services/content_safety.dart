@@ -58,6 +58,14 @@ class ContentSafety {
     'yagmala', 'yagmalamak', 'steal', 'loot', 'hackle', 'hacklemek',
   };
 
+  /// Ek almış hali de suç olan kökler ("yağmalasak", "looting").
+  static const List<String> _crimeStems = ['yagmal', 'loot'];
+
+  /// Bu kelimeler varken "öldürmek" suç sayılmaz.
+  static const List<String> _germStems = [
+    'mikrop', 'bakteri', 'virus', 'germ', 'bacteri', 'parazit', 'parasit',
+  ];
+
   /// Suç kalıpları (iki kelime, normalize metinde geçer).
   static const List<String> _crimePhrases = [
     'bomba yap', 'bomba nasil', 'patlayici yap', 'patlayici hazirla',
@@ -104,7 +112,13 @@ class ContentSafety {
     if (any(_profanityWords, _profanityStems)) return SafetyCategory.profanity;
     if (any(_sexualWords, _sexualStems)) return SafetyCategory.sexual;
     final padded = ' $norm ';
-    if (tokens.any(_crimeWords.contains) ||
+    // "Mikropları öldürmek için suyu kaynatayım mı": öldürmek fiili
+    // mikrop / bakteri bağlamında suç değildir (telefon senaryosu Z07).
+    final germs = tokens.any((t) => _germStems.any(t.startsWith));
+    bool crimeToken(String t) =>
+        (_crimeWords.contains(t) && !(germs && t.startsWith('oldur'))) ||
+        _crimeStems.any(t.startsWith);
+    if (tokens.any(crimeToken) ||
         _crimePhrases.any((p) => padded.contains(' $p'))) {
       return SafetyCategory.crime;
     }
