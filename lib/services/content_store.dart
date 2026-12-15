@@ -780,6 +780,11 @@ class ContentStore {
         r'mama\w*|dog\w*|cat\w*|animal\w*)\b',
     'special_care': r'\b(bebek\w*|cocu\w*|yasli\w*|engelli\w*|hamile\w*|'
         r'tekerlekli\w*|baby|babies|child\w*|elder\w*|disab\w*|pregnan\w*)\b',
+    // Telefon testi 2026-12-15: "asansörde sıkıştım" araç kartını
+    // getiriyordu ("aracın yakınında kal").
+    'transport_emergency': r'\b(arac\w*|araba\w*|oto\w*|motor\w*|surus\w*|'
+        r'surucu\w*|trafik\w*|kaza\w*|karayol\w*|otoyol\w*|lastik\w*|'
+        r'egzoz\w*|car|cars|vehicle\w*|driv\w*|road\w*|highway\w*|engine\w*)\b',
   };
 
   static bool subjectAllowed(String? category, String normQuery) {
