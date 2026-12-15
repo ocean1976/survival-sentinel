@@ -92,6 +92,9 @@ class Synonyms {
         'communication'],
     'isaret': ['sinyal vermek', 'dikkat cekmek', 'signal', 'signaling',
         'flare'],
+    'evcil': ['evcil hayvan', 'hayvanim', 'kedi', 'kedim', 'kedimiz',
+        'kediler', 'kopek', 'kopegim', 'kopegimiz', 'kopekler', 'pet', 'pets',
+        'cat', 'cats', 'dog', 'dogs'],
     'bodrum': ['bodrum kati', 'basement', 'basements', 'mahzen', 'cellar'],
     'kalkan': ['zirh', 'siper', 'shielding', 'shield', 'shielded'],
     // --- zihin (hayatta kalma psikolojisi, klinik değil) ---

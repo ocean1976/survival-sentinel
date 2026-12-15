@@ -265,12 +265,20 @@ class ContentCard {
   static final RegExp _placeholder = RegExp(r'\{[A-Z_]+\}');
 
   /// Yer tutucuları çözer; çözülemeyen yer tutucu asla ham gösterilmez.
-  /// {EMERGENCY_NUMBER}: doğrulanmış numara yoksa "yerel acil numarası".
+  /// {EMERGENCY_NUMBER}: doğrulanmış numara yoksa "acil yardım numarası".
   static String fill(String text, String lang, {String? emergencyNumber}) {
-    final fallback =
-        lang == 'en' ? 'your local emergency number' : 'yerel acil numarası';
+    if (emergencyNumber == null) {
+      // Ülke seçilmemiş: numara tahmin edilmez. Türkçe cümle bozulmasın
+      // ("yerel acil numarası numarasını arayın", telefon testi
+      // 2026-12-15).
+      text = lang == 'en'
+          ? text.replaceAll('{EMERGENCY_NUMBER}', 'your local emergency number')
+          : text
+              .replaceAll('{EMERGENCY_NUMBER} numaras', 'acil yardım numaras')
+              .replaceAll('{EMERGENCY_NUMBER}', 'acil yardım numarası');
+    }
     return text
-        .replaceAll('{EMERGENCY_NUMBER}', emergencyNumber ?? fallback)
+        .replaceAll('{EMERGENCY_NUMBER}', emergencyNumber ?? '')
         .replaceAll(_placeholder, '');
   }
 

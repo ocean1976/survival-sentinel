@@ -622,6 +622,9 @@ class ContentStore {
     'know', 'learn', 'tell', 'about', 'pleas', 'lutfe', 'bana', 'beni',
     'senin', 'neler', 'nedir', 'hakki', 'konus', 'nasil', 'neden', 'bunun',
     'bunla', 'sunla', 'onlar', 'herse', 'birse', 'falan', 'filan',
+    // Senaryo seti 2026-12-14: "sel geldi" sel sonrası eve dönüş kartını,
+    // "12 çarpı 15 kaç" düğüm bölümünü getiriyordu.
+    'geldi', 'giriy', 'nered', 'basla', 'kadar',
   };
 
   static const _stop = {
@@ -664,6 +667,10 @@ class ContentStore {
     'an',
     'be',
     'should',
+    'kac',
+    'var',
+    'yok',
+    'eve',
   };
 
   /// İçerik ve soru için arama terimleri. Eş anlamlılar ([Synonyms])
@@ -674,11 +681,14 @@ class ContentStore {
     final out = <String>[];
     for (final t in norm.split(' ')) {
       if (t.length < 2 || _stop.contains(t)) continue;
+      // Soru tarafında yalın sayı terim değildir ("12 çarpı 15").
+      if (query && RegExp(r'^\d+$').hasMatch(t)) continue;
       final st = Synonyms.stem(t); // kaba kök
       // Genel fiil ve dolgu kökleri ("istiyorum", "öğrenmek", "durumu")
       // arama terimi sayılmaz; yoksa her soru rastgele kart getirir.
       if (_stopStems.contains(st)) continue;
-      final c = Synonyms.canonical(st);
+      var c = Synonyms.canonical(st);
+      if (query && !Synonyms.topics.contains(c)) c = _typoTopic(c) ?? c;
       if (query) {
         out.add(c);
       } else {
@@ -687,6 +697,22 @@ class ContentStore {
       }
     }
     return out;
+  }
+
+  static int _vowels(String t) => RegExp('[aeiou]').allMatches(t).length;
+
+  /// Sesli harfi düşmüş konu kelimesi ("deprm", "yangn"): aynı harfle
+  /// başlayan, bir harf uzaklıktaki ve daha çok sesli harf taşıyan konu
+  /// kökü. Senaryo seti 2026-12-14: bu sorular kaynaksız kalıyordu.
+  static String? _typoTopic(String t) {
+    if (t.length < 4) return null;
+    for (final topic in Synonyms.topics) {
+      if (topic.length < 4 || topic[0] != t[0]) continue;
+      if ((topic.length - t.length).abs() > 1) continue;
+      if (_vowels(t) >= _vowels(topic)) continue;
+      if (IntentRouter.editDistance(t, topic) <= 1) return topic;
+    }
+    return null;
   }
 
   /// Sorunun arama terimleri (eş anlamlılar kanonik köke çevrilmiş).
@@ -754,6 +780,11 @@ class ContentStore {
         r'mama\w*|dog\w*|cat\w*|animal\w*)\b',
     'special_care': r'\b(bebek\w*|cocu\w*|yasli\w*|engelli\w*|hamile\w*|'
         r'tekerlekli\w*|baby|babies|child\w*|elder\w*|disab\w*|pregnan\w*)\b',
+    // Telefon testi 2026-12-15: "asansörde sıkıştım" araç kartını
+    // getiriyordu ("aracın yakınında kal").
+    'transport_emergency': r'\b(arac\w*|araba\w*|oto\w*|motor\w*|surus\w*|'
+        r'surucu\w*|trafik\w*|kaza\w*|karayol\w*|otoyol\w*|lastik\w*|'
+        r'egzoz\w*|car|cars|vehicle\w*|driv\w*|road\w*|highway\w*|engine\w*)\b',
   };
 
   static bool subjectAllowed(String? category, String normQuery) {

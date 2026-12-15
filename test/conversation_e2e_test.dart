@@ -162,7 +162,7 @@ void main() {
     final p = ai.prompts.last;
     // 12 turluk pencere: ilk konu hâlâ geçmişte.
     expect(history(p), contains('nükleer serpinti'));
-    expect(p, contains('Hayatta kalma dışı konularda da sohbet'));
+    expect(p, contains('Hayatta kalma dışındaki sorulara da'));
     // Konu dışı cevap "kaynak doğrulaması yok" damgası taşımaz.
     expect(find.textContaining('KAYNAK DOĞRULAMASI'), findsNothing);
   });

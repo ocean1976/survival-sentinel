@@ -40,8 +40,8 @@ void main() {
         userMessage: 'yangın demedim',
         extraContext: '<card id="x">adım</card>',
         history: const [HistoryTurn(true, 'nükleer serpinti olursa?')]);
-    expect(p, contains('Bilgi sorusu acil durum değildir'));
-    expect(p, contains('Saygılarımla'));  // yasak kalıp listesinde
+    expect(p, contains('İlk cümlen sorunun cevabı olsun'));
+    expect(p, contains('Durumunuzu anlıyorum'));  // yasak kalıp listesinde
     expect(p, contains('aynı öneriyi tekrarlama'));
     expect(p, contains('kısaca özür dile'));
     expect(p, contains('onaylı kaynaklara dayan'));

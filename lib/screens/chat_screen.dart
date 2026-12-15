@@ -5,19 +5,23 @@ import 'package:flutter/foundation.dart'
     show kIsWeb, kReleaseMode, visibleForTesting;
 import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/survey_tree.dart';
 import '../models/content_card.dart';
 import '../models/guide_chunk.dart';
 import '../services/ai_service.dart';
 import '../services/clarifier.dart';
+import '../services/answer_guard.dart';
 import '../services/content_safety.dart';
 import '../services/content_store.dart';
+import '../services/emergency_contacts.dart';
 import '../services/follow_up.dart';
 import '../services/guided_flow.dart';
 import '../services/haven_content.dart';
 import '../services/health_policy.dart';
 import '../services/intent_router.dart';
+import '../services/reply_language.dart';
 import '../services/skill_router.dart';
 import '../services/small_talk.dart';
 import '../services/synonyms.dart';
@@ -407,6 +411,10 @@ class _ChatScreenState extends State<ChatScreen> {
   bool _handleLocalKey(String key) {
     const more = '${GuidedFlow.prefix}more:';
     if (key == '${GuidedFlow.prefix}done') return true;
+    if (key.startsWith(_countryKey)) {
+      unawaited(_onCountryKey(key.substring(_countryKey.length)));
+      return true;
+    }
     if (key == '${GuidedFlow.prefix}showchunks') {
       for (final c in _lastChunks) {
         _addMessage(ChatMessage.ai(_chunkText(c), typingDone: true));
@@ -892,6 +900,8 @@ class _ChatScreenState extends State<ChatScreen> {
       return;
     }
     final store = _content.store;
+    // Cevap dili: soru açıkça İngilizceyse İngilizce (uygulama Türkçe olsa da).
+    final lang = ReplyLanguage.of(text, _lang);
     List<ContentCard> find(String q, int limit, {String? category}) {
       // Yönlendirici konuyu tanıdıysa ("sel geldi" -> sel) önce o konunun
       // kartları: "kayıp" kelimesi kayıp evcil hayvan kartını getiriyordu.
@@ -911,8 +921,13 @@ class _ChatScreenState extends State<ChatScreen> {
       // gevşek aramayla tamamlanır ("kayboldum ve kimseye ulaşamıyorum"
       // yalnız iletişim kartını buluyordu, kaybolma kartı gevşekte).
       if (hits.length < limit) {
+        // Konu biliniyorsa gevşek arama yalnız o konuda: zayıf ve yanlış
+        // kart, kartsız cevaptan kötüdür (telefon testi 2026-12-15).
         final more = store.search(q,
-            country: _content.country, limit: limit, relaxed: true);
+            category: category,
+            country: _content.country,
+            limit: limit,
+            relaxed: true);
         hits = [
           ...hits,
           ...more.where((m) => !hits.any((h) => h.card.cardId == m.card.cardId)),
@@ -937,12 +952,12 @@ class _ChatScreenState extends State<ChatScreen> {
         cards.add(p.first);
       }
     }
-    var chunks = store.searchChunks(query, lang: _lang, limit: 2);
+    var chunks = store.searchChunks(query, lang: lang, limit: 2);
     // Model için ek kaynak: kullanıcının dilinde olmasa da onaylı özgün
     // metin (ör. FEMA CERT kitabı, İngilizce). Kullanıcıya gösterilmez,
     // model kendi dilinde anlatır.
     var modelChunks =
-        store.searchChunks(query, lang: _lang, limit: 2, forModel: true);
+        store.searchChunks(query, lang: lang, limit: 2, forModel: true);
     // Düzeltme ("sigorta demedim"): düzeltilen konunun kart ve bölümleri
     // bağlama girmesin, model o konuya geri dönmesin.
     if (exclude != null) {
@@ -966,7 +981,22 @@ class _ChatScreenState extends State<ChatScreen> {
             ? _skillRouter.match(query)
             : null;
     final parts = <String>[];
-    final cardCtx = store.approvedContext(cards, _lang,
+    // Süren tehlike (ör. "deprem oluyo", ardından "evdeyim 3. kattayım"):
+    // en uygun onaylı kartın kritik adımları hem modele en üstte verilir
+    // hem de cevabın başında kartın kendi cümleleriyle gösterilir. Hayati
+    // karar modelden değil kaynaktan gelir (telefon testi 2026-12-15:
+    // "bina çatladı çıkayım mı" -> "Hayır"; selde "dışarı çıkın").
+    final live = !offTopic &&
+        _situation != null &&
+        (_situation == text || !newTopic) &&
+        cards.isNotEmpty &&
+        cards.first.stage != 'before';
+    final critical = live
+        ? AnswerGuard.criticalSteps(cards.first, lang,
+            emergencyNumber: _emergencyNumber)
+        : null;
+    if (critical != null) parts.add(critical);
+    final cardCtx = store.approvedContext(cards, lang,
         emergencyNumber: _emergencyNumber);
     if (cardCtx.isNotEmpty) parts.add(cardCtx);
     for (final c in [...chunks, ...modelChunks]) {
@@ -979,11 +1009,11 @@ class _ChatScreenState extends State<ChatScreen> {
       ctx = '${ctx.substring(0, _contextChars)}...';
     }
     final src = cards.isNotEmpty
-        ? store.sourceLine(cards.first, _lang)
+        ? store.sourceLine(cards.first, lang)
         : chunks.isNotEmpty
-            ? store.chunkSourceLine(chunks.first, _lang)
+            ? store.chunkSourceLine(chunks.first, lang)
             : modelChunks.isNotEmpty
-                ? store.chunkSourceLine(modelChunks.first, _lang)
+                ? store.chunkSourceLine(modelChunks.first, lang)
                 : null;
     // Hayatta kalma dışı sohbet (kaynak yok, konu yok): düz sohbet balonu,
     // "kaynak doğrulaması yok" damgası ve not olmadan.
@@ -1015,12 +1045,13 @@ class _ChatScreenState extends State<ChatScreen> {
       final prompt = PromptBuilder.build(
         userMessage: text,
         skill: skill,
-        language: _lang,
+        language: lang,
         extraContext: ctx.isEmpty ? null : ctx,
         history: history,
       );
       final sw = Stopwatch()..start();
-      final response = await _generateFresh(prompt) ?? _notRepeating();
+      final response = await _generateFresh(prompt, lang: lang) ??
+          _notRepeating();
       sw.stop();
       _lastResponseMs = sw.elapsedMilliseconds;
       await _usage.recordQuestion();
@@ -1031,12 +1062,20 @@ class _ChatScreenState extends State<ChatScreen> {
         _showRefusal();
         return;
       }
-      final body = response.trim();
+      var body = _clean(response, text);
+      // Aynı kritik adımlar art arda gösterilmez (tekrar hissi).
+      if (critical != null && !(_lastAiText() ?? '').contains(critical)) {
+        body = '$critical\n\n$body';
+      }
       _addMessage(ChatMessage.ai(src == null ? body : '$body\n\n$src',
           casual: casual,
           unverified: unverified,
           footnote: casual ? null : S.current.answerDisclaimer));
-      _offerChunks(chunks);
+      if (!casual && (cards.isNotEmpty || critical != null)) {
+        await _askCountryOnce();
+      } else {
+        _offerChunks(chunks);
+      }
     } catch (e) {
       if (!mounted) return;
       setState(() => _isLoading = false);
@@ -1052,13 +1091,35 @@ class _ChatScreenState extends State<ChatScreen> {
   /// Döngü koruması (her model yolu için): cevap önceki AI mesajının
   /// neredeyse aynısıysa bir kez, tekrar etmemesi söylenerek yeniden üretilir.
   /// Yine aynıysa null: çağıran tekrar yerine sabit bir metin gösterir.
-  Future<String?> _generateFresh(String prompt) async {
+  Future<String?> _generateFresh(String prompt, {String? lang}) async {
     var response = await _aiService.generateResponse(prompt);
     final last = _lastAiText();
-    if (last == null || !_similar(response, last)) return response;
+    if (last == null || !_repeats(response, last)) return response;
     response = await _aiService.generateResponse(
-        '$prompt\n\n${_lang == 'en' ? '(Do not repeat your previous answer and do not ask the same question again. Give new, concrete information.)' : '(Önceki cevabını tekrarlama, aynı soruyu tekrar sorma. Yeni ve somut bilgi ver.)'}');
-    return _similar(response, last) ? null : response;
+        '$prompt\n\n${(lang ?? _lang) == 'en' ? '(Do not repeat your previous answer and do not ask the same question again. Give new, concrete information.)' : '(Önceki cevabını tekrarlama, aynı soruyu tekrar sorma. Yeni ve somut bilgi ver.)'}');
+    return _repeats(response, last) ? null : response;
+  }
+
+  /// Tekrar ölçüsü: önceki AI mesajının kritik adım bloğu ve kaynak
+  /// satırı hariç, kelime ya da cümle bazında tekrar.
+  static bool _repeats(String response, String last) =>
+      AnswerGuard.repeats(response, _withoutCritical(last));
+
+  /// Model cevabının temizliği: kullanıcının cümlesini geri yazan ilk
+  /// cümle ve cevap içinde tekrar eden cümleler atılır.
+  static String _clean(String response, String user) {
+    final c = AnswerGuard.dedupeSentences(
+        AnswerGuard.stripEcho(response.trim(), user));
+    return c.isEmpty ? response.trim() : c;
+  }
+
+  /// "ÖNCE ŞUNLAR" / "FIRST" bloğu (ilk boş satıra kadar) çıkarılmış metin.
+  static String _withoutCritical(String text) {
+    if (!text.startsWith('ÖNCE ŞUNLAR:') && !text.startsWith('FIRST:')) {
+      return text;
+    }
+    final i = text.indexOf('\n\n');
+    return i < 0 ? '' : text.substring(i + 2);
   }
 
   /// Model takıldığında tekrar yerine: önceki mesaj öneri değilse öneri,
@@ -1105,6 +1166,97 @@ class _ChatScreenState extends State<ChatScreen> {
     final inter = x.intersection(y).length;
     final union = x.union(y).length;
     return inter / union > 0.7;
+  }
+
+  // ---------------------------------------------------------------------
+  // Ülke (acil numara)
+  // ---------------------------------------------------------------------
+
+  static const String _countryKey = '${GuidedFlow.prefix}country:';
+  static const String _countryAskedPref = 'haven.country_asked';
+
+  /// Ülke seçilmemişse ilk kaynaklı cevaptan sonra bir kez sorulur
+  /// (telefon testi 2026-12-15: ülke seçilmediği için cevaplarda acil
+  /// numara hiç geçmiyordu). Numara tahmin edilmez, kullanıcı seçer.
+  Future<void> _askCountryOnce() async {
+    if (_content.country != null || !mounted) return;
+    try {
+      final p = await SharedPreferences.getInstance();
+      if (p.getBool(_countryAskedPref) ?? false) return;
+      await p.setBool(_countryAskedPref, true);
+    } catch (_) {
+      return;
+    }
+    if (!mounted) return;
+    SurveyOption opt(String code, String tr, String en) => SurveyOption(
+        labelTr: tr, labelEn: en, answerKey: '$_countryKey$code');
+    _addMessage(ChatMessage.survey(
+      SurveyNode(
+        questionTr:
+            'Acil numarayı doğru yazabilmem için hangi ülkedesin? (Bir kez sorarım; acil ekranından değiştirebilirsin.)',
+        questionEn:
+            'Which country are you in, so I can show the right emergency number? (Asked once; you can change it on the emergency screen.)',
+        options: [
+          opt('TR', 'Türkiye', 'Türkiye'),
+          opt('DE', 'Almanya', 'Germany'),
+          opt('GB', 'Birleşik Krallık', 'United Kingdom'),
+          opt('US', 'ABD', 'United States'),
+          opt('other', 'Başka ülke', 'Another country'),
+        ],
+        skipAnswerKey: '${_countryKey}skip',
+      ),
+      1,
+    ));
+  }
+
+  Future<void> _onCountryKey(String code) async {
+    String? picked = code;
+    if (code == 'skip') picked = null;
+    if (code == 'other') {
+      final list = [..._content.contacts.all]
+        ..sort((a, b) => a.name.of(_lang).compareTo(b.name.of(_lang)));
+      picked = await showModalBottomSheet<String>(
+        context: context,
+        backgroundColor: _theme.paperBg,
+        builder: (ctx) => SafeArea(
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              for (final c in list)
+                ListTile(
+                  title: Text('${c.name.of(_lang)} (${c.country})'),
+                  onTap: () => Navigator.pop(ctx, c.country),
+                ),
+            ],
+          ),
+        ),
+      );
+    }
+    if (!mounted) return;
+    if (picked == null) {
+      _addMessage(ChatMessage.ai(
+          _lang == 'en'
+              ? 'Okay. You can choose your country any time on the emergency screen.'
+              : 'Tamam. Ülkeni istediğin zaman acil ekranından seçebilirsin.',
+          typingDone: true,
+          casual: true));
+      return;
+    }
+    _content.country = picked;
+    _flow = _content.newFlow();
+    try {
+      await EmergencyContacts.saveCountry(picked);
+    } catch (_) {}
+    final number = _emergencyNumber;
+    if (!mounted) return;
+    _addMessage(ChatMessage.ai(
+        number == null
+            ? (_lang == 'en' ? 'Saved.' : 'Kaydettim.')
+            : (_lang == 'en'
+                ? 'Saved. Emergency number: $number'
+                : 'Kaydettim. Acil numara: $number'),
+        typingDone: true,
+        casual: true));
   }
 
   /// Bulunan rehber bölümleri için "Ayrıntılı rehberi göster" seçeneği.
@@ -1165,7 +1317,7 @@ class _ChatScreenState extends State<ChatScreen> {
               m.text == V2Strings.en.morePrompt)) {
         continue;
       }
-      final text = m.text
+      final text = _withoutCritical(m.text)
           .split('\n')
           .where((l) =>
               !l.startsWith('Kaynak:') && !l.startsWith('Source:'))
@@ -1194,13 +1346,16 @@ class _ChatScreenState extends State<ChatScreen> {
     setState(() => _isLoading = true);
     try {
       final sw = Stopwatch()..start();
-      final fresh = await _generateFresh(PromptBuilder.buildChat(
-          userMessage: text, language: _lang, history: _recentTurns()));
+      final lang = ReplyLanguage.of(text, _lang);
+      final fresh = await _generateFresh(
+          PromptBuilder.buildChat(
+              userMessage: text, language: lang, history: _recentTurns()),
+          lang: lang);
       sw.stop();
       _lastResponseMs = sw.elapsedMilliseconds;
       if (!mounted) return;
       setState(() => _isLoading = false);
-      final clean = (fresh ?? '').trim();
+      final clean = fresh == null ? '' : _clean(fresh, text);
       if (ContentSafety.isUnsafe(clean)) {
         _showRefusal();
         return;
